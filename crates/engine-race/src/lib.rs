@@ -100,7 +100,7 @@ impl Game for FractalRoad {
         v.set(self.x as usize, CAR_ROW as usize, "▲", if shaken { bg::BAD } else { bg::ACCENT }, false);
         v.lift(self.x as usize, CAR_ROW as usize, 2);
         v.info = format!(
-            "Distanță: {}/{}  ·  vieți: {}  ·  săgeți sau clic pe bandă",
+            "{{distance}}: {}/{}  ·  {{lives}}: {}  ·  {{h_lane}}",
             self.dist,
             self.finish(),
             self.lives

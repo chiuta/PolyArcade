@@ -83,7 +83,7 @@ impl Game for Garden {
             v.set(k, H, format!("{}{}", crop.ripe, crop.cost), bg::DIM, self.sel == k);
         }
         v.info = format!(
-            "Monede: {}/{}  ·  zile rămase: {}  ·  jos alegi cultura (✿ {}→{}, ★ {}→{}); clic pe strat: semeni sau culegi",
+            "{{coins}}: {}/{}  ·  {{days_left}}: {}  ·  ✿ {}→{}  ★ {}→{}  ·  {{h_garden}}",
             self.coins,
             Self::GOAL,
             Self::SEASON.saturating_sub(self.clock),

@@ -91,7 +91,7 @@ impl Game for WordHunt {
             v.set(i % N, i / N, (self.grid[i] as char).to_string(), color, hi);
         }
         let todo: Vec<&str> = self.list.iter().filter(|w| !w.1).map(|w| w.0.as_str()).collect();
-        v.info = format!("De găsit: {}  ·  clic pe prima și pe ultima literă", todo.join(", "));
+        v.info = format!("{{to_find}}: {}  ·  {{h_words}}", todo.join(", "));
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -153,7 +153,7 @@ impl Game for GuessWord {
             v.set(i, 0, t, color, false);
         }
         let wrong: String = self.tried.iter().filter(|c| !self.word.contains(c)).collect();
-        v.info = format!("Greșeli: {}/{}  {}  ·  tastează o literă", self.misses(), Self::MAX_MISSES, wrong);
+        v.info = format!("{{mistakes}}: {}/{}  {}  ·  {{h_letter}}", self.misses(), Self::MAX_MISSES, wrong);
         v
     }
     fn click(&mut self, _x: usize, _y: usize) {}

@@ -155,7 +155,7 @@ impl Game for SevenColumns {
                 }
             }
         }
-        v.info = format!("Mutări: {}  ·  clic sursă, apoi destinație; al doilea clic pe aceeași carte o urcă", self.moves);
+        v.info = format!("{{moves}}: {}  ·  {{h_cards}}", self.moves);
         v
     }
 

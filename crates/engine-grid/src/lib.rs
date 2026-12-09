@@ -132,7 +132,7 @@ impl Game for GemSwap {
             v.set(i % N, i / N, SHAPE[k], COLOR[k], self.sel == Some(i));
         }
         v.info = format!(
-            "Scor: {}/{}  ·  mutări rămase: {}  ·  schimbă două pietre vecine",
+            "{{score}}: {}/{}  ·  {{moves_left}}: {}  ·  {{h_gems}}",
             self.score,
             Self::TARGET,
             self.moves_left

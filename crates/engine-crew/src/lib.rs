@@ -215,7 +215,7 @@ impl Game for RoadCrew {
             v.set(p.cell.0, p.cell.1, if p.wood { "♣" } else { "♦" }, color, p.busy);
         }
         v.info = format!(
-            "♦ hrană: {}  ·  ♣ lemn: {}  ·  muncitori liberi: {}/{}  ·  timp: {}  ·  ≈ cere {COST} lemn, ■ cere {COST} hrană",
+            "♦ {{food}}: {}  ·  ♣ {{wood}}: {}  ·  {{workers}}: {}/{}  ·  {{time}}: {}  ·  ≈ {COST}♣  ■ {COST}♦  ·  {{h_crew}}",
             self.food,
             self.wood,
             WORKERS - self.jobs.len(),

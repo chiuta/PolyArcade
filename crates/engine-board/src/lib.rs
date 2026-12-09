@@ -126,13 +126,13 @@ impl Game for Reversi {
         }
         let (me, ai) = (self.count(ME), self.count(AI));
         let tail = if !self.over() {
-            "mută pe un pătrat marcat"
+            "{h_reversi}"
         } else if me == ai {
-            "egalitate"
+            "{draw}"
         } else {
-            "partidă încheiată"
+            "{finished}"
         };
-        v.info = format!("Tu ●: {me}  ·  calculator ○: {ai}  ·  {tail}");
+        v.info = format!("{{you}} ●: {me}  ·  {{computer}} ○: {ai}  ·  {tail}");
         v
     }
 

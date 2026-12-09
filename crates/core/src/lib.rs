@@ -5,6 +5,7 @@
 //! (o grilă de celule), iar platforma (terminal, browser) o afișează.
 
 pub mod fractal;
+pub mod i18n;
 
 /// Generator determinist (SplitMix64), fără dependențe externe.
 #[derive(Clone, Debug)]
@@ -132,31 +133,15 @@ pub trait Game {
     }
 }
 
-/// Limbile interfeței. Româna este implicită; textele lipsă cad pe engleză.
+/// Limbile vizate. Opt sunt complete (`i18n::FULL`); celelalte cad deocamdată pe engleză.
 pub const LANGS: [&str; 27] = [
     "ro", "en", "fr", "it", "es", "pt", "de", "hu", "nl", "pl", "cs", "sk", "bg", "el", "sv",
     "da", "fi", "et", "lv", "lt", "sl", "hr", "mt", "ga", "uk", "tr", "ru",
 ];
 
-/// Texte de interfață comune. `ro` și `en` sunt completate în această tranșă.
+/// Text de interfață în limba dată (gol dacă cheia nu există). Vezi `i18n`.
 pub fn t(lang: &str, key: &str) -> &'static str {
-    let ro = lang == "ro";
-    match key {
-        "won" => if ro { "Ai câștigat!" } else { "You won!" },
-        "lost" => if ro { "Partidă pierdută." } else { "Game over." },
-        "playing" => if ro { "În joc" } else { "Playing" },
-        "choose" => if ro { "Alege un joc" } else { "Choose a game" },
-        "seed" => if ro { "Sămânță" } else { "Seed" },
-        "new" => if ro { "Partidă nouă" } else { "New game" },
-        "help_term" => {
-            if ro {
-                "Comenzi: «x y» = clic pe celulă · o tastă/cuvânt = comandă · q = ieșire"
-            } else {
-                "Commands: \"x y\" = click a cell · a key/word = command · q = quit"
-            }
-        }
-        _ => "",
-    }
+    i18n::tr(lang, key).unwrap_or("")
 }
 
 #[cfg(test)]

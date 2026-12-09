@@ -31,7 +31,7 @@
   <h1>POLY<span>ARCADE</span></h1>
   <div class="bar">
     <select id="game" aria-label="Joc"></select>
-    <select id="lang" aria-label="Limbă" style="flex:0 0 5em"><option value="ro">RO</option><option value="en">EN</option></select>
+    <select id="lang" aria-label="Limbă" style="flex:0 0 5em"></select>
     <input id="seed" type="number" min="0" aria-label="Sămânță" title="Sămânță">
     <button id="new" title="Partidă nouă">↻</button>
     <button id="mode" title="Comută 2D / 3D">3D</button>
@@ -42,7 +42,7 @@
   <div class="keys" id="arrows"></div>
   <div class="keys" id="digits"></div>
   <div class="keys" id="letters"></div>
-  <footer>PolyArcade · Apache-2.0 · aceeași sămânță dă aceeași partidă. În 3D: trage pentru a roti, rotița sau două degete pentru apropiere, atingere scurtă pentru a juca.</footer>
+  <footer>PolyArcade · Apache-2.0 · <span id="help3d"></span></footer>
 </main>
 <script>
 const WASM_B64 = "__WASM_B64__";
@@ -50,7 +50,7 @@ const PAL = { // fundal, text
   0:["#161a22","#8a93a6"], 1:["#2b3345","#e8e6df"], 2:["#3a4a6b","#e8e6df"], 3:["#c9892b","#14100a"],
   4:["#2f7d4f","#eafff1"], 5:["#a23b3b","#fff0f0"], 6:["#f3efe6","#c0392b"], 7:["#f3efe6","#1b1b1b"],
   8:["#1f2430","#8a93a6"], 9:["#32508a","#cfe0ff"] };
-const TXT = { ro:{won:"Ai câștigat!", lost:"Partidă pierdută.", playing:""}, en:{won:"You won!", lost:"Game over.", playing:""} };
+const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
 let ex, view = null, timer = 0, use3d = false, stage = null;
@@ -63,7 +63,7 @@ function refresh() {
   const [w, h, status] = lines[0].split("\t");
   view = { w:+w, h:+h, status, info:lines[1], cells:lines.slice(2, 2 + w*h).map(l => { const p = l.split("\t"); return { bg:+p[0], hi:p[1]==="1", h:+p[2], text:p.slice(3).join("\t") }; }) };
   if (use3d) stage.setView(view, { game: $("game").value, realtime: ex.pa_tick_ms() > 0 }); else draw();
-  $("state").textContent = TXT[$("lang").value][status];
+  $("state").textContent = status === "playing" ? "" : text(status);
   $("text").textContent = view.info;
 }
 
@@ -358,6 +358,11 @@ function setMode(on) {
 function start() { send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0); refresh();
   clearInterval(timer); const ms = ex.pa_tick_ms();
   if (ms > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, ms); }
+function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
+function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
+  out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
+  if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
+  document.documentElement.lang = $("lang").value; }
 function key(k) { send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
 
@@ -365,13 +370,16 @@ async function boot() {
   const bytes = WASM_B64.startsWith("__") ? await (await fetch("polyarcade_web.wasm")).arrayBuffer()
                                            : Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
   ex = (await WebAssembly.instantiate(bytes, {})).instance.exports;
-  out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, ro] = l.split("\t"); $("game").add(new Option(`${ro} · ${fam}`, id)); });
+  LANGS.forEach(l => $("lang").add(new Option(l.toUpperCase(), l)));
+  const want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ro").slice(0, 2).toLowerCase();
+  $("lang").value = LANGS.includes(want) ? want : "ro"; names();
   $("seed").value = Math.floor(Math.random() * 1e6);
   keys("arrows", [["←","left"],["↑","up"],["↓","down"],["→","right"]]);
   keys("digits", [..."1234567890"].map(d => [d, d]));
   keys("letters", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c => [c, c]));
   $("new").onclick = () => { $("seed").value = Math.floor(Math.random() * 1e6); start(); };
-  $("game").onchange = $("lang").onchange = $("seed").onchange = start;
+  $("game").onchange = $("seed").onchange = start;
+  $("lang").onchange = () => { names(); start(); };
   $("board").onclick = e => {
     const r = e.target.getBoundingClientRect();
     const x = Math.floor((e.clientX - r.left - view.off) / view.size), y = Math.floor((e.clientY - r.top) / view.size);

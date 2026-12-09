@@ -84,7 +84,7 @@ impl Game for FractalDifferences {
             v.lift(N + 1 + i % N, i / N, self.right[i] + 1);
         }
         v.info = format!(
-            "Diferențe rămase: {}  ·  greșeli: {}/{}  ·  clic pe o celulă care diferă între cele două imagini",
+            "{{diffs_left}}: {}  ·  {{mistakes}}: {}/{}  ·  {{h_diff}}",
             self.remaining(),
             self.mistakes,
             MISTAKES

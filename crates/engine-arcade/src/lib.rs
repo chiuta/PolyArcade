@@ -66,7 +66,7 @@ impl Game for Snake {
             let (t, c) = if k == 0 { ("●", if self.dead { bg::BAD } else { bg::GOOD }) } else { ("", bg::ALT) };
             v.set(x as usize, y as usize, t, c, false);
         }
-        v.info = format!("Lungime: {}/{}  ·  săgeți sau clic în direcția dorită", self.body.len(), Self::GOAL);
+        v.info = format!("{{length}}: {}/{}  ·  {{h_snake}}", self.body.len(), Self::GOAL);
         v
     }
 

@@ -6,19 +6,22 @@ use std::io::{self, BufRead, Write};
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (mut id, mut seed, mut lang) = (None, None, "ro".to_string());
+    let mut list = false;
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--seed" => seed = it.next().and_then(|s| s.parse::<u64>().ok()),
             "--lang" => lang = it.next().cloned().unwrap_or(lang),
-            "--list" => {
-                for e in GAMES {
-                    println!("{:<22} {:<4} {}", e.id, e.family, if lang == "ro" { e.ro } else { e.en });
-                }
-                return;
-            }
+            "--list" => list = true,
             other => id = Some(other.to_string()),
         }
+    }
+    if list {
+        // După citirea tuturor argumentelor, ca `--list --lang hu` să țină cont de limbă.
+        for e in GAMES {
+            println!("{:<24} {:<4} {}", e.id, e.family, e.name(&lang));
+        }
+        return;
     }
     let seed = seed.unwrap_or_else(|| {
         std::time::SystemTime::now()
@@ -34,7 +37,7 @@ fn main() {
         None => {
             println!("PolyArcade — {}", t(&lang, "choose"));
             for (i, e) in GAMES.iter().enumerate() {
-                println!("  {}. {} ({})", i + 1, if lang == "ro" { e.ro } else { e.en }, e.family);
+                println!("  {}. {} ({})", i + 1, e.name(&lang), e.family);
             }
             print!("> ");
             io::stdout().flush().ok();
@@ -51,7 +54,9 @@ fn main() {
     };
     println!("{}: {seed}\n{}", t(&lang, "seed"), t(&lang, "help_term"));
     loop {
-        print!("\n{}", game.view().to_text());
+        let mut view = game.view();
+        view.info = polyarcade_core::i18n::render(&lang, &view.info);
+        print!("\n{}", view.to_text());
         match game.status() {
             Status::Won => return println!("{}", t(&lang, "won")),
             Status::Lost => return println!("{}", t(&lang, "lost")),

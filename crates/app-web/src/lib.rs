@@ -6,13 +6,14 @@
 //! * vederea: prima linie `w \t h \t stare`, a doua informațiile, apoi câte o
 //!   linie `fundal \t evidențiat \t înălțime \t text` pentru fiecare celulă.
 use polyarcade_catalog::{create, GAMES};
-use polyarcade_core::{Game, Status};
+use polyarcade_core::{i18n, Game, Status};
 use std::cell::RefCell;
 
 thread_local! {
     static GAME: RefCell<Option<Box<dyn Game>>> = RefCell::new(None);
     static IN: RefCell<Vec<u8>> = RefCell::new(Vec::new());
     static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
+    static LANG: RefCell<String> = RefCell::new(String::from("ro"));
 }
 
 fn input() -> String {
@@ -26,18 +27,18 @@ fn output(s: String) -> *const u8 {
     })
 }
 
-pub fn catalog_text() -> String {
-    GAMES.iter().map(|e| format!("{}\t{}\t{}\t{}\n", e.id, e.family, e.ro, e.en)).collect()
+pub fn catalog_text(lang: &str) -> String {
+    GAMES.iter().map(|e| format!("{}\t{}\t{}\n", e.id, e.family, e.name(lang))).collect()
 }
 
-pub fn view_text(g: &dyn Game) -> String {
+pub fn view_text(g: &dyn Game, lang: &str) -> String {
     let v = g.view();
     let status = match g.status() {
         Status::Playing => "playing",
         Status::Won => "won",
         Status::Lost => "lost",
     };
-    let mut s = format!("{}\t{}\t{}\n{}\n", v.w, v.h, status, v.info.replace('\n', " "));
+    let mut s = format!("{}\t{}\t{}\n{}\n", v.w, v.h, status, i18n::render(lang, &v.info).replace('\n', " "));
     for c in &v.cells {
         s.push_str(&format!("{}\t{}\t{}\t{}\n", c.bg, c.hi as u8, c.height, c.text));
     }
@@ -61,7 +62,17 @@ pub extern "C" fn pa_len() -> usize {
 
 #[no_mangle]
 pub extern "C" fn pa_catalog() -> *const u8 {
-    output(catalog_text())
+    let lang = input();
+    output(catalog_text(if lang.is_empty() { "ro" } else { &lang }))
+}
+
+/// Intrare: `cheie \t limbă`. Ieșire: textul de interfață.
+#[no_mangle]
+pub extern "C" fn pa_text() -> *const u8 {
+    let text = input();
+    let mut parts = text.split('\t');
+    let (key, lang) = (parts.next().unwrap_or(""), parts.next().unwrap_or("ro"));
+    output(i18n::tr(lang, key).unwrap_or("").to_string())
 }
 
 /// Intrare: `id \t limbă`. Întoarce 1 dacă jocul există.
@@ -71,6 +82,7 @@ pub extern "C" fn pa_new(seed: u32) -> u32 {
     let mut parts = text.split('\t');
     let (id, lang) = (parts.next().unwrap_or(""), parts.next().unwrap_or("ro"));
     let game = create(id, seed as u64, lang);
+    LANG.with(|l| *l.borrow_mut() = lang.to_string());
     let ok = game.is_some() as u32;
     GAME.with(|g| *g.borrow_mut() = game);
     ok
@@ -112,7 +124,8 @@ pub extern "C" fn pa_tick_ms() -> u32 {
 
 #[no_mangle]
 pub extern "C" fn pa_view() -> *const u8 {
-    let s = GAME.with(|g| g.borrow().as_ref().map(|g| view_text(g.as_ref())).unwrap_or_default());
+    let lang = LANG.with(|l| l.borrow().clone());
+    let s = GAME.with(|g| g.borrow().as_ref().map(|g| view_text(g.as_ref(), &lang)).unwrap_or_default());
     output(s)
 }
 
@@ -124,7 +137,8 @@ mod tests {
     fn view_protocol_has_one_line_per_cell() {
         for e in GAMES {
             let g = create(e.id, 1, "ro").unwrap();
-            let text = view_text(g.as_ref());
+            let text = view_text(g.as_ref(), "fr");
+            assert!(!text.contains('{'), "{}", e.id);
             let mut lines = text.lines();
             let head: Vec<&str> = lines.next().unwrap().split('\t').collect();
             let (w, h): (usize, usize) = (head[0].parse().unwrap(), head[1].parse().unwrap());
@@ -132,6 +146,7 @@ mod tests {
             lines.next().unwrap();
             assert_eq!(lines.count(), w * h, "{}", e.id);
         }
-        assert_eq!(catalog_text().lines().count(), GAMES.len());
+        assert_eq!(catalog_text("de").lines().count(), GAMES.len());
+        assert!(catalog_text("de").contains("Sternenwächter"));
     }
 }

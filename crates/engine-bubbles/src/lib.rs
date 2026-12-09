@@ -149,11 +149,11 @@ impl Game for ColumnBubbles {
         }
         let until = SHOTS_PER_ROW - self.shots % SHOTS_PER_ROW;
         let ceiling = if self.reserve > 0 {
-            format!("tavanul coboară în {until} lovituri (rezervă: {} rânduri)", self.reserve)
+            format!("{{ceiling_in}}: {until} ({{reserve}}: {})", self.reserve)
         } else {
-            "tavanul nu mai coboară".to_string()
+            "{ceiling_stopped}".to_string()
         };
-        v.info = format!("Scor: {}  ·  {ceiling}  ·  clic pe o coloană", self.score);
+        v.info = format!("{{score}}: {}  ·  {ceiling}  ·  {{h_column}}", self.score);
         v
     }
 

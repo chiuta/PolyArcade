@@ -90,7 +90,7 @@ impl Game for PowersOfTwo {
             };
             v.set(i % 4, i / 4, t, c, false);
         }
-        v.info = format!("Scor: {}  ·  left / right / up / down", self.score);
+        v.info = format!("{{score}}: {}  ·  {{h_arrows}}", self.score);
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -246,7 +246,7 @@ impl Game for Sudoku {
             let t = if n == 0 { String::new() } else { n.to_string() };
             v.set(c, r, t, color, self.sel == Some(i));
         }
-        v.info = "Clic pe o celulă, apoi 1–9 (0 șterge)".into();
+        v.info = "{h_sudoku}".into();
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -312,7 +312,7 @@ impl Game for LightsOut {
             let (t, c) = if self.on[i] { ("●", bg::ACCENT) } else { ("", bg::DIM) };
             v.set(i % 5, i / 5, t, c, false);
         }
-        v.info = format!("Mutări: {}  ·  stinge toate luminile", self.moves);
+        v.info = format!("{{moves}}: {}  ·  {{h_lights}}", self.moves);
         v
     }
     fn click(&mut self, x: usize, y: usize) {

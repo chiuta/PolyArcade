@@ -124,7 +124,7 @@ impl Game for TowerTrail {
             v.lift(x, y, 2);
         }
         v.info = format!(
-            "Aur: {}  ·  vieți: {}  ·  val {}/{}  ·  clic în afara traseului: turn ({} aur)",
+            "{{gold}}: {}  ·  {{lives}}: {}  ·  {{wave}} {}/{}  ·  {{h_tower}} ({})",
             self.gold, self.lives, self.wave, WAVES, TOWER_COST
         );
         v

@@ -122,24 +122,24 @@ impl Game for Shootout {
                 v.set(k.shot.0, k.shot.1, "●", if good_for_me { bg::GOOD } else { bg::BAD }, true);
             }
             told = match (k.mine, k.outcome) {
-                (true, Outcome::Goal) => "Gol!",
-                (true, Outcome::Saved) => "Portarul a apărat.",
-                (true, Outcome::Over) => "Peste bară.",
-                (false, Outcome::Goal) => "Ai primit gol.",
-                (false, Outcome::Saved) => "Ai apărat!",
-                (false, Outcome::Over) => "Adversarul a tras peste bară.",
+                (true, Outcome::Goal) => "{t_goal}",
+                (true, Outcome::Saved) => "{t_saved}",
+                (true, Outcome::Over) => "{t_over}",
+                (false, Outcome::Goal) => "{t_conceded}",
+                (false, Outcome::Saved) => "{t_you_saved}",
+                (false, Outcome::Over) => "{t_they_over}",
             }
             .to_string();
         }
         let next = if self.over() {
-            "final"
+            "{finished}"
         } else if self.my_turn_to_shoot() {
-            "tragi: alege o zonă"
+            "{n_shoot}"
         } else {
-            "aperi: alege unde plonjezi"
+            "{n_keep}"
         };
         v.info = format!(
-            "Tu {} – {} adversar  ·  lovituri: {}/{}  ·  {told} {next}",
+            "{{you}} {} – {} {{opponent}}  ·  {{kicks}}: {}/{}  ·  {told} {next}",
             self.goals[0], self.goals[1], self.kicks[0], self.kicks[1]
         );
         v

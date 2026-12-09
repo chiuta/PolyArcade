@@ -119,7 +119,7 @@ impl Game for PictureGrid {
             };
             v.set(i % N + 1, i / N + 1, t, color, false);
         }
-        v.info = "Clic: plin → marcat gol → șters. Cifrele arată grupurile pline din rând și coloană.".into();
+        v.info = "{h_picture}".into();
         v
     }
     fn click(&mut self, x: usize, y: usize) {

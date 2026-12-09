@@ -126,7 +126,7 @@ impl Game for TilePairs {
             }
         }
         let left = self.present.iter().filter(|&&p| p).count();
-        v.info = format!("Piese rămase: {left}  ·  potrivește două piese libere identice");
+        v.info = format!("{{tiles_left}}: {left}  ·  {{h_tiles}}");
         v
     }
     fn click(&mut self, x: usize, y: usize) {
