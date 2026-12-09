@@ -6,7 +6,7 @@ Titluri unice citite din catalogul descărcabil: **1135**.
 | --- | --- | ---: | --- |
 | F1 | Scene | 300 | în plan |
 | F2 | Grilă | 234 | familie începută |
-| F3 | Gestiune | 182 | în plan |
+| F3 | Gestiune | 182 | familie începută |
 | F4 | Cărți | 57 | familie începută |
 | F5 | Piese | 24 | familie începută |
 | F6 | Bile | 19 | familie începută |

@@ -11,6 +11,7 @@ pub struct Entry {
 
 pub const GAMES: &[Entry] = &[
     Entry { id: "schimb-de-pietre", family: "F2", ro: "Schimb de pietre", en: "Gem Swap" },
+    Entry { id: "echipa-de-drum", family: "F3", ro: "Echipa de drum", en: "Road Crew" },
     Entry { id: "sapte-coloane", family: "F4", ro: "Șapte coloane", en: "Seven Columns" },
     Entry { id: "perechi-de-piese", family: "F5", ro: "Perechi de piese", en: "Tile Pairs" },
     Entry { id: "bile-pe-coloane", family: "F6", ro: "Bile pe coloane", en: "Column Bubbles" },
@@ -24,6 +25,7 @@ pub const GAMES: &[Entry] = &[
     Entry { id: "puteri-de-doi", family: "F14", ro: "Puteri de doi", en: "Powers of Two" },
     Entry { id: "sudoku", family: "F14", ro: "Sudoku", en: "Sudoku" },
     Entry { id: "stinge-luminile", family: "F14", ro: "Stinge luminile", en: "Lights Off" },
+    Entry { id: "gradina", family: "F16", ro: "Grădina", en: "The Garden" },
 ];
 
 pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
@@ -35,6 +37,8 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "reversi" => Box::new(engine_board::Reversi::new(seed)),
         "paznicul-stelar" => Box::new(engine_shooter::StarWarden::new(seed)),
         "turnuri-pe-traseu" => Box::new(engine_defense::TowerTrail::new(seed)),
+        "echipa-de-drum" => Box::new(engine_crew::RoadCrew::new(seed)),
+        "gradina" => Box::new(engine_sim::Garden::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
         "perechi-de-piese" => Box::new(engine_tiles::TilePairs::new(seed)),
         "vanatoare-de-cuvinte" => Box::new(engine_words::WordHunt::new(seed, lang)),
