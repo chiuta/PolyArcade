@@ -79,6 +79,9 @@ impl Game for FractalDifferences {
             let (l, r) = (LOOK[self.left[i] as usize], LOOK[self.right[i] as usize]);
             v.set(i % N, i / N, l.0, l.1, self.found[i]);
             v.set(N + 1 + i % N, i / N, r.0, r.1, self.found[i]);
+            // În 3D, mulțimea Julia devine relief: treapta de culoare e și înălțime.
+            v.lift(i % N, i / N, self.left[i] + 1);
+            v.lift(N + 1 + i % N, i / N, self.right[i] + 1);
         }
         v.info = format!(
             "Diferențe rămase: {}  ·  greșeli: {}/{}  ·  clic pe o celulă care diferă între cele două imagini",
