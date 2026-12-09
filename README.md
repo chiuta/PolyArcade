@@ -4,22 +4,26 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.1.0)
+## Stare (v0.2.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
+| F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări) |
 | F4 Cărți | `engine-cards` | Șapte coloane |
 | F5 Piese | `engine-tiles` | Perechi de piese (așezări generate, mereu rezolvabile) |
+| F7 Imagine | `engine-picture` | Tablou din cifre (nonogramă 8×8) |
 | F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
 | F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile |
 
-Celelalte douăsprezece familii (F1–F3, F6–F12, F15, F16) sunt în plan; `catalog/SUMAR.md` arată câte titluri din inventar acoperă fiecare.
+Celelalte zece familii (F1, F3, F6, F8–F12, F15, F16) sunt în plan; `catalog/SUMAR.md` arată câte titluri din inventar acoperă fiecare.
 
 Limite cunoscute ale acestei versiuni:
 
 - desenul este o grilă de celule (terminal și canvas 2D); stratul `wgpu` din specificație nu este scris încă;
 - textele de interfață sunt în română și engleză; celelalte 25 de limbi din `LANGS` cad pe engleză;
 - listele de cuvinte sunt scurte și fără diacritice;
+- Schimb de pietre are un singur tip de nivel (țintă de scor), fără obstacole și bonusuri;
+- Tablou din cifre acceptă orice desen care respectă cifrele; soluția nu este garantat unică;
 - Șapte coloane împarte cărțile la întâmplare, fără garanția că partida se poate câștiga.
 
 ## Rulare

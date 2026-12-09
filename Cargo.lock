@@ -4,35 +4,49 @@ version = 4
 
 [[package]]
 name = "engine-cards"
-version = "0.1.0"
+version = "0.2.0"
+dependencies = [
+ "polyarcade-core",
+]
+
+[[package]]
+name = "engine-grid"
+version = "0.2.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-logic"
-version = "0.1.0"
+version = "0.2.0"
+dependencies = [
+ "polyarcade-core",
+]
+
+[[package]]
+name = "engine-picture"
+version = "0.2.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-tiles"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-words"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "polyarcade"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "polyarcade-catalog",
  "polyarcade-core",
@@ -40,10 +54,12 @@ dependencies = [
 
 [[package]]
 name = "polyarcade-catalog"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "engine-cards",
+ "engine-grid",
  "engine-logic",
+ "engine-picture",
  "engine-tiles",
  "engine-words",
  "polyarcade-core",
@@ -51,11 +67,11 @@ dependencies = [
 
 [[package]]
 name = "polyarcade-core"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "polyarcade-web"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "polyarcade-catalog",
  "polyarcade-core",

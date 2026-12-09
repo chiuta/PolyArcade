@@ -10,8 +10,10 @@ pub struct Entry {
 }
 
 pub const GAMES: &[Entry] = &[
+    Entry { id: "schimb-de-pietre", family: "F2", ro: "Schimb de pietre", en: "Gem Swap" },
     Entry { id: "sapte-coloane", family: "F4", ro: "Șapte coloane", en: "Seven Columns" },
     Entry { id: "perechi-de-piese", family: "F5", ro: "Perechi de piese", en: "Tile Pairs" },
+    Entry { id: "tablou-din-cifre", family: "F7", ro: "Tablou din cifre", en: "Picture by Numbers" },
     Entry { id: "vanatoare-de-cuvinte", family: "F13", ro: "Vânătoare de cuvinte", en: "Word Hunt" },
     Entry { id: "ghiceste-cuvantul", family: "F13", ro: "Ghicește cuvântul", en: "Guess the Word" },
     Entry { id: "puteri-de-doi", family: "F14", ro: "Puteri de doi", en: "Powers of Two" },
@@ -21,6 +23,8 @@ pub const GAMES: &[Entry] = &[
 
 pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
     Some(match id {
+        "schimb-de-pietre" => Box::new(engine_grid::GemSwap::new(seed)),
+        "tablou-din-cifre" => Box::new(engine_picture::PictureGrid::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
         "perechi-de-piese" => Box::new(engine_tiles::TilePairs::new(seed)),
         "vanatoare-de-cuvinte" => Box::new(engine_words::WordHunt::new(seed, lang)),

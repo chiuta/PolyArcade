@@ -12,3 +12,5 @@ engine-logic = { path = "../engine-logic" }
 engine-cards = { path = "../engine-cards" }
 engine-tiles = { path = "../engine-tiles" }
 engine-words = { path = "../engine-words" }
+engine-grid = { path = "../engine-grid" }
+engine-picture = { path = "../engine-picture" }

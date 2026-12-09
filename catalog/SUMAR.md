@@ -5,12 +5,12 @@ Titluri unice citite din catalogul descărcabil: **1135**.
 | Familie | Motor | Titluri | Stare |
 | --- | --- | ---: | --- |
 | F1 | Scene | 300 | în plan |
-| F2 | Grilă | 234 | în plan |
+| F2 | Grilă | 234 | familie începută |
 | F3 | Gestiune | 182 | în plan |
 | F4 | Cărți | 57 | familie începută |
 | F5 | Piese | 24 | familie începută |
 | F6 | Bile | 19 | în plan |
-| F7 | Imagine | 57 | în plan |
+| F7 | Imagine | 57 | familie începută |
 | F8 | Arcade | 5 | în plan |
 | F9 | Curse | 62 | în plan |
 | F10 | Tir | 73 | în plan |

@@ -1,0 +1,10 @@
+[package]
+name = "engine-picture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F7: tablouri din cifre"
+
+[dependencies]
+polyarcade-core = { path = "../core" }

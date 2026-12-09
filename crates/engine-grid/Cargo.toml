@@ -1,0 +1,10 @@
+[package]
+name = "engine-grid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F2: potrivire de trei"
+
+[dependencies]
+polyarcade-core = { path = "../core" }
