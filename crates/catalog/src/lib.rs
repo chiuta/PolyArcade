@@ -28,6 +28,7 @@ pub const GAMES: &[Entry] = &[
     Entry { id: "puteri-de-doi", family: "F14", ro: "Puteri de doi", en: "Powers of Two" },
     Entry { id: "sudoku", family: "F14", ro: "Sudoku", en: "Sudoku" },
     Entry { id: "stinge-luminile", family: "F14", ro: "Stinge luminile", en: "Lights Off" },
+    Entry { id: "lovituri-de-departajare", family: "F15", ro: "Lovituri de departajare", en: "Penalty Shootout" },
     Entry { id: "gradina", family: "F16", ro: "Grădina", en: "The Garden" },
 ];
 
@@ -45,6 +46,7 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "diferente-in-fractal" => Box::new(engine_scenes::FractalDifferences::new(seed)),
         "tablou-fractal" => Box::new(engine_picture::PictureGrid::fractal(seed)),
         "drumul-fractal" => Box::new(engine_race::FractalRoad::new(seed)),
+        "lovituri-de-departajare" => Box::new(engine_sport::Shootout::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
         "perechi-de-piese" => Box::new(engine_tiles::TilePairs::new(seed)),
         "vanatoare-de-cuvinte" => Box::new(engine_words::WordHunt::new(seed, lang)),

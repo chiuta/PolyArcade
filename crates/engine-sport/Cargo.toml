@@ -1,0 +1,10 @@
+[package]
+name = "engine-sport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F15: sport"
+
+[dependencies]
+polyarcade-core = { path = "../core" }

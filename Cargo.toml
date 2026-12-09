@@ -17,13 +17,14 @@ members = [
     "crates/engine-sim",
     "crates/engine-scenes",
     "crates/engine-race",
+    "crates/engine-sport",
     "crates/catalog",
     "crates/app-term",
     "crates/app-web",
 ]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["Alexio <alexio@trom.tf>"]
