@@ -78,6 +78,7 @@ impl Game for StarWarden {
             v.set(x as usize, y as usize, "▼", bg::BAD, false);
         }
         v.set(self.x as usize, (H - 1) as usize, "▲", bg::GOOD, false);
+        v.lift(self.x as usize, (H - 1) as usize, 2);
         v.info = format!("Doborâți: {}/{}  ·  vieți: {}  ·  săgeți sau clic pe coloană", self.kills, Self::GOAL, self.lives);
         v
     }

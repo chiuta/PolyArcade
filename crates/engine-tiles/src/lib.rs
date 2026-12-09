@@ -121,6 +121,7 @@ impl Game for TilePairs {
                         [bg::PLAIN, bg::ALT, bg::ACCENT][self.pos[i].2]
                     };
                     v.set(x, y, face_label(self.face[i]), color, self.sel == Some(i));
+                    v.lift(x, y, self.pos[i].2 as u8 + 1); // straturile sunt reale în 3D
                 }
             }
         }

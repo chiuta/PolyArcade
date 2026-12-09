@@ -60,6 +60,8 @@ pub struct Cell {
     pub bg: u8,
     /// Celulă selectată / evidențiată.
     pub hi: bool,
+    /// Înălțime în 3D, în trepte; 0 = cea implicită a platformei. Vederea 2D o ignoră.
+    pub height: u8,
 }
 
 /// Ce vede jucătorul: o grilă `w`×`h` și o linie de informații.
@@ -73,12 +75,18 @@ pub struct View {
 
 impl View {
     pub fn new(w: usize, h: usize) -> Self {
-        let empty = Cell { text: String::new(), bg: bg::EMPTY, hi: false };
+        let empty = Cell { text: String::new(), bg: bg::EMPTY, hi: false, height: 0 };
         View { w, h, cells: vec![empty; w * h], info: String::new() }
     }
     pub fn set(&mut self, x: usize, y: usize, text: impl Into<String>, bg: u8, hi: bool) {
         if x < self.w && y < self.h {
-            self.cells[y * self.w + x] = Cell { text: text.into(), bg, hi };
+            self.cells[y * self.w + x] = Cell { text: text.into(), bg, hi, height: 0 };
+        }
+    }
+    /// Ridică celula (x, y) la `height` trepte în vederea 3D.
+    pub fn lift(&mut self, x: usize, y: usize, height: u8) {
+        if x < self.w && y < self.h {
+            self.cells[y * self.w + x].height = height;
         }
     }
     /// Redare text pentru terminal și pentru teste.

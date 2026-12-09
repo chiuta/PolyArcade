@@ -116,10 +116,12 @@ impl Game for TowerTrail {
         }
         for &(x, y) in &self.towers {
             v.set(x, y, "▲", bg::ACCENT, false);
+            v.lift(x, y, 3);
         }
         for e in &self.enemies {
             let (x, y) = self.path[e.at];
             v.set(x, y, e.hp.min(99).to_string(), bg::BAD, false);
+            v.lift(x, y, 2);
         }
         v.info = format!(
             "Aur: {}  ·  vieți: {}  ·  val {}/{}  ·  clic în afara traseului: turn ({} aur)",

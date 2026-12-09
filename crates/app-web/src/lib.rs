@@ -4,7 +4,7 @@
 //! * `pa_catalog()`, `pa_view()` scriu în tamponul de ieșire și întorc adresa,
 //!   iar `pa_len()` îi dă lungimea;
 //! * vederea: prima linie `w \t h \t stare`, a doua informațiile, apoi câte o
-//!   linie `fundal \t evidențiat \t text` pentru fiecare celulă.
+//!   linie `fundal \t evidențiat \t înălțime \t text` pentru fiecare celulă.
 use polyarcade_catalog::{create, GAMES};
 use polyarcade_core::{Game, Status};
 use std::cell::RefCell;
@@ -39,7 +39,7 @@ pub fn view_text(g: &dyn Game) -> String {
     };
     let mut s = format!("{}\t{}\t{}\n{}\n", v.w, v.h, status, v.info.replace('\n', " "));
     for c in &v.cells {
-        s.push_str(&format!("{}\t{}\t{}\n", c.bg, c.hi as u8, c.text));
+        s.push_str(&format!("{}\t{}\t{}\t{}\n", c.bg, c.hi as u8, c.height, c.text));
     }
     s
 }

@@ -19,6 +19,7 @@ pub struct FractalRoad {
     dist: usize,
     lives: u32,
     grace: u32,
+    hill: Vec<f64>, // relieful de lângă drum, tot fractal
 }
 
 impl FractalRoad {
@@ -36,10 +37,16 @@ impl FractalRoad {
             rock[d] = Some(center[d] + rng.below(3) as i32 - 1);
             d += 4 + rng.below(4);
         }
+        let hill = fractal::midpoint(&mut rng, 8, 0.7);
         let x = center[0];
-        FractalRoad { center, rock, x, target: x, dist: 0, lives: LIVES, grace: 0 }
+        FractalRoad { center, rock, x, target: x, dist: 0, lives: LIVES, grace: 0, hill }
     }
 
+    /// Înălțimea reliefului (1–4 trepte) lângă drum: crește cu depărtarea și cu profilul fractal.
+    pub fn terrain(&self, d: usize, x: i32) -> u8 {
+        let away = ((x - self.center[d]).abs() - 1) as f64;
+        (1.0 + self.hill[d].abs() * 2.0 + away * 0.45).clamp(1.0, 4.0) as u8
+    }
     pub fn finish(&self) -> usize {
         self.center.len() - 1
     }
@@ -84,11 +91,14 @@ impl Game for FractalRoad {
                         ("", bg::PLAIN)
                     };
                     v.set(x as usize, row as usize, t, c, false);
+                } else {
+                    v.lift(x as usize, row as usize, self.terrain(d, x));
                 }
             }
         }
         let shaken = self.grace > 0;
         v.set(self.x as usize, CAR_ROW as usize, "▲", if shaken { bg::BAD } else { bg::ACCENT }, false);
+        v.lift(self.x as usize, CAR_ROW as usize, 2);
         v.info = format!(
             "Distanță: {}/{}  ·  vieți: {}  ·  săgeți sau clic pe bandă",
             self.dist,

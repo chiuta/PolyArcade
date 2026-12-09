@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.7.0)
+## Stare (v0.8.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -29,7 +29,8 @@ Toate cele șaisprezece familii au cel puțin un joc; `catalog/SUMAR.md` arată 
 
 Limite cunoscute ale acestei versiuni:
 
-- desenul este o grilă de celule (terminal și canvas 2D); stratul `wgpu` din specificație nu este scris încă;
+- vederea 3D există doar în pagina web; aplicația de desktop are deocamdată doar terminalul, iar stratul `wgpu` din specificație nu este scris;
+- în 3D toate obiectele sunt cutii rotunjite: fără modele proprii pe joc, fără particule și fără animații de mutare în afară de ridicarea lină;
 - textele de interfață sunt în română și engleză; celelalte 25 de limbi din `LANGS` cad pe engleză;
 - listele de cuvinte sunt scurte și fără diacritice;
 - textele din timpul jocului (linia de informații) sunt doar în română, chiar și cu `--lang en`;
@@ -46,6 +47,10 @@ Limite cunoscute ale acestei versiuni:
 - Schimb de pietre are un singur tip de nivel (țintă de scor), fără obstacole și bonusuri;
 - Tablou din cifre acceptă orice desen care respectă cifrele; soluția nu este garantat unică;
 - Șapte coloane împarte cărțile la întâmplare, fără garanția că partida se poate câștiga.
+
+## Vederea 3D
+
+Pagina web desenează toate jocurile în 3D, cu un renderer WebGL2 scris de mână, fără biblioteci: cutii cu muchii rotunjite, soare cu umbre moi, reflexia cerului, glife pe fața de sus, cameră orbitală și selecție prin rază. Jocurile nu știu nimic despre 3D; ele dau doar o înălțime opțională pe celulă (`View::lift`), folosită pentru straturile reale din Perechi de piese, relieful din Drumul fractal și turnurile din Turnuri pe traseu. Butonul 2D/3D comută înapoi la grila plată; `?mod=2d` pornește direct în 2D.
 
 ## Fractali
 
