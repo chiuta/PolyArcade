@@ -70,5 +70,9 @@ fn main() {
             [k] => game.key(k),
             _ => {}
         }
+        // În terminal, jocurile în timp real avansează un pas la fiecare linie.
+        if game.tick_ms() > 0 {
+            game.tick();
+        }
     }
 }

@@ -9,13 +9,13 @@ Titluri unice citite din catalogul descărcabil: **1135**.
 | F3 | Gestiune | 182 | în plan |
 | F4 | Cărți | 57 | familie începută |
 | F5 | Piese | 24 | familie începută |
-| F6 | Bile | 19 | în plan |
+| F6 | Bile | 19 | familie începută |
 | F7 | Imagine | 57 | familie începută |
-| F8 | Arcade | 5 | în plan |
+| F8 | Arcade | 5 | familie începută |
 | F9 | Curse | 62 | în plan |
 | F10 | Tir | 73 | în plan |
 | F11 | Apărare | 23 | în plan |
-| F12 | Masă | 12 | în plan |
+| F12 | Masă | 12 | familie începută |
 | F14 | Logică | 87 | familie începută |
 
 | Categorie gametop | Titluri citite |

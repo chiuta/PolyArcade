@@ -114,6 +114,12 @@ pub trait Game {
     /// Tastă sau comandă: "left", "right", "up", "down", o literă, o cifră.
     fn key(&mut self, k: &str);
     fn status(&self) -> Status;
+    /// Un pas de timp, pentru jocurile în timp real. Implicit nu face nimic.
+    fn tick(&mut self) {}
+    /// Intervalul dintre pași, în milisecunde; 0 = joc pe ture.
+    fn tick_ms(&self) -> u32 {
+        0
+    }
 }
 
 /// Limbile interfeței. Româna este implicită; textele lipsă cad pe engleză.

@@ -48,7 +48,7 @@ const PAL = { // fundal, text
 const TXT = { ro:{won:"Ai câștigat!", lost:"Partidă pierdută.", playing:""}, en:{won:"You won!", lost:"Game over.", playing:""} };
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
-let ex, view = null;
+let ex, view = null, timer = 0;
 
 const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len()));
 function send(s) { const b = enc.encode(s); const p = ex.pa_in(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); }
@@ -79,7 +79,9 @@ function draw() {
   });
 }
 
-function start() { send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0); refresh(); }
+function start() { send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0); refresh();
+  clearInterval(timer); const ms = ex.pa_tick_ms();
+  if (ms > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, ms); }
 function key(k) { send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
 

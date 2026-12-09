@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 9);
+assert.ok(games.length >= 12);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -19,7 +19,7 @@ for (const id of games) {
   assert.equal(first.trimEnd().split("\n").length, 2 + w * h, id);
   send(`${id}\tro`); ex.pa_new(42);
   assert.equal(out(ex.pa_view()), first, `${id}: aceeași sămânță, aceeași partidă`);
-  for (let i = 0; i < 200; i++) { ex.pa_click(i % 9, (i * 7) % 11); send("left"); ex.pa_key(); }
+  for (let i = 0; i < 200; i++) { ex.pa_click(i % 9, (i * 7) % 11); send("left"); ex.pa_key(); ex.pa_tick(); }
   out(ex.pa_view());
   console.log("ok", id, `${w}x${h}`);
 }

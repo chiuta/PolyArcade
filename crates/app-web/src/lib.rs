@@ -97,6 +97,20 @@ pub extern "C" fn pa_key() {
 }
 
 #[no_mangle]
+pub extern "C" fn pa_tick() {
+    GAME.with(|g| {
+        if let Some(g) = g.borrow_mut().as_mut() {
+            g.tick();
+        }
+    });
+}
+
+#[no_mangle]
+pub extern "C" fn pa_tick_ms() -> u32 {
+    GAME.with(|g| g.borrow().as_ref().map_or(0, |g| g.tick_ms()))
+}
+
+#[no_mangle]
 pub extern "C" fn pa_view() -> *const u8 {
     let s = GAME.with(|g| g.borrow().as_ref().map(|g| view_text(g.as_ref())).unwrap_or_default());
     output(s)

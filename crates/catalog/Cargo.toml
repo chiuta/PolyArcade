@@ -14,3 +14,6 @@ engine-tiles = { path = "../engine-tiles" }
 engine-words = { path = "../engine-words" }
 engine-grid = { path = "../engine-grid" }
 engine-picture = { path = "../engine-picture" }
+engine-bubbles = { path = "../engine-bubbles" }
+engine-arcade = { path = "../engine-arcade" }
+engine-board = { path = "../engine-board" }

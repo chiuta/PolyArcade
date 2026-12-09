@@ -1,0 +1,10 @@
+[package]
+name = "engine-bubbles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F6: bile"
+
+[dependencies]
+polyarcade-core = { path = "../core" }
