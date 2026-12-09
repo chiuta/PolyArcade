@@ -4,6 +4,8 @@
 //! intrări dau aceeași partidă. Jocul nu desenează nimic; el descrie o `View`
 //! (o grilă de celule), iar platforma (terminal, browser) o afișează.
 
+pub mod fractal;
+
 /// Generator determinist (SplitMix64), fără dependențe externe.
 #[derive(Clone, Debug)]
 pub struct Rng(u64);

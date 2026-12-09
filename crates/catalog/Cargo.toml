@@ -21,3 +21,5 @@ engine-defense = { path = "../engine-defense" }
 engine-shooter = { path = "../engine-shooter" }
 engine-crew = { path = "../engine-crew" }
 engine-sim = { path = "../engine-sim" }
+engine-scenes = { path = "../engine-scenes" }
+engine-race = { path = "../engine-race" }

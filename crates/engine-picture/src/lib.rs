@@ -4,7 +4,7 @@
 //! rând și coloană. Partida e câștigată când grupurile jucătorului dau aceleași
 //! cifre, chiar dacă desenul diferă de cel generat (cifrele pot avea mai multe
 //! soluții).
-use polyarcade_core::{bg, Game, Rng, Status, View};
+use polyarcade_core::{bg, fractal, Game, Rng, Status, View};
 
 const N: usize = 8;
 
@@ -56,6 +56,40 @@ impl PictureGrid {
             if pic.iter().any(|&p| p) {
                 break;
             }
+        }
+        PictureGrid { pic, st: [0; N * N] }
+    }
+    /// Tablou luat dintr-un fractal: triunghiul lui Sierpinski în una dintre cele patru
+    /// orientări, covorul lui Sierpinski sau conturul unei mulțimi Julia.
+    pub fn fractal(seed: u64) -> Self {
+        let mut rng = Rng::new(seed);
+        let mut pic = [false; N * N];
+        match rng.below(8) {
+            k @ 0..=3 => {
+                for i in 0..N * N {
+                    let (x, y) = (i % N, i / N);
+                    let (x, y) = (if k & 1 == 1 { N - 1 - x } else { x }, if k & 2 == 2 { N - 1 - y } else { y });
+                    pic[i] = fractal::sierpinski(x, y);
+                }
+            }
+            4 => {
+                let (ox, oy) = (rng.below(2), rng.below(2));
+                for i in 0..N * N {
+                    pic[i] = fractal::carpet(i % N + ox, i / N + oy);
+                }
+            }
+            _ => loop {
+                let c = fractal::JULIA[rng.below(fractal::JULIA.len())];
+                let grid = fractal::julia_grid(c, (0.0, 0.0), 1.2 + rng.below(5) as f64 / 10.0, N, 40);
+                let cut = 5 + rng.below(6) as u32;
+                for i in 0..N * N {
+                    pic[i] = grid[i] >= cut;
+                }
+                let full = pic.iter().filter(|&&p| p).count();
+                if (12..=44).contains(&full) {
+                    break;
+                }
+            },
         }
         PictureGrid { pic, st: [0; N * N] }
     }
@@ -132,6 +166,29 @@ mod tests {
             g.click(1, 1);
             assert_eq!(g.view(), end);
         }
+    }
+
+    #[test]
+    fn fractal_pictures_are_varied_and_solvable() {
+        let mut seen = Vec::new();
+        for seed in 0..40 {
+            let mut g = PictureGrid::fractal(seed);
+            let pic = g.picture();
+            let full = pic.iter().filter(|&&p| p).count();
+            assert!((10..=54).contains(&full), "seed {seed}: {full} celule pline");
+            for i in (0..N * N).filter(|&i| pic[i]) {
+                g.click(i % N + 1, i / N + 1);
+            }
+            assert_eq!(g.status(), Status::Won, "seed {seed}");
+            seen.push(pic);
+        }
+        seen.sort();
+        seen.dedup();
+        println!("tablou fractal: {} tablouri distincte din 40 de semințe", seen.len());
+        assert!(seen.len() >= 10);
+        // Triunghiul lui Sierpinski apare întreg printre ele.
+        let tri: Vec<bool> = (0..N * N).map(|i| fractal::sierpinski(i % N, i / N)).collect();
+        assert!(seen.iter().any(|p| p.to_vec() == tri));
     }
 
     #[test]

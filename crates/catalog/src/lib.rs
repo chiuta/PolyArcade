@@ -10,11 +10,14 @@ pub struct Entry {
 }
 
 pub const GAMES: &[Entry] = &[
+    Entry { id: "diferente-in-fractal", family: "F1", ro: "Diferențe în fractal", en: "Fractal Differences" },
     Entry { id: "schimb-de-pietre", family: "F2", ro: "Schimb de pietre", en: "Gem Swap" },
     Entry { id: "echipa-de-drum", family: "F3", ro: "Echipa de drum", en: "Road Crew" },
     Entry { id: "sapte-coloane", family: "F4", ro: "Șapte coloane", en: "Seven Columns" },
     Entry { id: "perechi-de-piese", family: "F5", ro: "Perechi de piese", en: "Tile Pairs" },
     Entry { id: "bile-pe-coloane", family: "F6", ro: "Bile pe coloane", en: "Column Bubbles" },
+    Entry { id: "tablou-fractal", family: "F7", ro: "Tablou fractal", en: "Fractal Picture" },
+    Entry { id: "drumul-fractal", family: "F9", ro: "Drumul fractal", en: "Fractal Road" },
     Entry { id: "tablou-din-cifre", family: "F7", ro: "Tablou din cifre", en: "Picture by Numbers" },
     Entry { id: "sarpele", family: "F8", ro: "Șarpele", en: "Snake" },
     Entry { id: "paznicul-stelar", family: "F10", ro: "Paznicul stelar", en: "Star Warden" },
@@ -39,6 +42,9 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "turnuri-pe-traseu" => Box::new(engine_defense::TowerTrail::new(seed)),
         "echipa-de-drum" => Box::new(engine_crew::RoadCrew::new(seed)),
         "gradina" => Box::new(engine_sim::Garden::new(seed)),
+        "diferente-in-fractal" => Box::new(engine_scenes::FractalDifferences::new(seed)),
+        "tablou-fractal" => Box::new(engine_picture::PictureGrid::fractal(seed)),
+        "drumul-fractal" => Box::new(engine_race::FractalRoad::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
         "perechi-de-piese" => Box::new(engine_tiles::TilePairs::new(seed)),
         "vanatoare-de-cuvinte" => Box::new(engine_words::WordHunt::new(seed, lang)),
@@ -79,7 +85,7 @@ mod tests {
                 } else if rng.below(3) == 0 {
                     g.key(keys[rng.below(keys.len())]);
                 } else {
-                    g.click(rng.below(12), rng.below(18));
+                    g.click(rng.below(18), rng.below(18));
                 }
                 let v = g.view();
                 assert_eq!(v.cells.len(), v.w * v.h);
