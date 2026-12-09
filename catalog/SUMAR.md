@@ -13,8 +13,8 @@ Titluri unice citite din catalogul descărcabil: **1135**.
 | F7 | Imagine | 57 | familie începută |
 | F8 | Arcade | 5 | familie începută |
 | F9 | Curse | 62 | în plan |
-| F10 | Tir | 73 | în plan |
-| F11 | Apărare | 23 | în plan |
+| F10 | Tir | 73 | familie începută |
+| F11 | Apărare | 23 | familie începută |
 | F12 | Masă | 12 | familie începută |
 | F14 | Logică | 87 | familie începută |
 

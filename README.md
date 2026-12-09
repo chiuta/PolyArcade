@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.3.0)
+## Stare (v0.4.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -14,17 +14,21 @@ Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altce
 | F6 Bile | `engine-bubbles` | Bile pe coloane (tun pe coloane, tavan care coboară) |
 | F7 Imagine | `engine-picture` | Tablou din cifre (nonogramă 8×8) |
 | F8 Arcade | `engine-arcade` | Șarpele (primul joc în timp real) |
+| F10 Tir | `engine-shooter` | Paznicul stelar (shooter vertical, 40 de intruși) |
+| F11 Apărare | `engine-defense` | Turnuri pe traseu (8 valuri, traseu generat) |
 | F12 Masă | `engine-board` | Reversi împotriva calculatorului |
 | F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
 | F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile |
 
-Celelalte șapte familii (F1, F3, F9, F10, F11, F15, F16) sunt în plan; `catalog/SUMAR.md` arată câte titluri din inventar acoperă fiecare.
+Celelalte cinci familii (F1, F3, F9, F15, F16) sunt în plan; `catalog/SUMAR.md` arată câte titluri din inventar acoperă fiecare.
 
 Limite cunoscute ale acestei versiuni:
 
 - desenul este o grilă de celule (terminal și canvas 2D); stratul `wgpu` din specificație nu este scris încă;
 - textele de interfață sunt în română și engleză; celelalte 25 de limbi din `LANGS` cad pe engleză;
 - listele de cuvinte sunt scurte și fără diacritice;
+- Turnuri pe traseu are un singur tip de turn și un singur tip de inamic;
+- Paznicul stelar are un singur tip de intrus, care coboară drept;
 - Bile pe coloane trage drept în sus, pe coloană, nu sub unghi;
 - Reversi are un adversar simplu, de un singur nivel;
 - în terminal, Șarpele avansează un pas la fiecare linie introdusă;

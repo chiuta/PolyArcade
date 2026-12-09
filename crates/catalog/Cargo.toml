@@ -17,3 +17,5 @@ engine-picture = { path = "../engine-picture" }
 engine-bubbles = { path = "../engine-bubbles" }
 engine-arcade = { path = "../engine-arcade" }
 engine-board = { path = "../engine-board" }
+engine-defense = { path = "../engine-defense" }
+engine-shooter = { path = "../engine-shooter" }

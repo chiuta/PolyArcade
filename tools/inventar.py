@@ -43,7 +43,7 @@ EXCLUDED = {
 }
 
 # Familii cu motor scris deja în această tranșă.
-BUILT = {"F2", "F4", "F5", "F6", "F7", "F8", "F12", "F13", "F14"}
+BUILT = {"F2", "F4", "F5", "F6", "F7", "F8", "F10", "F11", "F12", "F13", "F14"}
 
 
 def read_sources():
