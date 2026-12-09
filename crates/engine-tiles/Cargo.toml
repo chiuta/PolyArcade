@@ -1,0 +1,10 @@
+[package]
+name = "engine-tiles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F5: perechi de piese pe straturi"
+
+[dependencies]
+polyarcade-core = { path = "../core" }

@@ -1,0 +1,11 @@
+[package]
+name = "polyarcade"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade: lansatorul de terminal"
+
+[dependencies]
+polyarcade-core = { path = "../core" }
+polyarcade-catalog = { path = "../catalog" }

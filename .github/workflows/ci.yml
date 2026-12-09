@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - run: cargo test --workspace
+      - run: bash tools/build-web.sh
+      - run: node tools/smoke-web.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polyarcade-web
+          path: dist/
+
+  desktop:
+    strategy:
+      matrix:
+        os: [ubuntu-26.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release -p polyarcade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polyarcade-${{ matrix.os }}
+          path: |
+            target/release/polyarcade
+            target/release/polyarcade.exe

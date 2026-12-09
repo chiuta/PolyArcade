@@ -1,0 +1,37 @@
+# Inventar T0 — sumar
+
+Titluri unice citite din catalogul descărcabil: **1135**.
+
+| Familie | Motor | Titluri | Stare |
+| --- | --- | ---: | --- |
+| F1 | Scene | 300 | în plan |
+| F2 | Grilă | 234 | în plan |
+| F3 | Gestiune | 182 | în plan |
+| F4 | Cărți | 57 | familie începută |
+| F5 | Piese | 24 | familie începută |
+| F6 | Bile | 19 | în plan |
+| F7 | Imagine | 57 | în plan |
+| F8 | Arcade | 5 | în plan |
+| F9 | Curse | 62 | în plan |
+| F10 | Tir | 73 | în plan |
+| F11 | Apărare | 23 | în plan |
+| F12 | Masă | 12 | în plan |
+| F14 | Logică | 87 | familie începută |
+
+| Categorie gametop | Titluri citite |
+| --- | ---: |
+| hidden-objects | 303 |
+| match3 | 250 |
+| time-management | 183 |
+| puzzle | 126 |
+| action | 104 |
+| racing | 62 |
+| solitaire | 56 |
+| nonograms | 34 |
+| mahjong | 24 |
+| tower-defense | 23 |
+| bubble-shooter | 19 |
+| board | 12 |
+| arcade | 6 |
+
+Excluse (jocuri online cu server): 10.

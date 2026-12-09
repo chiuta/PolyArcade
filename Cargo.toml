@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/engine-logic",
+    "crates/engine-cards",
+    "crates/engine-tiles",
+    "crates/engine-words",
+    "crates/catalog",
+    "crates/app-term",
+    "crates/app-web",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Alexio <alexio@trom.tf>"]
+repository = "https://github.com/chiuta/PolyArcade"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true

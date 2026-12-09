@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyArcade</title>
+<style>
+  :root { color-scheme: dark; --ink:#e8e6df; --mute:#8a93a6; --panel:#161a22; --line:#2b3345; --gold:#c9892b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0d1016; color:var(--ink); font:16px/1.4 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.3rem; letter-spacing:.08em; margin:0 0 12px; }
+  h1 span { color:var(--gold); }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  select, button, input { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  select { flex:1 1 180px; } input { width:7.5em; }
+  button { cursor:pointer; } button:active { border-color:var(--gold); }
+  canvas { width:100%; display:block; border-radius:10px; background:var(--panel); touch-action:manipulation; }
+  #info { color:var(--mute); min-height:3em; margin:10px 0; font-size:.92rem; }
+  #state { font-weight:600; color:var(--gold); }
+  .keys { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .keys button { min-width:2.4em; padding:8px 0; flex:0 0 auto; }
+  footer { color:var(--mute); font-size:.8rem; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>POLY<span>ARCADE</span></h1>
+  <div class="bar">
+    <select id="game" aria-label="Joc"></select>
+    <select id="lang" aria-label="Limbă" style="flex:0 0 5em"><option value="ro">RO</option><option value="en">EN</option></select>
+    <input id="seed" type="number" min="0" aria-label="Sămânță" title="Sămânță">
+    <button id="new">↻</button>
+  </div>
+  <canvas id="board" width="640" height="320"></canvas>
+  <div id="info"><span id="state"></span> <span id="text"></span></div>
+  <div class="keys" id="arrows"></div>
+  <div class="keys" id="digits"></div>
+  <div class="keys" id="letters"></div>
+  <footer>PolyArcade · Apache-2.0 · aceeași sămânță dă aceeași partidă, pe desktop și în browser.</footer>
+</main>
+<script>
+const WASM_B64 = "__WASM_B64__";
+const PAL = { // fundal, text
+  0:["#161a22","#8a93a6"], 1:["#2b3345","#e8e6df"], 2:["#3a4a6b","#e8e6df"], 3:["#c9892b","#14100a"],
+  4:["#2f7d4f","#eafff1"], 5:["#a23b3b","#fff0f0"], 6:["#f3efe6","#c0392b"], 7:["#f3efe6","#1b1b1b"],
+  8:["#1f2430","#8a93a6"], 9:["#32508a","#cfe0ff"] };
+const TXT = { ro:{won:"Ai câștigat!", lost:"Partidă pierdută.", playing:""}, en:{won:"You won!", lost:"Game over.", playing:""} };
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+let ex, view = null;
+
+const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len()));
+function send(s) { const b = enc.encode(s); const p = ex.pa_in(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); }
+
+function refresh() {
+  const lines = out(ex.pa_view()).split("\n");
+  const [w, h, status] = lines[0].split("\t");
+  view = { w:+w, h:+h, status, info:lines[1], cells:lines.slice(2, 2 + w*h).map(l => { const p = l.split("\t"); return { bg:+p[0], hi:p[1]==="1", text:p.slice(2).join("\t") }; }) };
+  draw();
+  $("state").textContent = TXT[$("lang").value][status];
+  $("text").textContent = view.info;
+}
+
+function draw() {
+  const cv = $("board"), dpr = window.devicePixelRatio || 1;
+  const cssW = cv.clientWidth, size = Math.min(cssW / view.w, 72);
+  cv.style.height = size * view.h + "px";
+  cv.width = cssW * dpr; cv.height = size * view.h * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const off = (cssW - size * view.w) / 2; view.off = off; view.size = size;
+  g.textAlign = "center"; g.textBaseline = "middle";
+  view.cells.forEach((c, i) => {
+    const x = off + (i % view.w) * size, y = Math.floor(i / view.w) * size, [bgc, fg] = PAL[c.bg] || PAL[0];
+    g.fillStyle = bgc; g.beginPath(); g.roundRect(x + 2, y + 2, size - 4, size - 4, 6); g.fill();
+    if (c.hi) { g.strokeStyle = "#ffd27a"; g.lineWidth = 3; g.stroke(); }
+    g.fillStyle = fg; g.font = `600 ${Math.floor(size * (c.text.length > 3 ? .28 : .4))}px system-ui, sans-serif`;
+    g.fillText(c.text, x + size / 2, y + size / 2 + 1);
+  });
+}
+
+function start() { send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0); refresh(); }
+function key(k) { send(k); ex.pa_key(); refresh(); }
+function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
+
+async function boot() {
+  const bytes = WASM_B64.startsWith("__") ? await (await fetch("polyarcade_web.wasm")).arrayBuffer()
+                                           : Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
+  ex = (await WebAssembly.instantiate(bytes, {})).instance.exports;
+  out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, ro] = l.split("\t"); $("game").add(new Option(`${ro} · ${fam}`, id)); });
+  $("seed").value = Math.floor(Math.random() * 1e6);
+  keys("arrows", [["←","left"],["↑","up"],["↓","down"],["→","right"]]);
+  keys("digits", [..."1234567890"].map(d => [d, d]));
+  keys("letters", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c => [c, c]));
+  $("new").onclick = () => { $("seed").value = Math.floor(Math.random() * 1e6); start(); };
+  $("game").onchange = $("lang").onchange = $("seed").onchange = start;
+  $("board").onclick = e => {
+    const r = e.target.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left - view.off) / view.size), y = Math.floor((e.clientY - r.top) / view.size);
+    if (x >= 0 && x < view.w && y >= 0) { ex.pa_click(x, y); refresh(); }
+  };
+  addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    const arrows = { ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down" };
+    const k = arrows[e.key] || (e.key.length === 1 ? e.key : null);
+    if (k) { e.preventDefault(); key(k); }
+  });
+  addEventListener("resize", () => view && draw());
+  start();
+}
+boot();
+</script>
+</body>
+</html>

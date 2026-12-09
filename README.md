@@ -1,0 +1,57 @@
+# PolyArcade
+
+Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic pe desktop și în browser (WebAssembly). Modelul este PolyTabletop: un catalog, câte un motor pe familie de mecanici, fiecare joc o mașină de stări deterministă.
+
+Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
+
+## Stare (v0.1.0)
+
+| Familie | Motor | Jocuri jucabile |
+| --- | --- | --- |
+| F4 Cărți | `engine-cards` | Șapte coloane |
+| F5 Piese | `engine-tiles` | Perechi de piese (așezări generate, mereu rezolvabile) |
+| F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
+| F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile |
+
+Celelalte douăsprezece familii (F1–F3, F6–F12, F15, F16) sunt în plan; `catalog/SUMAR.md` arată câte titluri din inventar acoperă fiecare.
+
+Limite cunoscute ale acestei versiuni:
+
+- desenul este o grilă de celule (terminal și canvas 2D); stratul `wgpu` din specificație nu este scris încă;
+- textele de interfață sunt în română și engleză; celelalte 25 de limbi din `LANGS` cad pe engleză;
+- listele de cuvinte sunt scurte și fără diacritice;
+- Șapte coloane împarte cărțile la întâmplare, fără garanția că partida se poate câștiga.
+
+## Rulare
+
+```sh
+cargo test --workspace                 # toate testele
+cargo run -p polyarcade                # lansatorul de terminal
+cargo run -p polyarcade -- sudoku --seed 42 --lang ro
+cargo run -p polyarcade -- --list
+
+rustup target add wasm32-unknown-unknown
+bash tools/build-web.sh                # dist/index.html, pagină unică, offline
+node tools/smoke-web.mjs               # probă a modulului web
+```
+
+Aceeași sămânță dă aceeași partidă pe toate platformele.
+
+## Structură
+
+```
+crates/core           contractul Game, generatorul determinist, vederea pe grilă, texte
+crates/engine-*       câte un motor pe familie, fără dependențe între ele
+crates/catalog        lista jocurilor și fabrica de partide
+crates/app-term       lansatorul de terminal (binarul `polyarcade`)
+crates/app-web        modulul WebAssembly, fără wasm-bindgen
+web/index.html        interfața de browser
+catalog/              inventarul T0: titluri de referință, clasificate pe familii
+tools/                construcția web, proba web, generatorul de inventar
+```
+
+Un joc nou implementează `polyarcade_core::Game` (vedere, clic, tastă, stare) și primește o intrare în `crates/catalog`. Nu există dependențe externe.
+
+## Licență
+
+Apache-2.0.

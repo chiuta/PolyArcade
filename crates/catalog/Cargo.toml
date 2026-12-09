@@ -1,0 +1,14 @@
+[package]
+name = "polyarcade-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade: catalogul jocurilor și fabrica de partide"
+
+[dependencies]
+polyarcade-core = { path = "../core" }
+engine-logic = { path = "../engine-logic" }
+engine-cards = { path = "../engine-cards" }
+engine-tiles = { path = "../engine-tiles" }
+engine-words = { path = "../engine-words" }

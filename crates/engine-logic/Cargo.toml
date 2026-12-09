@@ -1,0 +1,10 @@
+[package]
+name = "engine-logic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F14: jocuri de logică și numere"
+
+[dependencies]
+polyarcade-core = { path = "../core" }

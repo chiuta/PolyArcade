@@ -1,0 +1,10 @@
+[package]
+name = "engine-words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PolyArcade F13: jocuri de cuvinte"
+
+[dependencies]
+polyarcade-core = { path = "../core" }
