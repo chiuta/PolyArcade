@@ -20,6 +20,7 @@ Verzija: 0.33.0 · Zadnje ažuriranje: 2026-12-11
 - **Fraktali su sadržaj.** Karta razina je Mandelbrotov skup: svaka točka je igra, a mjesta s imenima u matematici kriju relikvije. Scene, ceste i portret svake igre dolaze iz istih formula, a ne iz nacrtanih slika.
 - **Čak i bez zaslona.** Igre na poteze mogu se igrati zvukom i dodirom: ploča se čita naglas, svako polje ima svoj ton i vibraciju, a svaka igra postaje kratka skladba koju možete slušati i spremiti.
 - **Napišite vlastitog igrača.** U Areni ne igrate: pišete nekoliko pravila za automat, a zatim ga uzgajate mutacijama. U Arhitektu gradite razine koje automat gubi. To je programiranje predstavljeno kao igra.
+- **Zajedno, čak i bez riječi.** Dvoje igrača može dijeliti jednu ploču bez razgovora: svatko vidi samo svoju polovicu i može išta reći samo vlastitim potezima (Tišina). Dokaz igre putuje s jednog telefona na drugi QR kodom, vezom ili čak zvukom, a zaslon u dvorani provjerava ga na isti način.
 
 ## Igre
 

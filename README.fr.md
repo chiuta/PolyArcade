@@ -20,6 +20,7 @@ Version: 0.33.0 · Dernière mise à jour: 2026-12-11
 - **Les fractales sont le contenu.** La carte des niveaux est l'ensemble de Mandelbrot : chaque point est une partie, et les lieux qui portent un nom en mathématiques cachent des reliques. Scènes, routes et portrait de chaque partie sortent des mêmes formules, pas d'images dessinées.
 - **Même sans écran.** Les jeux au tour par tour se jouent au son et au toucher : la grille est lue à voix haute, chaque case a son ton et sa vibration, et chaque partie devient un court morceau à écouter et à garder.
 - **Écrivez votre propre joueur.** Dans l'Arène, vous ne jouez pas : vous écrivez quelques règles pour un automate, puis vous l'élevez par mutations. Dans l'Architecte, vous construisez des niveaux que l'automate perd. C'est de la programmation, présentée comme un jeu.
+- **Ensemble, même sans paroles.** Deux joueurs peuvent partager un plateau sans se parler : chacun ne voit que sa moitié et ne peut rien dire que par ses coups (le Silence). La preuve d’une partie passe d’un téléphone à l’autre par code QR, lien ou même par le son, et l’écran d’une salle la vérifie de la même façon.
 
 ## Les jeux
 

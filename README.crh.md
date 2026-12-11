@@ -20,6 +20,7 @@ Versiya: 0.33.0 · Soñki yañıruv: 2026-12-11
 - **Fraktallar — mündericeniñ özü.** Seviyeler haritası Mandelbrot küllesidir: er noqta bir oyundır, riyaziyatta adı olğan yerler ise yadikârlıqlar saqlay. Sahnalar, yollar ve er oyunnıñ portreti çizilgen resimlerden degil, aynı formulalardan kele.
 - **Ekransız da.** Nevbetli oyunlar ses ve toqunuv ile oynala bile: tahta sesli oqula, er hücreniñ öz tonı ve titremesi bar, er oyun ise diñlep saqlamaq mümkün olğan qısqa bir eserge çevirile.
 - **Öz oyuncıñıznı yazıñız.** Arenada siz oynamaysız: avtomat içün bir qaç qaide yazasız, soñra onı mutatsiyalar ile yetiştiresiz. Mimarda avtomat ğayıp etken seviyeler qurasız. Bu — oyun kibi kösterilgen programmalavdır.
+- **Beraber, hatta sözsüz.** Eki oyuncı laf etmeden bir tahtanı paylaşa bile: er biri tek öz yarısını köre ve bir şey tek öz ğamlelerinen ayta bile (Sükût). Oyunnıñ isbatı bir telefondan digerine QR kodu, bağlantı yaki hatta ses ile keçe, zal ekranı ise onı aynı şekilde tekşere.
 
 ## Oyunlar
 

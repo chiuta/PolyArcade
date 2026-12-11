@@ -20,6 +20,7 @@ Verze: 0.33.0 · Poslední aktualizace: 2026-12-11
 - **Fraktály jsou obsah.** Mapa úrovní je Mandelbrotova množina: každý bod je hra a místa se jmény v matematice ukrývají relikvie. Scény, cesty a portrét každé hry pocházejí ze stejných vzorců, ne z nakreslených obrázků.
 - **I bez obrazovky.** Tahové hry lze hrát zvukem a dotykem: deska se čte nahlas, každá buňka má vlastní tón a vibraci a každá hra se stane krátkou skladbou, kterou můžete poslouchat a uložit.
 - **Napište si vlastního hráče.** V Aréně nehrajete: napíšete několik pravidel pro automat a pak ho šlechtíte mutacemi. V Architektovi stavíte úrovně, které automat prohraje. Je to programování, podané jako hra.
+- **Společně, i beze slov.** Dva hráči mohou sdílet jednu desku, aniž by mluvili: každý vidí jen svou polovinu a může něco říct jen vlastními tahy (Ticho). Důkaz hry putuje z jednoho telefonu na druhý přes QR kód, odkaz nebo dokonce zvukem a obrazovka v místnosti ho ověřuje stejným způsobem.
 
 ## Hry
 

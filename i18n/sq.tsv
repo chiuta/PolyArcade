@@ -312,3 +312,5 @@ sound_send	Luaje provën si tingull
 sound_hear	🎙 Dëgjo provat
 sound_wait	Po dëgjoj. Mbaje telefonin me altoparlantin afër mikrofonit, në një vend të qetë.
 sound_no_mic	Tingulli nuk funksionon këtu: shfletuesi nuk jep qasje te mikrofoni ose altoparlanti.
+site.f7	Së bashku, edhe pa fjalë
+site.f7t	Dy lojtarë mund ta ndajnë një tabelë pa folur: secili sheh vetëm gjysmën e vet dhe mund të thotë diçka vetëm përmes lëvizjeve të veta (Heshtje). Prova e një loje kalon nga një telefon te tjetri me kod QR, me lidhje ose edhe me tingull, dhe një ekran salle e verifikon në të njëjtën mënyrë.

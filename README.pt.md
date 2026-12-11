@@ -20,6 +20,7 @@ Versão: 0.33.0 · Última atualização: 2026-12-11
 - **Os fractais são o conteúdo.** O mapa de níveis é o conjunto de Mandelbrot: cada ponto é uma partida e os lugares com nome na matemática escondem relíquias. Cenas, estradas e o retrato de cada partida saem das mesmas fórmulas, não de imagens desenhadas.
 - **Também sem ecrã.** Os jogos por turnos podem jogar-se com som e toque: o tabuleiro é lido em voz alta, cada casa tem o seu tom e a sua vibração, e cada partida torna-se uma peça curta para ouvir e guardar.
 - **Escreve o teu próprio jogador.** Na Arena não jogas: escreves algumas regras para um autómato e depois crias-o por mutações. No Arquiteto constróis níveis que o autómato perde. É programação, apresentada como jogo.
+- **Juntos, até sem palavras.** Dois jogadores podem partilhar um tabuleiro sem falar: cada um vê só a sua metade e só pode dizer algo com as suas jogadas (o Silêncio). A prova de uma partida passa de um telemóvel para outro por código QR, ligação ou até por som, e o ecrã de uma sala verifica-a da mesma maneira.
 
 ## Os jogos
 

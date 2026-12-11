@@ -20,6 +20,7 @@ Versio: 0.33.0 · Novissime renovatum: 2026-12-11
 - **Fractalia ipsa materia sunt.** Mappa graduum copia Mandelbrotiana est: quodque punctum ludus est, et loca quae in mathematica nomina habent reliquias celant. Scaenae, viae et effigies cuiusque ludi ex iisdem formulis oriuntur, non ex imaginibus pictis.
 - **Etiam sine scrinio.** Ludi per vices sono et tactu ludi possunt: tabula clara voce legitur, quaeque cellula suum sonum et vibrationem habet, et quisque ludus fit breve carmen quod audire et servare potes.
 - **Lusorem tuum scribe.** In Arena non ludis: paucas regulas automato scribis, deinde id per mutationes propagas. In Architecto gradus struis in quibus automaton vincitur. Programmatio est, ludi specie.
+- **Una, etiam sine verbis.** Duo lusores unam tabulam sine sermone communicare possunt: uterque suam tantum partem videt et nonnisi per motus suos aliquid dicere potest (Silentium). Probatio ludi ab uno telephono ad alterum per codicem QR, per nexum vel etiam per sonum transit, et scrinium conclavis eam eodem modo verificat.
 
 ## Ludi
 

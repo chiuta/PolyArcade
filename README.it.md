@@ -20,6 +20,7 @@ Versione: 0.33.0 · Ultimo aggiornamento: 2026-12-11
 - **I frattali sono il contenuto.** La mappa dei livelli è l'insieme di Mandelbrot: ogni punto è una partita e i luoghi con un nome in matematica nascondono reliquie. Scene, strade e ritratto di ogni partita nascono dalle stesse formule, non da immagini disegnate.
 - **Anche senza schermo.** I giochi a turni si giocano con il suono e il tatto: la griglia viene letta ad alta voce, ogni casella ha il suo tono e la sua vibrazione, e ogni partita diventa un breve brano da ascoltare e salvare.
 - **Scrivi il tuo giocatore.** Nell'Arena non giochi: scrivi alcune regole per un automa e poi lo allevi con mutazioni. Nell'Architetto costruisci livelli che l'automa perde. È programmazione, presentata come gioco.
+- **Insieme, anche senza parole.** Due giocatori possono condividere una tavola senza parlarsi: ognuno vede solo la sua metà e può dire qualcosa solo con le proprie mosse (il Silenzio). La prova di una partita passa da un telefono all’altro con codice QR, link o perfino con il suono, e lo schermo di una sala la verifica allo stesso modo.
 
 ## I giochi
 

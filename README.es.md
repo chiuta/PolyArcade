@@ -20,6 +20,7 @@ Versión: 0.33.0 · Última actualización: 2026-12-11
 - **Los fractales son el contenido.** El mapa de niveles es el conjunto de Mandelbrot: cada punto es una partida y los lugares con nombre en matemáticas esconden reliquias. Escenas, caminos y el retrato de cada partida salen de las mismas fórmulas, no de imágenes dibujadas.
 - **También sin pantalla.** Los juegos por turnos se pueden jugar con sonido y tacto: el tablero se lee en voz alta, cada casilla tiene su tono y su vibración, y cada partida se convierte en una pieza breve que puedes escuchar y guardar.
 - **Escribe tu propio jugador.** En la Arena no juegas: escribes unas reglas para un autómata y luego lo crías con mutaciones. En el Arquitecto construyes niveles que el autómata pierde. Es programación, presentada como juego.
+- **Juntos, incluso sin palabras.** Dos jugadores pueden compartir un tablero sin hablar: cada uno ve solo su mitad y solo puede decir algo con sus jugadas (el Silencio). La prueba de una partida pasa de un teléfono a otro por código QR, enlace o incluso por sonido, y la pantalla de una sala la verifica igual.
 
 ## Los juegos
 

@@ -20,6 +20,7 @@ Versio: 0.33.0 · Laste ĝisdatigita: 2026-12-11
 - **Fraktaloj estas la enhavo.** La nivela mapo estas la aro de Mandelbrot: ĉiu punkto estas ludo, kaj la lokoj kun nomoj en matematiko kaŝas relikvojn. Scenoj, vojoj kaj la portreto de ĉiu ludo venas el la samaj formuloj, ne el desegnitaj bildoj.
 - **Eĉ sen ekrano.** Vicaj ludoj povas esti ludataj per sono kaj tuŝo: la tabulo estas laŭte legata, ĉiu ĉelo havas sian tonon kaj vibradon, kaj ĉiu ludo fariĝas mallonga peco, kiun oni povas aŭskulti kaj konservi.
 - **Skribu vian propran ludanton.** En la Areno vi ne ludas: vi skribas kelkajn regulojn por aŭtomato, poste bredas ĝin per mutacioj. En la Arkitekto vi konstruas nivelojn, kiujn la aŭtomato malvenkas. Tio estas programado, prezentita kiel ludo.
+- **Kune, eĉ sen vortoj.** Du ludantoj povas dividi unu tabulon sen paroli: ĉiu vidas nur sian duonon kaj povas diri ion nur per siaj propraj movoj (Silento). La pruvo de ludo pasas de unu telefono al alia per QR-kodo, ligilo aŭ eĉ per sono, kaj ĉambra ekrano kontrolas ĝin same.
 
 ## La ludoj
 

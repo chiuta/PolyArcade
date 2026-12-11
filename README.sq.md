@@ -20,6 +20,7 @@ Versioni: 0.33.0 · Përditësuar së fundi: 2026-12-11
 - **Fraktalet janë përmbajtja.** Harta e niveleve është bashkësia e Mandelbrotit: çdo pikë është një lojë, dhe vendet me emra në matematikë fshehin relike. Skenat, rrugët dhe portreti i çdo loje vijnë nga të njëjtat formula, jo nga imazhe të vizatuara.
 - **Edhe pa ekran.** Lojërat me radhë mund të luhen me zë dhe prekje: tabela lexohet me zë, çdo qelizë ka tonin dhe dridhjen e vet, dhe çdo lojë bëhet një pjesë e shkurtër që mund ta dëgjosh dhe ta ruash.
 - **Shkruaj lojtarin tënd.** Në Arenë nuk luan: shkruan disa rregulla për një automat, pastaj e shumon përmes mutacioneve. Te Arkitekti ndërton nivele që automati i humbet. Është programim, i paraqitur si lojë.
+- **Së bashku, edhe pa fjalë.** Dy lojtarë mund ta ndajnë një tabelë pa folur: secili sheh vetëm gjysmën e vet dhe mund të thotë diçka vetëm përmes lëvizjeve të veta (Heshtje). Prova e një loje kalon nga një telefon te tjetri me kod QR, me lidhje ose edhe me tingull, dhe një ekran salle e verifikon në të njëjtën mënyrë.
 
 ## Lojërat
 

@@ -20,6 +20,7 @@ Versija: 0.33.0 · Agorutno nevjaripen: 2026-12-11
 - **E fraktalura si o kontinuto.** E mapa e nivelurengi si e Mandelbrot multimja: sako punkto si jekh khelipen, thaj e thana so si len anav ande matematika garaven relikve. E scene, e droma thaj o portreto sakone khelimasko aven katar sa kodola formule, na katar xramome patretura.
 - **Vi bi ekranosko.** E khelimata pe rindo šaj khelen pes glasosa thaj azbavimasa: e tabla ginavel pes zurales, sako celula si la pesko tono thaj vibracija, thaj sako khelipen kerdjol jekh harni muzika so šaj šunes thaj salvisares.
 - **Ramosar tje khelnes.** Ande Arena tu či kheles: ramos varesode regule vaš jekh automato, pala kodo baravdes les prin mutacije. Ando Arxitekto keres nivelura so o automato xasarel. Si programipen, sikado sar khelipen.
+- **Khetane, vi bi alava.** Duj khelne šaj kheleven pe jekh tabla bi te vorbin: sako dikhel faqe peskiro paš thaj šaj phenel vareso numa pe peske ćhuvimata (Ćhup). O dovada e khelimasko phirel anda jekh telefono ko aver prin QR kodo, linko vaj vi prin glaso, thaj jekh ekrano e salako dikhel les kade-ar.
 
 ## E khelimata
 

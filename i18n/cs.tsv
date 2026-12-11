@@ -312,3 +312,5 @@ sound_send	Přehrát důkaz jako zvuk
 sound_hear	🎙 Poslouchat důkazy
 sound_wait	Poslouchám. Držte telefon reproduktorem blízko mikrofonu, na tichém místě.
 sound_no_mic	Zvuk tu nefunguje: prohlížeč nedává přístup k mikrofonu ani reproduktoru.
+site.f7	Společně, i beze slov
+site.f7t	Dva hráči mohou sdílet jednu desku, aniž by mluvili: každý vidí jen svou polovinu a může něco říct jen vlastními tahy (Ticho). Důkaz hry putuje z jednoho telefonu na druhý přes QR kód, odkaz nebo dokonce zvukem a obrazovka v místnosti ho ověřuje stejným způsobem.

@@ -20,6 +20,7 @@ Verzió: 0.33.0 · Utolsó frissítés: 2026-12-11
 - **A fraktál a tartalom.** A pályatérkép a Mandelbrot-halmaz: minden pont egy játszma, a matematikában névvel bíró helyek ereklyéket rejtenek. A jelenetek, az utak és minden játszma portréja ugyanazokból a képletekből születik, nem rajzolt képekből.
 - **Képernyő nélkül is.** A körökre osztott játékok hanggal és érintéssel is játszhatók: a táblát felolvassa, minden mezőnek saját hangja és rezgése van, és minden játszmából rövid zenemű lesz, amely meghallgatható és elmenthető.
 - **Írd meg a saját játékosodat.** Az arénában nem te játszol: szabályokat írsz egy automatának, majd mutációkkal tenyészted. Az építészben olyan pályákat építesz, amelyeket az automata elveszít. Programozás, játékként tálalva.
+- **Együtt, szavak nélkül is.** Két játékos beszélgetés nélkül osztozhat egy táblán: mindegyik csak a saját felét látja, és csak a lépéseivel üzenhet (a Csend). Egy játszma bizonyítéka QR-kóddal, linkkel vagy akár hanggal jut át egyik telefonról a másikra, a terem képernyője pedig ugyanígy ellenőrzi.
 
 ## A játékok
 

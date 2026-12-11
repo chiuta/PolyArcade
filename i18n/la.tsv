@@ -312,3 +312,5 @@ sound_send	Probationem sono ludere
 sound_hear	🎙 Probationes audi
 sound_wait	Auscultat. Telephonum cum sonitore prope microphonum tene, in loco quieto.
 sound_no_mic	Sonus hic non operatur: navigatrum aditum ad microphonum vel sonitorem non praebet.
+site.f7	Una, etiam sine verbis
+site.f7t	Duo lusores unam tabulam sine sermone communicare possunt: uterque suam tantum partem videt et nonnisi per motus suos aliquid dicere potest (Silentium). Probatio ludi ab uno telephono ad alterum per codicem QR, per nexum vel etiam per sonum transit, et scrinium conclavis eam eodem modo verificat.

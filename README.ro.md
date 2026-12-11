@@ -20,6 +20,7 @@ Versiune: 0.33.0 · Ultima actualizare: 2026-12-11
 - **Fractalii sunt conținutul.** Harta nivelurilor este mulțimea Mandelbrot: fiecare punct e o partidă, iar locurile cu nume din matematică ascund relicve. Scenele, drumurile și portretul fiecărei partide ies din aceleași formule, nu din imagini desenate.
 - **Și fără ecran.** Jocurile pe ture se pot juca din sunet și din atingere: tabla e citită cu voce, fiecare celulă are tonul și vibrația ei, iar fiecare partidă devine o piesă scurtă care se poate asculta și salva.
 - **Scrie-ți singur jucătorul.** În Arenă nu joci, ci scrii câteva reguli pentru un automat, apoi îl crești prin mutații. În Arhitect construiești niveluri pe care automatul le pierde. E programare, prezentată ca joc.
+- **Împreună, chiar și fără vorbe.** Doi jucători pot împărți aceeași tablă fără să-și vorbească: fiecare vede doar jumătatea lui și poate spune ceva numai prin mutările lui (Tăcerea). Dovada unei partide trece de la un telefon la altul prin cod QR, link sau chiar prin sunet, iar ecranul unei săli o verifică la fel.
 
 ## Jocurile
 

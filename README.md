@@ -20,6 +20,7 @@ Version: 0.33.0 · Last updated: 2026-12-11
 - **Fractals are the content.** The level map is the Mandelbrot set: every point is a game, and the places with names in mathematics hide relics. Scenes, roads and the portrait of each game come from the same formulas, not from drawn images.
 - **Even without a screen.** Turn-based games can be played by sound and touch: the board is read aloud, every cell has its own tone and vibration, and every game becomes a short piece you can listen to and save.
 - **Write your own player.** In the Arena you do not play: you write a few rules for an automaton, then breed it through mutations. In the Architect you build levels the automaton loses. It is programming, presented as play.
+- **Together, even without words.** Two players can share one board without talking: each sees only their half and can say something only through their own moves (Silence). The proof of a game passes from one phone to another by QR code, link or even by sound, and a hall screen checks it the same way.
 
 ## The games
 

@@ -312,3 +312,5 @@ sound_send	Kanıtı ses olarak çal
 sound_hear	🎙 Kanıtları dinle
 sound_wait	Dinleniyor. Telefonu hoparlörü mikrofona yakın olacak şekilde sessiz bir yerde tutun.
 sound_no_mic	Ses burada çalışmıyor: tarayıcı mikrofona veya hoparlöre erişim vermiyor.
+site.f7	Birlikte, sözsüz bile
+site.f7t	İki oyuncu konuşmadan tek bir tahtayı paylaşabilir: her biri yalnızca kendi yarısını görür ve ancak kendi hamleleriyle bir şey söyleyebilir (Sessizlik). Bir oyunun kanıtı bir telefondan diğerine QR kodu, bağlantı ya da hatta ses yoluyla geçer ve salondaki bir ekran da onu aynı şekilde doğrular.

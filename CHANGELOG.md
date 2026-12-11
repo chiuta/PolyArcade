@@ -7,7 +7,7 @@ Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu
 - Dovezi prin sunet (🔊 / 🎙, ideea 34): telefonul cântă dovada ca tonuri (modem MFSK cu 16 tonuri, cod Reed–Solomon și întrețesere), ecranul gazdă o ascultă cu microfonul prin AudioWorklet și o trece prin aceeași verificare ca un cod QR. Probat în Node (zgomot alb 5 dB, ecou, derivă 0,2 %, rafale) și în browser cu un microfon simulat; nu pe difuzoare și microfoane reale.
 - Dificultate calibrată (ideea 40): harta continentelor caută până la 16 semințe vecine, iar la jocurile care nu se pierd (gradul lor e mereu 1) alege după lungimea soluției automate. Exemplul `calibrare` arată ce grade dă fiecare joc.
 - Audit adversarial: adresa cu `%` rupt sau cu `#r=` ilizibil lăsa pagina goală; clasamentul accepta căi cu `..` și urma legături simbolice; politică de securitate a conținutului (CSP) în pagină; permisiuni minime în fluxurile CI. Teste ostile noi: jocuri, dovezi, exporturile WASM, modem.
-- Patru texte noi, în toate cele 27 de limbi.
+- Patru texte noi de interfață și o carte nouă pe pagina de prezentare („Împreună, chiar și fără vorbe”), în toate cele 27 de limbi; README-urile, ghidul tehnic (docs/GHID.ro.md) și ghidul de publicare sunt la zi.
 
 ## 0.32.0
 

@@ -312,3 +312,5 @@ sound_send	Reproduciraj dokaz kao zvuk
 sound_hear	🎙 Slušaj dokaze
 sound_wait	Slušam. Drži telefon zvučnikom blizu mikrofona, na mirnom mjestu.
 sound_no_mic	Zvuk ovdje ne radi: preglednik ne daje pristup mikrofonu ili zvučniku.
+site.f7	Zajedno, čak i bez riječi
+site.f7t	Dvoje igrača može dijeliti jednu ploču bez razgovora: svatko vidi samo svoju polovicu i može išta reći samo vlastitim potezima (Tišina). Dokaz igre putuje s jednog telefona na drugi QR kodom, vezom ili čak zvukom, a zaslon u dvorani provjerava ga na isti način.

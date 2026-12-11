@@ -20,6 +20,7 @@ Verzia: 0.33.0 · Posledná aktualizácia: 2026-12-11
 - **Fraktály sú obsah.** Mapa úrovní je Mandelbrotova množina: každý bod je hra a miesta s menami v matematike ukrývajú relikvie. Scény, cesty a portrét každej hry pochádzajú z tých istých vzorcov, nie z nakreslených obrázkov.
 - **Aj bez obrazovky.** Ťahové hry sa dajú hrať zvukom a dotykom: doska sa číta nahlas, každá bunka má vlastný tón a vibráciu a každá hra sa stane krátkou skladbou, ktorú môžete počúvať a uložiť.
 - **Napíšte si vlastného hráča.** V Aréne nehráte: napíšete niekoľko pravidiel pre automat a potom ho šľachtíte mutáciami. V Architektovi stavate úrovne, ktoré automat prehrá. Je to programovanie, podané ako hra.
+- **Spolu, aj bez slov.** Dvaja hráči môžu zdieľať jednu dosku bez rozprávania: každý vidí iba svoju polovicu a môže niečo povedať iba vlastnými ťahmi (Ticho). Dôkaz o hre sa prenáša z jedného telefónu na druhý cez QR kód, odkaz alebo dokonca zvukom a obrazovka v sále ho overí rovnako.
 
 ## Hry
 

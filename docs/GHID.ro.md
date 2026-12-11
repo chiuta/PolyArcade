@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.27.0)
+## Stare (v0.33.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -112,9 +112,16 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Lanț de jocuri** (⛓): alegi două sau trei jocuri pe ture dintr-o listă de opt și le joci la rând. Fiecare etapă are un buget de mutări — de o dată și jumătate câte face cine urmează indiciile —, iar ce economisești într-o etapă se adaugă la următoarea; fără buget, lanțul e pierdut. Compoziția stă în sămânță (`catalog::chain`), deci un lanț se trimite ca orice partidă. Resursa comună e doar numărul de mutări: jocurile nu își trimit încă piese sau aur unul altuia.
 - **Povestea partidei** (📜, după sfârșit): o povestire scurtă făcută din partidă — mutările bune, cele proaste și sfârșitul aleg frazele, celula apăsată alege locul și obiectul; aceeași dovadă dă aceeași poveste. **Gramatica din pagină este o mostră**, în română și engleză (celelalte limbi cad pe engleză). Ca să pui frazele tale, înlocuiește listele din constanta `STORY` din `web/index.html`: `open`, `calm`, `good`, `bad`, `won`, `lost`, plus `loc` și `obj` pentru locuri și obiecte; `{loc}` și `{obj}` sunt locurile de umplut.
 - **Ștafeta** (🏃): o partidă jucată de mai mulți. După trei mutări tabla se blochează și apare un cod QR (`#r=dovadă`); următorul jucător îl scanează și continuă aceeași partidă pe telefonul lui. O partidă foarte lungă nu mai încape într-un cod.
+- **Tăcerea** (🤫): cooperare fără vorbe, la orice joc pe ture. Fiecare dintre cei doi vede doar jumătatea lui de tablă (rolul 3 coloanele din stânga, rolul 4 pe cele din dreapta; coloana din mijloc, dacă există, o văd amândoi), nu poate apăsa în cealaltă jumătate și nu primește indicii. Mută pe rând câte o dată în aceeași dovadă, trecută prin cod QR sau link (`#r=dovadă&r=3|4`); singurul mod de a-i spune ceva partenerului este mutarea. Mascarea se face în Rust (`role_text`, `in_half`), deci pagina nu poate afișa ce nu i s-a dat.
+- **Dovezi prin sunet** (🔊 / 🎙, în turneul din sală): `web/modem.js` cântă linkul dovezii ca tonuri, fără cameră. Modemul are 16 tonuri (1.200–3.450 Hz, câte 4 biți pe simbol, 50 ms pe simbol), un preambul, un antet cu lungimea, blocuri Reed–Solomon peste GF(256) (16 octeți de paritate la cel mult 60 de octeți de date, deci până la 8 octeți stricați pe bloc), octeții blocurilor trimiși întrețesut ca o rafală de zgomot să se împartă între blocuri, și un CRC-16 la sfârșit. Ecranul gazdă ascultă cu microfonul printr-un `AudioWorklet` (în afara firului principal, ca pagina ocupată să nu piardă fragmente) și caută preambulul cu filtre Goertzel; apoi trece textul prin aceeași verificare ca un cod QR (`hallTake`). O dovadă ia cam 15–40 de secunde. `node tools/modem-test.mjs` o probează fără microfon: zgomot alb, ecou, derivă de 0,2 %, volum mic, pocnete, rafale, ascultare pe bucăți. Nu a fost încercat cu difuzoare și microfoane reale.
+- **Conjectura zilei** (∄): în fiecare zi, o afirmație de felul „orice partidă la jocul X se câștigă în cel mult N mutări”; fiecare apăsare caută 150 de semințe în plus și, dacă găsește un contraexemplu, îl deschide. `--conjecture` din terminal și `pa_conjecture` din WASM fac aceeași căutare.
+- **Clasamentul prin dovezi** (`records/`): fiecare record e un fișier `records/<joc>/<sămânță>/<nume>.proof`; `cargo run -p polyarcade -- --board records` rejoacă toate dovezile, respinge căile cu `..`, căile absolute și legăturile simbolice și afișează cel mai bun record pe joc și sămânță. Fluxul `records` din GitHub face asta la fiecare propunere.
+- **Ceasul binar** (🕰, jocul al 30-lea): o grilă 4×4 cu cifrele orei în binar; sămânța e minutul zilei. În acvariu, un joc terminat rămâne pe ecran până se schimbă minutul.
 - **Fosila** (🦴): cele trei celule pe care le apeși cel mai des la un joc, adunate din partidele tale terminate, sunt marcate pe tablă; provocarea e să câștigi fără ele, verificată din lista de mutări. Are sens la jocurile cu tablă fixă; nu schimbă regulile jocului, doar adaugă o condiție.
 - **Vederea stereoscopică** (👓): scena 3D redată de două ori, alăturat (stânga | dreapta), din doi ochi depărtați pe orizontală, pentru ochelari sau un suport de telefon. Un clic în oricare jumătate țintește aceeași scenă. Fără corecție de lentile și fără urmărirea capului.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
+
+**Calibrarea dificultății.** `continents::pick` caută până la 16 semințe vecine pentru punctul de pe hartă. Dacă gradele lor variază, o alege pe cea mai apropiată de țintă; la jocurile care nu se pot pierde (gradul lor e mereu 1) ordonează semințele după lungimea soluției automate. `cargo run --release -p polyarcade-catalog --example calibrare` arată ce grade dă fiecare joc: unele nu ating niciodată gradele 2 sau 9, deci un parametru de dificultate pentru fiecare motor rămâne de făcut.
 
 ## Indicii
 
@@ -139,9 +146,16 @@ cargo run -p polyarcade -- --list
 rustup target add wasm32-unknown-unknown
 bash tools/build-web.sh                # dist/index.html, pagină unică, offline
 node tools/smoke-web.mjs               # probă a modulului web
+node tools/modem-test.mjs              # modemul sonor, fără microfon
+node tools/fuzz-web.mjs                # fiecare export pa_* cu text ostil
+cargo test --release -p polyarcade-catalog --test fuzz --test fuzz_proof   # intrări ostile pe jocuri și dovezi
 ```
 
 Aceeași sămânță dă aceeași partidă pe toate platformele.
+
+## Verificări ostile
+
+Teste care încearcă să strice, nu să confirme: `crates/catalog/tests/fuzz.rs` (clicuri extreme, taste ciudate și semințe limită pe toate jocurile, cu vederea verificată la fiecare pas), `fuzz_proof.rs` (text ostil ca dovadă, dovezi reluate identic, clasament cu înregistrări falsificate), `tools/fuzz-web.mjs` (toate exporturile WebAssembly) și `tools/modem-test.mjs`. Rulate și în modul debug, au prins depășiri aritmetice la clicuri uriașe în trei motoare. Pagina are și o politică de securitate a conținutului (CSP) și nu folosește `innerHTML`.
 
 ## Structură
 

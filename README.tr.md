@@ -20,6 +20,7 @@ Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 30 özgün oy
 - **İçerik fraktallardır.** Seviye haritası Mandelbrot kümesidir: her nokta bir oyundur ve matematikte adı olan yerler kalıntılar saklar. Sahneler, yollar ve her oyunun portresi çizilmiş resimlerden değil, aynı formüllerden gelir.
 - **Ekran olmadan bile.** Sıra tabanlı oyunlar ses ve dokunmayla oynanabilir: tahta sesli okunur, her hücrenin kendi sesi ve titreşimi vardır ve her oyun dinleyip kaydedebileceğiniz kısa bir parçaya dönüşür.
 - **Kendi oyuncunuzu yazın.** Arena'da oynamazsınız: bir otomat için birkaç kural yazar, sonra onu mutasyonlarla geliştirirsiniz. Mimar'da otomatın kaybettiği seviyeler kurarsınız. Bu, oyun olarak sunulan programlamadır.
+- **Birlikte, sözsüz bile.** İki oyuncu konuşmadan tek bir tahtayı paylaşabilir: her biri yalnızca kendi yarısını görür ve ancak kendi hamleleriyle bir şey söyleyebilir (Sessizlik). Bir oyunun kanıtı bir telefondan diğerine QR kodu, bağlantı ya da hatta ses yoluyla geçer ve salondaki bir ekran da onu aynı şekilde doğrular.
 
 ## Oyunlar
 

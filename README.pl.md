@@ -20,6 +20,7 @@ Wersja: 0.33.0 · Ostatnia aktualizacja: 2026-12-11
 - **Fraktale są treścią.** Mapą poziomów jest zbiór Mandelbrota: każdy punkt to partia, a miejsca mające nazwy w matematyce kryją relikty. Sceny, drogi i portret każdej partii powstają z tych samych wzorów, nie z rysowanych obrazków.
 - **Nawet bez ekranu.** W gry turowe można grać dźwiękiem i dotykiem: plansza jest czytana na głos, każda komórka ma własny ton i wibrację, a każda partia staje się krótkim utworem, którego można posłuchać i który można zapisać.
 - **Napisz własnego gracza.** Na Arenie nie grasz: piszesz kilka reguł dla automatu, a potem hodujesz go przez mutacje. W Architekcie budujesz poziomy, które automat przegrywa. To programowanie podane jako zabawa.
+- **Razem, nawet bez słów.** Dwóch graczy może dzielić jedną planszę bez rozmowy: każdy widzi tylko swoją połowę i może coś powiedzieć wyłącznie własnymi ruchami (Cisza). Dowód partii przechodzi z jednego telefonu na drugi przez kod QR, link, a nawet dźwiękiem, a ekran w sali sprawdza go w ten sam sposób.
 
 ## Gry
 

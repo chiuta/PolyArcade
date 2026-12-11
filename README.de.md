@@ -20,6 +20,7 @@ Version: 0.33.0 · Zuletzt aktualisiert: 2026-12-11
 - **Fraktale sind der Inhalt.** Die Levelkarte ist die Mandelbrot-Menge: Jeder Punkt ist eine Partie, und die Orte mit Namen aus der Mathematik verbergen Relikte. Szenen, Straßen und das Porträt jeder Partie entstehen aus denselben Formeln, nicht aus gezeichneten Bildern.
 - **Auch ohne Bildschirm.** Rundenspiele lassen sich über Klang und Berührung spielen: Das Brett wird vorgelesen, jedes Feld hat Ton und Vibration, und jede Partie wird zu einem kurzen Stück zum Anhören und Speichern.
 - **Schreib deinen eigenen Spieler.** In der Arena spielst du nicht: Du schreibst ein paar Regeln für einen Automaten und züchtest ihn durch Mutationen. Im Architekten baust du Level, die der Automat verliert. Programmieren, als Spiel verpackt.
+- **Gemeinsam, auch ohne Worte.** Zwei Spieler können sich ein Brett teilen, ohne zu reden: Jeder sieht nur seine Hälfte und kann nur durch die eigenen Züge etwas sagen (die Stille). Der Beweis einer Partie wandert per QR-Code, Link oder sogar per Ton von einem Handy zum anderen, und der Bildschirm eines Saals prüft ihn auf dieselbe Weise.
 
 ## Die Spiele
 

@@ -24,10 +24,11 @@ Subdomeniul `polyarcade.chiuta.ro` este o presupunere, după modelul celorlalte 
 ## La fiecare versiune
 
 1. Schimbă `version` în `Cargo.toml`.
-2. `cargo test --workspace && bash tools/build-web.sh && node tools/smoke-web.mjs`
+2. `cargo test --workspace && bash tools/build-web.sh && node tools/smoke-web.mjs && node tools/modem-test.mjs && node tools/fuzz-web.mjs`
 3. `node tools/build-site.mjs` (reface README-urile cu versiunea și data noi).
 4. Dacă s-a schimbat interfața: `python3 tools/site-shots.py` (reface capturile din `web/site/img`).
 5. Adaugă versiunea în `CHANGELOG.md`, apoi `git commit` și `git push`.
+6. Etichetează și publică: `git tag -a vX.Y.Z -m "…" && git push origin vX.Y.Z`, apoi crează ediția din notele din `CHANGELOG.md` (în `gh api repos/chiuta/PolyArcade/releases`, câmpul `body`).
 
 ## De verificat după prima publicare
 
