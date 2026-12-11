@@ -27,8 +27,9 @@ impl FractalDifferences {
     pub fn new(seed: u64) -> Self {
         let mut rng = Rng::new(seed);
         let mut left = [0u8; N * N];
+        let mut from_map = fractal::map_point(seed); // sămânță de pe hartă: scena e mulțimea Julia a acelui punct
         loop {
-            let c = fractal::JULIA[rng.below(fractal::JULIA.len())];
+            let c = from_map.take().unwrap_or_else(|| fractal::JULIA[rng.below(fractal::JULIA.len())]);
             let center = (rng.below(1001) as f64 / 1000.0 - 0.5, rng.below(1001) as f64 / 1000.0 - 0.5);
             let half = 0.5 + rng.below(1001) as f64 / 1000.0;
             let grid = fractal::julia_grid(c, center, half, N, 48);
@@ -144,6 +145,21 @@ mod tests {
         scenes.dedup();
         assert!(scenes.len() >= 55, "doar {} scene distincte din 60", scenes.len());
         assert_eq!(FractalDifferences::new(9).view(), FractalDifferences::new(9).view());
+    }
+
+    #[test]
+    fn map_seeds_use_their_own_julia_set() {
+        let (a, b) = (fractal::map_seed(-0.74, 0.11), fractal::map_seed(-0.1, 0.65));
+        let (ga, gb) = (FractalDifferences::new(a), FractalDifferences::new(b));
+        assert_eq!(ga.left, FractalDifferences::new(a).left);
+        assert_ne!(ga.left, gb.left);
+        assert_eq!(ga.differences().len(), DIFFS);
+        // Un punct adânc în mulțime dă o scenă uniformă; jocul cade atunci pe o scenă obișnuită, jucabilă.
+        let flat = FractalDifferences::new(fractal::map_seed(0.0, 0.0));
+        let mut kinds = flat.left.to_vec();
+        kinds.sort();
+        kinds.dedup();
+        assert!(kinds.len() >= 4);
     }
 
     #[test]

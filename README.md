@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.14.0)
+## Stare (v0.15.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -77,6 +77,14 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 **Modul audio** (👂) este a patra vedere, pe lângă terminal, 2D și 3D, pentru joc fără ecran. Alt+săgeți mută un cursor pe grilă; fiecare celulă e descrisă într-o regiune `aria-live` (pentru cititoarele de ecran) și rostită prin sinteza vocală a browserului, iar un ton îi dă felul prin înălțime și locul prin stânga–dreapta. Alt+Enter apasă celula, Alt+R cântă și citește rândul, Alt+S spune starea. Schimbările liniei de informații se anunță singure în jocurile pe ture.
 
 **Acvariul** (🐠) lasă jocurile să se joace singure, după indicii, unul după altul, cu camera 3D plimbându-se și cu mutările drept muzică.
+
+## Gradul, punctul de cotitură și harta
+
+`polyarcade_catalog::analysis` măsoară partidele cu un jucător automat care urmează indiciile și, din când în când, greșește.
+
+- **Gradul** (1–10) al unei semințe vine din 12 partide automate cu tot mai multe greșeli: cu cât automatul mai câștigă, cu atât partida e mai iertătoare. E determinist și apare lângă linia de informații. Paisprezece jocuri au grad; la cele în care indiciile duc mereu la victorie gradul este mereu 1, deci spune ceva doar la jocurile cu risc (Bile pe coloane, Schimb de pietre, Turnuri pe traseu, Reversi, Drumul fractal).
+- **Punctul de cotitură**: după o partidă pierdută, pagina arată mutarea la care șansa de câștig, estimată prin continuări automate, a scăzut cel mai mult, și oferă reluarea partidei dinaintea ei, cu indiciul de atunci.
+- **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii
 

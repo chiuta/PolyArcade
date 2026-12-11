@@ -1,4 +1,5 @@
 //! Catalogul PolyArcade: un joc = o intrare + un motor.
+pub mod analysis;
 use polyarcade_core::{
     i18n::FULL,
     replay::{self, Input},

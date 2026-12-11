@@ -82,6 +82,52 @@ pub fn midpoint(rng: &mut Rng, levels: u32, rough: f64) -> Vec<f64> {
     v
 }
 
+/// Semințele „de pe hartă” poartă în ele un punct al planului complex: bitul 40 e steagul,
+/// iar partea reală și cea imaginară ocupă câte 20 de biți, pe intervalul [-2, 2].
+pub const MAP_FLAG: u64 = 1 << 40;
+const MAP_STEPS: f64 = 1_048_575.0; // 2^20 - 1
+
+pub fn map_seed(re: f64, im: f64) -> u64 {
+    let pack = |v: f64| ((v.clamp(-2.0, 2.0) + 2.0) / 4.0 * MAP_STEPS).round() as u64;
+    MAP_FLAG | pack(re) << 20 | pack(im)
+}
+
+/// Punctul purtat de o sămânță de pe hartă; `None` pentru o sămânță obișnuită.
+pub fn map_point(seed: u64) -> Option<(f64, f64)> {
+    if seed & MAP_FLAG == 0 || seed >> 41 != 0 {
+        return None;
+    }
+    let unpack = |v: u64| (v & 0xF_FFFF) as f64 / MAP_STEPS * 4.0 - 2.0;
+    Some((unpack(seed >> 20), unpack(seed)))
+}
+
+/// Timpul de evadare al lui c în mulțimea Mandelbrot (z pornește din 0).
+pub fn mandelbrot(c: (f64, f64), max: u32) -> u32 {
+    julia(c, (0.0, 0.0), max)
+}
+
+/// Harta: mulțimea Mandelbrot pe fereastra dată, `size`×`size` pixeli RGBA.
+pub fn mandelbrot_image(center: (f64, f64), half: f64, size: usize) -> Vec<u8> {
+    const MAX: u32 = 120;
+    let step = 2.0 * half / size as f64;
+    let mut out = Vec::with_capacity(size * size * 4);
+    for py in 0..size {
+        for px in 0..size {
+            let c = (center.0 - half + (px as f64 + 0.5) * step, center.1 - half + (py as f64 + 0.5) * step);
+            let n = mandelbrot(c, MAX);
+            let rgb = if n == MAX {
+                [10, 12, 20]
+            } else {
+                let t = (n as f64 / MAX as f64).sqrt();
+                [(30.0 + 225.0 * t) as u8, (40.0 + 150.0 * t * t) as u8, (90.0 + 120.0 * (1.0 - t)) as u8]
+            };
+            out.extend(rgb);
+            out.push(255);
+        }
+    }
+    out
+}
+
 /// Portretul unei partide: o imagine Julia aleasă în întregime de octeții dovezii.
 /// Aceeași dovadă dă mereu aceeași imagine; o singură mutare schimbată dă alta.
 /// Întoarce `size`×`size` pixeli RGBA.
@@ -190,6 +236,25 @@ mod tests {
         }
         println!("portrete: cel mai sărac din 60 are {poorest} culori distincte la 32×32");
         assert!(poorest >= 40, "portret aproape gol");
+    }
+
+    #[test]
+    fn map_seeds_carry_their_point() {
+        for (re, im) in [(-0.8, 0.156), (0.285, 0.01), (-2.0, 2.0), (0.0, 0.0), (1.999, -1.5)] {
+            let seed = map_seed(re, im);
+            let (r, i) = map_point(seed).unwrap();
+            assert!((r - re).abs() < 4e-6 && (i - im).abs() < 4e-6, "{re} {im} → {r} {i}");
+            assert_eq!(map_seed(r, i), seed);
+        }
+        assert_eq!(map_point(123_456), None);
+        assert_eq!(map_point(u64::MAX), None);
+        // Originea e în mulțime, 1+i nu; imaginea are ambele feluri de pixeli.
+        assert_eq!(mandelbrot((0.0, 0.0), 50), 50);
+        assert!(mandelbrot((1.0, 1.0), 50) < 5);
+        let img = mandelbrot_image((-0.6, 0.0), 1.4, 24);
+        assert_eq!(img.len(), 24 * 24 * 4);
+        let inside = img.chunks(4).filter(|p| p[..3] == [10, 12, 20]).count();
+        assert!(inside > 40 && inside < 24 * 24 - 40);
     }
 
     #[test]

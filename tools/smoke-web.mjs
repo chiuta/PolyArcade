@@ -71,5 +71,23 @@ const pix = text => { send(text); const at = ex.pa_portrait(32); return Buffer.f
 assert.equal(ex.pa_len ? pix(afterBlack) : "", pix(afterBlack));
 assert.notEqual(pix(afterBlack), pix(afterBlack + "c00"));
 assert.equal(pix(afterBlack).length, 32 * 32 * 8);
+// Semințe mari (de pe hartă), grad și punct de cotitură.
+const mapSeed = 2 ** 40 + 330000 * 2 ** 20 + 550000;
+send(`diferente-in-fractal\tro\t${mapSeed}`); assert.equal(ex.pa_new(0), 1);
+assert.equal(out(ex.pa_proof()), `PA1~diferente-in-fractal~${mapSeed}~ro~`);
+const g1 = ex.pa_grade(); assert.ok(g1 >= 1 && g1 <= 10); assert.equal(ex.pa_grade(), g1);
+send("sudoku\tro\t4"); ex.pa_new(0); assert.equal(ex.pa_grade(), 0);
+send(`diferente-in-fractal\tro\t${mapSeed}`); ex.pa_new(0);
+assert.equal(out(ex.pa_turning()), "", "o partidă în curs nu are punct de cotitură");
+const cells = out(ex.pa_view()).trimEnd().split("\n").slice(2), W = 17;
+const same = []; for (let i = 0; i < 8 * W && same.length < 3; i++) { const x = i % W, y = Math.floor(i / W); if (x < 8 && cells[i] === cells[y * W + x + 9]) same.push([x, y]); }
+same.forEach(([x, y]) => ex.pa_click(x, y));
+assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "lost");
+const turn = out(ex.pa_turning()).split("\t").map(Number);
+assert.equal(turn.length, 6); assert.equal(turn[3], 0); assert.ok(turn[2] >= 50);
+assert.equal(ex.pa_rewind(turn[0]), 1);
+assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "playing");
+send("-0.6\t0\t1.5"); const mapAt = ex.pa_map(40); assert.equal(ex.pa_len(), 40 * 40 * 4); assert.ok(mapAt > 0);
+console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
 console.log("modulul web răspunde corect");

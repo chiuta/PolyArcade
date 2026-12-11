@@ -28,6 +28,11 @@
   .keys { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
   .keys button { min-width:2.4em; padding:8px 0; flex:0 0 auto; }
   footer { color:var(--mute); font-size:.8rem; margin-top:18px; }
+  #grade { color:var(--gold); white-space:nowrap; }
+  #mapbox { display:flex; gap:12px; align-items:flex-start; margin:10px 0; flex-wrap:wrap; }
+  #map { width:200px; height:200px; flex:0 0 auto; border-radius:10px; cursor:crosshair; touch-action:manipulation; }
+  #mapbox p { color:var(--mute); font-size:.82rem; margin:4px 0 0; max-width:150px; }
+  #turn { color:#ffb199; font-size:.9rem; margin:8px 0; }
   #after { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
   #portrait { width:132px; height:132px; flex:0 0 auto; border-radius:10px; }
   #after p { color:var(--mute); font-size:.82rem; margin:4px 0 0; }
@@ -48,6 +53,7 @@
     <button id="hint">💡</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
+    <button id="mapbtn">🗺</button>
     <button id="aqua">🐠</button>
     <button id="ears">👂</button>
     <button id="mute">🔊</button>
@@ -55,11 +61,17 @@
   </div>
   <canvas id="stage" hidden></canvas>
   <canvas id="board" width="640" height="320"></canvas>
-  <div id="info"><span id="state"></span> <span id="text"></span></div>
+  <div id="info"><span id="state"></span> <span id="text"></span> <span id="grade"></span></div>
   <div id="sr" role="status" aria-live="polite"></div>
   <div id="ghostline"></div>
   <div id="note"></div>
   <input id="link" readonly hidden aria-label="Link">
+  <section id="mapbox" hidden>
+    <canvas id="map" width="300" height="300"></canvas>
+    <div><strong id="maptitle"></strong><p id="maphelp"></p><p id="mappt"></p>
+      <div class="keys"><button id="mapin">+</button><button id="mapout">−</button><button id="mapreset">⟲</button></div></div>
+  </section>
+  <div id="turn" hidden><span id="turntext"></span> <button id="retry"></button></div>
   <section id="after" hidden>
     <canvas id="portrait" width="240" height="240"></canvas>
     <div>
@@ -83,6 +95,7 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
+let mapC = [-0.6, 0], mapHalf = 1.5, mapPt = null;
 let lastStatus = "playing", actx = null, muted = false, ears = false, cur = [0, 0], lastInfo = "", aquarium = false, aqSteps = 0, aqWait = 0;
 let ex, view = null, ghost = null, hintAt = null, hintTimer = 0, clockMs = -1, timer = 0, use3d = false, stage = null;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -429,10 +442,45 @@ function gallery() {
   return list;
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
+  if (!seen) { turning(); visit(proof); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
   if (!seen) { const list = gallery().filter(p => p !== proof); list.unshift(proof); store.set("pa-gallery", JSON.stringify(list.slice(0, 14))); gallery(); }
 }
+// ---------------------------------------------------------------- punctul de cotitură
+// După o partidă pierdută: mutarea la care automatul, continuând din locul tău, a început să piardă și el.
+function turning() {
+  $("turn").hidden = true; if (view.status !== "lost" || aquarium) return;
+  const t = out(ex.pa_turning()); if (!t) return;
+  const [at, move, before, after, x, y] = t.split("\t").map(Number);
+  $("turntext").textContent = `${text("turning")} ${move} · ${text("chance_fell")} ${before}% ${text("to")} ${after}%.`;
+  $("retry").textContent = "↩ " + text("retry_here"); $("turn").hidden = false;
+  $("retry").onclick = () => { if (!ex.pa_rewind(at)) return; clearTimeout(hintTimer); hintAt = x >= 0 ? [x, y] : null;
+    lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; clockMs = -1; refresh(); };
+}
+
+// ---------------------------------------------------------------- harta: mulțimea Mandelbrot
+// Fiecare punct al hărții este un nivel: coordonata lui, împachetată în sămânță, alege partida,
+// iar în „Diferențe în fractal” este chiar constanta Julia a scenei.
+const MAP_FLAG = 2 ** 40, MAP_STEPS = 1048575;
+const mapSeed = (re, im) => MAP_FLAG + Math.round((Math.max(-2, Math.min(2, re)) + 2) / 4 * MAP_STEPS) * 2 ** 20 + Math.round((Math.max(-2, Math.min(2, im)) + 2) / 4 * MAP_STEPS);
+function mapPoint(seed) { if (!(seed >= MAP_FLAG && seed < 2 * MAP_FLAG)) return null; const r = seed - MAP_FLAG; return [Math.floor(r / 2 ** 20) / MAP_STEPS * 4 - 2, (r % 2 ** 20) / MAP_STEPS * 4 - 2]; }
+function visited() { try { return JSON.parse(store.get("pa-map") || "[]"); } catch { return []; } }
+function drawMap() {
+  if ($("mapbox").hidden) return; const cv = $("map"), n = cv.width, g = cv.getContext("2d");
+  send(`${mapC[0]}\t${mapC[1]}\t${mapHalf}`); const at = ex.pa_map(n);
+  g.putImageData(new ImageData(new Uint8ClampedArray(new Uint8ClampedArray(ex.memory.buffer, at, n * n * 4)), n, n), 0, 0);
+  const px = ([re, im]) => [(re - mapC[0] + mapHalf) / (2 * mapHalf) * n, (im - mapC[1] + mapHalf) / (2 * mapHalf) * n];
+  for (const [re, im, st] of visited()) { const [x, y] = px([re, im]); g.fillStyle = st === "won" ? "#ffd27a" : st === "lost" ? "#ff6b5e" : "#cfd6e6"; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); g.strokeStyle = "#0d1016"; g.lineWidth = 1.5; g.stroke(); }
+  if (mapPt) { const [x, y] = px(mapPt); g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); }
+  $("mappt").textContent = mapPt ? `c = ${mapPt[0].toFixed(4)} ${mapPt[1] < 0 ? "−" : "+"} ${Math.abs(mapPt[1]).toFixed(4)}i` : "";
+}
+function visit(proof) {   // o partidă de pe hartă își lasă punctul, colorat după rezultat
+  const pt = mapPoint(+proof.split("~")[2]); if (!pt) return;
+  const list = visited().filter(v => v[0] !== pt[0] || v[1] !== pt[1]); list.push([pt[0], pt[1], view.status]); store.set("pa-map", JSON.stringify(list.slice(-300))); drawMap();
+}
+function setMap(on) { $("mapbox").hidden = !on; $("mapbtn").classList.toggle("on", on); $("maptitle").textContent = text("map"); $("maphelp").textContent = text("map_help"); drawMap(); }
+
 function download(name, href) { const a = document.createElement("a"); a.download = name; a.href = href; a.click(); }
 
 // ---------------------------------------------------------------- partitura partidei
@@ -529,6 +577,8 @@ function retime() {  // (re)pornește ceasul jocurilor în timp real
   clearInterval(timer); clockMs = ex.pa_tick_ms();
   if (clockMs > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, clockMs);
 }
+function showGrade() { $("grade").textContent = ""; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
+  setTimeout(() => { const g = ex.pa_grade(); $("grade").textContent = g ? `· ${text("grade")} ${g}/10` : ""; }, 30); }
 function run() { hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
@@ -538,7 +588,8 @@ function hint() {
 }
 function start(keepNote) {
   if (!keepNote) { $("note").textContent = ""; $("link").hidden = true; }
-  send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0);
+  send($("game").value + "\t" + $("lang").value + "\t" + (Math.max(0, Math.floor(+$("seed").value)) || 0)); ex.pa_new(0);
+  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); showGrade();
   if (realtime()) { const g = store.get(ghostKey()); if (g) { send(g); ex.pa_ghost(); } }
   run();
 }
@@ -547,7 +598,7 @@ function load(proof) {
   send(proof); const code = ex.pa_load(); if (!code) return 0;
   const [, id, seed, lang] = proof.split("~");
   if (LANGS.includes(lang) && lang !== $("lang").value) { $("lang").value = lang; names(); }
-  $("game").value = id; $("seed").value = seed; run(); return code;
+  $("game").value = id; $("seed").value = seed; $("turn").hidden = true; mapPt = mapPoint(+seed); drawMap(); run(); showGrade(); return code;
 }
 function share() {
   const proof = out(ex.pa_proof()), url = location.href.split("#")[0] + "#" + (realtime() ? "g=" : "p=") + encodeURIComponent(proof);
@@ -573,7 +624,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -599,6 +650,13 @@ async function boot() {
   $("savewav").onclick = () => { const u = URL.createObjectURL(wav($("after").dataset.proof)); download("polyarcade-partida.wav", u); setTimeout(() => URL.revokeObjectURL(u), 5000); };
   $("aqua").onclick = () => setAquarium(!aquarium); $("ears").onclick = () => setEars(!ears);
   setInterval(aquaStep, 430);
+  $("mapbtn").onclick = () => setMap($("mapbox").hidden);
+  $("map").onclick = e => { const r = e.target.getBoundingClientRect();
+    mapPt = [mapC[0] - mapHalf + (e.clientX - r.left) / r.width * 2 * mapHalf, mapC[1] - mapHalf + (e.clientY - r.top) / r.height * 2 * mapHalf];
+    $("seed").value = mapSeed(...mapPt); start(); };
+  $("mapin").onclick = () => { if (mapPt) mapC = [...mapPt]; mapHalf = Math.max(1e-5, mapHalf * .4); drawMap(); };
+  $("mapout").onclick = () => { mapHalf = Math.min(2, mapHalf * 2.5); drawMap(); };
+  $("mapreset").onclick = () => { mapC = [-0.6, 0]; mapHalf = 1.5; drawMap(); };
   gallery();
   $("game").onchange = $("seed").onchange = () => start();
   $("lang").onchange = () => { names(); start(); };

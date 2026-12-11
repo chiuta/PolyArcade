@@ -8,7 +8,7 @@
 //!
 //! Sesiunea își înregistrează toate intrările, deci poate da oricând dovada
 //! partidei, poate anula o mutare și poate rula alături o fantomă.
-use polyarcade_catalog::{daily_seed, Proof, GAMES};
+use polyarcade_catalog::{analysis, daily_seed, Proof, GAMES};
 use polyarcade_core::{
     fractal, i18n,
     replay::{self, Input},
@@ -110,7 +110,8 @@ pub extern "C" fn pa_text() -> *const u8 {
     output(i18n::tr(lang, key).unwrap_or("").to_string())
 }
 
-/// Intrare: `id \t limbă`. Întoarce 1 dacă jocul există.
+/// Intrare: `id \t limbă [\t sămânță]`. Sămânța din text are întâietate: poate depăși 32 de biți
+/// (semințele de pe hartă). Întoarce 1 dacă jocul există.
 #[no_mangle]
 pub extern "C" fn pa_new(seed: u32) -> u32 {
     let text = input();
@@ -121,6 +122,7 @@ pub extern "C" fn pa_new(seed: u32) -> u32 {
         lang: parts.next().unwrap_or("ro").to_string(),
         log: Vec::new(),
     };
+    let proof = Proof { seed: parts.next().and_then(|t| t.parse().ok()).unwrap_or(proof.seed), ..proof };
     let session = proof.replay().map(|game| Session { proof, game });
     let ok = session.is_some() as u32;
     SESSION.with(|s| *s.borrow_mut() = session);
@@ -204,6 +206,52 @@ pub extern "C" fn pa_undo() -> u32 {
 #[no_mangle]
 pub extern "C" fn pa_portrait(size: u32) -> *const u8 {
     let pixels = fractal::portrait(input().as_bytes(), (size as usize).clamp(8, 512));
+    OUT.with(|b| {
+        *b.borrow_mut() = pixels;
+        b.borrow().as_ptr()
+    })
+}
+
+/// Gradul partidei curente, 1–10, sau 0 dacă jocul nu are unul.
+#[no_mangle]
+pub extern "C" fn pa_grade() -> u32 {
+    SESSION.with(|s| s.borrow().as_ref().and_then(|s| analysis::grade(&s.proof.id, s.proof.seed, &s.proof.lang)).map_or(0, u32::from))
+}
+
+/// Punctul de cotitură al partidei curente: `index \t mutare \t înainte \t după \t x \t y`
+/// (x, y = -1 fără indiciu), sau text gol dacă nu există.
+#[no_mangle]
+pub extern "C" fn pa_turning() -> *const u8 {
+    output(SESSION.with(|s| {
+        s.borrow().as_ref().and_then(|s| analysis::turning_point(&s.proof)).map_or(String::new(), |t| {
+            let (x, y) = t.better.map_or((-1, -1), |(x, y)| (x as i64, y as i64));
+            format!("{}\t{}\t{}\t{}\t{x}\t{y}", t.at, t.move_no, t.before, t.after)
+        })
+    }))
+}
+
+/// Întoarce partida la starea de dinaintea intrării cu indexul `at`.
+#[no_mangle]
+pub extern "C" fn pa_rewind(at: u32) -> u32 {
+    SESSION.with(|s| {
+        let mut s = s.borrow_mut();
+        let Some(s) = s.as_mut() else { return 0 };
+        if at as usize > s.proof.log.len() {
+            return 0;
+        }
+        s.proof.log.truncate(at as usize);
+        s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
+        1
+    })
+}
+
+/// Intrare: `re \t im \t jumătate de latură`. Ieșire: harta Mandelbrot, `size`×`size` pixeli RGBA.
+#[no_mangle]
+pub extern "C" fn pa_map(size: u32) -> *const u8 {
+    let text = input();
+    let mut nums = text.split('\t').map(|t| t.parse::<f64>().unwrap_or(0.0));
+    let (re, im, half) = (nums.next().unwrap_or(-0.6), nums.next().unwrap_or(0.0), nums.next().unwrap_or(1.5));
+    let pixels = fractal::mandelbrot_image((re, im), half.max(1e-9), (size as usize).clamp(8, 512));
     OUT.with(|b| {
         *b.borrow_mut() = pixels;
         b.borrow().as_ptr()
