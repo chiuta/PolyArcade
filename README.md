@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.26.0)
+## Stare (v0.27.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -111,6 +111,9 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Arhitectul**: când tabla ta e o capcană reușită, apare „Joacă nivelul construit”, care o deschide ca Tabla construită; codul ei e o sămânță obișnuită, deci se trimite prin link sau cod QR. Limită: capcanele sunt dese pe 5×5 — în verificare, recolorări la întâmplare au dat una din nouă clicuri — deci provocarea e mai ușoară decât sună.
 - **Lanț de jocuri** (⛓): alegi două sau trei jocuri pe ture dintr-o listă de opt și le joci la rând. Fiecare etapă are un buget de mutări — de o dată și jumătate câte face cine urmează indiciile —, iar ce economisești într-o etapă se adaugă la următoarea; fără buget, lanțul e pierdut. Compoziția stă în sămânță (`catalog::chain`), deci un lanț se trimite ca orice partidă. Resursa comună e doar numărul de mutări: jocurile nu își trimit încă piese sau aur unul altuia.
 - **Povestea partidei** (📜, după sfârșit): o povestire scurtă făcută din partidă — mutările bune, cele proaste și sfârșitul aleg frazele, celula apăsată alege locul și obiectul; aceeași dovadă dă aceeași poveste. **Gramatica din pagină este o mostră**, în română și engleză (celelalte limbi cad pe engleză). Ca să pui frazele tale, înlocuiește listele din constanta `STORY` din `web/index.html`: `open`, `calm`, `good`, `bad`, `won`, `lost`, plus `loc` și `obj` pentru locuri și obiecte; `{loc}` și `{obj}` sunt locurile de umplut.
+- **Ștafeta** (🏃): o partidă jucată de mai mulți. După trei mutări tabla se blochează și apare un cod QR (`#r=dovadă`); următorul jucător îl scanează și continuă aceeași partidă pe telefonul lui. O partidă foarte lungă nu mai încape într-un cod.
+- **Fosila** (🦴): cele trei celule pe care le apeși cel mai des la un joc, adunate din partidele tale terminate, sunt marcate pe tablă; provocarea e să câștigi fără ele, verificată din lista de mutări. Are sens la jocurile cu tablă fixă; nu schimbă regulile jocului, doar adaugă o condiție.
+- **Vederea stereoscopică** (👓): scena 3D redată de două ori, alăturat (stânga | dreapta), din doi ochi depărtați pe orizontală, pentru ochelari sau un suport de telefon. Un clic în oricare jumătate țintește aceeași scenă. Fără corecție de lentile și fără urmărirea capului.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii
