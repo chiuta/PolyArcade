@@ -1,6 +1,6 @@
 # PolyArcade
 
-[Română](README.ro.md) · [English](README.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [Русский](README.ru.md)
+[Română](README.ro.md) · [English](README.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Polski](README.pl.md)
 
 **Une salle de jeux dans un seul fichier.** Gratuit · Hors ligne · Sans compte.
 

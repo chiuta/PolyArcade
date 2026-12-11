@@ -157,8 +157,8 @@ pub trait Game {
 
 /// Limbile vizate. Opt sunt complete (`i18n::FULL`); celelalte cad deocamdată pe engleză.
 pub const LANGS: [&str; 27] = [
-    "ro", "en", "fr", "it", "es", "pt", "de", "hu", "nl", "pl", "cs", "sk", "bg", "el", "sv",
-    "da", "fi", "et", "lv", "lt", "sl", "hr", "mt", "ga", "uk", "tr", "ru",
+    "ro", "en", "fr", "it", "es", "pt", "de", "hu",
+    "uk", "rmy", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "eo", "la",
 ];
 
 /// Text de interfață în limba dată (gol dacă cheia nu există). Vezi `i18n`.

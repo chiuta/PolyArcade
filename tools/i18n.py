@@ -11,7 +11,7 @@ aceleași cifre, săgeți și semne speciale ca în engleză, și același fel d
 import pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EXTRA = ["nl", "pl", "cs", "sk", "bg", "el", "sv", "da", "fi", "et", "lv", "lt", "sl", "hr", "mt", "ga", "uk", "tr", "ru"]
+EXTRA = ["uk", "rmy", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "eo", "la"]
 
 def source():
     rows = [l.split("\t", 1) for l in subprocess.run(["cargo", "run", "-q", "-p", "polyarcade", "--", "--i18n-source"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines() if "\t" in l]

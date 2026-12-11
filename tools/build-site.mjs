@@ -8,8 +8,9 @@ const VERSION = /version = "([^"]+)"/.exec(readFileSync(at("Cargo.toml"), "utf8"
 const DATE = new Date().toISOString().slice(0, 10);
 const DOMAIN = "polyarcade.chiuta.ro", REPO = "https://github.com/chiuta/PolyArcade";
 const BASE = 8;   // primele opt limbi au textele chiar în acest fișier; celelalte vin din i18n/<limbă>.tsv (cheile `site.*`)
-const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu", "nl", "pl", "cs", "sk", "bg", "el", "sv", "da", "fi", "et", "lv", "lt", "sl", "hr", "mt", "ga", "uk", "tr", "ru"];
-const NAMES = ["Română", "English", "Français", "Italiano", "Español", "Português", "Deutsch", "Magyar", "Nederlands", "Polski", "Čeština", "Slovenčina", "Български", "Ελληνικά", "Svenska", "Dansk", "Suomi", "Eesti", "Latviešu", "Lietuvių", "Slovenščina", "Hrvatski", "Malti", "Gaeilge", "Українська", "Türkçe", "Русский"];
+const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu", "uk", "rmy", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "eo", "la"];
+const NAMES = ["Română", "English", "Français", "Italiano", "Español", "Português", "Deutsch", "Magyar", "Українська", "Romani čhib", "Türkçe", "Qırımtatarca", "Русский", "Српски", "Slovenčina", "Български", "Hrvatski", "Ελληνικά", "ייִדיש", "Čeština", "Polski", "Հայերեն", "Русиньскый язык", "Shqip", "Македонски", "Esperanto", "Latina"];
+const RTL = ["yi"];   // limbi scrise de la dreapta la stânga
 
 // ---------------------------------------------------------------- catalogul, din modul
 const wasm = await WebAssembly.instantiate(readFileSync(at("dist/polyarcade_web.wasm")));
@@ -98,7 +99,7 @@ function page(li, depth) {
   const url = depth ? `https://${DOMAIN}/${lang}/` : `https://${DOMAIN}/`;
   const shots = [["joc-3d", "c1"], ["timp-real", "c2"], ["stereo", "c3"], ["meniu", "c4"], ["harta", "c5"], ["sala", "c6"]];
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${RTL.includes(lang) ? ' dir="rtl"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
