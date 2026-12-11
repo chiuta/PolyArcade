@@ -34,7 +34,8 @@ fn main() {
                         let p = e.path();
                         if p.is_dir() {
                             stack.push(p);
-                        } else if let Ok(text) = std::fs::read_to_string(&p) {
+                        } else if p.extension().is_some_and(|x| x == "proof") {
+                            let Ok(text) = std::fs::read_to_string(&p) else { continue };
                             files.push((p.to_string_lossy().into_owned(), text));
                         }
                     }
