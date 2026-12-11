@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.22.0)
+## Stare (v0.23.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -99,6 +99,11 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Continentele** (bifa de sub hartă, pornită implicit): locul punctului alege lumea — cardioida și estul: logică; bulbul de perioadă 2: potriviri și mese; antena: timp real; nordul și sudul: imagini și cuvinte — și, în ea, jocul. Apropierea de frontieră alege gradul țintă (2, 4, 6 sau 9), iar dintre șase semințe vecine cu punctul se ia cea cu gradul măsurat cel mai apropiat (`catalog::continents`). Limită: gradele măsurate ale multor jocuri stau într-un interval îngust, așa că ținta e adesea ratată cu mult; motoarele nu primesc încă parametri de dificultate. Fără bifă, harta alege doar sămânța, ca înainte.
 - **Provocarea**: fiecare partidă pe ture are o constrângere în plus, aceeași pentru toți cei cu aceeași sămânță — fără clicuri pe o coloană, număr par de mutări, coloanele clicurilor în palindrom sau niciodată două clicuri la rând pe același rând. Se verifică doar din dovadă (`extras::challenge`) și apare cu ✓ sau ✗ la sfârșit. Nu e garantat că fiecare provocare se poate îndeplini.
 - **Partida locului** (📍): sămânța se calculează pe telefon din celula geografică (latitudine și longitudine × 200, rotunjite) și din zi, deci cei aflați azi în aceeași zonă de aproximativ 500 m primesc aceeași partidă. Locația nu e trimisă nicăieri. Browserele dau locația doar paginilor servite prin HTTPS sau de pe `localhost`.
+- **Interfața**: bara ține doar ce se folosește în timpul unei partide (joc nou, indiciu, anulare, 2D/3D); restul funcțiilor stau în meniul ☰, fiecare cu nume, în limba paginii.
+- **Sămânța din cuvinte** (câmpul din meniu): orice text devine o sămânță (FNV-1a pe 32 de biți peste textul trecut în litere mici, cu spațiile strânse), deci același nume sau vers dă mereu aceeași partidă. Diacriticele contează.
+- **Duelul echitabil** (⚖): dintre zece partide ale zilei, fiecare telefon o alege pe cea cu gradul cel mai aproape de nivelul jucătorului lui. Are sens doar la jocurile ale căror grade diferă de la o sămânță la alta (Bile pe coloane, Turnuri pe traseu, Reversi, Paznicul stelar, Jocul inventat, Diferențe în fractal); la celelalte pagina spune că toate partidele au același grad.
+- **Mozaicul evenimentului** (🖼, în Turneul din sală): portretele fractale ale dovezilor primite, cu numele jucătorilor, într-un singur afiș care se poate salva ca PNG.
+- **Limită cunoscută a gradului**: la opt jocuri (între care Stinge luminile, Arheologul, Perechi de piese și tablourile) gradul măsurat este 1 pentru orice sămânță, iar șase jocuri nu au grad deloc. Gradul desparte semințele doar la aproximativ o treime din catalog.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

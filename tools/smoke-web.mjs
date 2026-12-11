@@ -156,6 +156,11 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   let n = 0; for (let h; (h = ex.pa_hint()) && n < 9; n++) ex.pa_click(h & 255, (h >> 8) & 255);
   assert.ok(n >= 1 && n <= 2); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
 }
+{ // Gradul unei partide oarecare, fără să atingă partida curentă.
+  send("stinge-luminile\tro\t9"); ex.pa_new(); const mine = ex.pa_grade(), before = out(ex.pa_proof());
+  send("stinge-luminile\tro\t9"); assert.equal(ex.pa_grade_of(), mine); send("arheologul\tro\t3"); assert.ok(ex.pa_grade_of() >= 1);
+  send("nimic\tro\t3"); assert.equal(ex.pa_grade_of(), 0); assert.equal(out(ex.pa_proof()), before);
+}
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");

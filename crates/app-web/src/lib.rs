@@ -296,6 +296,15 @@ pub extern "C" fn pa_grade() -> u32 {
     SESSION.with(|s| s.borrow().as_ref().and_then(|s| analysis::grade(&s.proof.id, s.proof.seed, &s.proof.lang)).map_or(0, u32::from))
 }
 
+/// Intrare: `joc \t limbă \t sămânță`. Gradul acelei partide, fără să atingă partida curentă (0 = fără grad).
+#[no_mangle]
+pub extern "C" fn pa_grade_of() -> u32 {
+    let text = input();
+    let mut p = text.split('\t');
+    let (id, lang) = (p.next().unwrap_or(""), p.next().unwrap_or("ro"));
+    p.next().and_then(|t| t.parse().ok()).and_then(|seed| analysis::grade(id, seed, lang)).map_or(0, u32::from)
+}
+
 /// Punctul de cotitură al partidei curente: `index \t mutare \t înainte \t după \t x \t y`
 /// (x, y = -1 fără indiciu), sau text gol dacă nu există.
 #[no_mangle]
