@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 23);
+assert.ok(games.length >= 24);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -93,6 +93,18 @@ assert.equal(ex.pa_rewind(turn[0]), 1);
 assert.equal(out(ex.pa_annotate()), "", "o partidă în curs nu se adnotează");
 assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "playing");
 send("-0.6\t0\t1.5"); const mapAt = ex.pa_map(40); assert.equal(ex.pa_len(), 40 * 40 * 4); assert.ok(mapAt > 0);
+// „De ce merge”: celulele marcate la Stinge luminile, apăsate toate, sting tabla.
+send("stinge-luminile\tro\t9"); ex.pa_new();
+let [whyText, whyCells] = out(ex.pa_why()).split("\n");
+assert.ok(whyText.startsWith("Două apăsări")); assert.ok(whyCells.length > 2);
+for (const c of whyCells.split(" ")) { const [x, y] = c.split(",").map(Number); ex.pa_click(x, y); }
+assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
+send("sarpele\tro\t9"); ex.pa_new(); assert.equal(out(ex.pa_why()), "", "jocurile fără explicație dau un răspuns gol");
+// Arheologul: patru mutări după indicii dezgroapă tabla; explicația e tradusă.
+send("arheologul\thu\t9"); ex.pa_new(); assert.ok(out(ex.pa_why()).startsWith("Egy lépés"));
+for (let n = 0; n < 4; n++) { const h = ex.pa_hint(); assert.ok(h, "există indiciu"); ex.pa_click(h & 255, (h >> 8) & 255); }
+assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
+console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
 console.log("modulul web răspunde corect");

@@ -132,6 +132,11 @@ pub trait Game {
     fn hint(&self) -> Option<(usize, usize)> {
         None
     }
+    /// „De ce merge”: matematica din spatele jocului, ca șablon de text, și celulele care o ilustrează
+    /// pe tabla curentă. Implicit jocul nu are o explicație.
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        None
+    }
     /// Un pas de timp, pentru jocurile în timp real. Implicit nu face nimic.
     fn tick(&mut self) {}
     /// Intervalul dintre pași, în milisecunde; 0 = joc pe ture.

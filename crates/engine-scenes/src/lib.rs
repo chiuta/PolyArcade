@@ -65,6 +65,9 @@ impl FractalDifferences {
 }
 
 impl Game for FractalDifferences {
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        Some(("{w_julia}".to_string(), Vec::new()))
+    }
     fn view(&self) -> View {
         const LOOK: [(&str, u8); STEPS] = [
             ("", bg::DIM),
@@ -192,6 +195,10 @@ impl FractalIntruder {
 }
 
 impl Game for FractalIntruder {
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        let cells = (0..self.n * self.n).filter(|&i| self.found[i]).map(|i| (i % self.n, i / self.n)).collect();
+        Some((format!("{{w_rule{}}} {{w_mirror}}", self.rule), cells))
+    }
     fn view(&self) -> View {
         let mut v = View::new(self.n, self.n);
         for i in 0..self.n * self.n {

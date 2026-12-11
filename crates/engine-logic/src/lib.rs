@@ -1,4 +1,4 @@
-//! F14 Logică: alunecare cu puteri de doi, sudoku, stingerea luminilor.
+//! F14 Logică: alunecare cu puteri de doi, sudoku, stingerea luminilor, arheologul.
 use polyarcade_core::{bg, Game, Rng, Status, View};
 
 // ---------------------------------------------------------------- Puteri de doi
@@ -261,6 +261,21 @@ impl Game for Sudoku {
             }
         }
     }
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        // Un indiciu e de neînlocuit dacă, fără el, grila capătă a doua soluție.
+        let puzzle = self.puzzle();
+        let given: Vec<usize> = (0..81).filter(|&i| self.given[i]).collect();
+        let cells: Vec<(usize, usize)> = given
+            .iter()
+            .filter(|&&i| {
+                let mut b = puzzle;
+                b[i] = 0;
+                count_solutions(&mut b, 2) > 1
+            })
+            .map(|&i| (i % 9, i / 9))
+            .collect();
+        Some((format!("{{w_sudoku}} {}/{}", cells.len(), given.len()), cells))
+    }
     fn hint(&self) -> Option<(usize, usize)> {
         // Prima celulă goală sau greșită; cifrele greșite se văd deja colorate.
         (0..81).find(|&i| self.b[i] != self.sol[i]).map(|i| (i % 9, i / 9))
@@ -332,14 +347,200 @@ impl Game for LightsOut {
     fn hint(&self) -> Option<(usize, usize)> {
         self.need.iter().position(|&n| n).map(|i| (i % 5, i / 5))
     }
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        let cells: Vec<(usize, usize)> = (0..25).filter(|&i| self.need[i]).map(|i| (i % 5, i / 5)).collect();
+        Some((format!("{{w_lights}} {}", cells.len()), cells))
+    }
     fn status(&self) -> Status {
         if self.on.iter().all(|&l| !l) { Status::Won } else { Status::Playing }
+    }
+}
+
+// ---------------------------------------------------------------- Arheologul
+/// Jocul de alunecare, jucat invers: se dau tabla de la început și cea găsită la sfârșit,
+/// iar jucătorul reconstituie mutările dintre ele. Fără piese noi, deci totul se poate deduce.
+pub struct Archaeologist {
+    target: [u32; 16],
+    b: [u32; 16],
+    left: u32,
+}
+
+/// Tabla după o alunecare în direcția `dir` (0 stânga, 1 dreapta, 2 sus, 3 jos), fără piese noi.
+pub fn shifted(b: [u32; 16], dir: u8) -> [u32; 16] {
+    let mut out = b;
+    for line in 0..4 {
+        let cur = [0, 1, 2, 3].map(|i| b[PowersOfTwo::idx(dir, line, i)]);
+        let (res, _) = slide(cur);
+        for i in 0..4 {
+            out[PowersOfTwo::idx(dir, line, i)] = res[i];
+        }
+    }
+    out
+}
+
+/// Prima mutare a unui drum de cel mult `left` mutări de la `b` la `target`, dacă există vreunul.
+fn path(b: [u32; 16], target: &[u32; 16], left: u32) -> Option<u8> {
+    if left == 0 {
+        return None;
+    }
+    for dir in 0..4u8 {
+        let next = shifted(b, dir);
+        if next == b {
+            continue;
+        }
+        if next == *target || path(next, target, left - 1).is_some() {
+            return Some(dir);
+        }
+    }
+    None
+}
+
+impl Archaeologist {
+    pub const MOVES: u32 = 4;
+    /// Săgețile de sub tabla de lucru, în ordinea direcțiilor: stânga, dreapta, sus, jos.
+    const ARROWS: [(usize, &'static str); 4] = [(5, "←"), (8, "→"), (6, "↑"), (7, "↓")];
+
+    pub fn new(seed: u64) -> Self {
+        let mut rng = Rng::new(seed ^ 0x6172_6865);
+        loop {
+            let mut b = [0u32; 16];
+            let mut order: Vec<usize> = (0..16).collect();
+            rng.shuffle(&mut order);
+            for &i in &order[..7] {
+                b[i] = [2, 2, 2, 4, 4, 8][rng.below(6)];
+            }
+            let (mut t, mut made) = (b, 0);
+            for _ in 0..40 {
+                let next = shifted(t, rng.below(4) as u8);
+                if next != t {
+                    t = next;
+                    made += 1;
+                    if made == Self::MOVES {
+                        break;
+                    }
+                }
+            }
+            // Săpătura trebuie să ceară chiar toate mutările: fără drum mai scurt până la tabla găsită.
+            if made == Self::MOVES && path(b, &t, Self::MOVES - 1).is_none() {
+                return Archaeologist { target: t, b, left: Self::MOVES };
+            }
+        }
+    }
+    fn shift(&mut self, dir: u8) {
+        if self.status() != Status::Playing {
+            return;
+        }
+        let next = shifted(self.b, dir);
+        if next != self.b {
+            self.b = next;
+            self.left -= 1;
+        }
+    }
+}
+
+impl Game for Archaeologist {
+    fn view(&self) -> View {
+        let mut v = View::new(9, 6);
+        let tile = |n: u32| if n >= 16 { bg::ACCENT } else if n >= 8 { bg::ALT } else { bg::PLAIN };
+        for i in 0..16 {
+            let (t, n) = (self.target[i], self.b[i]);
+            v.set(i % 4, i / 4, if t == 0 { String::new() } else { t.to_string() }, if t == 0 { bg::DIM } else { tile(t) }, false);
+            // O piesă aflată deja la locul ei din tabla găsită e marcată.
+            let c = if n == 0 { bg::EMPTY } else if n == t { bg::GOOD } else { tile(n) };
+            v.set(5 + i % 4, i / 4, if n == 0 { String::new() } else { n.to_string() }, c, false);
+        }
+        for (x, a) in Self::ARROWS {
+            v.set(x, 5, a, bg::BACK, false);
+        }
+        v.info = format!("{{moves_left}}: {}  ·  {{h_arch}}", self.left);
+        v
+    }
+    fn click(&mut self, x: usize, y: usize) {
+        if y == 5 {
+            if let Some(dir) = Self::ARROWS.iter().position(|&(ax, _)| ax == x) {
+                self.shift(dir as u8);
+            }
+        }
+    }
+    fn key(&mut self, k: &str) {
+        match k {
+            "left" | "a" => self.shift(0),
+            "right" | "d" => self.shift(1),
+            "up" | "w" => self.shift(2),
+            "down" | "s" => self.shift(3),
+            _ => {}
+        }
+    }
+    fn hint(&self) -> Option<(usize, usize)> {
+        path(self.b, &self.target, self.left).map(|dir| (Self::ARROWS[dir as usize].0, 5))
+    }
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        let cells = (0..16).filter(|&i| self.b[i] != 0 && self.b[i] == self.target[i]).map(|i| (5 + i % 4, i / 4)).collect();
+        Some(("{w_arch}".to_string(), cells))
+    }
+    fn status(&self) -> Status {
+        if self.b == self.target {
+            Status::Won
+        } else if self.left == 0 {
+            Status::Lost
+        } else {
+            Status::Playing
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn archaeologist_needs_all_moves_and_hints_dig_it_up() {
+        for seed in 0..40 {
+            let mut g = Archaeologist::new(seed);
+            assert!(path(g.b, &g.target, Archaeologist::MOVES - 1).is_none(), "sămânța {seed} are un drum mai scurt");
+            let mut steps = 0;
+            while g.status() == Status::Playing {
+                let (x, y) = g.hint().expect("cât timp se mai poate, există indiciu");
+                g.click(x, y);
+                steps += 1;
+            }
+            assert_eq!((g.status(), steps), (Status::Won, Archaeologist::MOVES), "sămânța {seed}");
+        }
+    }
+
+    #[test]
+    fn archaeologist_wrong_moves_lose() {
+        let mut lost = 0;
+        for seed in 0..20 {
+            let mut g = Archaeologist::new(seed);
+            for k in ["left", "up", "right", "down", "left", "up", "right", "down"] {
+                g.key(k);
+            }
+            assert_ne!(g.status(), Status::Playing, "patru mutări încheie mereu partida");
+            lost += (g.status() == Status::Lost) as u32;
+        }
+        assert!(lost >= 15, "un drum fix nu dezgroapă aproape nimic: {lost}/20 pierdute");
+    }
+
+    #[test]
+    fn why_marks_real_mathematics() {
+        // Stinge luminile: apăsând toate celulele marcate, în orice ordine, tabla se stinge.
+        let mut g = LightsOut::new(3);
+        let (_, mut cells) = g.why().unwrap();
+        cells.reverse();
+        for (x, y) in cells {
+            g.click(x, y);
+        }
+        assert_eq!(g.status(), Status::Won);
+        // Sudoku: fiecare indiciu marcat e de neînlocuit (fără el apare a doua soluție).
+        let s = Sudoku::new(3);
+        let (text, cells) = s.why().unwrap();
+        assert!(!cells.is_empty() && text.starts_with("{w_sudoku}"));
+        let (x, y) = cells[0];
+        let mut b = s.puzzle();
+        b[y * 9 + x] = 0;
+        assert!(count_solutions(&mut b, 2) > 1);
+    }
 
     #[test]
     fn slide_merges_each_pair_once() {

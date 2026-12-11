@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.16.0)
+## Stare (v0.17.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altce
 | F11 Apărare | `engine-defense` | Turnuri pe traseu (8 valuri, traseu generat) |
 | F12 Masă | `engine-board` | Reversi împotriva calculatorului; Reversi în doi, prin linkuri |
 | F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
-| F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile |
+| F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile, Arheologul (jocul de alunecare jucat invers: se dau tabla de la început și cea găsită, se reconstituie cele patru mutări) |
 | F15 Sport | `engine-sport` | Lovituri de departajare (tragi și aperi, cinci serii, apoi moarte subită) |
 | F16 Simulare | `engine-sim` | Grădina (două culturi, sezon de 105 zile) |
 
@@ -87,6 +87,7 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Partida adnotată** (📝, după sfârșit): cel mult 30 de mutări răspândite egal, fiecare cu șansa de câștig dinainte și de după și cu un semn (`??` pierdere de cel puțin 50 de puncte, `?` de cel puțin 25, `!` câștig de cel puțin 25, `=` mutarea este chiar indiciul). Un clic pe o mutare întoarce partida acolo. Șansele sunt estimări din opt continuări automate, deci aproximative.
 - **Șansa ta**: lângă grad, pagina arată șansa ta de a câștiga partida aceea. Vine dintr-un nivel pe fiecare joc, pe aceeași scară cu gradul, ținut doar în browser și corectat după fiecare partidă jucată fără indicii, fără reluări și în afara acvariului.
 - După sfârșitul unei partide nu se mai înregistrează nicio intrare: dovada se oprește la ultima mutare.
+- **De ce merge** (❓): matematica din spatele jocului, pe tabla curentă, în cele opt limbi. La Stinge luminile marchează celulele care mai trebuie apăsate (și se actualizează după fiecare apăsare); la Sudoku, indiciile de neînlocuit; la Intrusul din fractal spune regula desenului; la Diferențe în fractal, de unde vine mulțimea Julia. Celelalte jocuri nu au încă o explicație. Deschiderea ei contează ca ajutor pentru „Șansa ta”.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

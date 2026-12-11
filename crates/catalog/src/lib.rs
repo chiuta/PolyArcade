@@ -46,6 +46,7 @@ pub const GAMES: &[Entry] = &[
     e("ghiceste-cuvantul", "F13", ["Ghicește cuvântul", "Guess the Word", "Devinez le mot", "Indovina la parola", "Adivina la palabra", "Adivinha a palavra", "Errate das Wort", "Találd ki a szót"]),
     e("puteri-de-doi", "F14", ["Puteri de doi", "Powers of Two", "Puissances de deux", "Potenze di due", "Potencias de dos", "Potências de dois", "Zweierpotenzen", "Kettő hatványai"]),
     e("sudoku", "F14", ["Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Szudoku"]),
+    e("arheologul", "F14", ["Arheologul", "The Archaeologist", "L'Archéologue", "L'Archeologo", "El Arqueólogo", "O Arqueólogo", "Der Archäologe", "A régész"]),
     e("stinge-luminile", "F14", ["Stinge luminile", "Lights Off", "Éteignez les lumières", "Spegni le luci", "Apaga las luces", "Apaga as luzes", "Lichter aus", "Oltsd le a lámpákat"]),
     e("lovituri-de-departajare", "F15", ["Lovituri de departajare", "Penalty Shootout", "Tirs au but", "Calci di rigore", "Tanda de penaltis", "Grandes penalidades", "Elfmeterschießen", "Tizenegyespárbaj"]),
     e("gradina", "F16", ["Grădina", "The Garden", "Le jardin", "Il giardino", "El huerto", "A horta", "Der Garten", "A kert"]),
@@ -74,6 +75,7 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "ghiceste-cuvantul" => Box::new(engine_words::GuessWord::new(seed, lang)),
         "puteri-de-doi" => Box::new(engine_logic::PowersOfTwo::new(seed)),
         "sudoku" => Box::new(engine_logic::Sudoku::new(seed)),
+        "arheologul" => Box::new(engine_logic::Archaeologist::new(seed)),
         "stinge-luminile" => Box::new(engine_logic::LightsOut::new(seed)),
         "lovituri-de-departajare" => Box::new(engine_sport::Shootout::new(seed)),
         "gradina" => Box::new(engine_sim::Garden::new(seed)),
@@ -94,8 +96,8 @@ pub struct Marathon {
 }
 
 /// Jocurile care pot fi etape: partide scurte, cu final limpede.
-const SPRINTS: [&str; 13] = [
-    "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal", "intrusul-din-fractal",
+const SPRINTS: [&str; 14] = [
+    "arheologul", "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal", "intrusul-din-fractal",
     "perechi-de-piese", "sarpele", "drumul-fractal", "paznicul-stelar", "tablou-fractal", "bile-pe-coloane", "reversi",
 ];
 
@@ -143,6 +145,9 @@ impl Marathon {
 }
 
 impl Game for Marathon {
+    fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
+        self.game.why()
+    }
     fn view(&self) -> View {
         let mut v = self.game.view();
         let result = match (self.settled, self.game.status()) {
@@ -367,7 +372,7 @@ mod tests {
     /// Cine urmează indiciile câștigă: indiciile sunt corecte, nu doar permise.
     #[test]
     fn following_hints_wins_the_games_that_promise_it() {
-        for id in ["stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "intrusul-din-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
+        for id in ["arheologul", "stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "intrusul-din-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
             for seed in 0..8 {
                 let mut g = create(id, seed, "ro").unwrap();
                 let mut steps = 0;

@@ -288,6 +288,17 @@ pub extern "C" fn pa_hint() -> u32 {
     })
 }
 
+/// „De ce merge”: prima linie e explicația, în limba partidei; a doua, celulele marcate, `x,y` despărțite prin spații.
+/// Gol dacă jocul nu are o explicație.
+#[no_mangle]
+pub extern "C" fn pa_why() -> *const u8 {
+    output(SESSION.with(|s| {
+        let s = s.borrow();
+        let Some((text, cells)) = s.as_ref().and_then(|s| s.game.why().map(|w| (i18n::render(&s.proof.lang, &w.0), w.1))) else { return String::new() };
+        format!("{}\n{}", text.replace('\n', " "), cells.iter().map(|(x, y)| format!("{x},{y}")).collect::<Vec<_>>().join(" "))
+    }))
+}
+
 /// Intrare: id-ul jocului. Întoarce sămânța zilei `day` (zile de la 1 ianuarie 1970, UTC).
 #[no_mangle]
 pub extern "C" fn pa_daily(day: u32) -> u32 {

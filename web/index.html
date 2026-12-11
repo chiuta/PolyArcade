@@ -36,6 +36,7 @@
   #noteslist { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:4px; }
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
+  #whybox { border-left:3px solid #ffc857; padding:6px 10px; margin:8px 0; font-size:.88rem; line-height:1.4; }
   #turn { color:#ffb199; font-size:.9rem; margin:8px 0; }
   #after { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
   #portrait { width:132px; height:132px; flex:0 0 auto; border-radius:10px; }
@@ -55,6 +56,7 @@
     <button id="new" title="Partidă nouă">↻</button>
     <button id="daily">☀</button>
     <button id="hint">💡</button>
+    <button id="why">❓</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
     <button id="mapbtn">🗺</button>
@@ -69,6 +71,7 @@
   <div id="sr" role="status" aria-live="polite"></div>
   <div id="ghostline"></div>
   <div id="note"></div>
+  <div id="whybox" hidden></div>
   <input id="link" readonly hidden aria-label="Link">
   <section id="mapbox" hidden>
     <canvas id="map" width="300" height="300"></canvas>
@@ -100,6 +103,7 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
+let whyOn = false, whyCells = [];
 let gradeNow = 0, chanceNow = 0, assisted = false;
 let mapC = [-0.6, 0], mapHalf = 1.5, mapPt = null;
 let lastStatus = "playing", actx = null, muted = false, ears = false, cur = [0, 0], lastInfo = "", aquarium = false, aqSteps = 0, aqWait = 0;
@@ -122,7 +126,8 @@ function refresh() {
   // Fantoma se vede prin vehiculul ei (▲) și prin primele două cifre din linia ei de informații.
   const marks = ghost ? ghost.cells.map((c, i) => c.text === "▲" ? [i % ghost.w, Math.floor(i / ghost.w)] : null).filter(Boolean) : [];
   cur = [Math.min(cur[0], view.w - 1), Math.min(cur[1], view.h - 1)];
-  if (use3d) { stage.setView(view, { game: $("game").value, realtime: realtime() }); stage.setGhost(marks); stage.setHint(hintAt); stage.setCursor(ears ? cur : null); } else draw(marks);
+  if (whyOn) explain();
+  if (use3d) { stage.setWhy(whyCells); stage.setView(view, { game: $("game").value, realtime: realtime() }); stage.setGhost(marks); stage.setHint(hintAt); stage.setCursor(ears ? cur : null); } else draw(marks);
   // În modul audio, orice schimbare a liniei de informații se anunță (nu și în timp real, unde s-ar îneca în vorbe).
   if (ears && view.info !== lastInfo && (!realtime() || view.status !== "playing")) say((view.status === "playing" ? "" : text(view.status) + " ") + view.info);
   lastInfo = view.info;
@@ -159,6 +164,7 @@ function draw(marks = []) {
   marks.forEach(([cx, cy]) => { g.beginPath(); g.roundRect(off + cx * size + 4, cy * size + 4, size - 8, size - 8, 6); g.stroke(); });
   g.setLineDash([]);
   if (ears) { g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.beginPath(); g.roundRect(off + cur[0] * size + 1, cur[1] * size + 1, size - 2, size - 2, 6); g.stroke(); }
+  g.strokeStyle = "#ffc857"; g.lineWidth = 3; for (const [x, y] of whyCells) { g.beginPath(); g.roundRect(off + x * size + 5, y * size + 5, size - 10, size - 10, 5); g.stroke(); }
   if (hintAt) { g.strokeStyle = "#7dff9a"; g.lineWidth = 4; g.beginPath(); g.roundRect(off + hintAt[0] * size + 3, hintAt[1] * size + 3, size - 6, size - 6, 6); g.stroke(); }
 }
 
@@ -291,7 +297,7 @@ function makeStage(cv, onPick) {
   }
 
   const cam = { yaw: 0, pitch: .95, dist: 12, sway: true };
-  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], marks = [], hintCell = null, cursor = null, opts = {}, t0 = performance.now(), last = t0, raf = 0;
+  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], marks = [], whys = [], hintCell = null, cursor = null, opts = {}, t0 = performance.now(), last = t0, raf = 0;
   const SUN = M.norm([.42, .8, .38]);
   const solid = c => c && !(c.bg === 0 && !c.text && !c.h);
   const ball = c => c.text === "●" || c.text === "○";
@@ -349,6 +355,7 @@ function makeStage(cv, onPick) {
         push(x, slab * (j + .5), z, w, slab - (n > 1 ? .025 : 0), w, top ? col : col.map(v => v * .7), top ? hi : 0, top ? glyph(c.text) : NO, ink, 0, cx, cy); }
     });
     for (const [cx, cy] of marks) push(cx - grid.w / 2 + .5, 1.05 + .08 * Math.sin(performance.now() / 300), cy - grid.h / 2 + .5, .34, .34, .34, [.15, .7, 1], 3, NO, Z, 1, -1, -1); // fantoma
+    for (const [cx, cy] of whys) push(cx - grid.w / 2 + .5, 1.02 + (heights[cy * grid.w + cx] || 0), cy - grid.h / 2 + .5, .2, .2, .2, [1, .78, .34], 3, NO, Z, 1, -1, -1); // „de ce merge”
     if (cursor) push(cursor[0] - grid.w / 2 + .5, 1.6, cursor[1] - grid.h / 2 + .5, .26, .26, .26, [1, 1, 1], 3, NO, Z, 1, -1, -1); // cursorul modului audio
     if (hintCell) push(hintCell[0] - grid.w / 2 + .5, 1.25 + .15 * Math.sin(performance.now() / 180), hintCell[1] - grid.h / 2 + .5, .44, .44, .44, [.15, 1, .35], 3, NO, Z, 1, -1, -1); // indiciul
     for (const q of parts) { q.life -= dt; q.v[1] -= 9.8 * dt; for (let a = 0; a < 3; a++) q.p[a] += q.v[a] * dt;
@@ -427,7 +434,7 @@ function makeStage(cv, onPick) {
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   cv.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.min(60, Math.max(3, cam.dist * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
 
-  return { setView, setGhost(m) { marks = m; }, setHint(c) { hintCell = c; }, setCursor(c) { cursor = c; }, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
+  return { setView, setGhost(m) { marks = m; }, setHint(c) { hintCell = c; }, setWhy(c) { whys = c; }, setCursor(c) { cursor = c; }, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
 }
 
 // ------------------------------------------------------------------ pagină
@@ -454,6 +461,16 @@ function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
   if (!seen) { const list = gallery().filter(p => p !== proof); list.unshift(proof); store.set("pa-gallery", JSON.stringify(list.slice(0, 14))); gallery(); }
 }
+// ---------------------------------------------------------------- de ce merge
+// Matematica din spatele jocului, pe tabla curentă: textul vine din joc, iar celulele marcate se
+// recalculează după fiecare mutare, deci explicația se poate încerca pe loc.
+function explain() {
+  const [line, cells] = out(ex.pa_why()).split("\n");
+  $("whybox").textContent = line || text("no_why");
+  whyCells = cells ? cells.split(" ").map(c => c.split(",").map(Number)) : [];
+}
+function why() { whyOn = !whyOn; $("whybox").hidden = !whyOn; if (whyOn) assisted = true; else whyCells = []; refresh(); }
+
 // ---------------------------------------------------------------- șansa ta
 // Un nivel al jucătorului pe fiecare joc, pe aceeași scară cu gradul (1–10), ținut doar în acest browser.
 // Șansa afișată vine din diferența dintre gradul partidei și nivelul tău; fiecare partidă jucată
@@ -613,7 +630,7 @@ function retime() {  // (re)pornește ceasul jocurilor în timp real
 function showGrade() { $("grade").textContent = ""; gradeNow = 0; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
   setTimeout(() => { const g = gradeNow = ex.pa_grade(); chanceNow = g ? expect(g, skills()[$("game").value] ?? 5) : 0;
     $("grade").textContent = g ? `· ${text("grade")} ${g}/10 · ${text("your_chance")} ${Math.round(chanceNow * 100)}%` : ""; }, 30); }
-function run() { assisted = false; $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
+function run() { assisted = false; if (whyOn) { whyOn = false; whyCells = []; $("whybox").hidden = true; } $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
   if (!h) { hintAt = null; $("note").textContent = text("no_hint"); refresh(); return; }
@@ -658,7 +675,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -679,7 +696,7 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen; $("annot").onclick = annotate;
+  $("listen").onclick = listen; $("annot").onclick = annotate; $("why").onclick = why;
   $("savepng").onclick = () => download("polyarcade-portret.png", $("portrait").toDataURL("image/png"));
   $("savewav").onclick = () => { const u = URL.createObjectURL(wav($("after").dataset.proof)); download("polyarcade-partida.wav", u); setTimeout(() => URL.revokeObjectURL(u), 5000); };
   $("aqua").onclick = () => setAquarium(!aquarium); $("ears").onclick = () => setEars(!ears);
