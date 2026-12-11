@@ -82,6 +82,70 @@ pub fn midpoint(rng: &mut Rng, levels: u32, rough: f64) -> Vec<f64> {
     v
 }
 
+/// Portretul unei partide: o imagine Julia aleasă în întregime de octeții dovezii.
+/// Aceeași dovadă dă mereu aceeași imagine; o singură mutare schimbată dă alta.
+/// Întoarce `size`×`size` pixeli RGBA.
+pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
+    const HUES: [[f64; 3]; 12] = [
+        [0.95, 0.30, 0.25], [0.98, 0.55, 0.20], [0.98, 0.80, 0.25], [0.60, 0.85, 0.30], [0.25, 0.80, 0.45], [0.20, 0.80, 0.75],
+        [0.25, 0.65, 0.95], [0.35, 0.45, 0.95], [0.60, 0.40, 0.95], [0.85, 0.40, 0.90], [0.95, 0.40, 0.65], [0.90, 0.85, 0.80],
+    ];
+    const MAX: u32 = 96;
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    for &b in data {
+        h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    let mut rng = Rng::new(h);
+    let unit = |rng: &mut Rng| rng.below(2001) as f64 / 1000.0 - 1.0;
+    // Caută o fereastră cu destul contur: nici toată în mulțime, nici toată în afara ei.
+    let (mut c, mut center, mut half) = (JULIA[0], (0.0, 0.0), 1.0);
+    for _ in 0..12 {
+        let base = JULIA[rng.below(JULIA.len())];
+        c = (base.0 + unit(&mut rng) * 0.02, base.1 + unit(&mut rng) * 0.02);
+        center = (unit(&mut rng) * 0.45, unit(&mut rng) * 0.45);
+        half = 0.4 + rng.below(1000) as f64 / 1000.0 * 0.8;
+        let coarse = julia_grid(c, center, half, 16, MAX);
+        let inside = coarse.iter().filter(|&&n| n == MAX).count();
+        let mut kinds = coarse.clone();
+        kinds.sort();
+        kinds.dedup();
+        if kinds.len() >= 8 && inside * 10 < coarse.len() * 6 {
+            break;
+        }
+    }
+    let first = rng.below(HUES.len());
+    let (a, b) = (HUES[first], HUES[(first + 3 + rng.below(5)) % HUES.len()]);
+    let shade = |n: u32| -> [f64; 3] {
+        if n == MAX {
+            return [0.03, 0.04, 0.07];
+        }
+        let t = (n as f64 / MAX as f64).sqrt(); // rădăcina pătrată e exactă în IEEE 754
+        let mix = |p: [f64; 3], q: [f64; 3], k: f64| [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+        if t < 0.35 {
+            mix([0.02, 0.03, 0.06], a, t / 0.35)
+        } else if t < 0.7 {
+            mix(a, b, (t - 0.35) / 0.35)
+        } else {
+            mix(b, [1.0, 1.0, 1.0], (t - 0.7) / 0.3)
+        }
+    };
+    let step = 2.0 * half / size as f64;
+    let mut out = Vec::with_capacity(size * size * 4);
+    for py in 0..size {
+        for px in 0..size {
+            let mut sum = [0.0f64; 3];
+            for (ox, oy) in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)] {
+                let z = (center.0 - half + (px as f64 + ox) * step, center.1 - half + (py as f64 + oy) * step);
+                let s = shade(julia(c, z, MAX));
+                (0..3).for_each(|k| sum[k] += s[k]);
+            }
+            out.extend(sum.iter().map(|v| (v / 4.0 * 255.0).round().clamp(0.0, 255.0) as u8));
+            out.push(255);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -106,6 +170,26 @@ mod tests {
         // 3^k × 3^k din covor are 8^k celule pline.
         let full = |n: usize| (0..n * n).filter(|i| carpet(i % n, i / n)).count();
         assert_eq!((full(3), full(9), full(27)), (8, 64, 512));
+    }
+
+    #[test]
+    fn portraits_are_stable_distinct_and_never_blank() {
+        let a = portrait(b"PA1~stinge-luminile~9~ro~c11c32c04", 48);
+        assert_eq!(a.len(), 48 * 48 * 4);
+        assert_eq!(a, portrait(b"PA1~stinge-luminile~9~ro~c11c32c04", 48));
+        // O singură mutare schimbată: altă imagine.
+        assert_ne!(a, portrait(b"PA1~stinge-luminile~9~ro~c11c32c14", 48));
+        assert!(a.chunks(4).all(|p| p[3] == 255));
+        let mut poorest = usize::MAX;
+        for k in 0..60 {
+            let img = portrait(format!("PA1~sudoku~{k}~ro~c{k}").as_bytes(), 32);
+            let mut colors: Vec<&[u8]> = img.chunks(4).collect();
+            colors.sort();
+            colors.dedup();
+            poorest = poorest.min(colors.len());
+        }
+        println!("portrete: cel mai sărac din 60 are {poorest} culori distincte la 32×32");
+        assert!(poorest >= 40, "portret aproape gol");
     }
 
     #[test]

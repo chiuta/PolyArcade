@@ -26,6 +26,11 @@
   .keys { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
   .keys button { min-width:2.4em; padding:8px 0; flex:0 0 auto; }
   footer { color:var(--mute); font-size:.8rem; margin-top:18px; }
+  #after { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
+  #portrait { width:132px; height:132px; flex:0 0 auto; border-radius:10px; }
+  #after p { color:var(--mute); font-size:.82rem; margin:4px 0 0; }
+  #gallery { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  #gallery canvas { width:44px; height:44px; border-radius:6px; cursor:pointer; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -41,6 +46,7 @@
     <button id="hint">💡</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
+    <button id="mute">🔊</button>
     <button id="mode" title="2D / 3D">3D</button>
   </div>
   <canvas id="stage" hidden></canvas>
@@ -49,6 +55,15 @@
   <div id="ghostline"></div>
   <div id="note"></div>
   <input id="link" readonly hidden aria-label="Link">
+  <section id="after" hidden>
+    <canvas id="portrait" width="240" height="240"></canvas>
+    <div>
+      <strong id="ptitle"></strong>
+      <p id="phelp"></p>
+      <div class="keys"><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
+    </div>
+  </section>
+  <div id="gallery"></div>
   <div class="keys" id="arrows"></div>
   <div class="keys" id="digits"></div>
   <div class="keys" id="letters"></div>
@@ -63,6 +78,7 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
+let lastStatus = "playing", actx = null, muted = false;
 let ex, view = null, ghost = null, hintAt = null, hintTimer = 0, clockMs = -1, timer = 0, use3d = false, stage = null;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
@@ -90,6 +106,9 @@ function refresh() {
   const proof = out(ex.pa_proof());
   if (!realtime()) store.set("pa-last", proof);                       // reluare după închiderea paginii
   else if (view.status !== "playing") store.set(ghostKey(), proof);    // ultima cursă devine fantoma următoarei
+  if (view.status !== "playing" && lastStatus === "playing") finished(proof);
+  if (view.status === "playing") $("after").hidden = true;
+  lastStatus = view.status;
 }
 
 // ------------------------------------------------------------------ 2D
@@ -386,11 +405,73 @@ function setMode(on) {
   if (stage) use3d ? stage.start() : stage.stop();
   if (view) refresh();
 }
+// ---------------------------------------------------------------- portret și galerie
+function paint(canvas, proof, size) {
+  send(proof); const at = ex.pa_portrait(size), px = new Uint8ClampedArray(ex.memory.buffer, at, size * size * 4);
+  canvas.width = canvas.height = size; canvas.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(px), size, size), 0, 0);
+}
+function gallery() {
+  let list = []; try { list = JSON.parse(store.get("pa-gallery") || "[]"); } catch {}
+  $("gallery").replaceChildren(...list.map(proof => { const c = document.createElement("canvas"); paint(c, proof, 44);
+    c.title = proof.split("~").slice(1, 3).join(" · "); c.onclick = () => { if (load(proof)) { $("note").textContent = text("proof_ok"); finished(proof, true); } }; return c; }));
+  return list;
+}
+function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
+  paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
+  $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
+  if (!seen) { const list = gallery().filter(p => p !== proof); list.unshift(proof); store.set("pa-gallery", JSON.stringify(list.slice(0, 14))); gallery(); }
+}
+function download(name, href) { const a = document.createElement("a"); a.download = name; a.href = href; a.click(); }
+
+// ---------------------------------------------------------------- partitura partidei
+// Fiecare intrare este o notă, într-o gamă pentatonică aleasă de sămânță: coloana dă treapta,
+// rândul dă registrul. Aceeași partidă sună mereu la fel; alte mutări, altă melodie.
+const SCALES = [[0, 2, 4, 7, 9], [0, 3, 5, 7, 10], [0, 2, 3, 7, 8], [0, 2, 5, 7, 9], [0, 4, 5, 7, 11]];
+function freq(tok, seed) {
+  const sc = SCALES[seed % SCALES.length], root = 45 + (seed >> 3) % 12;
+  const deg = tok.t === "c" ? (tok.x + (15 - Math.min(tok.y, 15))) % 20 : tok.t === "a" ? { L: 2, R: 4, U: 8, D: 0 }[tok.v] : (tok.v.codePointAt(0) || 0) % 15;
+  return 440 * Math.pow(2, (root + 12 * Math.floor(deg / 5) + sc[deg % 5] - 69) / 12);
+}
+function tokens(moves) {   // aceeași gramatică precum `replay::decode`
+  const out = []; let i = 0; const ch = [...moves];
+  while (i < ch.length) { const t = ch[i++];
+    if (t === "c") { out.push({ t, x: parseInt(ch[i], 36), y: parseInt(ch[i + 1], 36) }); i += 2; }
+    else if (t === "a" || t === "k") out.push({ t, v: ch[i++] });
+    else if (t === "w") { let v = ""; while (i < ch.length && ch[i] !== ";") v += ch[i++]; i++; out.push({ t: "k", v: v || " " }); }
+    else if (t === "t") { let n = ""; while (i < ch.length && ch[i] !== ".") n += ch[i++]; i++; out.push({ t, n: +n }); }
+    else break; }
+  return out;
+}
+function score(proof) {    // [secunda, frecvența] pentru fiecare notă a partidei
+  const [, , seed, , moves = ""] = proof.split("~"), notes = []; let at = 0;
+  for (const tok of tokens(moves)) { if (tok.t === "t") { at += Math.min(tok.n * .03, .45); continue; } notes.push([at, freq(tok, +seed)]); at += .19; }
+  return { notes, length: at + .6 };
+}
+function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { muted = true; } } return actx; }
+function beep(f, when = 0, vol = .16) {
+  const ac = audio(); if (!ac || muted) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + .42);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .45);
+}
+const sing = tok => beep(freq(tok, +$("seed").value));
+function listen() { const was = muted; muted = false; score($("after").dataset.proof || out(ex.pa_proof())).notes.forEach(([at, f]) => beep(f, at + .05)); muted = was; }
+function wav(proof) {      // aceeași partitură, sintetizată în fișier: mono, 16 biți, 22.050 Hz
+  const { notes, length } = score(proof), rate = 22050, n = Math.ceil(length * rate), pcm = new Float32Array(n);
+  for (const [at, f] of notes) { const from = Math.floor(at * rate), len = Math.floor(.45 * rate);
+    for (let i = 0; i < len && from + i < n; i++) { const t = i / rate, env = Math.min(1, t / .01) * Math.exp(-t * 9);
+      pcm[from + i] += .3 * env * (Math.sin(6.2832 * f * t) + .35 * Math.sin(12.5664 * f * t)); } }
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+  return new Blob([buf], { type: "audio/wav" });
+}
+
 function retime() {  // (re)pornește ceasul jocurilor în timp real
   clearInterval(timer); clockMs = ex.pa_tick_ms();
   if (clockMs > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, clockMs);
 }
-function run() { hintAt = null; clockMs = -1; refresh(); }
+function run() { hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
   if (!h) { hintAt = null; $("note").textContent = text("no_hint"); refresh(); return; }
@@ -434,9 +515,9 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
-function key(k) { send(k); ex.pa_key(); refresh(); }
+function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
 
 async function boot() {
@@ -453,14 +534,20 @@ async function boot() {
   $("new").onclick = () => { $("seed").value = Math.floor(Math.random() * 1e6); start(); };
   $("undo").onclick = () => { if (ex.pa_undo()) refresh(); };
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
+  muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
+  $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
+  $("listen").onclick = listen;
+  $("savepng").onclick = () => download("polyarcade-portret.png", $("portrait").toDataURL("image/png"));
+  $("savewav").onclick = () => { const u = URL.createObjectURL(wav($("after").dataset.proof)); download("polyarcade-partida.wav", u); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+  gallery();
   $("game").onchange = $("seed").onchange = () => start();
   $("lang").onchange = () => { names(); start(); };
   $("board").onclick = e => {
     const r = e.target.getBoundingClientRect();
     const x = Math.floor((e.clientX - r.left - view.off) / view.size), y = Math.floor((e.clientY - r.top) / view.size);
-    if (x >= 0 && x < view.w && y >= 0) { hintAt = null; ex.pa_click(x, y); refresh(); }
+    if (x >= 0 && x < view.w && y >= 0) { hintAt = null; sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); }
   };
-  try { stage = makeStage($("stage"), (x, y) => { hintAt = null; ex.pa_click(x, y); refresh(); }); }
+  try { stage = makeStage($("stage"), (x, y) => { hintAt = null; sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); }); }
   catch (err) { console.warn("3D indisponibil:", err); stage = null; }
   window.polyStage = stage;
   $("mode").onclick = () => setMode(!use3d);

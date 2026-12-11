@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.12.0)
+## Stare (v0.13.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -65,6 +65,12 @@ Fiindcă jocurile sunt deterministe, o partidă întreagă este jocul, sămânț
 - **maratonul**: cinci jocuri scurte la rând, alese de sămânță, cu o singură dovadă pentru toată proba; se câștigă cu trei etape din cinci.
 
 Nimic din toate acestea nu folosește un server.
+
+## Portretul și partitura partidei
+
+La sfârșitul unei partide, pagina arată **portretul** ei: o imagine Julia aleasă în întregime de octeții dovezii (`polyarcade_core::fractal::portrait`). Aceeași partidă dă mereu aceeași imagine, iar o singură mutare schimbată dă alta. Portretele se strâng într-o galerie; un clic pe unul reîncarcă partida.
+
+Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de sămânță: coloana dă treapta, rândul dă registrul. Butonul ♪ cântă toată partida, iar partitura se poate salva ca WAV. Sunetul e sintetizat pe loc; proiectul nu conține nicio înregistrare.
 
 ## Indicii
 

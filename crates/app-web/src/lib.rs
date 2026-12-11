@@ -10,7 +10,7 @@
 //! partidei, poate anula o mutare și poate rula alături o fantomă.
 use polyarcade_catalog::{daily_seed, Proof, GAMES};
 use polyarcade_core::{
-    i18n,
+    fractal, i18n,
     replay::{self, Input},
     Game, Status,
 };
@@ -197,6 +197,16 @@ pub extern "C" fn pa_undo() -> u32 {
         }
         s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
         1
+    })
+}
+
+/// Intrare: textul unei dovezi. Ieșire: portretul ei, `size`×`size` pixeli RGBA.
+#[no_mangle]
+pub extern "C" fn pa_portrait(size: u32) -> *const u8 {
+    let pixels = fractal::portrait(input().as_bytes(), (size as usize).clamp(8, 512));
+    OUT.with(|b| {
+        *b.borrow_mut() = pixels;
+        b.borrow().as_ptr()
     })
 }
 

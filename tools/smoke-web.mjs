@@ -66,5 +66,10 @@ const afterBlack = out(ex.pa_proof()); send(afterBlack); assert.equal(ex.pa_load
 const h2 = ex.pa_hint(); ex.pa_click(h2 & 255, (h2 >> 8) & 255);
 assert.equal(out(ex.pa_proof()).split("~")[4].length, 6);
 assert.match(out(ex.pa_view()).split("\n")[1], /● la mutare/);
+// Portret: aceeași dovadă, aceiași pixeli; altă dovadă, altă imagine.
+const pix = text => { send(text); const at = ex.pa_portrait(32); return Buffer.from(new Uint8Array(ex.memory.buffer, at, 32 * 32 * 4)).toString("hex"); };
+assert.equal(ex.pa_len ? pix(afterBlack) : "", pix(afterBlack));
+assert.notEqual(pix(afterBlack), pix(afterBlack + "c00"));
+assert.equal(pix(afterBlack).length, 32 * 32 * 8);
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
 console.log("modulul web răspunde corect");
