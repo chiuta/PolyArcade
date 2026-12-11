@@ -21,6 +21,11 @@ struct Session {
     game: Box<dyn Game>,
 }
 
+thread_local! {
+    /// Rolul din cooperare: 0 = fără, 1 = ghid (vede doar celulele lui, nu apasă), 2 = pilot.
+    static ROLE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+}
+
 struct Ghost {
     game: Box<dyn Game>,
     log: Vec<Input>,
@@ -72,7 +77,7 @@ fn act(input: Input) {
     SESSION.with(|s| {
         if let Some(s) = s.borrow_mut().as_mut() {
             // După sfârșit nu se mai joacă și nu se mai înregistrează nimic: dovada se oprește la ultima mutare.
-            if s.game.status() != polyarcade_core::Status::Playing {
+            if s.game.status() != polyarcade_core::Status::Playing || ROLE.get() == 1 {
                 return;
             }
             replay::apply(s.game.as_mut(), &input);
@@ -129,6 +134,7 @@ pub extern "C" fn pa_new(seed: u32) -> u32 {
     let proof = Proof { seed: parts.next().and_then(|t| t.parse().ok()).unwrap_or(proof.seed), ..proof };
     let session = proof.replay().map(|game| Session { proof, game });
     let ok = session.is_some() as u32;
+    ROLE.set(0);
     SESSION.with(|s| *s.borrow_mut() = session);
     GHOST.with(|g| *g.borrow_mut() = None);
     ok
@@ -171,7 +177,48 @@ pub extern "C" fn pa_tick_ms() -> u32 {
 
 #[no_mangle]
 pub extern "C" fn pa_view() -> *const u8 {
-    output(SESSION.with(|s| s.borrow().as_ref().map(|s| view_text(s.game.as_ref(), &s.proof.lang)).unwrap_or_default()))
+    output(SESSION.with(|s| s.borrow().as_ref().map(|s| role_text(s.game.as_ref(), &s.proof.lang, ROLE.get())).unwrap_or_default()))
+}
+
+/// Vederea unui rol: ghidul vede doar celulele lui, pilotul doar restul. Celulele ascunse sunt goale.
+pub fn role_text(g: &dyn Game, lang: &str, role: u8) -> String {
+    let text = view_text(g, lang);
+    let Some(mask) = g.split().filter(|_| role == 1 || role == 2) else { return text };
+    let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
+    for (i, guide_only) in mask.iter().enumerate() {
+        if *guide_only != (role == 1) {
+            if let Some(line) = lines.get_mut(i + 2) {
+                *line = "0\t0\t0\t".to_string();
+            }
+        }
+    }
+    lines.join("\n") + "\n"
+}
+
+/// Alege rolul din cooperare (0, 1 = ghid, 2 = pilot). Întoarce 1 dacă jocul curent se poate împărți pe roluri;
+/// altfel rolul rămâne 0.
+#[no_mangle]
+pub extern "C" fn pa_role(role: u32) -> u32 {
+    let can = SESSION.with(|s| s.borrow().as_ref().is_some_and(|s| s.game.split().is_some()));
+    ROLE.set(if can && role <= 2 { role as u8 } else { 0 });
+    can as u32
+}
+
+/// Intrare: `joc \t limbă \t sămânță`, apoi, de la a doua linie, programul unui automat.
+/// Ieșire: `ok \t dovadă \t stare \t mutări`, sau `err \t linie` dacă programul nu se poate citi.
+#[no_mangle]
+pub extern "C" fn pa_arena() -> *const u8 {
+    let text = input();
+    let (head, program) = text.split_once('\n').unwrap_or((&text, ""));
+    let mut h = head.split('\t');
+    let (id, lang, seed) = (h.next().unwrap_or(""), h.next().unwrap_or("ro"), h.next().and_then(|t| t.parse().ok()).unwrap_or(0));
+    output(match polyarcade_catalog::arena::parse(program) {
+        Err(line) => format!("err\t{line}"),
+        Ok(rules) => polyarcade_catalog::arena::run(id, seed, lang, &rules).and_then(|p| {
+            let moves = p.log.iter().filter(|i| **i != Input::Tick).count();
+            Some(format!("ok\t{}\t{}\t{moves}", p.to_text(), polyarcade_core::status_key(p.replay()?.status())))
+        }).unwrap_or_else(|| "err\t0".to_string()),
+    })
 }
 
 /// Dovada partidei de până acum: joc, sămânță, limbă și toate intrările.
@@ -187,6 +234,7 @@ pub extern "C" fn pa_load() -> u32 {
     let Some(proof) = Proof::parse(&input()) else { return 0 };
     let Some(game) = proof.replay() else { return 0 };
     let code = status_code(game.status());
+    ROLE.set(0);
     SESSION.with(|s| *s.borrow_mut() = Some(Session { proof, game }));
     GHOST.with(|g| *g.borrow_mut() = None);
     code

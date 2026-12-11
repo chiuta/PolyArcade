@@ -37,6 +37,8 @@
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
+  #coopbox { border-left:3px solid #6cc5ff; padding:6px 10px; margin:8px 0; font-size:.88rem; } #coopqr { border-radius:6px; }
+  #arena { margin:10px 0; font-size:.88rem; } #arenacode { width:100%; max-width:420px; font:13px/1.4 ui-monospace,monospace; background:#0d1016; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; } #arenarank { padding-left:1.4em; }
   #hall { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; } #hall[hidden] { display:none; } #hallqr, #myqrcv { border-radius:6px; max-width:100%; }
   #hallcam { width:100%; max-width:260px; border-radius:8px; } #hallrank { padding-left:1.4em; } #duet { margin:8px 0; font-size:.88rem; } #hallpaste, #myname, #duetin { width:100%; max-width:260px; margin:6px 0; }
   #whybox { border-left:3px solid #ffc857; padding:6px 10px; margin:8px 0; font-size:.88rem; line-height:1.4; }
@@ -62,6 +64,8 @@
     <button id="why">❓</button>
     <button id="hallbtn">🏟</button>
     <button id="train">🎯</button>
+    <button id="coop">🤝</button>
+    <button id="arenabtn">🤖</button>
     <button id="feel">✋</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
@@ -83,6 +87,14 @@
     <canvas id="map" width="300" height="300"></canvas>
     <div><strong id="maptitle"></strong><p id="maphelp"></p><p id="mappt"></p><p id="relic"></p>
       <div class="keys"><button id="mapin">+</button><button id="mapout">−</button><button id="mapreset">⟲</button></div></div>
+  </section>
+  <div id="coopbox" hidden><p id="cooptext"></p><canvas id="coopqr" width="10" height="10"></canvas></div>
+  <section id="arena" hidden>
+    <strong id="arenatitle"></strong><p id="arenahelp"></p>
+    <textarea id="arenacode" rows="5" spellcheck="false" aria-label="program">hint 80%
+random</textarea>
+    <div class="keys"><button id="arenarun"></button></div>
+    <p id="arenanote"></p><ol id="arenarank"></ol>
   </section>
   <section id="hall" hidden>
     <canvas id="hallqr" width="10" height="10"></canvas>
@@ -495,7 +507,7 @@ function why() { whyOn = !whyOn; $("whybox").hidden = !whyOn; if (whyOn) assiste
 function skills() { try { return JSON.parse(store.get("pa-skill") || "{}"); } catch { return {}; } }
 const expect = (grade, level) => 1 / (1 + Math.pow(10, (grade - level) / 4));
 function learn() {
-  if (!gradeNow || assisted || aquarium || view.status === "over") return;
+  if (byBot || !gradeNow || assisted || aquarium || view.status === "over") return;
   const all = skills(), id = $("game").value, level = all[id] ?? 5;
   all[id] = Math.max(0, Math.min(11, level + .8 * ((view.status === "won" ? 1 : 0) - expect(gradeNow, level))));
   store.set("pa-skill", JSON.stringify(all));
@@ -521,7 +533,7 @@ function turning() {
   const t = out(ex.pa_turning()); if (!t) return;
   const [at, move, before, after, x, y] = t.split("\t").map(Number);
   $("turntext").textContent = `${text("turning")} ${move} · ${text("chance_fell")} ${before}% ${text("to")} ${after}%.`;
-  if (x >= 0) trainAdd(at);
+  if (x >= 0 && !byBot) trainAdd(at);
   $("retry").textContent = "↩ " + text("retry_here"); $("turn").hidden = false;
   $("retry").onclick = () => { if (!ex.pa_rewind(at)) return; assisted = true; clearTimeout(hintTimer); hintAt = x >= 0 ? [x, y] : null;
     lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; clockMs = -1; refresh(); };
@@ -553,6 +565,37 @@ let drillNote = "";
 function press(x, y) {    // o apăsare pe tablă, din orice vedere
   hintAt = null; drill(x, y); sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); if (drillNote) { $("note").textContent = drillNote; drillNote = ""; }
 }
+
+// ---------------------------------------------------------------- cooperare pe două telefoane
+// Aceeași sămânță pe ambele telefoane, dar fiecare vede altceva: ghidul vede indiciile și nu poate apăsa,
+// pilotul joacă fără să le vadă. Se vorbește cu voce; nu e nevoie de rețea, fiindcă ghidul vede doar lucruri fixe.
+let role = 0;
+function setRole(r) {
+  const can = ex.pa_role(r); role = can ? r : 0; $("coop").classList.toggle("on", role > 0); $("coopbox").hidden = !r;
+  $("cooptext").textContent = !r ? "" : !can ? text("coop_none") : text(role === 1 ? "coop_guide" : "coop_pilot");
+  const qr = role === 1 && qrDraw($("coopqr"), location.href.split("#")[0] + "#s=" + encodeURIComponent($("game").value + "~" + $("seed").value) + "&r=2"); $("coopqr").hidden = !qr;
+  if (role) assisted = true; if (view) refresh();
+}
+
+// ---------------------------------------------------------------- arena automatelor
+// Jucătorul scrie reguli, automatul joacă partida zilei, iar rezultatul e o dovadă obișnuită, încărcată pe tablă.
+let byBot = false;
+const arenaKey = () => `pa-arena-${$("game").value}-${$("seed").value}`;
+function arenaList() { try { return JSON.parse(store.get(arenaKey()) || "[]"); } catch { return []; } }
+function arenaDraw() {
+  if ($("arena").hidden) return; $("arenatitle").textContent = text("arena"); $("arenahelp").textContent = text("arena_help") + "  hint [P%] · random · key K · cell X Y"; $("arenarun").textContent = "▶ " + text("arena_run");
+  $("arenarank").replaceChildren(...arenaList().sort(better).map(r => { const li = document.createElement("li"); li.textContent = `${r.won ? "✓" : "✗"} ${text("moves")}: ${r.moves} · ${r.label}`; return li; }));
+}
+function arenaRun() {
+  const id = $("game").value, code = $("arenacode").value; send(id); const seed = ex.pa_daily(Math.floor(Date.now() / 864e5));
+  send(`${id}\t${$("lang").value}\t${seed}\n${code}`); const [ok, proof, status, moves] = out(ex.pa_arena()).split("\t");
+  if (ok !== "ok") { $("arenanote").textContent = `${text("arena_err")} ${proof}`; return; }
+  store.set("pa-arena-code", code); byBot = true; load(proof); byBot = false; assisted = true;   // partida automatului nu schimbă nivelul jucătorului
+  const label = code.split("\n").map(l => l.split("#")[0].trim()).filter(Boolean).join(" · ").slice(0, 70), list = arenaList().filter(r => r.label !== label);
+  list.push({ label, won: status === "won" ? 1 : 0, moves: +moves }); store.set(arenaKey(), JSON.stringify(list.slice(-40)));
+  $("arenanote").textContent = `${text(status)} · ${text("moves")}: ${moves}`; arenaDraw();
+}
+function setArena(on) { $("arena").hidden = !on; $("arenabtn").classList.toggle("on", on); const saved = store.get("pa-arena-code"); if (on && saved) $("arenacode").value = saved; arenaDraw(); }
 
 // ---------------------------------------------------------------- duetul
 // Două dovezi ale aceleiași partide: unde s-au despărțit și cum sună împreună (tu în stânga, prietenul în dreapta).
@@ -845,7 +888,7 @@ function retime() {  // (re)pornește ceasul jocurilor în timp real
 function showGrade() { $("grade").textContent = ""; gradeNow = 0; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
   setTimeout(() => { const g = gradeNow = ex.pa_grade(); chanceNow = g ? expect(g, skills()[$("game").value] ?? 5) : 0;
     $("grade").textContent = g ? `· ${text("grade")} ${g}/10 · ${text("your_chance")} ${Math.round(chanceNow * 100)}%` : ""; }, 30); }
-function run() { assisted = false; drillOn = null; if (whyOn) { whyOn = false; whyCells = []; $("whybox").hidden = true; } $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
+function run() { assisted = false; drillOn = null; if (role) { const keep = role; role = 0; setRole(keep); if (!role) $("coopbox").hidden = true; } if (whyOn) { whyOn = false; whyCells = []; $("whybox").hidden = true; } $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
   if (!h) { hintAt = null; $("note").textContent = text("no_hint"); refresh(); return; }
@@ -855,7 +898,7 @@ function hint() {
 function start(keepNote) {
   if (!keepNote) { $("note").textContent = ""; $("link").hidden = true; }
   send($("game").value + "\t" + $("lang").value + "\t" + (Math.max(0, Math.floor(+$("seed").value)) || 0)); ex.pa_new(0);
-  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); hallDraw(); showGrade();
+  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); hallDraw(); arenaDraw(); showGrade();
   if (realtime()) { const g = store.get(ghostKey()); if (g) { send(g); ex.pa_ghost(); } }
   run();
 }
@@ -874,9 +917,9 @@ function share() {
 function daily() { send($("game").value); $("seed").value = ex.pa_daily(Math.floor(Date.now() / 864e5)); start(); $("note").textContent = text("daily") + " · " + new Date().toISOString().slice(0, 10); }
 // La pornire: o dovadă din adresă, o provocare cu fantomă, partida întreruptă sau una nouă.
 function open() {
-  const h = location.hash.slice(1).split("&n=")[0], val = h.slice(2) && decodeURIComponent(h.slice(2));
+  const asRole = /&r=([12])/.exec(location.hash), h = location.hash.slice(1).replace(/&r=[12]/, "").split("&n=")[0], val = h.slice(2) && decodeURIComponent(h.slice(2));
   if (h.startsWith("s=")) { const [id, seed] = val.split("~");   // partida unui turneu din sală
-    if ([...$("game").options].some(o => o.value === id) && /^\d+$/.test(seed || "")) { $("game").value = id; $("seed").value = seed; start(); return; } }
+    if ([...$("game").options].some(o => o.value === id) && /^\d+$/.test(seed || "")) { $("game").value = id; $("seed").value = seed; start(); if (asRole) setRole(+asRole[1]); return; } }
   if (h.startsWith("p=")) { const code = load(val);
     $("note").textContent = code ? `${text("proof_ok")} · ${code === 1 ? text("playing") : text(view.status)}` : text("proof_bad");
     if (code) return; }
@@ -892,7 +935,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -913,7 +956,7 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen; $("annot").onclick = annotate; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
+  $("listen").onclick = listen; $("annot").onclick = annotate; $("coop").onclick = () => setRole((role + 1) % 3); $("arenabtn").onclick = () => setArena($("arena").hidden); $("arenarun").onclick = arenaRun; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
   $("board").addEventListener("pointerdown", feelMove); $("board").addEventListener("pointermove", feelMove); $("board").addEventListener("pointerup", feelUp);
   $("duetin").onchange = e => { if (e.target.value) duet(e.target.value); }; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;
   $("hallpaste").onchange = e => { if (e.target.value && hallTake(e.target.value)) e.target.value = ""; };

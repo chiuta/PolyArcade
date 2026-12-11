@@ -99,6 +99,10 @@ impl PictureGrid {
 }
 
 impl Game for PictureGrid {
+    fn split(&self) -> Option<Vec<bool>> {
+        // Ghidul vede cifrele de pe margini, pilotul vede grila.
+        Some((0..(N + 1) * (N + 1)).map(|i| i % (N + 1) == 0 || i / (N + 1) == 0).collect())
+    }
     fn view(&self) -> View {
         let (pic, st) = (&self.pic, &self.st);
         let goal = |i: usize| pic[i];

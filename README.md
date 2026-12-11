@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.19.0)
+## Stare (v0.20.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -94,6 +94,8 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Antrenamentul țintit** (🎯): fiecare punct de cotitură cu indiciu devine un exercițiu, păstrat ca dovadă tăiată la acel punct (`pa_cut`). Revine după o zi; un răspuns bun (mutarea indiciului) dublează intervalul — 2, 4, 8, 16 zile —, unul greșit îl readuce la o zi, iar după cinci reușite la rând exercițiul dispare. Totul stă în browser.
 - **Duetul**: după o partidă, lipești dovada unui prieten pentru aceeași sămânță. Pagina o rejoacă, arată mutarea la care v-ați despărțit, cântă cele două partituri împreună (tu în stânga, prietenul în dreapta) și te poate întoarce la despărțire. Cele două partide nu sunt încă redate vizual una lângă alta.
 - **Atingere și vibrații** (✋, în vederea 2D): degetul plimbat pe tablă primește la fiecare celulă o vibrație după felul ei (goală, simplă, cu text, marcată) și tonul ei; dubla atingere apasă. Unde browserul nu are `navigator.vibrate` (de pildă pe iPhone) rămân doar tonurile.
+- **Cooperare pe două telefoane** (🤝): aceeași sămânță, două roluri. Ghidul vede doar indiciile și nu poate apăsa nimic; pilotul joacă fără să le vadă; se vorbește cu voce. Ghidul primește un cod QR care deschide pe telefonul partenerului aceeași partidă, în rolul de pilot (`#s=joc~sămânță&r=2`). Merge la Tablou din cifre, Tablou fractal și Arheologul (`Game::split`); nu e nevoie de rețea, fiindcă ghidul vede doar lucruri care nu se schimbă.
+- **Arena automatelor** (🤖): scrii reguli, câte una pe linie, iar automatul joacă partida zilei; la fiecare pas se execută prima regulă care se aplică. Acțiuni: `hint [P%]`, `random`, `key K`, `cell X Y`; condiții: `until N:`, `after N:`, `every N:` (și formele românești `indiciu`, `intamplare`, `tasta`, `celula`, `pana`, `dupa`, `la`). Rezultatul e o dovadă obișnuită, încărcată pe tablă, deci se poate adnota, trimite sau înscrie în Turneul din sală. Clasamentul programelor încercate se ține local. Limbajul e în `catalog::arena`.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

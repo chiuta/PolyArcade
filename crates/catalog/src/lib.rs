@@ -1,5 +1,6 @@
 //! Catalogul PolyArcade: un joc = o intrare + un motor.
 pub mod analysis;
+pub mod arena;
 use polyarcade_core::{
     i18n::FULL,
     replay::{self, Input},
@@ -145,6 +146,9 @@ impl Marathon {
 }
 
 impl Game for Marathon {
+    fn split(&self) -> Option<Vec<bool>> {
+        self.game.split()
+    }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         self.game.why()
     }

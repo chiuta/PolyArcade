@@ -132,6 +132,11 @@ pub trait Game {
     fn hint(&self) -> Option<(usize, usize)> {
         None
     }
+    /// Cooperare cu roluri: celulele pe care le vede doar ghidul (`true`); restul le vede doar pilotul, care joacă.
+    /// Implicit jocul nu se poate împărți așa.
+    fn split(&self) -> Option<Vec<bool>> {
+        None
+    }
     /// „De ce merge”: matematica din spatele jocului, ca șablon de text, și celulele care o ilustrează
     /// pe tabla curentă. Implicit jocul nu are o explicație.
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {

@@ -439,6 +439,10 @@ impl Archaeologist {
 }
 
 impl Game for Archaeologist {
+    fn split(&self) -> Option<Vec<bool>> {
+        // Ghidul vede tabla găsită (stânga), pilotul vede tabla de lucru și săgețile.
+        Some((0..54).map(|i| i % 9 < 4 && i / 9 < 4).collect())
+    }
     fn view(&self) -> View {
         let mut v = View::new(9, 6);
         let tile = |n: u32| if n >= 16 { bg::ACCENT } else if n >= 8 { bg::ALT } else { bg::PLAIN };

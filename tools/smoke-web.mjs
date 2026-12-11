@@ -125,6 +125,19 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send(cut); assert.equal(out(ex.pa_verify()), "playing\t2");
   send(full + "\t4"); assert.equal(out(ex.pa_cut()), "", "o partidă încheiată nu e exercițiu"); send(full + "\t9"); assert.equal(out(ex.pa_cut()), "");
 }
+{ // Cooperare: ghidul vede doar marginile cu cifre și nu poate apăsa; pilotul vede doar grila.
+  send("tablou-din-cifre\tro\t4"); ex.pa_new(); const whole = out(ex.pa_view()).split("\n"), w = +whole[0].split("\t")[0];
+  assert.equal(ex.pa_role(1), 1); const guide = out(ex.pa_view()).split("\n"); assert.equal(guide.length, whole.length);
+  assert.equal(guide[2 + 1], whole[2 + 1], "cifrele rămân"); assert.equal(guide[2 + w + 1], "0\t0\t0\t", "grila e ascunsă");
+  const p0 = out(ex.pa_proof()); ex.pa_click(1, 1); assert.equal(out(ex.pa_proof()), p0, "ghidul nu apasă");
+  ex.pa_role(2); const pilot = out(ex.pa_view()).split("\n"); assert.equal(pilot[2 + 1], "0\t0\t0\t"); assert.equal(pilot[2 + w + 1], whole[2 + w + 1]);
+  ex.pa_click(1, 1); assert.notEqual(out(ex.pa_proof()), p0, "pilotul joacă");
+  send("sarpele\tro\t4"); ex.pa_new(); assert.equal(ex.pa_role(1), 0, "jocurile fără roluri refuză"); ex.pa_role(0);
+  // Arena: un program bun câștigă, dovada lui se verifică, unul greșit spune linia.
+  send("stinge-luminile\tro\t7\nhint"); const [ok, proof, status, moves] = out(ex.pa_arena()).split("\t");
+  assert.equal(ok, "ok"); assert.equal(status, "won"); send(proof); assert.equal(out(ex.pa_verify()), `won\t${moves}`);
+  send("stinge-luminile\tro\t7\nhint\nsari"); assert.equal(out(ex.pa_arena()), "err\t2");
+}
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
