@@ -38,7 +38,7 @@
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
   #menu { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; margin:8px 0; padding:8px; border:1px solid var(--line); border-radius:10px; } #menu[hidden] { display:none; }
-  #menu button { text-align:left; padding:8px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #menu button::after { content:"  " attr(data-label); font-size:.82rem; } #words { grid-column:1 / -1; padding:8px; }
+  #menu button { text-align:left; padding:8px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #menu button::after { content:"  " attr(data-label); font-size:.82rem; } #words { grid-column:1 / -1; padding:8px; width:100%; box-sizing:border-box; }
   #mosaic { max-width:100%; border-radius:6px; margin-top:6px; } #chal { color:#c9b6ff; font-size:.86rem; } #world { color:#9fd0ff; }
   #coopbox { border-left:3px solid #6cc5ff; padding:6px 10px; margin:8px 0; font-size:.88rem; } #coopqr { border-radius:6px; }
   #arena { margin:10px 0; font-size:.88rem; } #arenacode { width:100%; max-width:420px; font:13px/1.4 ui-monospace,monospace; background:#0d1016; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; } #arenarank { padding-left:1.4em; }
