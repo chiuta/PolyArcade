@@ -30,4 +30,29 @@ assert.equal(ex.pa_new(1), 0);
 send("stinge-luminile\tro"); ex.pa_new(5);
 const before = out(ex.pa_view()); ex.pa_click(2, 2);
 assert.notEqual(out(ex.pa_view()), before);
+// Dovadă: o partidă înregistrată se reîncarcă în exact aceeași stare, iar anularea scoate o mutare.
+send("stinge-luminile\tro"); ex.pa_new(9);
+ex.pa_click(1, 1); ex.pa_click(3, 2); ex.pa_click(0, 4);
+const proof = out(ex.pa_proof()), state = out(ex.pa_view());
+assert.equal(proof, "PA1~stinge-luminile~9~ro~c11c32c04");
+send("sudoku\ten"); ex.pa_new(1);
+send(proof); assert.equal(ex.pa_load(), 1);
+assert.equal(out(ex.pa_view()), state);
+assert.equal(ex.pa_undo(), 1);
+assert.equal(out(ex.pa_proof()), "PA1~stinge-luminile~9~ro~c11c32");
+send("PA1~stinge-luminile~9~ro~c1"); assert.equal(ex.pa_load(), 0);
+// Sămânța zilei: aceeași pentru aceeași zi, alta a doua zi.
+send("sudoku"); const d1 = ex.pa_daily(20798); send("sudoku"); assert.equal(ex.pa_daily(20798), d1);
+send("sudoku"); assert.notEqual(ex.pa_daily(20799), d1);
+// Fantomă: o cursă înregistrată rulează alături de una nouă, pas cu pas.
+send("drumul-fractal\tro"); ex.pa_new(4);
+for (let i = 0; i < 30; i++) { if (i === 5) { send("left"); ex.pa_key(); } ex.pa_tick(); }
+const run = out(ex.pa_proof()), carAfter30 = out(ex.pa_view());
+send("drumul-fractal\tro"); ex.pa_new(4);
+assert.equal(out(ex.pa_ghost_view()), "");
+send(run); assert.equal(ex.pa_ghost(), 1);
+for (let i = 0; i < 30; i++) ex.pa_tick();
+assert.equal(out(ex.pa_ghost_view()), carAfter30, "fantoma ajunge exact unde a ajuns cursa înregistrată");
+send("drumul-fractal\tro"); ex.pa_new(5); send(run); assert.equal(ex.pa_ghost(), 0, "fantoma altei semințe e refuzată");
+console.log("dovadă, anulare, sămânța zilei și fantomă: corect");
 console.log("modulul web răspunde corect");

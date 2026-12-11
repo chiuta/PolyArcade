@@ -1,19 +1,37 @@
 //! Puntea WebAssembly. Protocol text, fără wasm-bindgen:
 //!
 //! * JS scrie un șir în tamponul de intrare (`pa_in(len)` întoarce adresa);
-//! * `pa_catalog()`, `pa_view()` scriu în tamponul de ieșire și întorc adresa,
+//! * funcțiile care întorc text scriu în tamponul de ieșire și întorc adresa,
 //!   iar `pa_len()` îi dă lungimea;
 //! * vederea: prima linie `w \t h \t stare`, a doua informațiile, apoi câte o
 //!   linie `fundal \t evidențiat \t înălțime \t text` pentru fiecare celulă.
-use polyarcade_catalog::{create, GAMES};
-use polyarcade_core::{i18n, Game, Status};
+//!
+//! Sesiunea își înregistrează toate intrările, deci poate da oricând dovada
+//! partidei, poate anula o mutare și poate rula alături o fantomă.
+use polyarcade_catalog::{daily_seed, Proof, GAMES};
+use polyarcade_core::{
+    i18n,
+    replay::{self, Input},
+    Game, Status,
+};
 use std::cell::RefCell;
 
+struct Session {
+    proof: Proof,
+    game: Box<dyn Game>,
+}
+
+struct Ghost {
+    game: Box<dyn Game>,
+    log: Vec<Input>,
+    next: usize,
+}
+
 thread_local! {
-    static GAME: RefCell<Option<Box<dyn Game>>> = RefCell::new(None);
+    static SESSION: RefCell<Option<Session>> = RefCell::new(None);
+    static GHOST: RefCell<Option<Ghost>> = RefCell::new(None);
     static IN: RefCell<Vec<u8>> = RefCell::new(Vec::new());
     static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
-    static LANG: RefCell<String> = RefCell::new(String::from("ro"));
 }
 
 fn input() -> String {
@@ -45,6 +63,25 @@ pub fn view_text(g: &dyn Game, lang: &str) -> String {
     s
 }
 
+fn status_code(s: Status) -> u32 {
+    match s {
+        Status::Playing => 1,
+        Status::Won => 2,
+        Status::Lost => 3,
+    }
+}
+
+fn act(input: Input) {
+    SESSION.with(|s| {
+        if let Some(s) = s.borrow_mut().as_mut() {
+            replay::apply(s.game.as_mut(), &input);
+            if s.proof.log.len() < replay::MAX_STEPS {
+                s.proof.log.push(input);
+            }
+        }
+    });
+}
+
 #[no_mangle]
 pub extern "C" fn pa_in(len: usize) -> *mut u8 {
     IN.with(|b| {
@@ -60,6 +97,7 @@ pub extern "C" fn pa_len() -> usize {
     OUT.with(|b| b.borrow().len())
 }
 
+/// Intrare: limba. Ieșire: catalogul, o linie pe joc.
 #[no_mangle]
 pub extern "C" fn pa_catalog() -> *const u8 {
     let lang = input();
@@ -80,58 +118,125 @@ pub extern "C" fn pa_text() -> *const u8 {
 pub extern "C" fn pa_new(seed: u32) -> u32 {
     let text = input();
     let mut parts = text.split('\t');
-    let (id, lang) = (parts.next().unwrap_or(""), parts.next().unwrap_or("ro"));
-    let game = create(id, seed as u64, lang);
-    LANG.with(|l| *l.borrow_mut() = lang.to_string());
-    let ok = game.is_some() as u32;
-    GAME.with(|g| *g.borrow_mut() = game);
+    let proof = Proof {
+        id: parts.next().unwrap_or("").to_string(),
+        seed: seed as u64,
+        lang: parts.next().unwrap_or("ro").to_string(),
+        log: Vec::new(),
+    };
+    let session = proof.replay().map(|game| Session { proof, game });
+    let ok = session.is_some() as u32;
+    SESSION.with(|s| *s.borrow_mut() = session);
+    GHOST.with(|g| *g.borrow_mut() = None);
     ok
 }
 
 #[no_mangle]
 pub extern "C" fn pa_click(x: u32, y: u32) {
-    GAME.with(|g| {
-        if let Some(g) = g.borrow_mut().as_mut() {
-            g.click(x as usize, y as usize);
-        }
-    });
+    act(Input::Click(x as usize, y as usize));
 }
 
 /// Intrare: tasta sau comanda.
 #[no_mangle]
 pub extern "C" fn pa_key() {
-    let k = input();
-    GAME.with(|g| {
-        if let Some(g) = g.borrow_mut().as_mut() {
-            g.key(&k);
-        }
-    });
+    act(Input::Key(input()));
 }
 
+/// Un pas de timp pentru partidă și, dacă există, pentru fantomă.
 #[no_mangle]
 pub extern "C" fn pa_tick() {
-    GAME.with(|g| {
+    act(Input::Tick);
+    GHOST.with(|g| {
         if let Some(g) = g.borrow_mut().as_mut() {
-            g.tick();
+            // Fantoma își consumă intrările până la următorul ei pas de timp, inclusiv.
+            while g.next < g.log.len() {
+                let step = g.log[g.next].clone();
+                g.next += 1;
+                replay::apply(g.game.as_mut(), &step);
+                if step == Input::Tick {
+                    break;
+                }
+            }
         }
     });
 }
 
 #[no_mangle]
 pub extern "C" fn pa_tick_ms() -> u32 {
-    GAME.with(|g| g.borrow().as_ref().map_or(0, |g| g.tick_ms()))
+    SESSION.with(|s| s.borrow().as_ref().map_or(0, |s| s.game.tick_ms()))
 }
 
 #[no_mangle]
 pub extern "C" fn pa_view() -> *const u8 {
-    let lang = LANG.with(|l| l.borrow().clone());
-    let s = GAME.with(|g| g.borrow().as_ref().map(|g| view_text(g.as_ref(), &lang)).unwrap_or_default());
-    output(s)
+    output(SESSION.with(|s| s.borrow().as_ref().map(|s| view_text(s.game.as_ref(), &s.proof.lang)).unwrap_or_default()))
+}
+
+/// Dovada partidei de până acum: joc, sămânță, limbă și toate intrările.
+#[no_mangle]
+pub extern "C" fn pa_proof() -> *const u8 {
+    output(SESSION.with(|s| s.borrow().as_ref().map(|s| s.proof.to_text()).unwrap_or_default()))
+}
+
+/// Intrare: o dovadă. O rejoacă și o face partida curentă.
+/// Întoarce 0 dacă e invalidă, altfel 1 = în joc, 2 = câștigată, 3 = pierdută.
+#[no_mangle]
+pub extern "C" fn pa_load() -> u32 {
+    let Some(proof) = Proof::parse(&input()) else { return 0 };
+    let Some(game) = proof.replay() else { return 0 };
+    let code = status_code(game.status());
+    SESSION.with(|s| *s.borrow_mut() = Some(Session { proof, game }));
+    GHOST.with(|g| *g.borrow_mut() = None);
+    code
+}
+
+/// Anulează ultima mutare (doar în jocurile pe ture). Întoarce 1 dacă a anulat ceva.
+#[no_mangle]
+pub extern "C" fn pa_undo() -> u32 {
+    SESSION.with(|s| {
+        let mut s = s.borrow_mut();
+        let Some(s) = s.as_mut() else { return 0 };
+        if s.game.tick_ms() > 0 || !replay::drop_last_move(&mut s.proof.log) {
+            return 0;
+        }
+        s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
+        1
+    })
+}
+
+/// Intrare: id-ul jocului. Întoarce sămânța zilei `day` (zile de la 1 ianuarie 1970, UTC).
+#[no_mangle]
+pub extern "C" fn pa_daily(day: u32) -> u32 {
+    daily_seed(&input(), day) as u32
+}
+
+/// Intrare: o dovadă pentru același joc și aceeași sămânță ca partida curentă.
+/// Fantoma pornește de la început și avansează odată cu pașii de timp ai partidei.
+#[no_mangle]
+pub extern "C" fn pa_ghost() -> u32 {
+    let Some(proof) = Proof::parse(&input()) else { return 0 };
+    let same = SESSION.with(|s| {
+        s.borrow().as_ref().is_some_and(|s| s.proof.id == proof.id && s.proof.seed == proof.seed && s.proof.log.is_empty())
+    });
+    if !same {
+        return 0;
+    }
+    let fresh = Proof { log: Vec::new(), ..proof.clone() };
+    let Some(game) = fresh.replay() else { return 0 };
+    GHOST.with(|g| *g.borrow_mut() = Some(Ghost { game, log: proof.log, next: 0 }));
+    1
+}
+
+/// Vederea fantomei, în același format; gol dacă nu există fantomă.
+#[no_mangle]
+pub extern "C" fn pa_ghost_view() -> *const u8 {
+    let lang = SESSION.with(|s| s.borrow().as_ref().map(|s| s.proof.lang.clone()).unwrap_or_default());
+    output(GHOST.with(|g| g.borrow().as_ref().map(|g| view_text(g.game.as_ref(), &lang)).unwrap_or_default()))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use polyarcade_catalog::create;
 
     #[test]
     fn view_protocol_has_one_line_per_cell() {

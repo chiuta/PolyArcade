@@ -1,5 +1,9 @@
 //! Catalogul PolyArcade: un joc = o intrare + un motor.
-use polyarcade_core::{i18n::FULL, Game};
+use polyarcade_core::{
+    i18n::FULL,
+    replay::{self, Input},
+    Game, Rng,
+};
 
 pub struct Entry {
     pub id: &'static str,
@@ -70,10 +74,58 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
     })
 }
 
+/// Dovada unei partide: tot ce trebuie pentru a o rejuca identic, oriunde.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Proof {
+    pub id: String,
+    pub seed: u64,
+    pub lang: String,
+    pub log: Vec<Input>,
+}
+
+impl Proof {
+    /// Forma text, sigură într-o adresă web: `PA1~joc~sămânță~limbă~intrări`.
+    pub fn to_text(&self) -> String {
+        format!("PA1~{}~{}~{}~{}", self.id, self.seed, self.lang, replay::encode(&self.log))
+    }
+
+    pub fn parse(text: &str) -> Option<Proof> {
+        let mut parts = text.trim().splitn(5, '~');
+        if parts.next()? != "PA1" {
+            return None;
+        }
+        let id = parts.next()?.to_string();
+        let seed = parts.next()?.parse().ok()?;
+        let lang = parts.next()?.to_string();
+        let log = replay::decode(parts.next()?)?;
+        GAMES.iter().any(|e| e.id == id).then_some(Proof { id, seed, lang, log })
+    }
+
+    /// Rejoacă partida de la început. Rezultatul nu depinde de cine a trimis dovada:
+    /// starea finală se calculează, nu se declară.
+    pub fn replay(&self) -> Option<Box<dyn Game>> {
+        let mut game = create(&self.id, self.seed, &self.lang)?;
+        for input in &self.log {
+            replay::apply(game.as_mut(), input);
+        }
+        Some(game)
+    }
+}
+
+/// Sămânța zilei pentru un joc: aceeași pentru toată lumea, alta în fiecare zi și la fiecare joc.
+/// `day` = zile de la 1 ianuarie 1970, UTC.
+pub fn daily_seed(id: &str, day: u32) -> u64 {
+    let mut h = 0xcbf2_9ce4_8422_2325u64 ^ day as u64;
+    for b in id.bytes() {
+        h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    Rng::new(h).next() % 1_000_000
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use polyarcade_core::{i18n, Rng, Status};
+    use polyarcade_core::{i18n, Status};
 
     #[test]
     fn every_entry_builds_and_is_deterministic() {
@@ -92,6 +144,81 @@ mod tests {
         ids.sort();
         ids.dedup();
         assert_eq!(ids.len(), GAMES.len());
+    }
+
+    /// Înregistrează o partidă la întâmplare pentru fiecare joc, o trece prin forma text
+    /// și verifică: rejucarea dă exact aceeași stare, iar anularea dă starea dinaintea ultimei mutări.
+    #[test]
+    fn recorded_games_replay_exactly_and_undo_steps_back() {
+        let mut longest = 0;
+        for e in GAMES {
+            let mut proof = Proof { id: e.id.into(), seed: 31, lang: "ro".into(), log: Vec::new() };
+            let mut game = proof.replay().unwrap();
+            let mut rng = Rng::new(77);
+            let mut before_last_move = game.view();
+            let keys = ["left", "right", "up", "down", "3", "A", "E", "1", "2"];
+            for _ in 0..600 {
+                let input = match rng.below(5) {
+                    0 | 1 => Input::Tick,
+                    2 => Input::Key(keys[rng.below(keys.len())].into()),
+                    _ => Input::Click(rng.below(17), rng.below(13)),
+                };
+                if input != Input::Tick {
+                    before_last_move = game.view();
+                }
+                replay::apply(game.as_mut(), &input);
+                proof.log.push(input);
+            }
+            let text = proof.to_text();
+            longest = longest.max(text.len());
+            let back = Proof::parse(&text).expect(e.id);
+            assert_eq!(back, proof, "{}", e.id);
+            let again = back.replay().unwrap();
+            assert_eq!((again.view(), again.status()), (game.view(), game.status()), "{}", e.id);
+
+            // Anulare: fără ultima mutare și fără pașii de după ea.
+            let mut undone = proof.clone();
+            assert!(replay::drop_last_move(&mut undone.log));
+            let ticks_before = undone.log.iter().rev().take_while(|i| **i == Input::Tick).count();
+            if ticks_before == 0 && game.tick_ms() == 0 {
+                assert_eq!(undone.replay().unwrap().view(), before_last_move, "{}", e.id);
+            }
+        }
+        println!("dovezi: cea mai lungă dintre cele 20 de partide de 600 de intrări are {longest} caractere");
+    }
+
+    #[test]
+    fn the_result_is_computed_from_the_moves_not_declared() {
+        // O partidă câștigată cinstit: „Stinge luminile”, cu rețeta tablei.
+        let recipe = engine_logic::LightsOut::new(5).recipe().to_vec();
+        let mut won = Proof { id: "stinge-luminile".into(), seed: 5, lang: "ro".into(), log: Vec::new() };
+        won.log = recipe.iter().map(|&i| Input::Click(i % 5, i / 5)).collect();
+        let text = won.to_text();
+        assert_eq!(Proof::parse(&text).unwrap().replay().unwrap().status(), Status::Won);
+        // Aceeași dovadă cu o mutare ștearsă, sau mutată pe altă sămânță, nu mai e o victorie.
+        let mut cut = won.clone();
+        cut.log.pop();
+        assert_eq!(cut.replay().unwrap().status(), Status::Playing);
+        let other = Proof { seed: 6, ..won.clone() };
+        assert_ne!(other.replay().unwrap().status(), Status::Won);
+        // O dovadă goală este o partidă neîncepută, orice ar pretinde cine o trimite.
+        assert_eq!(Proof::parse("PA1~tablou-din-cifre~5~ro~").unwrap().replay().unwrap().status(), Status::Playing);
+        for bad in ["", "PA2~sudoku~1~ro~", "PA1~joc-inexistent~1~ro~", "PA1~sudoku~x~ro~", "PA1~sudoku~1~ro~zz", "PA1~sudoku~1"] {
+            assert!(Proof::parse(bad).is_none(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn daily_seeds_differ_by_day_and_by_game() {
+        let day = 20_798; // 11 decembrie 2026
+        assert_eq!(daily_seed("sudoku", day), daily_seed("sudoku", day));
+        assert_ne!(daily_seed("sudoku", day), daily_seed("sudoku", day + 1));
+        assert_ne!(daily_seed("sudoku", day), daily_seed("reversi", day));
+        let mut seen: Vec<u64> = (0..365).map(|d| daily_seed("sudoku", day + d)).collect();
+        assert!(seen.iter().all(|&s| s < 1_000_000));
+        seen.sort();
+        seen.dedup();
+        assert!(seen.len() >= 360, "prea multe semințe repetate într-un an");
     }
 
     /// Joacă la întâmplare și verifică, în fiecare stare întâlnită, că linia de informații

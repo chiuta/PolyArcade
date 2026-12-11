@@ -13,6 +13,25 @@ fn main() {
             "--seed" => seed = it.next().and_then(|s| s.parse::<u64>().ok()),
             "--lang" => lang = it.next().cloned().unwrap_or(lang),
             "--list" => list = true,
+            "--verify" => {
+                // Rejoacă o dovadă și spune cum s-a terminat partida de fapt.
+                let text = it.next().cloned().unwrap_or_default();
+                match polyarcade_catalog::Proof::parse(&text).and_then(|p| p.replay().map(|g| (p, g))) {
+                    Some((p, g)) => {
+                        let key = match g.status() {
+                            Status::Won => "won",
+                            Status::Lost => "lost",
+                            Status::Playing => "playing",
+                        };
+                        println!("{}: {} · {} {} · {} ({} intrări)", t(&p.lang, "proof_ok"), p.id, t(&p.lang, "seed"), p.seed, t(&p.lang, key), p.log.len());
+                    }
+                    None => {
+                        eprintln!("{}", t(&lang, "proof_bad"));
+                        std::process::exit(1);
+                    }
+                }
+                return;
+            }
             other => id = Some(other.to_string()),
         }
     }

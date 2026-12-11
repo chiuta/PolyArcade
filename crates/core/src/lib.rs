@@ -6,6 +6,7 @@
 
 pub mod fractal;
 pub mod i18n;
+pub mod replay;
 
 /// Generator determinist (SplitMix64), fără dependențe externe.
 #[derive(Clone, Debug)]

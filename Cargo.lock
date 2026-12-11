@@ -4,119 +4,119 @@ version = 4
 
 [[package]]
 name = "engine-arcade"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-board"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-bubbles"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-cards"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-crew"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-defense"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-grid"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-logic"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-picture"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-race"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-scenes"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-shooter"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-sim"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-sport"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-tiles"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "engine-words"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-core",
 ]
 
 [[package]]
 name = "polyarcade"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-catalog",
  "polyarcade-core",
@@ -124,7 +124,7 @@ dependencies = [
 
 [[package]]
 name = "polyarcade-catalog"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "engine-arcade",
  "engine-board",
@@ -147,11 +147,11 @@ dependencies = [
 
 [[package]]
 name = "polyarcade-core"
-version = "0.10.0"
+version = "0.11.0"
 
 [[package]]
 name = "polyarcade-web"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "polyarcade-catalog",
  "polyarcade-core",

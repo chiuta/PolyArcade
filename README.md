@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.10.0)
+## Stare (v0.11.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -51,6 +51,17 @@ Limite cunoscute ale acestei versiuni:
 ## Vederea 3D
 
 Pagina web desenează toate jocurile în 3D, cu un renderer WebGL2 scris de mână, fără biblioteci: cutii cu muchii rotunjite, soare cu umbre moi, reflexia cerului, glife pe fața de sus, cameră orbitală și selecție prin rază. Jocurile nu știu nimic despre 3D; ele dau doar o înălțime opțională pe celulă (`View::lift`), folosită pentru straturile reale din Perechi de piese, relieful din Drumul fractal și turnurile din Turnuri pe traseu. Bilele, lămpile, bolovanii și discurile de Reversi sunt elipsoizi exacți, calculați pe fragment (raza intersectată cu elipsoidul, cu adâncime proprie și umbră corectă), fără plasă de triunghiuri. În jocurile pe ture, obiectele noi apar cu un mic salt, iar cele scoase se sparg în scântei. Diferențe în fractal își arată mulțimea Julia ca relief. Butonul 2D/3D comută înapoi la grila plată; `?mod=2d` pornește direct în 2D.
+
+## Dovezi, sămânța zilei, fantomă
+
+Fiindcă jocurile sunt deterministe, o partidă întreagă este jocul, sămânța și lista de intrări. `polyarcade_core::replay` o scrie ca text scurt, de forma `PA1~stinge-luminile~9~ro~c11c32c04`. Din aceeași înregistrare ies patru funcții:
+
+- **dovada**: butonul 🔗 dă un link; cine îl deschide rejoacă partida și vede rezultatul calculat, nu declarat. În terminal: `polyarcade --verify 'PA1~…'`;
+- **anularea** ultimei mutări (↶), în jocurile pe ture, și **reluarea** partidei întrerupte la redeschiderea paginii;
+- **sămânța zilei** (☀): aceeași partidă pentru toată lumea, calculată din data UTC și din joc;
+- **fantoma**: în jocurile în timp real, ultima cursă pe aceeași sămânță rulează alături de cea nouă; un link de provocare trimite fantoma altcuiva.
+
+Nimic din toate acestea nu folosește un server.
 
 ## Traduceri
 

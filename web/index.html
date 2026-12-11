@@ -20,6 +20,9 @@
   #stage { touch-action:none; cursor:grab; aspect-ratio:1 / 1; }
   #info { color:var(--mute); min-height:3em; margin:10px 0; font-size:.92rem; }
   #state { font-weight:600; color:var(--gold); }
+  #ghostline { color:#6cc7e6; font-size:.88rem; min-height:1.3em; }
+  #note { color:var(--gold); font-size:.88rem; margin:4px 0; }
+  #link { width:100%; font-size:.8rem; margin-bottom:6px; }
   .keys { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
   .keys button { min-width:2.4em; padding:8px 0; flex:0 0 auto; }
   footer { color:var(--mute); font-size:.8rem; margin-top:18px; }
@@ -34,11 +37,17 @@
     <select id="lang" aria-label="Limbă" style="flex:0 0 5em"></select>
     <input id="seed" type="number" min="0" aria-label="Sămânță" title="Sămânță">
     <button id="new" title="Partidă nouă">↻</button>
-    <button id="mode" title="Comută 2D / 3D">3D</button>
+    <button id="daily">☀</button>
+    <button id="undo">↶</button>
+    <button id="share">🔗</button>
+    <button id="mode" title="2D / 3D">3D</button>
   </div>
   <canvas id="stage" hidden></canvas>
   <canvas id="board" width="640" height="320"></canvas>
   <div id="info"><span id="state"></span> <span id="text"></span></div>
+  <div id="ghostline"></div>
+  <div id="note"></div>
+  <input id="link" readonly hidden aria-label="Link">
   <div class="keys" id="arrows"></div>
   <div class="keys" id="digits"></div>
   <div class="keys" id="letters"></div>
@@ -53,22 +62,36 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
-let ex, view = null, timer = 0, use3d = false, stage = null;
+let ex, view = null, ghost = null, timer = 0, use3d = false, stage = null;
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
 const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len()));
 function send(s) { const b = enc.encode(s); const p = ex.pa_in(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); }
 
+function parse(txt) {
+  const lines = txt.split("\n"), [w, h, status] = lines[0].split("\t");
+  return { w:+w, h:+h, status, info:lines[1], cells:lines.slice(2, 2 + w*h).map(l => { const p = l.split("\t"); return { bg:+p[0], hi:p[1]==="1", h:+p[2], text:p.slice(3).join("\t") }; }) };
+}
+const realtime = () => ex.pa_tick_ms() > 0;
+const ghostKey = () => `pa-ghost-${$("game").value}-${$("seed").value}`;
+
 function refresh() {
-  const lines = out(ex.pa_view()).split("\n");
-  const [w, h, status] = lines[0].split("\t");
-  view = { w:+w, h:+h, status, info:lines[1], cells:lines.slice(2, 2 + w*h).map(l => { const p = l.split("\t"); return { bg:+p[0], hi:p[1]==="1", h:+p[2], text:p.slice(3).join("\t") }; }) };
-  if (use3d) stage.setView(view, { game: $("game").value, realtime: ex.pa_tick_ms() > 0 }); else draw();
-  $("state").textContent = status === "playing" ? "" : text(status);
+  view = parse(out(ex.pa_view()));
+  const gt = out(ex.pa_ghost_view()); ghost = gt ? parse(gt) : null;
+  // Fantoma se vede prin vehiculul ei (▲) și prin primele două cifre din linia ei de informații.
+  const marks = ghost ? ghost.cells.map((c, i) => c.text === "▲" ? [i % ghost.w, Math.floor(i / ghost.w)] : null).filter(Boolean) : [];
+  if (use3d) { stage.setView(view, { game: $("game").value, realtime: realtime() }); stage.setGhost(marks); } else draw(marks);
+  $("state").textContent = view.status === "playing" ? "" : text(view.status);
   $("text").textContent = view.info;
+  $("ghostline").textContent = ghost ? `${text("ghost")}: ${ghost.info.split("·").slice(0, 2).join("·").trim()}${ghost.status === "playing" ? "" : " · " + text(ghost.status)}` : "";
+  $("undo").disabled = realtime();
+  const proof = out(ex.pa_proof());
+  if (!realtime()) store.set("pa-last", proof);                       // reluare după închiderea paginii
+  else if (view.status !== "playing") store.set(ghostKey(), proof);    // ultima cursă devine fantoma următoarei
 }
 
 // ------------------------------------------------------------------ 2D
-function draw() {
+function draw(marks = []) {
   const cv = $("board"), dpr = window.devicePixelRatio || 1;
   const cssW = cv.clientWidth, size = Math.min(cssW / view.w, 72);
   cv.style.height = size * view.h + "px";
@@ -83,6 +106,9 @@ function draw() {
     g.fillStyle = fg; g.font = `600 ${Math.floor(size * (c.text.length > 3 ? .28 : .4))}px system-ui, sans-serif`;
     g.fillText(c.text, x + size / 2, y + size / 2 + 1);
   });
+  g.strokeStyle = "#6cc7e6"; g.lineWidth = 2; g.setLineDash([4, 3]);
+  marks.forEach(([cx, cy]) => { g.beginPath(); g.roundRect(off + cx * size + 4, cy * size + 4, size - 8, size - 8, 6); g.stroke(); });
+  g.setLineDash([]);
 }
 
 // ------------------------------------------------------------------ 3D
@@ -214,7 +240,7 @@ function makeStage(cv, onPick) {
   }
 
   const cam = { yaw: 0, pitch: .95, dist: 12, sway: true };
-  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], opts = {}, t0 = performance.now(), last = t0, raf = 0;
+  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], marks = [], opts = {}, t0 = performance.now(), last = t0, raf = 0;
   const SUN = M.norm([.42, .8, .38]);
   const solid = c => c && !(c.bg === 0 && !c.text && !c.h);
   const ball = c => c.text === "●" || c.text === "○";
@@ -271,6 +297,7 @@ function makeStage(cv, onPick) {
       for (let j = 0; j < n; j++) { const top = j === n - 1;                 // straturi reale: o placă pe treaptă
         push(x, slab * (j + .5), z, w, slab - (n > 1 ? .025 : 0), w, top ? col : col.map(v => v * .7), top ? hi : 0, top ? glyph(c.text) : NO, ink, 0, cx, cy); }
     });
+    for (const [cx, cy] of marks) push(cx - grid.w / 2 + .5, 1.05 + .08 * Math.sin(performance.now() / 300), cy - grid.h / 2 + .5, .34, .34, .34, [.15, .7, 1], 3, NO, Z, 1, -1, -1); // fantoma
     for (const q of parts) { q.life -= dt; q.v[1] -= 9.8 * dt; for (let a = 0; a < 3; a++) q.p[a] += q.v[a] * dt;
       if (q.p[1] < q.r) { q.p[1] = q.r; q.v[1] *= -.45; q.v[0] *= .7; q.v[2] *= .7; }
       const r = q.r * 2 * Math.min(1, q.life * 2.5); if (q.life > 0) push(q.p[0], q.p[1], q.p[2], r, r, r, q.col, 3, NO, Z, 1, -1, -1); }
@@ -346,7 +373,7 @@ function makeStage(cv, onPick) {
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   cv.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.min(60, Math.max(3, cam.dist * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
 
-  return { setView, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
+  return { setView, setGhost(m) { marks = m; }, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
 }
 
 // ------------------------------------------------------------------ pagină
@@ -355,13 +382,48 @@ function setMode(on) {
   if (stage) use3d ? stage.start() : stage.stop();
   if (view) refresh();
 }
-function start() { send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0); refresh();
-  clearInterval(timer); const ms = ex.pa_tick_ms();
-  if (ms > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, ms); }
+function run() {  // pornește ceasul jocurilor în timp real și redesenează
+  refresh(); clearInterval(timer); const ms = ex.pa_tick_ms();
+  if (ms > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, ms);
+}
+function start(keepNote) {
+  if (!keepNote) { $("note").textContent = ""; $("link").hidden = true; }
+  send($("game").value + "\t" + $("lang").value); ex.pa_new(+$("seed").value >>> 0);
+  if (realtime()) { const g = store.get(ghostKey()); if (g) { send(g); ex.pa_ghost(); } }
+  run();
+}
+// Încarcă o dovadă ca partidă curentă; întoarce codul stării (0 = invalidă).
+function load(proof) {
+  send(proof); const code = ex.pa_load(); if (!code) return 0;
+  const [, id, seed, lang] = proof.split("~");
+  if (LANGS.includes(lang) && lang !== $("lang").value) { $("lang").value = lang; names(); }
+  $("game").value = id; $("seed").value = seed; run(); return code;
+}
+function share() {
+  const proof = out(ex.pa_proof()), url = location.href.split("#")[0] + "#" + (realtime() ? "g=" : "p=") + encodeURIComponent(proof);
+  $("link").value = url; $("link").hidden = false; $("note").textContent = text("proof_copied");
+  try { navigator.clipboard.writeText(url).catch(() => {}); } catch {}
+}
+function daily() { send($("game").value); $("seed").value = ex.pa_daily(Math.floor(Date.now() / 864e5)); start(); $("note").textContent = text("daily") + " · " + new Date().toISOString().slice(0, 10); }
+// La pornire: o dovadă din adresă, o provocare cu fantomă, partida întreruptă sau una nouă.
+function open() {
+  const h = location.hash.slice(1), val = h.slice(2) && decodeURIComponent(h.slice(2));
+  if (h.startsWith("p=")) { const code = load(val);
+    $("note").textContent = code ? `${text("proof_ok")} · ${code === 1 ? text("playing") : text(view.status)}` : text("proof_bad");
+    if (code) return; }
+  if (h.startsWith("g=")) { const parts = val.split("~");
+    if (parts.length === 5 && [...$("game").options].some(o => o.value === parts[1])) {
+      $("game").value = parts[1]; $("seed").value = parts[2]; store.set(ghostKey(), val); start(); return; }
+    $("note").textContent = text("proof_bad"); }
+  const last = !h && store.get("pa-last");   // se reia doar o partidă începută și neterminată
+  if (last && last.split("~")[4] && load(last) === 1) { $("note").textContent = text("resumed"); return; }
+  start(true);
+}
 function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
+  $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -378,7 +440,9 @@ async function boot() {
   keys("digits", [..."1234567890"].map(d => [d, d]));
   keys("letters", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c => [c, c]));
   $("new").onclick = () => { $("seed").value = Math.floor(Math.random() * 1e6); start(); };
-  $("game").onchange = $("seed").onchange = start;
+  $("undo").onclick = () => { if (ex.pa_undo()) refresh(); };
+  $("daily").onclick = daily; $("share").onclick = share;
+  $("game").onchange = $("seed").onchange = () => start();
   $("lang").onchange = () => { names(); start(); };
   $("board").onclick = e => {
     const r = e.target.getBoundingClientRect();
@@ -398,7 +462,7 @@ async function boot() {
   });
   addEventListener("resize", () => view && !use3d && draw());
   setMode(new URLSearchParams(location.search).get("mod") !== "2d");
-  start();
+  open();
 }
 boot();
 </script>
