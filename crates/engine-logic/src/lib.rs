@@ -602,3 +602,103 @@ mod tests {
         }
     }
 }
+
+// ---------------------------------------------------------------- Ceasul binar
+/// Ceas cu cifre codificate binar: patru coloane (cifrele HH:MM), patru rânduri (8, 4, 2, 1 de sus în jos).
+/// Sămânța este minutul zilei: aceeași sămânță dă aceeași oră. Jucătorul aprinde punctele care arată ora;
+/// jucat de automat, tabla ajunge să afișeze ora, deci o pagină care îl pornește în fiecare minut e un ceas.
+pub struct BinaryClock {
+    target: [bool; 16],
+    lit: [bool; 16],
+    digits: [u8; 4],
+    moves: u32,
+}
+
+impl BinaryClock {
+    /// Câte biți are fiecare coloană: ora (0–2)(0–9), minutul (0–5)(0–9).
+    const BITS: [u8; 4] = [2, 4, 3, 4];
+
+    pub fn new(seed: u64) -> Self {
+        let t = (seed % 1440) as u32;
+        let (h, m) = (t / 60, t % 60);
+        let digits = [(h / 10) as u8, (h % 10) as u8, (m / 10) as u8, (m % 10) as u8];
+        let mut target = [false; 16];
+        for (c, d) in digits.iter().enumerate() {
+            for bit in 0..4 {
+                target[(3 - bit) * 4 + c] = d >> bit & 1 == 1; // rândul 3 = bitul 1, rândul 0 = bitul 8
+            }
+        }
+        let mut lit = [false; 16];
+        if target == lit {
+            lit[3 * 4] = true; // 00:00: pornește cu un punct în plus, ca să rămână de făcut ceva
+        }
+        BinaryClock { target, lit, digits, moves: 0 }
+    }
+
+    fn usable(x: usize, y: usize) -> bool {
+        (3 - y) < Self::BITS[x] as usize
+    }
+}
+
+impl Game for BinaryClock {
+    fn view(&self) -> View {
+        let mut v = View::new(4, 4);
+        for i in 0..16 {
+            let (x, y) = (i % 4, i / 4);
+            let (t, c) = if !Self::usable(x, y) {
+                ("", bg::EMPTY)
+            } else if self.lit[i] {
+                ("●", bg::ACCENT)
+            } else {
+                ("", bg::DIM)
+            };
+            v.set(x, y, t, c, false);
+        }
+        let d = self.digits;
+        v.info = format!("{}{}:{}{}  ·  {{moves}}: {}", d[0], d[1], d[2], d[3], self.moves);
+        v
+    }
+    fn click(&mut self, x: usize, y: usize) {
+        if x < 4 && y < 4 && Self::usable(x, y) {
+            self.lit[y * 4 + x] ^= true;
+            self.moves += 1;
+        }
+    }
+    fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        (0..16).find(|&i| self.lit[i] != self.target[i]).map(|i| (i % 4, i / 4))
+    }
+    fn status(&self) -> Status {
+        if self.lit == self.target { Status::Won } else { Status::Playing }
+    }
+}
+
+#[cfg(test)]
+mod clock_tests {
+    use super::*;
+
+    #[test]
+    fn every_minute_of_the_day_is_solvable_by_the_hint_and_shows_the_right_time() {
+        for t in 0..1440u64 {
+            let mut g = BinaryClock::new(t);
+            let mut n = 0;
+            while let Some((x, y)) = g.hint() {
+                g.click(x, y);
+                n += 1;
+                assert!(n <= 17, "{t}");
+            }
+            assert_eq!(g.status(), Status::Won, "{t}");
+            let v = g.view();
+            assert!(v.info.starts_with(&format!("{:02}:{:02}", t / 60, t % 60)), "{t}: {}", v.info);
+        }
+    }
+
+    #[test]
+    fn same_minute_same_board_and_unusable_cells_ignore_clicks() {
+        assert_eq!(BinaryClock::new(754).view(), BinaryClock::new(754 + 1440).view());
+        let mut g = BinaryClock::new(754);
+        g.click(0, 0); // coloana zecilor de oră nu are bitul 8
+        assert_eq!(g.view().cells[0].text, "");
+        assert_eq!(g.moves, 0);
+    }
+}

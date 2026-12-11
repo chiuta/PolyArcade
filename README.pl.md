@@ -4,11 +4,11 @@
 
 **Salon gier w jednym pliku.** Za darmo · Offline · Bez konta.
 
-Wersja: 0.30.0 · Ostatnia aktualizacja: 2026-12-11
+Wersja: 0.31.0 · Ostatnia aktualizacja: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 oryginalnych gier, napisanych od zera w Rust, grywalnych w przeglądarce w 2D i 3D. Każda partia zostawia dowód, który każdy może odtworzyć i sprawdzić — bez serwera, reklam i śledzenia.
+30 oryginalnych gier, napisanych od zera w Rust, grywalnych w przeglądarce w 2D i 3D. Każda partia zostawia dowód, który każdy może odtworzyć i sprawdzić — bez serwera, reklam i śledzenia.
 
 **▶ Graj w przeglądarce: <https://polyarcade.chiuta.ro/pl/>**
 
@@ -23,7 +23,7 @@ Wersja: 0.30.0 · Ostatnia aktualizacja: 2026-12-11
 
 ## Gry
 
-Fraktalne różnice · Fraktalny intruz · Architekt · Zbudowana plansza · Wymyślona gra · Zamiana klejnotów · Ekipa drogowa · Siedem kolumn · Pary kamieni · Bąbelki w kolumnach · Obraz fraktalny · Obraz z liczb · Wąż · Fraktalna droga · Strażnik gwiazd · Wieże przy szlaku · Reversi · Reversi we dwoje · Polowanie na słowa · Zgadnij słowo · Potęgi dwójki · Sudoku · Łańcuch gier · Restaurator · Archeolog · Zgaś światła · Rzuty karne · Ogród · Maraton
+Fraktalne różnice · Fraktalny intruz · Architekt · Zbudowana plansza · Wymyślona gra · Zamiana klejnotów · Ekipa drogowa · Siedem kolumn · Pary kamieni · Bąbelki w kolumnach · Obraz fraktalny · Obraz z liczb · Wąż · Fraktalna droga · Strażnik gwiazd · Wieże przy szlaku · Reversi · Reversi we dwoje · Polowanie na słowa · Zgadnij słowo · Potęgi dwójki · Sudoku · Łańcuch gier · Restaurator · Archeolog · Zegar binarny · Zgaś światła · Rzuty karne · Ogród · Maraton
 
 ## Jak zacząć
 

@@ -4,11 +4,11 @@
 
 **Une salle de jeux dans un seul fichier.** Gratuit · Hors ligne · Sans compte.
 
-Version: 0.30.0 · Dernière mise à jour: 2026-12-11
+Version: 0.31.0 · Dernière mise à jour: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 jeux originaux, écrits de zéro en Rust, jouables dans le navigateur en 2D et 3D. Chaque partie laisse une preuve que chacun peut rejouer et vérifier — sans serveur, sans publicité, sans pistage.
+30 jeux originaux, écrits de zéro en Rust, jouables dans le navigateur en 2D et 3D. Chaque partie laisse une preuve que chacun peut rejouer et vérifier — sans serveur, sans publicité, sans pistage.
 
 **▶ Jouer dans le navigateur: <https://polyarcade.chiuta.ro/fr/>**
 
@@ -23,7 +23,7 @@ Version: 0.30.0 · Dernière mise à jour: 2026-12-11
 
 ## Les jeux
 
-Différences fractales · L'intrus du fractal · L'Architecte · La grille construite · Le jeu inventé · Échange de gemmes · L'équipe de la route · Sept colonnes · Paires de tuiles · Bulles en colonnes · Tableau fractal · Tableau en chiffres · Le serpent · La route fractale · Le gardien stellaire · Tours sur le chemin · Reversi · Reversi à deux · Chasse aux mots · Devinez le mot · Puissances de deux · Sudoku · Chaîne de jeux · Le Restaurateur · L'Archéologue · Éteignez les lumières · Tirs au but · Le jardin · Le marathon
+Différences fractales · L'intrus du fractal · L'Architecte · La grille construite · Le jeu inventé · Échange de gemmes · L'équipe de la route · Sept colonnes · Paires de tuiles · Bulles en colonnes · Tableau fractal · Tableau en chiffres · Le serpent · La route fractale · Le gardien stellaire · Tours sur le chemin · Reversi · Reversi à deux · Chasse aux mots · Devinez le mot · Puissances de deux · Sudoku · Chaîne de jeux · Le Restaurateur · L'Archéologue · Horloge binaire · Éteignez les lumières · Tirs au but · Le jardin · Le marathon
 
 ## Pour commencer
 

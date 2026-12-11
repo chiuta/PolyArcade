@@ -4,11 +4,11 @@
 
 **Eine Spielhalle in einer einzigen Datei.** Kostenlos · Offline · Ohne Konto.
 
-Version: 0.30.0 · Zuletzt aktualisiert: 2026-12-11
+Version: 0.31.0 · Zuletzt aktualisiert: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 eigene Spiele, von Grund auf in Rust geschrieben, im Browser in 2D und 3D spielbar. Jede Partie hinterlässt einen Beweis, den jeder nachspielen und prüfen kann — ohne Server, Werbung oder Tracking.
+30 eigene Spiele, von Grund auf in Rust geschrieben, im Browser in 2D und 3D spielbar. Jede Partie hinterlässt einen Beweis, den jeder nachspielen und prüfen kann — ohne Server, Werbung oder Tracking.
 
 **▶ Im Browser spielen: <https://polyarcade.chiuta.ro/de/>**
 
@@ -23,7 +23,7 @@ Version: 0.30.0 · Zuletzt aktualisiert: 2026-12-11
 
 ## Die Spiele
 
-Fraktal-Unterschiede · Der Eindringling im Fraktal · Der Architekt · Das gebaute Brett · Das erfundene Spiel · Steintausch · Der Straßentrupp · Sieben Spalten · Steinpaare · Spaltenkugeln · Fraktalbild · Bild aus Zahlen · Die Schlange · Die Fraktalstraße · Der Sternenwächter · Türme am Weg · Reversi · Reversi zu zweit · Wortjagd · Errate das Wort · Zweierpotenzen · Sudoku · Spielekette · Der Restaurator · Der Archäologe · Lichter aus · Elfmeterschießen · Der Garten · Der Marathon
+Fraktal-Unterschiede · Der Eindringling im Fraktal · Der Architekt · Das gebaute Brett · Das erfundene Spiel · Steintausch · Der Straßentrupp · Sieben Spalten · Steinpaare · Spaltenkugeln · Fraktalbild · Bild aus Zahlen · Die Schlange · Die Fraktalstraße · Der Sternenwächter · Türme am Weg · Reversi · Reversi zu zweit · Wortjagd · Errate das Wort · Zweierpotenzen · Sudoku · Spielekette · Der Restaurator · Der Archäologe · Binäruhr · Lichter aus · Elfmeterschießen · Der Garten · Der Marathon
 
 ## So fängst du an
 

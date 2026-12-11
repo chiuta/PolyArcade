@@ -4,11 +4,11 @@
 
 **Arkada u jednoj datoteci.** Besplatno · Izvan mreže · Bez računa.
 
-Verzija: 0.30.0 · Zadnje ažuriranje: 2026-12-11
+Verzija: 0.31.0 · Zadnje ažuriranje: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 originalnih igara, napisanih od nule u Rustu, koje se igraju u pregledniku u 2D-u i 3D-u. Svaka igra ostavlja dokaz koji svatko može ponoviti i provjeriti — bez poslužitelja, bez reklama, bez praćenja.
+30 originalnih igara, napisanih od nule u Rustu, koje se igraju u pregledniku u 2D-u i 3D-u. Svaka igra ostavlja dokaz koji svatko može ponoviti i provjeriti — bez poslužitelja, bez reklama, bez praćenja.
 
 **▶ Igraj u pregledniku: <https://polyarcade.chiuta.ro/hr/>**
 
@@ -23,7 +23,7 @@ Verzija: 0.30.0 · Zadnje ažuriranje: 2026-12-11
 
 ## Igre
 
-Fraktalne razlike · Fraktalni uljez · Arhitekt · Izgrađena ploča · Izmišljena igra · Zamjena dragulja · Cestovna ekipa · Sedam stupaca · Parovi pločica · Stupčasti mjehurići · Fraktalna slika · Slika po brojevima · Zmija · Fraktalna cesta · Zvjezdani čuvar · Tornjevi na stazi · Reversi · Reversi za dvoje · Lov na riječi · Pogodi riječ · Potencije broja dva · Sudoku · Lanac igara · Restaurator · Arheolog · Ugasi svjetla · Raspucavanje jedanaesteraca · Vrt · Maraton
+Fraktalne razlike · Fraktalni uljez · Arhitekt · Izgrađena ploča · Izmišljena igra · Zamjena dragulja · Cestovna ekipa · Sedam stupaca · Parovi pločica · Stupčasti mjehurići · Fraktalna slika · Slika po brojevima · Zmija · Fraktalna cesta · Zvjezdani čuvar · Tornjevi na stazi · Reversi · Reversi za dvoje · Lov na riječi · Pogodi riječ · Potencije broja dva · Sudoku · Lanac igara · Restaurator · Arheolog · Binarni sat · Ugasi svjetla · Raspucavanje jedanaesteraca · Vrt · Maraton
 
 ## Kako započeti
 

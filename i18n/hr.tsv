@@ -303,3 +303,5 @@ conj_stmt	%G: za svaki početni broj automatski igrač pobjeđuje u najviše %L 
 conj_hit	Protuprimjer: za početni broj %S automatskom igraču treba %N poteza, iznad granice od %L. Igra je učitana.
 conj_miss	Protuprimjer: za početni broj %S automatski igrač uopće ne pobjeđuje. Igra je učitana.
 conj_none	Među isprobanih %N početnih brojeva nema protuprimjera. To ne dokazuje tvrdnju; pritisnite ponovno za dalje traženje.
+clock	Zidni sat: igra „Binarni sat” igra sama i prikazuje vrijeme
+game.ceasul-binar	Binarni sat

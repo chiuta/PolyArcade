@@ -4,11 +4,11 @@
 
 **Játékterem egyetlen fájlban.** Ingyenes · Offline · Fiók nélkül.
 
-Verzió: 0.30.0 · Utolsó frissítés: 2026-12-11
+Verzió: 0.31.0 · Utolsó frissítés: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 saját játék, az alapoktól Rustban írva, böngészőben 2D-ben és 3D-ben játszható. Minden játszma bizonyítékot hagy, amelyet bárki újrajátszhat és ellenőrizhet — szerver, reklám és követés nélkül.
+30 saját játék, az alapoktól Rustban írva, böngészőben 2D-ben és 3D-ben játszható. Minden játszma bizonyítékot hagy, amelyet bárki újrajátszhat és ellenőrizhet — szerver, reklám és követés nélkül.
 
 **▶ Játék a böngészőben: <https://polyarcade.chiuta.ro/hu/>**
 
@@ -23,7 +23,7 @@ Verzió: 0.30.0 · Utolsó frissítés: 2026-12-11
 
 ## A játékok
 
-Fraktálkülönbségek · Betolakodó a fraktálban · Az építész · A megépített tábla · A kitalált játék · Kőcsere · Útépítő brigád · Hét oszlop · Lappárok · Oszlopgolyók · Fraktálkép · Kép számokból · A kígyó · Fraktálút · A csillagőr · Tornyok az úton · Reversi · Reversi kettesben · Szóvadászat · Találd ki a szót · Kettő hatványai · Szudoku · Játéklánc · A restaurátor · A régész · Oltsd le a lámpákat · Tizenegyespárbaj · A kert · A maraton
+Fraktálkülönbségek · Betolakodó a fraktálban · Az építész · A megépített tábla · A kitalált játék · Kőcsere · Útépítő brigád · Hét oszlop · Lappárok · Oszlopgolyók · Fraktálkép · Kép számokból · A kígyó · Fraktálút · A csillagőr · Tornyok az úton · Reversi · Reversi kettesben · Szóvadászat · Találd ki a szót · Kettő hatványai · Szudoku · Játéklánc · A restaurátor · A régész · Bináris óra · Oltsd le a lámpákat · Tizenegyespárbaj · A kert · A maraton
 
 ## Így kezdd
 

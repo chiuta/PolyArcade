@@ -303,3 +303,5 @@ conj_stmt	%G: pe sako seed, o automato khelno njeril ande maximum %L miškimata.
 conj_hit	Kontraprimer: pe seed %S o automato khelno trubul %N miškimata, opral o limito e %L. O khelipen si ladime.
 conj_miss	Kontraprimer: pe seed %S o automato khelno či njeril khanikana. O khelipen si ladime.
 conj_none	Naj kontraprimer maškar %N seeduri zumavde. Kado či dovedinel e tvrdiba; kikide palem te rodes maj dur.
+clock	Sahati: o khelipen e binare sahatesko khelel korkoro thaj sikavel o vagti
+game.ceasul-binar	Binaro sahati

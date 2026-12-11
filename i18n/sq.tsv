@@ -303,3 +303,5 @@ conj_stmt	%G: në çdo farë, lojtari automatik fiton me më së shumti %L lëvi
 conj_hit	Kundërshembull: te fara %S lojtari automatik ka nevojë për %N lëvizje, mbi kufirin prej %L. Loja u ngarkua.
 conj_miss	Kundërshembull: te fara %S lojtari automatik nuk fiton fare. Loja u ngarkua.
 conj_none	Asnjë kundërshembull mes %N farave të provuara. Kjo nuk e provon pohimin; shtyp përsëri për të kërkuar më tej.
+clock	Ora e murit: loja e orës binare luan vetë dhe tregon kohën
+game.ceasul-binar	Ora binare

@@ -4,11 +4,11 @@
 
 **Una sala giochi in un solo file.** Gratuito · Offline · Senza account.
 
-Versione: 0.30.0 · Ultimo aggiornamento: 2026-12-11
+Versione: 0.31.0 · Ultimo aggiornamento: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 giochi originali, scritti da zero in Rust, giocabili nel browser in 2D e 3D. Ogni partita lascia una prova che chiunque può rigiocare e verificare — senza server, pubblicità o tracciamento.
+30 giochi originali, scritti da zero in Rust, giocabili nel browser in 2D e 3D. Ogni partita lascia una prova che chiunque può rigiocare e verificare — senza server, pubblicità o tracciamento.
 
 **▶ Gioca nel browser: <https://polyarcade.chiuta.ro/it/>**
 
@@ -23,7 +23,7 @@ Versione: 0.30.0 · Ultimo aggiornamento: 2026-12-11
 
 ## I giochi
 
-Differenze nel frattale · L'intruso nel frattale · L'Architetto · La griglia costruita · Il gioco inventato · Scambio di gemme · La squadra della strada · Sette colonne · Coppie di tessere · Bolle in colonna · Quadro frattale · Quadro in cifre · Il serpente · La strada frattale · Il guardiano stellare · Torri sul percorso · Reversi · Reversi in due · Caccia alle parole · Indovina la parola · Potenze di due · Sudoku · Catena di giochi · Il Restauratore · L'Archeologo · Spegni le luci · Calci di rigore · Il giardino · La maratona
+Differenze nel frattale · L'intruso nel frattale · L'Architetto · La griglia costruita · Il gioco inventato · Scambio di gemme · La squadra della strada · Sette colonne · Coppie di tessere · Bolle in colonna · Quadro frattale · Quadro in cifre · Il serpente · La strada frattale · Il guardiano stellare · Torri sul percorso · Reversi · Reversi in due · Caccia alle parole · Indovina la parola · Potenze di due · Sudoku · Catena di giochi · Il Restauratore · L'Archeologo · Orologio binario · Spegni le luci · Calci di rigore · Il giardino · La maratona
 
 ## Come iniziare
 

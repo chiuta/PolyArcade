@@ -303,3 +303,5 @@ conj_stmt	%G: er angi seed’te avtomat oyuncı eñ çoq %L yürüşte yeñe. Qa
 conj_hit	Qarşı misal: %S seed’inde avtomat oyuncığa %N yürüş kerek, bu %L sıñırından çoq. Oyun yüklendi.
 conj_miss	Qarşı misal: %S seed’inde avtomat oyuncı aslâ yeñmey. Oyun yüklendi.
 conj_none	Deñelgen %N seed arasında qarşı misal yoq. Bu iddianı isbat etmey; daa ileri qıdırmaq içün qaytadan basıñız.
+clock	Duvar saatı: ekilik saat oyunı kendi oynay ve vaqıtnı köstere
+game.ceasul-binar	Ekilik saat

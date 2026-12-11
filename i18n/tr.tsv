@@ -303,3 +303,5 @@ conj_stmt	%G: her tohumda otomatik oyuncu en çok %L hamlede kazanır. Karşı �
 conj_hit	Karşı örnek: %S tohumunda otomatik oyuncu %N hamle gerektiriyor, bu %L sınırının üzerinde. Oyun yüklendi.
 conj_miss	Karşı örnek: %S tohumunda otomatik oyuncu hiç kazanamıyor. Oyun yüklendi.
 conj_none	Denenen %N tohum arasında karşı örnek yok. Bu, iddiayı kanıtlamaz; daha ileri aramak için yeniden basın.
+clock	Duvar saati: ikili saat oyunu kendi kendine oynanır ve saati gösterir
+game.ceasul-binar	İkili Saat

@@ -4,11 +4,11 @@
 
 **Jekh arkada ande jekh fajlo.** Bi lovengo · Bi internet · Bi konto.
 
-Versija: 0.30.0 · Agorutno nevjaripen: 2026-12-11
+Versija: 0.31.0 · Agorutno nevjaripen: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 originale khelimata, ramome katar zero ande Rust, so khelen pes ando brauzero ande 2D thaj 3D. Sako khelipen mukhel jekh dovada so sako šaj khelel palem thaj verifikil — bi serverosko, bi reklamengo, bi dikhimasko pala tute.
+30 originale khelimata, ramome katar zero ande Rust, so khelen pes ando brauzero ande 2D thaj 3D. Sako khelipen mukhel jekh dovada so sako šaj khelel palem thaj verifikil — bi serverosko, bi reklamengo, bi dikhimasko pala tute.
 
 **▶ Khel ando brauzero: <https://polyarcade.chiuta.ro/rmy/>**
 
@@ -23,7 +23,7 @@ Versija: 0.30.0 · Agorutno nevjaripen: 2026-12-11
 
 ## E khelimata
 
-Fraktale Diference · O Fraktalo Intruso · O Arxitekto · E Kerdi Tabla · O Arakhlo Khelipen · Paruvipen e Kuč Barrengo · Dromeski Ekipa · Efta Kolone · Pereki Kotorengi · Bule pe Kolone · Fraktalo Patreto · Patreto anda Numerura · Sap · Fraktalo Drom · Rakhno e Čerxajengo · Turnura pe Drom · Reversi · Reversi vaš Duj · Rodipen e Lavengo · Arakh o Lav · Putera e Dujeske · Sudoku · Lanco khelimatengo · O Restauratori · O Arxeologo · Mudar e Lampi · Penaltura · E Gradina · O Maratono
+Fraktale Diference · O Fraktalo Intruso · O Arxitekto · E Kerdi Tabla · O Arakhlo Khelipen · Paruvipen e Kuč Barrengo · Dromeski Ekipa · Efta Kolone · Pereki Kotorengi · Bule pe Kolone · Fraktalo Patreto · Patreto anda Numerura · Sap · Fraktalo Drom · Rakhno e Čerxajengo · Turnura pe Drom · Reversi · Reversi vaš Duj · Rodipen e Lavengo · Arakh o Lav · Putera e Dujeske · Sudoku · Lanco khelimatengo · O Restauratori · O Arxeologo · Binaro sahati · Mudar e Lampi · Penaltura · E Gradina · O Maratono
 
 ## Sar te astares
 

@@ -303,3 +303,5 @@ conj_stmt	%G: ĉe ĉiu semo, la aŭtomata ludanto venkas per maksimume %L movoj.
 conj_hit	Kontraŭekzemplo: ĉe semo %S la aŭtomata ludanto bezonas %N movojn, super la limo de %L. La ludo estas ŝargita.
 conj_miss	Kontraŭekzemplo: ĉe semo %S la aŭtomata ludanto tute ne venkas. La ludo estas ŝargita.
 conj_none	Neniu kontraŭekzemplo inter %N provitaj semoj. Tio ne pruvas la aserton; premu denove por serĉi pli longe.
+clock	Mura horloĝo: la ludo de duuma horloĝo ludas sin mem kaj montras la horon
+game.ceasul-binar	Duuma horloĝo

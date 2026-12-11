@@ -4,11 +4,11 @@
 
 **An arcade in a single file.** Free · Offline · No account.
 
-Version: 0.30.0 · Last updated: 2026-12-11
+Version: 0.31.0 · Last updated: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.
+30 original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.
 
 **▶ Play in the browser: <https://polyarcade.chiuta.ro/en/>**
 
@@ -23,7 +23,7 @@ Version: 0.30.0 · Last updated: 2026-12-11
 
 ## The games
 
-Fractal Differences · The Fractal Intruder · The Architect · The Built Board · The Invented Game · Gem Swap · Road Crew · Seven Columns · Tile Pairs · Column Bubbles · Fractal Picture · Picture by Numbers · Snake · Fractal Road · Star Warden · Towers on the Trail · Reversi · Reversi for Two · Word Hunt · Guess the Word · Powers of Two · Sudoku · Chain of games · The Restorer · The Archaeologist · Lights Off · Penalty Shootout · The Garden · The Marathon
+Fractal Differences · The Fractal Intruder · The Architect · The Built Board · The Invented Game · Gem Swap · Road Crew · Seven Columns · Tile Pairs · Column Bubbles · Fractal Picture · Picture by Numbers · Snake · Fractal Road · Star Warden · Towers on the Trail · Reversi · Reversi for Two · Word Hunt · Guess the Word · Powers of Two · Sudoku · Chain of games · The Restorer · The Archaeologist · Binary Clock · Lights Off · Penalty Shootout · The Garden · The Marathon
 
 ## How to start
 

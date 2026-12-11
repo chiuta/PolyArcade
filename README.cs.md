@@ -4,11 +4,11 @@
 
 **Arkáda v jediném souboru.** Zdarma · Offline · Bez účtu.
 
-Verze: 0.30.0 · Poslední aktualizace: 2026-12-11
+Verze: 0.31.0 · Poslední aktualizace: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 původních her, napsaných od nuly v Rustu, hratelných v prohlížeči ve 2D a 3D. Každá hra zanechá důkaz, který může kdokoli znovu přehrát a ověřit — bez serveru, bez reklam, bez sledování.
+30 původních her, napsaných od nuly v Rustu, hratelných v prohlížeči ve 2D a 3D. Každá hra zanechá důkaz, který může kdokoli znovu přehrát a ověřit — bez serveru, bez reklam, bez sledování.
 
 **▶ Hrát v prohlížeči: <https://polyarcade.chiuta.ro/cs/>**
 
@@ -23,7 +23,7 @@ Verze: 0.30.0 · Poslední aktualizace: 2026-12-11
 
 ## Hry
 
-Fraktální rozdíly · Fraktální vetřelec · Architekt · Postavená deska · Vymyšlená hra · Výměna drahokamů · Silniční četa · Sedm sloupců · Páry kamenů · Bubliny ve sloupcích · Fraktální obrázek · Obrázek podle čísel · Had · Fraktální cesta · Strážce hvězd · Věže na stezce · Reversi · Reversi pro dva · Lov slov · Uhodni slovo · Mocniny dvojky · Sudoku · Řetěz her · Restaurátor · Archeolog · Zhasni světla · Penaltový rozstřel · Zahrada · Maraton
+Fraktální rozdíly · Fraktální vetřelec · Architekt · Postavená deska · Vymyšlená hra · Výměna drahokamů · Silniční četa · Sedm sloupců · Páry kamenů · Bubliny ve sloupcích · Fraktální obrázek · Obrázek podle čísel · Had · Fraktální cesta · Strážce hvězd · Věže na stezce · Reversi · Reversi pro dva · Lov slov · Uhodni slovo · Mocniny dvojky · Sudoku · Řetěz her · Restaurátor · Archeolog · Binární hodiny · Zhasni světla · Penaltový rozstřel · Zahrada · Maraton
 
 ## Jak začít
 

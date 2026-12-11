@@ -4,11 +4,11 @@
 
 **Um salão de jogos num único ficheiro.** Grátis · Offline · Sem conta.
 
-Versão: 0.30.0 · Última atualização: 2026-12-11
+Versão: 0.31.0 · Última atualização: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 jogos originais, escritos de raiz em Rust, jogáveis no navegador em 2D e 3D. Cada partida deixa uma prova que qualquer pessoa pode repetir e verificar — sem servidor, sem anúncios, sem rastreio.
+30 jogos originais, escritos de raiz em Rust, jogáveis no navegador em 2D e 3D. Cada partida deixa uma prova que qualquer pessoa pode repetir e verificar — sem servidor, sem anúncios, sem rastreio.
 
 **▶ Jogar no navegador: <https://polyarcade.chiuta.ro/pt/>**
 
@@ -23,7 +23,7 @@ Versão: 0.30.0 · Última atualização: 2026-12-11
 
 ## Os jogos
 
-Diferenças no fractal · O intruso do fractal · O Arquiteto · O tabuleiro construído · O jogo inventado · Troca de gemas · A equipa da estrada · Sete colunas · Pares de peças · Bolhas em coluna · Quadro fractal · Quadro em números · A serpente · A estrada fractal · O guardião estelar · Torres no caminho · Reversi · Reversi a dois · Caça-palavras · Adivinha a palavra · Potências de dois · Sudoku · Cadeia de jogos · O Restaurador · O Arqueólogo · Apaga as luzes · Grandes penalidades · A horta · A maratona
+Diferenças no fractal · O intruso do fractal · O Arquiteto · O tabuleiro construído · O jogo inventado · Troca de gemas · A equipa da estrada · Sete colunas · Pares de peças · Bolhas em coluna · Quadro fractal · Quadro em números · A serpente · A estrada fractal · O guardião estelar · Torres no caminho · Reversi · Reversi a dois · Caça-palavras · Adivinha a palavra · Potências de dois · Sudoku · Cadeia de jogos · O Restaurador · O Arqueólogo · Relógio binário · Apaga as luzes · Grandes penalidades · A horta · A maratona
 
 ## Como começar
 

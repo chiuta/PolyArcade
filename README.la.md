@@ -4,11 +4,11 @@
 
 **Porticus ludorum in fasciculo unico.** Gratis · Sine nexu · Sine ratione.
 
-Versio: 0.30.0 · Novissime renovatum: 2026-12-11
+Versio: 0.31.0 · Novissime renovatum: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 ludi proprii, lingua Rust ab integro scripti, in navigatro 2D et 3D ludendi. Quisque ludus probationem relinquit quam quilibet iterare et verificare potest — sine servitro, sine praeconiis, sine vestigatione.
+30 ludi proprii, lingua Rust ab integro scripti, in navigatro 2D et 3D ludendi. Quisque ludus probationem relinquit quam quilibet iterare et verificare potest — sine servitro, sine praeconiis, sine vestigatione.
 
 **▶ In navigatro lude: <https://polyarcade.chiuta.ro/la/>**
 
@@ -23,7 +23,7 @@ Versio: 0.30.0 · Novissime renovatum: 2026-12-11
 
 ## Ludi
 
-Differentiae Fractales · Intrusor Fractalis · Architectus · Tabula Structa · Ludus Excogitatus · Gemmae Permutandae · Viarum Munitores · Septem Columnae · Paria Tesserarum · Bullae in Columnis · Pictura Fractalis · Pictura e Numeris · Serpens · Via Fractalis · Custos Stellarum · Turres ad Semitam · Reversi · Reversi Duobus · Venatio Verborum · Verbum Divina · Potestates Binarii · Sudoku · Catena ludorum · Restitutor · Archaeologus · Lumina Exstincta · Ictus Poenales · Hortus · Marathon
+Differentiae Fractales · Intrusor Fractalis · Architectus · Tabula Structa · Ludus Excogitatus · Gemmae Permutandae · Viarum Munitores · Septem Columnae · Paria Tesserarum · Bullae in Columnis · Pictura Fractalis · Pictura e Numeris · Serpens · Via Fractalis · Custos Stellarum · Turres ad Semitam · Reversi · Reversi Duobus · Venatio Verborum · Verbum Divina · Potestates Binarii · Sudoku · Catena ludorum · Restitutor · Archaeologus · Horologium binarium · Lumina Exstincta · Ictus Poenales · Hortus · Marathon
 
 ## Quomodo incipias
 

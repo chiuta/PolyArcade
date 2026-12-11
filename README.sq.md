@@ -4,11 +4,11 @@
 
 **Një arkadë në një skedar të vetëm.** Falas · Pa internet · Pa llogari.
 
-Versioni: 0.30.0 · Përditësuar së fundi: 2026-12-11
+Versioni: 0.31.0 · Përditësuar së fundi: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 lojëra origjinale, shkruar nga e para në Rust, të luajtshme në shfletues në 2D dhe 3D. Çdo lojë le një provë që kushdo mund ta riluajë dhe ta verifikojë — pa server, pa reklama, pa gjurmim.
+30 lojëra origjinale, shkruar nga e para në Rust, të luajtshme në shfletues në 2D dhe 3D. Çdo lojë le një provë që kushdo mund ta riluajë dhe ta verifikojë — pa server, pa reklama, pa gjurmim.
 
 **▶ Luaj në shfletues: <https://polyarcade.chiuta.ro/sq/>**
 
@@ -23,7 +23,7 @@ Versioni: 0.30.0 · Përditësuar së fundi: 2026-12-11
 
 ## Lojërat
 
-Dallimet Fraktale · Ndërhyrësi Fraktal · Arkitekti · Tabela e Ndërtuar · Loja e Shpikur · Këmbimi i Gurëve · Ekipi i Rrugës · Shtatë Kolonat · Çiftet e Pllakave · Flluskat e Kolonave · Pamja Fraktale · Pamja me Numra · Gjarpri · Rruga Fraktale · Rojtari i Yjeve · Kullat në Shteg · Reversi · Reversi për Dy · Gjuetia e Fjalëve · Gjej Fjalën · Fuqitë e Dyshit · Sudoku · Zinxhiri i lojërave · Restauruesi · Arkeologu · Dritat Fikur · Penalltitë · Kopshti · Maratona
+Dallimet Fraktale · Ndërhyrësi Fraktal · Arkitekti · Tabela e Ndërtuar · Loja e Shpikur · Këmbimi i Gurëve · Ekipi i Rrugës · Shtatë Kolonat · Çiftet e Pllakave · Flluskat e Kolonave · Pamja Fraktale · Pamja me Numra · Gjarpri · Rruga Fraktale · Rojtari i Yjeve · Kullat në Shteg · Reversi · Reversi për Dy · Gjuetia e Fjalëve · Gjej Fjalën · Fuqitë e Dyshit · Sudoku · Zinxhiri i lojërave · Restauruesi · Arkeologu · Ora binare · Dritat Fikur · Penalltitë · Kopshti · Maratona
 
 ## Si të nisësh
 

@@ -4,11 +4,11 @@
 
 **Bir dosyada bütün bir arkada.** Bedava · İnternetsiz · Hesapsız.
 
-Versiya: 0.30.0 · Soñki yañıruv: 2026-12-11
+Versiya: 0.31.0 · Soñki yañıruv: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 orijinal oyun, Rust tilinde sıfırdan yazılğan, brauzerde 2D ve 3D olaraq oynala. Er oyun er kes qaytadan oynap tekşire bilecek bir isbat qaldıra — serversiz, reklamsız, taqipsiz.
+30 orijinal oyun, Rust tilinde sıfırdan yazılğan, brauzerde 2D ve 3D olaraq oynala. Er oyun er kes qaytadan oynap tekşire bilecek bir isbat qaldıra — serversiz, reklamsız, taqipsiz.
 
 **▶ Brauzerde oynañız: <https://polyarcade.chiuta.ro/crh/>**
 
@@ -23,7 +23,7 @@ Versiya: 0.30.0 · Soñki yañıruv: 2026-12-11
 
 ## Oyunlar
 
-Fraktal Farqlar · Fraktal Yabancı · Mimar · Qurulğan Tahta · Uydurılğan Oyun · Cevher Deñiştirüv · Yol Brigadası · Yedi Sütun · Taş Çiftleri · Sütun Köpükleri · Fraktal Resim · Sayılardan Resim · Yılan · Fraktal Yol · Yıldız Qaravulı · Yoldaki Qulleler · Reversi · Eki Kişilik Reversi · Söz Avı · Sözni Tap · Ekiniñ Dereceleri · Sudoku · Oyunlar zıncırı · Restavrator · Arheolog · Çıraqlarnı Söndür · Penaltiler · Bağça · Marafon
+Fraktal Farqlar · Fraktal Yabancı · Mimar · Qurulğan Tahta · Uydurılğan Oyun · Cevher Deñiştirüv · Yol Brigadası · Yedi Sütun · Taş Çiftleri · Sütun Köpükleri · Fraktal Resim · Sayılardan Resim · Yılan · Fraktal Yol · Yıldız Qaravulı · Yoldaki Qulleler · Reversi · Eki Kişilik Reversi · Söz Avı · Sözni Tap · Ekiniñ Dereceleri · Sudoku · Oyunlar zıncırı · Restavrator · Arheolog · Ekilik saat · Çıraqlarnı Söndür · Penaltiler · Bağça · Marafon
 
 ## Nasıl başlamalı
 

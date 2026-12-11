@@ -4,11 +4,11 @@
 
 **O sală de jocuri într-un singur fișier.** Gratuit · Offline · Fără cont.
 
-Versiune: 0.30.0 · Ultima actualizare: 2026-12-11
+Versiune: 0.31.0 · Ultima actualizare: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 jocuri originale, scrise de la zero în Rust, jucabile în browser în 2D și 3D. Fiecare partidă lasă o dovadă pe care oricine o poate rejuca și verifica — fără server, fără reclame, fără urmărire.
+30 jocuri originale, scrise de la zero în Rust, jucabile în browser în 2D și 3D. Fiecare partidă lasă o dovadă pe care oricine o poate rejuca și verifica — fără server, fără reclame, fără urmărire.
 
 **▶ Joacă în browser: <https://polyarcade.chiuta.ro/ro/>**
 
@@ -23,7 +23,7 @@ Versiune: 0.30.0 · Ultima actualizare: 2026-12-11
 
 ## Jocurile
 
-Diferențe în fractal · Intrusul din fractal · Arhitectul · Tabla construită · Jocul inventat · Schimb de pietre · Echipa de drum · Șapte coloane · Perechi de piese · Bile pe coloane · Tablou fractal · Tablou din cifre · Șarpele · Drumul fractal · Paznicul stelar · Turnuri pe traseu · Reversi · Reversi în doi · Vânătoare de cuvinte · Ghicește cuvântul · Puteri de doi · Sudoku · Lanț de jocuri · Restauratorul · Arheologul · Stinge luminile · Lovituri de departajare · Grădina · Maratonul
+Diferențe în fractal · Intrusul din fractal · Arhitectul · Tabla construită · Jocul inventat · Schimb de pietre · Echipa de drum · Șapte coloane · Perechi de piese · Bile pe coloane · Tablou fractal · Tablou din cifre · Șarpele · Drumul fractal · Paznicul stelar · Turnuri pe traseu · Reversi · Reversi în doi · Vânătoare de cuvinte · Ghicește cuvântul · Puteri de doi · Sudoku · Lanț de jocuri · Restauratorul · Arheologul · Ceasul binar · Stinge luminile · Lovituri de departajare · Grădina · Maratonul
 
 ## Cum începi
 

@@ -4,11 +4,11 @@
 
 **Tek dosyada bir oyun salonu.** Ücretsiz · Çevrimdışı · Hesapsız.
 
-Sürüm: 0.30.0 · Son güncelleme: 2026-12-11
+Sürüm: 0.31.0 · Son güncelleme: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 29 özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.
+Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 30 özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.
 
 **▶ Tarayıcıda oyna: <https://polyarcade.chiuta.ro/tr/>**
 
@@ -23,7 +23,7 @@ Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 29 özgün oy
 
 ## Oyunlar
 
-Fraktal Farklar · Fraktal Davetsiz Misafir · Mimar · Kurulan Tahta · Uydurulan Oyun · Mücevher Takası · Yol Ekibi · Yedi Sütun · Taş Çiftleri · Sütun Balonları · Fraktal Resim · Sayılarla Resim · Yılan · Fraktal Yol · Yıldız Bekçisi · Patikadaki Kuleler · Reversi · İki Kişilik Reversi · Sözcük Avı · Sözcüğü Tahmin Et · İkinin Kuvvetleri · Sudoku · Oyun zinciri · Restoratör · Arkeolog · Işıklar Sönsün · Penaltı Atışları · Bahçe · Maraton
+Fraktal Farklar · Fraktal Davetsiz Misafir · Mimar · Kurulan Tahta · Uydurulan Oyun · Mücevher Takası · Yol Ekibi · Yedi Sütun · Taş Çiftleri · Sütun Balonları · Fraktal Resim · Sayılarla Resim · Yılan · Fraktal Yol · Yıldız Bekçisi · Patikadaki Kuleler · Reversi · İki Kişilik Reversi · Sözcük Avı · Sözcüğü Tahmin Et · İkinin Kuvvetleri · Sudoku · Oyun zinciri · Restoratör · Arkeolog · İkili Saat · Işıklar Sönsün · Penaltı Atışları · Bahçe · Maraton
 
 ## Nasıl başlanır
 

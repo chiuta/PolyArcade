@@ -303,3 +303,5 @@ conj_stmt	%G: na ľubovoľnom seede automatický hráč vyhrá najviac za %L ťa
 conj_hit	Protipríklad: na seede %S potrebuje automatický hráč %N ťahov, čo prekračuje limit %L. Hra je načítaná.
 conj_miss	Protipríklad: na seede %S automatický hráč nevyhrá vôbec. Hra je načítaná.
 conj_none	Medzi %N vyskúšanými seedmi nie je žiadny protipríklad. To tvrdenie nedokazuje; stlačte znova a hľadajte ďalej.
+clock	Nástenné hodiny: hra „Binárne hodiny“ hrá sama a ukazuje čas
+game.ceasul-binar	Binárne hodiny

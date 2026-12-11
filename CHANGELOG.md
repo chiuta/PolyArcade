@@ -2,6 +2,14 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.31.0 — 2026-12-11
+
+Ceasul care se joacă.
+
+- ideea 50: jocul nou „Ceasul binar" (30 de jocuri): patru coloane de cifre codificate binar (HH:MM), sămânța este minutul zilei; butonul 🕰 din meniu îl pornește ca ceas de perete: automatul îl joacă, tabla ajunge să arate ora, iar la schimbarea minutului pornește altul; textul cu ora e ascuns, ca să înveți să citești punctele
+- testat pe toate cele 1440 de minute ale zilei (indiciul rezolvă fiecare tablă, ora din informații coincide)
+- nume și text de buton traduse în toate cele 27 de limbi (cu IA, nerevizuite de nativi)
+
 ## 0.30.0 — 2026-12-11
 
 Clasamentul din depozit, Conjectura zilei și toate limbile.

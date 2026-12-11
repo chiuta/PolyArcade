@@ -4,11 +4,11 @@
 
 **Ludhalo en unu sola dosiero.** Senpaga · Senreta · Sen konto.
 
-Versio: 0.30.0 · Laste ĝisdatigita: 2026-12-11
+Versio: 0.31.0 · Laste ĝisdatigita: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
-29 originalaj ludoj, skribitaj de nulo en Rust, ludeblaj en la retumilo en 2D kaj 3D. Ĉiu ludo lasas pruvon, kiun ĉiu povas reludi kaj kontroli — sen servilo, sen reklamoj, sen spurado.
+30 originalaj ludoj, skribitaj de nulo en Rust, ludeblaj en la retumilo en 2D kaj 3D. Ĉiu ludo lasas pruvon, kiun ĉiu povas reludi kaj kontroli — sen servilo, sen reklamoj, sen spurado.
 
 **▶ Ludi en la retumilo: <https://polyarcade.chiuta.ro/eo/>**
 
@@ -23,7 +23,7 @@ Versio: 0.30.0 · Laste ĝisdatigita: 2026-12-11
 
 ## La ludoj
 
-Fraktaj Diferencoj · La Frakta Entrudiĝinto · La Arkitekto · La Konstruita Tabulo · La Inventita Ludo · Gem-Interŝanĝo · Vojlaboristoj · Sep Kolumnoj · Parigo de Breketoj · Kolumnaj Vezikoj · Frakta Bildo · Bildo laŭ Nombroj · Serpento · Frakta Vojo · Stelgardisto · Turoj sur la Vojeto · Reversi · Reversi por Du · Vortoĉaso · Diveni la Vorton · Potencoj de Du · Sudoku · Ĉeno de ludoj · La Restaŭristo · La Arkeologo · Lumoj Estingitaj · Punpafoj · La Ĝardeno · La Maratono
+Fraktaj Diferencoj · La Frakta Entrudiĝinto · La Arkitekto · La Konstruita Tabulo · La Inventita Ludo · Gem-Interŝanĝo · Vojlaboristoj · Sep Kolumnoj · Parigo de Breketoj · Kolumnaj Vezikoj · Frakta Bildo · Bildo laŭ Nombroj · Serpento · Frakta Vojo · Stelgardisto · Turoj sur la Vojeto · Reversi · Reversi por Du · Vortoĉaso · Diveni la Vorton · Potencoj de Du · Sudoku · Ĉeno de ludoj · La Restaŭristo · La Arkeologo · Duuma horloĝo · Lumoj Estingitaj · Punpafoj · La Ĝardeno · La Maratono
 
 ## Kiel komenci
 
