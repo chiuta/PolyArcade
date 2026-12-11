@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 25);
+assert.ok(games.length >= 26);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -146,6 +146,15 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send(`${wild[1]}\tro\t${wild[2]}`); assert.equal(ex.pa_new(), 1);
   send("jocul-inventat\tro\t5"); ex.pa_new(); let n = 0; for (let h; (h = ex.pa_hint()) && n < 200; n++) ex.pa_click(h & 255, (h >> 8) & 255);
   assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won"); assert.ok(out(ex.pa_why()).length > 40);
+}
+{ // Provocare, sămânța locului, Restauratorul.
+  send("stinge-luminile\tro\t4"); ex.pa_new(); const c0 = out(ex.pa_challenge()).split("\t"); assert.equal(c0.length, 3); assert.equal(c0[2], "0");
+  send("sarpele\tro\t4"); ex.pa_new(); assert.equal(out(ex.pa_challenge()), "");
+  send("sudoku"); const here = ex.pa_place(8886, 5220, 20000); send("sudoku"); assert.equal(ex.pa_place(8886, 5220, 20000), here);
+  send("sudoku"); assert.notEqual(ex.pa_place(8887, 5220, 20000), here); send("sudoku"); assert.notEqual(ex.pa_place(-8886, 5220, 20000), here);
+  send("restauratorul\tro\t6"); ex.pa_new(); assert.ok(out(ex.pa_view()).split("\n")[1].includes("?"));
+  let n = 0; for (let h; (h = ex.pa_hint()) && n < 9; n++) ex.pa_click(h & 255, (h >> 8) & 255);
+  assert.ok(n >= 1 && n <= 2); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
 }
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");

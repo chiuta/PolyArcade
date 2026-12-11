@@ -374,6 +374,23 @@ pub extern "C" fn pa_continent() -> *const u8 {
     output(format!("{}\t{}\t{}\t{}\t{}", l.world, l.id, l.seed, l.target, l.grade.unwrap_or(0)))
 }
 
+/// Provocarea partidei curente: `fel \t parametru \t îndeplinită (0/1)`, sau gol dacă jocul nu are provocări.
+#[no_mangle]
+pub extern "C" fn pa_challenge() -> *const u8 {
+    output(SESSION.with(|s| {
+        s.borrow().as_ref().and_then(|s| polyarcade_catalog::extras::challenge(&s.proof)).map_or(String::new(), |(c, met)| {
+            let (kind, param) = c.code();
+            format!("{kind}\t{param}\t{}", met as u8)
+        })
+    }))
+}
+
+/// Intrare: id-ul jocului. Sămânța locului: celula geografică (latitudine și longitudine × 200, rotunjite în jos) și ziua.
+#[no_mangle]
+pub extern "C" fn pa_place(lat_cell: i32, lon_cell: i32, day: u32) -> u32 {
+    polyarcade_catalog::extras::place_seed(&input(), lat_cell, lon_cell, day) as u32
+}
+
 /// Locurile cu nume de pe hartă: câte o linie `re \t im` pentru fiecare relicvă, în ordinea cheilor `relic0`…
 #[no_mangle]
 pub extern "C" fn pa_relics() -> *const u8 {

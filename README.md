@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.21.0)
+## Stare (v0.22.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altce
 | F11 Apărare | `engine-defense` | Turnuri pe traseu (8 valuri, traseu generat) |
 | F12 Masă | `engine-board` | Reversi împotriva calculatorului; Reversi în doi, prin linkuri |
 | F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
-| F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile, Arheologul (jocul de alunecare jucat invers: se dau tabla de la început și cea găsită, se reconstituie cele patru mutări) |
+| F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile, Restauratorul (o partidă câștigată de Stinge luminile sau Arheologul din care lipsesc una sau două mutări; cele știute se joacă singure și sunt marcate pe tablă); Arheologul (jocul de alunecare jucat invers: se dau tabla de la început și cea găsită, se reconstituie cele patru mutări) |
 | F15 Sport | `engine-sport` | Lovituri de departajare (tragi și aperi, cinci serii, apoi moarte subită) |
 | F16 Simulare | `engine-sim` | Grădina (două culturi, sezon de 105 zile) |
 
@@ -97,6 +97,8 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Cooperare pe două telefoane** (🤝): aceeași sămânță, două roluri. Ghidul vede doar indiciile și nu poate apăsa nimic; pilotul joacă fără să le vadă; se vorbește cu voce. Ghidul primește un cod QR care deschide pe telefonul partenerului aceeași partidă, în rolul de pilot (`#s=joc~sămânță&r=2`). Merge la Tablou din cifre, Tablou fractal și Arheologul (`Game::split`); nu e nevoie de rețea, fiindcă ghidul vede doar lucruri care nu se schimbă.
 - **Arena automatelor** (🤖): scrii reguli, câte una pe linie, iar automatul joacă partida zilei; la fiecare pas se execută prima regulă care se aplică. Acțiuni: `hint [P%]`, `random`, `key K`, `cell X Y`; condiții: `until N:`, `after N:`, `every N:` (și formele românești `indiciu`, `intamplare`, `tasta`, `celula`, `pana`, `dupa`, `la`). Rezultatul e o dovadă obișnuită, încărcată pe tablă, deci se poate adnota, trimite sau înscrie în Turneul din sală. Clasamentul programelor încercate se ține local. Limbajul e în `catalog::arena`.
 - **Continentele** (bifa de sub hartă, pornită implicit): locul punctului alege lumea — cardioida și estul: logică; bulbul de perioadă 2: potriviri și mese; antena: timp real; nordul și sudul: imagini și cuvinte — și, în ea, jocul. Apropierea de frontieră alege gradul țintă (2, 4, 6 sau 9), iar dintre șase semințe vecine cu punctul se ia cea cu gradul măsurat cel mai apropiat (`catalog::continents`). Limită: gradele măsurate ale multor jocuri stau într-un interval îngust, așa că ținta e adesea ratată cu mult; motoarele nu primesc încă parametri de dificultate. Fără bifă, harta alege doar sămânța, ca înainte.
+- **Provocarea**: fiecare partidă pe ture are o constrângere în plus, aceeași pentru toți cei cu aceeași sămânță — fără clicuri pe o coloană, număr par de mutări, coloanele clicurilor în palindrom sau niciodată două clicuri la rând pe același rând. Se verifică doar din dovadă (`extras::challenge`) și apare cu ✓ sau ✗ la sfârșit. Nu e garantat că fiecare provocare se poate îndeplini.
+- **Partida locului** (📍): sămânța se calculează pe telefon din celula geografică (latitudine și longitudine × 200, rotunjite) și din zi, deci cei aflați azi în aceeași zonă de aproximativ 500 m primesc aceeași partidă. Locația nu e trimisă nicăieri. Browserele dau locația doar paginilor servite prin HTTPS sau de pe `localhost`.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii
