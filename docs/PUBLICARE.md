@@ -35,3 +35,13 @@ Subdomeniul `polyarcade.chiuta.ro` este o presupunere, după modelul celorlalte 
 - Locația (Partida locului), criptarea (Seiful) și camera (Turneul din sală) cer HTTPS: merg pe domeniul publicat, nu neapărat din fișierul local.
 - Codurile QR conțin adresa de pe care e deschisă pagina; după publicare vor purta domeniul final.
 - Cardul de pe chiuta.ro: PolyArcade ar intra la „Rust games”, lângă TurboCursa și PolyTabletop.
+
+## Traduceri
+
+Cele opt limbi de bază au textele în cod (`crates/core/src/i18n.rs`, `tools/build-site.mjs`). Celelalte stau în `i18n/<limbă>.tsv`, câte o linie `cheie <TAB> text`.
+
+1. `python3 tools/i18n.py numbered` afișează toate textele în engleză, numerotate.
+2. Traducerea se scrie într-un fișier cu linii `număr|text`, apoi `python3 tools/i18n.py import <limbă> <fișier>`.
+3. `python3 tools/i18n.py status` arată câte chei are fiecare limbă. O limbă apare în aplicație, pe site și între README-uri abia când e completă.
+
+Traducerile de până acum sunt făcute automat și nu au fost revăzute de vorbitori nativi.

@@ -1,0 +1,300 @@
+won	Je hebt gewonnen!
+lost	Spel voorbij.
+over	Spel afgelopen.
+hint	Hint
+no_hint	Dit spel heeft nu geen hint.
+to_move	aan zet
+winner	wint
+duel_help	doe een zet en stuur dan de 🔗-link naar je tegenstander
+stage	Etappe
+stages_won	etappes gewonnen
+next_stage	klik voor de volgende etappe
+portrait	Portret van de partij
+portrait_help	De afbeelding komt uit je zetten: dezelfde partij geeft altijd hetzelfde portret.
+listen	Beluister de partij
+save_image	Afbeelding opslaan
+save_sound	Muziek opslaan (WAV)
+sound	Geluid
+gallery	Galerij
+aquarium	Aquarium: de spellen spelen zichzelf
+audio_mode	Audiomodus: spelen zonder scherm
+audio_help	Alt+pijlen verplaatsen de cursor · Alt+Enter drukt · Alt+R speelt de rij · Alt+S leest de status
+row	rij
+col	kolom
+empty	leeg
+selected	geselecteerd
+raised	hoogte
+grade	Graad
+turning	Keerpunt: zet
+chance_fell	je winkans daalde van
+to	naar
+retry_here	Opnieuw vanaf hier
+map	De kaart: de Mandelbrotverzameling
+map_help	Tik op een punt: dat is het level. De knop + zoomt in rond het laatst gekozen punt.
+intruders_left	Indringers over
+h_intruder	de afbeelding volgt een regel; klik op de cellen die haar breken
+notes	Geannoteerde partij
+notes_key	?? blunder · ? fout · ! goede zet · = de zet van de hint · getallen: winkans voor → na
+your_chance	jouw kans
+playing	Bezig
+choose	Kies een spel
+seed	Zaadje
+new	Nieuw spel
+help_term	Opdrachten: "x y" = klik op een cel · een toets/woord = opdracht · q = stoppen
+help_3d	In 3D: sleep om te draaien, wiel of twee vingers om te zoomen, kort tikken om te spelen.
+undo	Laatste zet ongedaan maken
+daily	Zaadje van de dag
+proof	Bewijs van de partij kopiëren
+proof_copied	Bewijs gekopieerd: wie het opent, kan de partij naspelen en controleren.
+proof_ok	Bewijs gecontroleerd door naspelen
+proof_bad	Ongeldig bewijs
+ghost	Geest
+resumed	Partij hervat waar je was gebleven.
+score	Score
+moves	Zetten
+moves_left	zetten over
+tiles_left	Stenen over
+to_find	Te vinden
+mistakes	Fouten
+length	Lengte
+you	Jij
+computer	computer
+opponent	tegenstander
+draw	gelijkspel
+finished	partij afgelopen
+gold	Goud
+lives	levens
+wave	golf
+downed	Neergehaald
+food	voedsel
+wood	hout
+workers	vrije werkers
+time	tijd
+coins	Munten
+days_left	dagen over
+diffs_left	Verschillen over
+distance	Afstand
+kicks	schoten
+ceiling_in	schoten tot het plafond zakt
+reserve	rijen in reserve
+ceiling_stopped	het plafond staat stil
+h_arrows	pijlen: links, rechts, omhoog, omlaag
+h_sudoku	Klik op een cel, dan 1–9 (0 wist)
+h_lights	doe alle lichten uit
+h_cards	klik op de bron en dan op het doel; een tweede klik op dezelfde kaart stuurt haar omhoog
+h_tiles	combineer twee gelijke vrije stenen
+h_words	klik op de eerste en de laatste letter
+h_letter	typ een letter
+h_gems	verwissel twee naburige edelstenen
+h_picture	Klik: gevuld → leeg gemarkeerd → gewist. De getallen geven de gevulde groepen in elke rij en kolom.
+h_column	klik op een kolom
+h_snake	pijlen, of klik in de gewenste richting
+h_reversi	speel op een gemarkeerd veld
+h_tower	klik naast het pad: toren
+h_lane	pijlen, of klik op een kolom
+h_crew	klik op een stapel of een obstakel
+h_garden	kies het gewas hieronder; klik op een bed om te zaaien of te oogsten
+h_diff	klik op een cel die tussen de twee afbeeldingen verschilt
+n_shoot	jouw schot: kies een zone
+n_keep	jij keept: kies waar je duikt
+t_goal	Doelpunt!
+t_saved	De keeper heeft hem gestopt.
+t_over	Over de lat.
+t_conceded	Je kreeg een doelpunt tegen.
+t_you_saved	Je hebt hem gestopt!
+t_they_over	De tegenstander schoot over de lat.
+h_arch	links: het gevonden bord · rechts: het beginbord · reconstrueer de zetten
+why	Waarom het werkt
+no_why	Dit spel heeft nog geen uitleg.
+w_lights	Twee keer drukken op dezelfde cel heft elkaar op, en de volgorde doet er niet toe. Het bord is vanuit een donker bord met drukken opgebouwd, dus ze herhalen dooft het. Gemarkeerde cellen, elk één keer te drukken:
+w_sudoku	Een sudoku is alleen geldig met precies één oplossing; het programma telt ze allemaal voordat je hem krijgt. De gemarkeerde aanwijzingen zijn onmisbaar: zonder een ervan zou het rooster meerdere oplossingen hebben. Onmisbaar van het totaal:
+w_rule0	Sierpinski-driehoek: cel (x, y) is gevuld precies wanneer x en y, geschreven in basis 2, nooit een 1 op dezelfde positie hebben.
+w_rule1	Sierpinski-tapijt: cel (x, y) is leeg precies wanneer x en y, geschreven in basis 3, het cijfer 1 op dezelfde positie hebben.
+w_rule2	Thue–Morse-bord: cel (x, y) is gevuld precies wanneer x XOR y, geschreven in basis 2, een even aantal keren het cijfer 1 bevat.
+w_rule3	Cantorstof: cel (x, y) is gevuld precies wanneer noch x noch y, geschreven in basis 3, het cijfer 1 bevat.
+w_mirror	Het tellen begint bij 0, vanuit een hoek; de afbeelding kan gespiegeld zijn. Gemarkeerde cellen zijn al gevonden.
+w_julia	Elk punt z van de afbeelding wordt steeds opnieuw vervangen door z² + c, waarbij c de constante van de scène is. De kleur toont na hoeveel stappen het punt ontsnapt; de punten die nooit ontsnappen vormen de Juliaverzameling.
+w_arch	Een zet schuift alle stenen naar één kant en voegt gelijke paren één keer samen. Zetten zijn niet terug te draaien, maar het zijn er weinig: vier richtingen en vier zetten geven hoogstens 256 paden, en het programma probeert ze allemaal voor de hint.
+relics	Relikwieën
+relic_found	Relikwie ontdekt
+relic0	Midden van de cardioïde (c = 0): z² heeft het vaste punt 0, en de Juliaverzameling is een perfecte cirkel.
+relic1	Midden van de knop met periode 2 (c = −1): 0 gaat naar −1 en terug naar 0, eindeloos. De Juliaverzameling heet hier de Basiliek.
+relic2	De hals bij de Zeepaardjesvallei (c = −0,75): hier raken de cardioïde en de knop elkaar. Recht erboven, op hoogte ε, nadert het aantal stappen tot ontsnapping maal ε het getal π.
+relic3	Het Misiurewicz-punt c = i: 0 ontsnapt niet en herhaalt zich niet vanaf het begin; na twee stappen belandt het in een cyclus van lengte 2. De Juliaverzameling is een dendriet, zonder binnenste.
+relic4	De punt van de antenne (c = −2): 0 gaat naar −2, dan naar 2, en blijft daar. De Juliaverzameling is het lijnstuk van −2 tot 2.
+relic5	Midden van de knop met periode 3 (c ≈ −0,1226 + 0,7449i): 0 keert elke drie stappen naar zichzelf terug. De Juliaverzameling is hier het Douady-konijn.
+hall	Zaaltoernooi
+hall_help	Spelers scannen de code, spelen op hun telefoon en tonen dit scherm de code van hun bewijs. Rangschikking: eerst de winnaars, dan de minste zetten.
+hall_scan	Bewijzen scannen
+hall_paste	of plak hier een bewijslink
+hall_no_cam	Deze browser kan geen QR-codes lezen met de camera; plak de bewijslink.
+hall_bad	Bewijs geweigerd: ander spel, ander zaadje, onvoltooide partij of beschadigde code.
+hall_ok	Bewijs gecontroleerd
+name	Je naam
+qr_long	De partij is te lang voor een QR-code; stuur de bewijslink.
+my_qr	QR-code van het bewijs
+train	Training
+train_intro	Training: hier ging je in een eerdere partij de fout in. Vind de betere zet.
+train_good	Juist. Deze oefening komt terug over (dagen):
+train_bad	Nog niet: er was een betere zet. De oefening komt morgen terug.
+train_none	Er staat nu geen oefening klaar. Ze komen uit de keerpunten van verloren partijen.
+duet_paste	Duet: plak het bewijs van een vriend van dezelfde partij
+duet_split	Jullie gingen uiteen bij zet
+duet_same	Jullie speelden identiek, van de eerste tot de laatste zet.
+duet_bad	Het bewijs is onleesbaar of hoort bij een andere partij.
+duet_back	Opnieuw vanaf de splitsing
+friend	je vriend
+feel	Aanraking
+feel_help	Schuif een vinger over het bord: elk soort cel heeft een eigen trilling en toon. Dubbel tikken drukt.
+coop	Samenwerken
+coop_guide	Jij bent de gids: je ziet alleen wat je partner niet ziet, en je kunt niets indrukken. Zeg hardop wat er moet gebeuren. De code is voor de telefoon van je partner.
+coop_pilot	Jij bent de piloot: je speelt zonder de aanwijzingen te zien. Luister naar je gids.
+coop_none	Dit spel kan niet als duo met rollen worden gespeeld. Probeer Afbeelding uit getallen, Fractale afbeelding of De archeoloog.
+arena	Automatenarena
+arena_help	Jij speelt niet: je schrijft regels, één per regel, en de automaat speelt de partij van de dag. Bij elke stap wordt de eerste regel uitgevoerd die van toepassing is. Voorwaarden: until N, after N, every N.
+arena_run	Uitvoeren op de partij van de dag
+arena_err	Regel niet begrepen op regel
+h_inv	klik op een groep gelijke cellen, minstens
+inv_left	cellen over
+w_inv	Niemand heeft de regels van dit spel geschreven: het programma koos roostergrootte, kleuren, groepsgrootte, zwaartekracht, bijvullen en doel, en hield de variant alleen omdat een gulzige automaat (die altijd de grootste, gemarkeerde groep neemt) hem wint en zes automaten die willekeurig drukken niet. Het doel ligt halverwege. Poging die door de zeef kwam:
+worlds	Continenten
+world0	Het continent van de logica
+world1	Het eiland van de paren
+world2	De antenne van realtime
+world3	De kusten van beelden en woorden
+target	beoogde moeilijkheid
+h_restore	in deze partij ontbreken zetten; zet ze terug zodat ze nog steeds gewonnen eindigt. Hierna volgt:
+challenge	Uitdaging
+con0	win zonder één klik in kolom
+con1	win met een even aantal zetten
+con2	win zo dat de kolommen van je klikken van beide kanten hetzelfde lezen
+con3	win zonder twee klikken na elkaar op dezelfde rij
+place	De partij van deze plek
+place_ok	De partij van deze plek: iedereen die vandaag in hetzelfde gebied is (ongeveer 500 m) krijgt hetzelfde zaadje. Je locatie verlaat de telefoon niet.
+place_no	De browser gaf geen locatie, dus de partij van deze plek kan niet worden berekend.
+menu	Meer
+words	Typ een naam of een versregel: het wordt een partij
+words_ok	De partij van deze woorden. Wie dezelfde tekst typt, krijgt dezelfde partij:
+fair	Eerlijk duel
+fair_ok	Eerlijk duel: van de partijen van vandaag past deze het best bij jouw niveau. Elke speler drukt op zijn eigen telefoon; wie zijn eigen partij wint, wint.
+fair_no	Dit spel heeft geen gemeten graad, dus er kan geen partij op jouw maat worden gekozen.
+mosaic	Evenementmozaïek
+fair_flat	In dit spel hebben alle partijen van vandaag dezelfde graad, dus het duel kan niet op niveaus worden afgestemd; de eerste is gekozen.
+sheet	Afdrukbaar blad
+sheet_help	Los op papier op; scan de code om dezelfde partij op een telefoon te openen en te controleren.
+book	Openingsboek
+book_none	Je hebt nog geen voltooide partijen van dit spel. Het boek wordt geschreven uit je eigen partijen, zonder hints.
+book_head	eerste zetten · partijen · gewonnen
+vault	De kluis
+vault_first	De kluis wordt gesloten met een gewonnen partij Sudoku of De fractale indringer: win die eerst en schrijf dan het bericht.
+vault_msg	het bericht om op te sluiten
+vault_lock	Sluiten met deze partij
+vault_locked	🔒 Met deze partij is een bericht opgesloten. Win haar om het te lezen.
+vault_open	🔓 Het bericht uit de kluis:
+vault_no	De kluis kan hier niet worden gebruikt: de browser biedt op deze pagina geen versleuteling, of het bericht is beschadigd.
+h_build	klikken op een cel verandert haar kleur; bouw een bord dat de gulzige automaat verliest maar dat wel leeg kan
+arch_greedy	de gulzige houdt over
+arch_solution	oplossing
+arch_code	levelcode
+h_built	maak het bord leeg: klik op een groep van minstens twee gelijke cellen; de cellen erboven vallen
+built_play	Speel het gebouwde level
+breed	Nieuwe generatie
+breed_help	Nakomelingen van je programma, elk met één tot drie mutaties en het resultaat op de partij van de dag. Druk op één om die te houden.
+chain_stage	etappe
+chain	Spellenketen
+chain_help	Kies twee of drie spellen. Elke etappe heeft een zettenbudget, en wat je in de ene bespaart, komt bij de volgende.
+chain_go	Start de keten
+story	Het verhaal van de partij
+relay	Estafette
+relay_on	Estafette: je doet drie zetten en toont dan de code aan de volgende speler, die dezelfde partij voortzet.
+relay_pass	Je beurt is voorbij. De volgende speler scant de code en doet de volgende drie zetten.
+fossil	Het fossiel
+fossil_on	Het fossiel: de gemarkeerde cellen druk je in dit spel het vaakst in. Win zonder ze aan te raken.
+fossil_none	Je hebt nog niet genoeg voltooide partijen van dit spel om sporen achter te laten.
+fossil_ok	je won en ontweek de fossielen
+fossil_hit	je raakte een fossiel aan of won niet
+stereo	Stereoscopisch beeld (voor een bril)
+game.diferente-in-fractal	Fractale verschillen
+game.intrusul-din-fractal	De fractale indringer
+game.arhitectul	De architect
+game.tabla-construita	Het gebouwde bord
+game.jocul-inventat	Het verzonnen spel
+game.schimb-de-pietre	Edelstenen wisselen
+game.echipa-de-drum	De wegploeg
+game.sapte-coloane	Zeven kolommen
+game.perechi-de-piese	Stenenparen
+game.bile-pe-coloane	Bellen in kolommen
+game.tablou-fractal	Fractale afbeelding
+game.tablou-din-cifre	Afbeelding uit getallen
+game.sarpele	De slang
+game.drumul-fractal	De fractale weg
+game.paznicul-stelar	De sterrenwachter
+game.turnuri-pe-traseu	Torens langs het pad
+game.reversi	Reversi
+game.reversi-duel	Reversi voor twee
+game.vanatoare-de-cuvinte	Woordenjacht
+game.ghiceste-cuvantul	Raad het woord
+game.puteri-de-doi	Machten van twee
+game.sudoku	Sudoku
+game.lant	Spellenketen
+game.restauratorul	De restaurator
+game.arheologul	De archeoloog
+game.stinge-luminile	Lichten uit
+game.lovituri-de-departajare	Strafschoppen
+game.gradina	De tuin
+game.maraton	De marathon
+site.title	PolyArcade — spellen die je kunt bewijzen
+site.badge	Gratis · Offline · Geen account
+site.tagline	Een speelhal in één bestand.
+site.lead	{n} originele spellen, vanaf nul geschreven in Rust, speelbaar in de browser in 2D en 3D. Elke partij laat een bewijs achter dat iedereen kan naspelen en controleren — zonder server, reclame of tracking.
+site.play	Nu spelen
+site.source	Broncode
+site.live	Wat je hieronder ziet is geen video: dit zijn de spellen, die zichzelf spelen, op dit moment.
+site.sGames	originele spellen
+site.sFam	genrefamilies
+site.sLang	volledige talen
+site.sSize	KB, alles bij elkaar
+site.sSent	verzonden bytes
+site.hDiff	Wat het heeft en andere niet
+site.f1	Bewijzen, geen scores
+site.f1t	Een partij komt neer op een korte tekenreeks: het spel, het zaadje en de zetten. Wie haar ontvangt, speelt haar na en ziet precies hetzelfde resultaat. Met zo'n ranglijst kun je niet valsspelen en je hebt geen account nodig.
+site.f2	Samen, zonder internet
+site.f2t	Zaaltoernooi, samenwerken op twee telefoons, estafette, duel per brief: alles gaat via QR-codes en links. Een groot scherm toont de partij, de telefoons spelen haar, en de gastheer controleert elk bewijs.
+site.f3	Analyse zoals bij schaken
+site.f3t	Na een partij zie je de zet waarmee je verloor, alle zetten met hun tekens, en oefeningen uit je eigen fouten die na dagen terugkomen. De automatische spelers die dit doen, meten ook de moeilijkheid.
+site.f4	Fractals zijn de inhoud
+site.f4t	De levelkaart is de Mandelbrotverzameling: elk punt is een partij, en de plekken met een naam in de wiskunde verbergen relikwieën. Scènes, wegen en het portret van elke partij komen uit dezelfde formules, niet uit getekende afbeeldingen.
+site.f5	Ook zonder scherm
+site.f5t	Beurtspellen zijn te spelen met geluid en aanraking: het bord wordt voorgelezen, elke cel heeft een eigen toon en trilling, en elke partij wordt een kort muziekstuk dat je kunt beluisteren en opslaan.
+site.f6	Schrijf je eigen speler
+site.f6t	In de Arena speel je niet: je schrijft een paar regels voor een automaat en kweekt hem daarna met mutaties. In de Architect bouw je levels die de automaat verliest. Het is programmeren, gebracht als spel.
+site.hGames	De spellen
+site.gamesNote	Tik op een spel om het te openen. Alle namen, regels en levels zijn origineel.
+site.hShots	Uit de app
+site.c1	De 3D-weergave, met de hand geschreven in WebGL
+site.c2	Een realtimespel
+site.c3	De stereoscopische weergave, voor een bril
+site.c4	Het menu, elke functie bij naam
+site.c5	De kaart: de Mandelbrotverzameling
+site.c6	Het zaaltoernooi, met de code van de partij
+site.hHow	Zo begin je
+site.h1	Open de speelpagina. Er wordt niets geïnstalleerd en niets gevraagd.
+site.h2	Kies een spel en een zaadje, of druk op "Zaadje van de dag" voor de partij die iedereen vandaag heeft.
+site.h3	Bewaar de speelpagina op je telefoon of een USB-stick: ze werkt zonder internet, zo lang je wilt.
+site.hClean	Clean-room en eerlijkheid
+site.clean	PolyArcade vertrok van de genres van een catalogus met casual games, maar bevat er niets uit: geen titel, verhaal, level, afbeelding of regel code. De referentiespellen zijn nooit gedownload, uitgevoerd of uit elkaar gehaald. Elke regel is opnieuw geschreven en door tests gedekt.
+site.limits	Wat het nog niet is: het is nog niet op echte telefoons gecontroleerd; de geluids- en aanraakweergave zijn niet met blinde gebruikers geprobeerd; de vertalingen zijn niet door moedertaalsprekers nagekeken; de gemeten moeilijkheid onderscheidt partijen slechts bij een deel van de spellen. De graphics zijn gegenereerd, niet getekend.
+site.hBuild	Voor wie de code wil
+site.build	Rust, zonder externe afhankelijkheden; de brug naar de browser en de 3D-renderer zijn met de hand geschreven. Apache-2.0-licentie.
+site.footer	Onafhankelijk persoonlijk project · Fără Frontiere · trade-free
+site.contact	Vragen en correcties
+site.version	Versie
+site.updated	Laatst bijgewerkt
+site.rPlay	Spelen in de browser
+site.rDoc	Documentatie
+site.rGuide	De volledige technische gids (in het Roemeens): elk spel en elke functie, met haar grenzen
+site.rChanges	Versiegeschiedenis
+site.rClean	De clean-room-regel
+site.rLic	Licentie
+site.rBuild	Bouwen
+site.skip	Naar de inhoud

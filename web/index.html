@@ -168,7 +168,7 @@ const PAL = { // fundal, text
   0:["#161a22","#8a93a6"], 1:["#2b3345","#e8e6df"], 2:["#3a4a6b","#e8e6df"], 3:["#c9892b","#14100a"],
   4:["#2f7d4f","#eafff1"], 5:["#a23b3b","#fff0f0"], 6:["#f3efe6","#c0392b"], 7:["#f3efe6","#1b1b1b"],
   8:["#1f2430","#8a93a6"], 9:["#32508a","#cfe0ff"] };
-const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
+let LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];   // la pornire se înlocuiește cu lista limbilor traduse complet (pa_langs)
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
 let whyOn = false, whyCells = [];
@@ -1202,6 +1202,7 @@ async function boot() {
   const bytes = WASM_B64.startsWith("__") ? await (await fetch("polyarcade_web.wasm")).arrayBuffer()
                                            : Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
   ex = (await WebAssembly.instantiate(bytes, {})).instance.exports;
+  LANGS = out(ex.pa_langs()).split(",");
   LANGS.forEach(l => $("lang").add(new Option(l.toUpperCase(), l)));
   const want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ro").slice(0, 2).toLowerCase();
   $("lang").value = LANGS.includes(want) ? want : "ro"; names();

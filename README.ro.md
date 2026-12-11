@@ -1,10 +1,10 @@
 # PolyArcade
 
-**Română** · [English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+**Română** · [English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [Русский](README.ru.md)
 
 **O sală de jocuri într-un singur fișier.** Gratuit · Offline · Fără cont.
 
-Versiune: 0.28.0 · Ultima actualizare: 2026-12-11
+Versiune: 0.29.0 · Ultima actualizare: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
@@ -37,7 +37,7 @@ Rust, fără nicio dependență externă; puntea către browser și rendererul 3
 
 ```sh
 cargo test --workspace                      # documentație: docs/
-cargo run -p polyarcade-term -- --list      # terminal
+cargo run -p polyarcade -- --list      # terminal
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

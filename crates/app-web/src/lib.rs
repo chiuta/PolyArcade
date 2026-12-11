@@ -110,6 +110,12 @@ pub extern "C" fn pa_catalog() -> *const u8 {
     output(catalog_text(if lang.is_empty() { "ro" } else { &lang }))
 }
 
+/// Limbile traduse complet, despărțite prin virgulă, în ordinea în care le arată pagina.
+#[no_mangle]
+pub extern "C" fn pa_langs() -> *const u8 {
+    output(i18n::complete_langs().join(","))
+}
+
 /// Intrare: `cheie \t limbă`. Ieșire: textul de interfață.
 #[no_mangle]
 pub extern "C" fn pa_text() -> *const u8 {

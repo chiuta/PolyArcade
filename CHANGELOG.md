@@ -2,6 +2,14 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.29.0 — 2026-12-11
+
+Limbi suplimentare.
+
+- traducerile stau în `i18n/<limbă>.tsv` (aplicație, nume de jocuri, pagină de prezentare, README) și se importă cu `tools/i18n.py`, care verifică locurile de umplut, cifrele și semnele
+- patru limbi noi, complete: Nederlands, Polski, Українська, Русский (12 din cele 27 vizate); aplicația, site-ul și README-urile arată doar limbile complete
+- o cheie netradusă cade pe engleză
+
 ## 0.28.0 — 2026-12-11
 
 Pregătire pentru publicare.

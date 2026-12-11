@@ -7,16 +7,17 @@ const root = new URL("..", import.meta.url).pathname, at = p => root + p;
 const VERSION = /version = "([^"]+)"/.exec(readFileSync(at("Cargo.toml"), "utf8"))[1];
 const DATE = new Date().toISOString().slice(0, 10);
 const DOMAIN = "polyarcade.chiuta.ro", REPO = "https://github.com/chiuta/PolyArcade";
-const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
-const NAMES = ["Română", "English", "Français", "Italiano", "Español", "Português", "Deutsch", "Magyar"];
+const BASE = 8;   // primele opt limbi au textele chiar în acest fișier; celelalte vin din i18n/<limbă>.tsv (cheile `site.*`)
+const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu", "nl", "pl", "cs", "sk", "bg", "el", "sv", "da", "fi", "et", "lv", "lt", "sl", "hr", "mt", "ga", "uk", "tr", "ru"];
+const NAMES = ["Română", "English", "Français", "Italiano", "Español", "Português", "Deutsch", "Magyar", "Nederlands", "Polski", "Čeština", "Slovenčina", "Български", "Ελληνικά", "Svenska", "Dansk", "Suomi", "Eesti", "Latviešu", "Lietuvių", "Slovenščina", "Hrvatski", "Malti", "Gaeilge", "Українська", "Türkçe", "Русский"];
 
 // ---------------------------------------------------------------- catalogul, din modul
 const wasm = await WebAssembly.instantiate(readFileSync(at("dist/polyarcade_web.wasm")));
 const ex = wasm.instance.exports, enc = new TextEncoder(), dec = new TextDecoder();
 const send = s => { const b = enc.encode(s), p = ex.pa_in(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); };   // întâi alocarea: memoria poate crește
 const out = p => dec.decode(new Uint8Array(ex.memory.buffer, p, ex.pa_len()));
-const catalog = lang => { send(lang); return out(ex.pa_catalog()).trim().split("\n").map(l => { const [id, family, name] = l.split("\t"); return { id, family, name }; }); };
-const GAMES = Object.fromEntries(LANGS.map(l => [l, catalog(l)]));
+const catalogOf = lang => { send(lang); return out(ex.pa_catalog()).trim().split("\n").map(l => { const [id, family, name] = l.split("\t"); return { id, family, name }; }); };
+const GAMES = Object.fromEntries(LANGS.map(l => [l, catalogOf(l)]));
 const COUNT = GAMES.ro.length, FAMILIES = new Set(GAMES.ro.map(g => g.family)).size;
 const KB = Math.round(readFileSync(at("dist/index.html")).length / 1024);
 
@@ -78,7 +79,17 @@ const T = {
   rBuild: ["Construire", "Building", "Compilation", "Compilazione", "Compilación", "Compilação", "Bauen", "Fordítás"],
   skip: ["Sari la conținut", "Skip to content", "Aller au contenu", "Vai al contenuto", "Saltar al contenido", "Saltar para o conteúdo", "Zum Inhalt springen", "Ugrás a tartalomhoz"],
 };
-for (const [k, v] of Object.entries(T)) if (v.length !== LANGS.length) throw new Error(`textul „${k}” nu are toate limbile`);
+for (const [k, v] of Object.entries(T)) if (v.length !== BASE) throw new Error(`textul „${k}” nu are toate limbile de bază`);
+// Limbile suplimentare: textul tradus din fișierul limbii sau, dacă lipsește, cel englezesc.
+const SOURCE_KEYS = readFileSync(at("i18n/_en.tsv"), "utf8").split("\n").filter(Boolean).length;
+const COMPLETE = [];
+LANGS.slice(BASE).forEach(l => {
+  const lines = readFileSync(at(`i18n/${l}.tsv`), "utf8").split("\n").filter(x => x.includes("\t")), have = new Map(lines.map(x => { const i = x.indexOf("\t"); return [x.slice(0, i), x.slice(i + 1)]; }));
+  for (const [k, v] of Object.entries(T)) v.push(have.get(`site.${k}`) || v[1]);
+  if (have.size >= SOURCE_KEYS) COMPLETE.push(l);
+});
+const FULL_COUNT = BASE + COMPLETE.length;
+const SHOWN = LANGS.map((l, i) => i).filter(i => i < BASE || COMPLETE.includes(LANGS[i]));   // pagini și README doar pentru limbile complete
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -94,7 +105,7 @@ function page(li, depth) {
 <title>${t("title")}</title>
 <meta name="description" content="${esc(T.lead[li].replace("{n}", COUNT))}">
 <link rel="canonical" href="${url}">
-${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="https://${DOMAIN}/${l}/">`).join("\n")}
+${SHOWN.map(i => `<link rel="alternate" hreflang="${LANGS[i]}" href="https://${DOMAIN}/${LANGS[i]}/">`).join("\n")}
 <meta property="og:title" content="${t("title")}"><meta property="og:description" content="${t("tagline")}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://${DOMAIN}/img/joc-3d.webp"><meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0e15">
 <style>
@@ -132,7 +143,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="https://${DOMAIN}/
 <header class="hero">
   <canvas id="fractal" width="240" height="150" aria-hidden="true"></canvas>
   <div class="wrap">
-    <nav class="langs" aria-label="Languages">${LANGS.map((l, i) => `<a href="${up}${l}/" hreflang="${l}" lang="${l}"${i === li ? ' aria-current="page"' : ""}>${NAMES[i]}</a>`).join("")}</nav>
+    <nav class="langs" aria-label="Languages">${SHOWN.map(i => `<a href="${up}${LANGS[i]}/" hreflang="${LANGS[i]}" lang="${LANGS[i]}"${i === li ? ' aria-current="page"' : ""}>${NAMES[i]}</a>`).join("")}</nav>
     <span class="badge">${t("badge")}</span>
     <h1>POLY<span>ARCADE</span></h1>
     <p class="tag">${t("tagline")}</p>
@@ -147,7 +158,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="https://${DOMAIN}/
     <div class="stats">
       <div class="stat"><b>${COUNT}</b><span>${t("sGames")}</span></div>
       <div class="stat"><b>${FAMILIES}</b><span>${t("sFam")}</span></div>
-      <div class="stat"><b>${LANGS.length}</b><span>${t("sLang")}</span></div>
+      <div class="stat"><b>${FULL_COUNT}</b><span>${t("sLang")}</span></div>
       <div class="stat"><b>${KB}</b><span>${t("sSize")}</span></div>
       <div class="stat"><b>0</b><span>${t("sSent")}</span></div>
     </div>
@@ -163,7 +174,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="https://${DOMAIN}/
 <pre>git clone ${REPO}.git
 cd PolyArcade
 cargo test --workspace
-cargo run -p polyarcade-term -- --list
+cargo run -p polyarcade -- --list
 bash tools/build-web.sh        # dist/index.html</pre></section>
 </main>
 <footer><div class="wrap">
@@ -194,7 +205,7 @@ bash tools/build-web.sh        # dist/index.html</pre></section>
 }
 
 mkdirSync(at("site/play"), { recursive: true });
-LANGS.forEach((l, i) => { mkdirSync(at(`site/${l}`), { recursive: true }); writeFileSync(at(`site/${l}/index.html`), page(i, 1)); });
+SHOWN.forEach(i => { mkdirSync(at(`site/${LANGS[i]}`), { recursive: true }); writeFileSync(at(`site/${LANGS[i]}/index.html`), page(i, 1)); });
 writeFileSync(at("site/index.html"), page(0, 0));
 writeFileSync(at("site/play/index.html"), readFileSync(at("dist/index.html")));
 writeFileSync(at("site/CNAME"), DOMAIN + "\n");
@@ -202,8 +213,8 @@ writeFileSync(at("site/.nojekyll"), "");
 if (existsSync(at("web/site/img"))) cpSync(at("web/site/img"), at("site/img"), { recursive: true });
 // ---------------------------------------------------------------- README în cele opt limbi, din aceleași texte
 const readmeName = l => (l === "en" ? "README.md" : `README.${l}.md`);
-LANGS.forEach((l, i) => {
-  const t = k => T[k][i], bar = LANGS.map((x, j) => (x === l ? `**${NAMES[j]}**` : `[${NAMES[j]}](${readmeName(x)})`)).join(" · ");
+SHOWN.forEach(i => {
+  const l = LANGS[i], t = k => T[k][i], bar = SHOWN.map(j => (j === i ? `**${NAMES[j]}**` : `[${NAMES[j]}](${readmeName(LANGS[j])})`)).join(" · ");
   writeFileSync(at(readmeName(l)), `# PolyArcade
 
 ${bar}
@@ -238,7 +249,7 @@ ${t("build")}
 
 \`\`\`sh
 cargo test --workspace                      # ${t("rDoc").toLowerCase()}: docs/
-cargo run -p polyarcade-term -- --list      # terminal
+cargo run -p polyarcade -- --list      # terminal
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 \`\`\`
@@ -264,4 +275,4 @@ ${t("contact")}: alexio@trom.tf · [chiuta.ro](https://chiuta.ro) · [Buy Me a C
 `);
 });
 
-console.log(`site/: ${LANGS.length} limbi, ${COUNT} jocuri în ${FAMILIES} familii, pagina de joc ${KB} KB, versiunea ${VERSION}`);
+console.log(`site/: ${FULL_COUNT} limbi complete din ${LANGS.length} (${COMPLETE.join(", ") || "nicio limbă suplimentară"}), ${COUNT} jocuri în ${FAMILIES} familii, pagina de joc ${KB} KB, versiunea ${VERSION}`);

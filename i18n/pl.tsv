@@ -1,0 +1,300 @@
+won	Wygrana!
+lost	Koniec gry.
+over	Gra zakończona.
+hint	Podpowiedź
+no_hint	Ta gra nie ma teraz podpowiedzi.
+to_move	na ruchu
+winner	wygrywa
+duel_help	wykonaj ruch, a potem wyślij link 🔗 przeciwnikowi
+stage	Etap
+stages_won	wygrane etapy
+next_stage	kliknij, aby przejść do następnego etapu
+portrait	Portret partii
+portrait_help	Obraz powstaje z twoich ruchów: ta sama partia daje zawsze ten sam portret.
+listen	Posłuchaj partii
+save_image	Zapisz obraz
+save_sound	Zapisz muzykę (WAV)
+sound	Dźwięk
+gallery	Galeria
+aquarium	Akwarium: gry grają same
+audio_mode	Tryb dźwiękowy: graj bez ekranu
+audio_help	Alt+strzałki przesuwają kursor · Alt+Enter naciska · Alt+R odtwarza wiersz · Alt+S czyta stan
+row	wiersz
+col	kolumna
+empty	puste
+selected	wybrane
+raised	wysokość
+grade	Stopień
+turning	Punkt zwrotny: ruch
+chance_fell	twoja szansa na wygraną spadła z
+to	do
+retry_here	Spróbuj od tego miejsca
+map	Mapa: zbiór Mandelbrota
+map_help	Dotknij punktu: to jest poziom. Przycisk + przybliża wokół ostatnio wybranego punktu.
+intruders_left	Pozostali intruzi
+h_intruder	obraz podlega regule; klikaj komórki, które ją łamią
+notes	Partia z komentarzem
+notes_key	?? gruby błąd · ? błąd · ! dobry ruch · = ruch z podpowiedzi · liczby: szansa na wygraną przed → po
+your_chance	twoja szansa
+playing	W grze
+choose	Wybierz grę
+seed	Ziarno
+new	Nowa gra
+help_term	Polecenia: "x y" = kliknięcie komórki · klawisz/słowo = polecenie · q = wyjście
+help_3d	W 3D: przeciągnij, aby obrócić, kółko lub dwa palce, aby przybliżyć, krótkie dotknięcie, aby zagrać.
+undo	Cofnij ostatni ruch
+daily	Ziarno dnia
+proof	Skopiuj dowód partii
+proof_copied	Dowód skopiowany: każdy, kto go otworzy, może odtworzyć i sprawdzić partię.
+proof_ok	Dowód sprawdzony przez odtworzenie
+proof_bad	Nieprawidłowy dowód
+ghost	Duch
+resumed	Partia wznowiona tam, gdzie ją przerwano.
+score	Wynik
+moves	Ruchy
+moves_left	pozostałe ruchy
+tiles_left	Pozostałe kamienie
+to_find	Do znalezienia
+mistakes	Błędy
+length	Długość
+you	Ty
+computer	komputer
+opponent	przeciwnik
+draw	remis
+finished	partia zakończona
+gold	Złoto
+lives	życia
+wave	fala
+downed	Zestrzelone
+food	jedzenie
+wood	drewno
+workers	wolni robotnicy
+time	czas
+coins	Monety
+days_left	pozostałe dni
+diffs_left	Pozostałe różnice
+distance	Dystans
+kicks	strzały
+ceiling_in	strzałów do opadnięcia sufitu
+reserve	wiersze w zapasie
+ceiling_stopped	sufit się zatrzymał
+h_arrows	strzałki: w lewo, w prawo, w górę, w dół
+h_sudoku	Kliknij komórkę, potem 1–9 (0 czyści)
+h_lights	zgaś wszystkie światła
+h_cards	kliknij źródło, potem cel; drugie kliknięcie tej samej karty wysyła ją na górę
+h_tiles	połącz dwa identyczne wolne kamienie
+h_words	kliknij pierwszą i ostatnią literę
+h_letter	wpisz literę
+h_gems	zamień dwa sąsiednie klejnoty
+h_picture	Kliknięcie: wypełnione → oznaczone jako puste → wyczyszczone. Liczby podają wypełnione grupy w każdym wierszu i kolumnie.
+h_column	kliknij kolumnę
+h_snake	strzałki albo kliknięcie w wybranym kierunku
+h_reversi	graj na oznaczonym polu
+h_tower	kliknij poza szlakiem: wieża
+h_lane	strzałki albo kliknięcie kolumny
+h_crew	kliknij stos lub przeszkodę
+h_garden	wybierz uprawę poniżej; kliknij grządkę, aby siać lub zbierać
+h_diff	kliknij komórkę, która różni się na obu obrazach
+n_shoot	twój strzał: wybierz strefę
+n_keep	bronisz: wybierz, gdzie się rzucić
+t_goal	Gol!
+t_saved	Bramkarz obronił.
+t_over	Nad poprzeczką.
+t_conceded	Straciłeś gola.
+t_you_saved	Obroniłeś!
+t_they_over	Przeciwnik strzelił nad poprzeczką.
+h_arch	po lewej: znaleziona plansza · po prawej: plansza początkowa · odtwórz ruchy
+why	Dlaczego to działa
+no_why	Ta gra nie ma jeszcze wyjaśnienia.
+w_lights	Dwa naciśnięcia tej samej komórki znoszą się, a kolejność naciśnięć nie ma znaczenia. Planszę zbudowano naciśnięciami z ciemnej planszy, więc ich powtórzenie ją gasi. Oznaczone komórki, każdą nacisnąć raz:
+w_sudoku	Sudoku jest poprawne tylko wtedy, gdy ma dokładnie jedno rozwiązanie; program liczy je wszystkie, zanim je poda. Oznaczone wskazówki są niezastąpione: bez którejkolwiek z nich diagram miałby kilka rozwiązań. Niezastąpione ze wszystkich:
+w_rule0	Trójkąt Sierpińskiego: komórka (x, y) jest wypełniona dokładnie wtedy, gdy x i y, zapisane w systemie o podstawie 2, nigdy nie mają 1 na tej samej pozycji.
+w_rule1	Dywan Sierpińskiego: komórka (x, y) jest pusta dokładnie wtedy, gdy x i y, zapisane w systemie o podstawie 3, mają cyfrę 1 na tej samej pozycji.
+w_rule2	Plansza Thuego–Morse'a: komórka (x, y) jest wypełniona dokładnie wtedy, gdy x XOR y, zapisane w systemie o podstawie 2, zawiera parzystą liczbę cyfr 1.
+w_rule3	Pył Cantora: komórka (x, y) jest wypełniona dokładnie wtedy, gdy ani x, ani y, zapisane w systemie o podstawie 3, nie zawierają cyfry 1.
+w_mirror	Liczenie zaczyna się od 0, od rogu; obraz może być odbity. Oznaczone komórki to te już znalezione.
+w_julia	Każdy punkt z obrazu jest wciąż zastępowany przez z² + c, gdzie c to stała sceny. Kolor pokazuje, po ilu krokach punkt ucieka; punkty, które nigdy nie uciekają, tworzą zbiór Julii.
+w_arch	Ruch przesuwa wszystkie kamienie w jedną stronę i raz łączy równe pary. Ruchów nie da się cofnąć, ale jest ich mało: cztery kierunki i cztery ruchy dają najwyżej 256 dróg, a program sprawdza je wszystkie, żeby dać podpowiedź.
+relics	Relikty
+relic_found	Odkryto relikt
+relic0	Środek kardioidy (c = 0): z² ma punkt stały 0, a zbiór Julii jest idealnym okręgiem.
+relic1	Środek pąka o okresie 2 (c = −1): 0 przechodzi w −1 i wraca do 0, bez końca. Tutejszy zbiór Julii nazywa się Bazyliką.
+relic2	Szyja przy Dolinie Koników Morskich (c = −0,75): tu stykają się kardioida i pąk. Dokładnie nad nią, na wysokości ε, liczba kroków do ucieczki pomnożona przez ε zbliża się do π.
+relic3	Punkt Misiurewicza c = i: 0 ani nie ucieka, ani nie powtarza się od początku; po dwóch krokach wpada w cykl długości 2. Zbiór Julii jest dendrytem, bez wnętrza.
+relic4	Koniec anteny (c = −2): 0 przechodzi w −2, potem w 2 i tam zostaje. Zbiór Julii to odcinek od −2 do 2.
+relic5	Środek pąka o okresie 3 (c ≈ −0,1226 + 0,7449i): 0 wraca do siebie co trzy kroki. Tutejszy zbiór Julii to królik Douady'ego.
+hall	Turniej na sali
+hall_help	Gracze skanują kod, grają na telefonach i pokazują temu ekranowi kod swojego dowodu. Ranking: najpierw zwycięzcy, potem najmniej ruchów.
+hall_scan	Skanuj dowody
+hall_paste	albo wklej tutaj link dowodu
+hall_no_cam	Ta przeglądarka nie potrafi czytać kodów QR kamerą; wklej link dowodu.
+hall_bad	Dowód odrzucony: inna gra, inne ziarno, niedokończona partia albo uszkodzony kod.
+hall_ok	Dowód sprawdzony
+name	Twoje imię
+qr_long	Partia jest za długa na kod QR; wyślij link dowodu.
+my_qr	Kod QR dowodu
+train	Trening
+train_intro	Trening: tu popełniłeś błąd we wcześniejszej partii. Znajdź lepszy ruch.
+train_good	Dobrze. To ćwiczenie wróci za (dni):
+train_bad	Jeszcze nie: był lepszy ruch. Ćwiczenie wróci jutro.
+train_none	Teraz nie ma ćwiczeń do zrobienia. Powstają z punktów zwrotnych przegranych partii.
+duet_paste	Duet: wklej dowód znajomego z tej samej partii
+duet_split	Rozeszliście się przy ruchu
+duet_same	Graliście identycznie, od pierwszego do ostatniego ruchu.
+duet_bad	Dowodu nie da się odczytać albo należy do innej partii.
+duet_back	Zagraj od rozejścia
+friend	twój znajomy
+feel	Dotyk
+feel_help	Przesuwaj palcem po planszy: każdy rodzaj komórki ma własną wibrację i ton. Podwójne dotknięcie naciska.
+coop	Współpraca
+coop_guide	Jesteś przewodnikiem: widzisz tylko to, czego nie widzi partner, i niczego nie możesz nacisnąć. Mów na głos, co robić. Kod jest dla telefonu partnera.
+coop_pilot	Jesteś pilotem: grasz, nie widząc wskazówek. Słuchaj przewodnika.
+coop_none	W tę grę nie da się grać we dwoje z rolami. Spróbuj Obrazu z liczb, Obrazu fraktalnego albo Archeologa.
+arena	Arena automatów
+arena_help	Nie grasz sam: piszesz reguły, po jednej w wierszu, a automat gra partię dnia. W każdym kroku wykonywana jest pierwsza reguła, która pasuje. Warunki: until N, after N, every N.
+arena_run	Uruchom na partii dnia
+arena_err	Niezrozumiała reguła w wierszu
+h_inv	kliknij grupę jednakowych komórek, co najmniej
+inv_left	pozostałe komórki
+w_inv	Nikt nie napisał reguł tej gry: program wybrał rozmiar siatki, kolory, wielkość grupy, grawitację, uzupełnianie i cel, a wariant zachował tylko dlatego, że zachłanny automat (zawsze bierze największą, oznaczoną grupę) go wygrywa, a sześć automatów naciskających losowo nie. Cel leży w połowie drogi między nimi. Próba, która przeszła przez sito:
+worlds	Kontynenty
+world0	Kontynent logiki
+world1	Wyspa dopasowań
+world2	Antena czasu rzeczywistego
+world3	Brzegi obrazów i słów
+target	docelowa trudność
+h_restore	w tej partii brakuje ruchów; wstaw je z powrotem, aby nadal kończyła się wygraną. Dalej następuje:
+challenge	Wyzwanie
+con0	wygraj bez ani jednego kliknięcia w kolumnie
+con1	wygraj parzystą liczbą ruchów
+con2	wygraj tak, aby kolumny twoich kliknięć czytały się tak samo z obu stron
+con3	wygraj bez dwóch kliknięć z rzędu w tym samym wierszu
+place	Partia tego miejsca
+place_ok	Partia tego miejsca: wszyscy, którzy są dziś w tej samej okolicy (około 500 m), dostają to samo ziarno. Twoja lokalizacja nie opuszcza telefonu.
+place_no	Przeglądarka nie podała lokalizacji, więc partii tego miejsca nie da się obliczyć.
+menu	Więcej
+words	Wpisz imię albo wers: stanie się partią
+words_ok	Partia tych słów. Każdy, kto wpisze ten sam tekst, dostanie tę samą partię:
+fair	Uczciwy pojedynek
+fair_ok	Uczciwy pojedynek: spośród dzisiejszych partii ta najlepiej pasuje do twojego poziomu. Każdy gracz naciska na własnym telefonie; wygrywa ten, kto wygra swoją partię.
+fair_no	Ta gra nie ma zmierzonego stopnia, więc nie da się dobrać partii do ciebie.
+mosaic	Mozaika wydarzenia
+fair_flat	W tej grze wszystkie dzisiejsze partie mają ten sam stopień, więc pojedynku nie da się dopasować do poziomów; wybrano pierwszą.
+sheet	Arkusz do druku
+sheet_help	Rozwiąż na papierze; zeskanuj kod, aby otworzyć tę samą partię na telefonie i sprawdzić.
+book	Książka otwarć
+book_none	Nie masz jeszcze ukończonych partii tej gry. Książka powstaje z twoich własnych partii, bez podpowiedzi.
+book_head	pierwsze ruchy · partie · wygrane
+vault	Sejf
+vault_first	Sejf zamyka się wygraną partią Sudoku albo Fraktalnego intruza: najpierw ją wygraj, potem napisz wiadomość.
+vault_msg	wiadomość do zamknięcia
+vault_lock	Zamknij tą partią
+vault_locked	🔒 Tą partią zamknięto wiadomość. Wygraj ją, aby ją przeczytać.
+vault_open	🔓 Wiadomość z sejfu:
+vault_no	Sejfu nie da się tu użyć: przeglądarka nie oferuje na tej stronie szyfrowania albo wiadomość jest uszkodzona.
+h_build	kliknięcie komórki zmienia jej kolor; zbuduj planszę, którą zachłanny automat przegrywa, ale którą da się opróżnić
+arch_greedy	zachłannemu zostaje
+arch_solution	rozwiązanie
+arch_code	kod poziomu
+h_built	opróżnij planszę: kliknij grupę co najmniej dwóch jednakowych komórek; te powyżej spadają
+built_play	Zagraj w zbudowany poziom
+breed	Nowe pokolenie
+breed_help	Potomkowie twojego programu, każdy z jedną do trzech mutacji i wynikiem na partii dnia. Naciśnij jednego, aby go zachować.
+chain_stage	etap
+chain	Łańcuch gier
+chain_help	Wybierz dwie lub trzy gry. Każdy etap ma budżet ruchów, a to, co zaoszczędzisz w jednym, przechodzi do następnego.
+chain_go	Uruchom łańcuch
+story	Opowieść partii
+relay	Sztafeta
+relay_on	Sztafeta: robisz trzy ruchy, a potem pokazujesz kod następnemu graczowi, który kontynuuje tę samą partię.
+relay_pass	Twoja kolej się skończyła. Następny gracz skanuje kod i robi kolejne trzy ruchy.
+fossil	Skamielina
+fossil_on	Skamielina: oznaczone komórki naciskasz w tej grze najczęściej. Wygraj, nie dotykając ich.
+fossil_none	Nie masz jeszcze dość ukończonych partii tej gry, żeby zostawiły ślady.
+fossil_ok	wygrałeś, omijając skamieliny
+fossil_hit	dotknąłeś skamieliny albo nie wygrałeś
+stereo	Widok stereoskopowy (do gogli)
+game.diferente-in-fractal	Fraktalne różnice
+game.intrusul-din-fractal	Fraktalny intruz
+game.arhitectul	Architekt
+game.tabla-construita	Zbudowana plansza
+game.jocul-inventat	Wymyślona gra
+game.schimb-de-pietre	Zamiana klejnotów
+game.echipa-de-drum	Ekipa drogowa
+game.sapte-coloane	Siedem kolumn
+game.perechi-de-piese	Pary kamieni
+game.bile-pe-coloane	Bąbelki w kolumnach
+game.tablou-fractal	Obraz fraktalny
+game.tablou-din-cifre	Obraz z liczb
+game.sarpele	Wąż
+game.drumul-fractal	Fraktalna droga
+game.paznicul-stelar	Strażnik gwiazd
+game.turnuri-pe-traseu	Wieże przy szlaku
+game.reversi	Reversi
+game.reversi-duel	Reversi we dwoje
+game.vanatoare-de-cuvinte	Polowanie na słowa
+game.ghiceste-cuvantul	Zgadnij słowo
+game.puteri-de-doi	Potęgi dwójki
+game.sudoku	Sudoku
+game.lant	Łańcuch gier
+game.restauratorul	Restaurator
+game.arheologul	Archeolog
+game.stinge-luminile	Zgaś światła
+game.lovituri-de-departajare	Rzuty karne
+game.gradina	Ogród
+game.maraton	Maraton
+site.title	PolyArcade — gry, które można udowodnić
+site.badge	Za darmo · Offline · Bez konta
+site.tagline	Salon gier w jednym pliku.
+site.lead	{n} oryginalnych gier, napisanych od zera w Rust, grywalnych w przeglądarce w 2D i 3D. Każda partia zostawia dowód, który każdy może odtworzyć i sprawdzić — bez serwera, reklam i śledzenia.
+site.play	Zagraj teraz
+site.source	Kod źródłowy
+site.live	To, co widzisz poniżej, nie jest filmem: to gry, które właśnie grają same.
+site.sGames	oryginalnych gier
+site.sFam	rodzin gatunków
+site.sLang	pełnych języków
+site.sSize	KB, całość
+site.sSent	wysłanych bajtów
+site.hDiff	Co ma, a czego inne nie mają
+site.f1	Dowody, nie wyniki
+site.f1t	Partia sprowadza się do krótkiego ciągu: gra, ziarno i ruchy. Kto go dostanie, odtwarza partię i widzi dokładnie ten sam wynik. W takim rankingu nie da się oszukać i nie potrzeba konta.
+site.f2	Razem, bez internetu
+site.f2t	Turniej na sali, współpraca na dwóch telefonach, sztafeta, pojedynek listowny: wszystko idzie przez kody QR i linki. Duży ekran pokazuje partię, telefony w nią grają, a gospodarz sprawdza każdy dowód.
+site.f3	Analiza jak w szachach
+site.f3t	Po partii widzisz ruch, którym przegrałeś, wszystkie ruchy z ich znakami oraz ćwiczenia z własnych błędów, które wracają po kilku dniach. Automatyczni gracze, którzy to robią, mierzą też trudność.
+site.f4	Fraktale są treścią
+site.f4t	Mapą poziomów jest zbiór Mandelbrota: każdy punkt to partia, a miejsca mające nazwy w matematyce kryją relikty. Sceny, drogi i portret każdej partii powstają z tych samych wzorów, nie z rysowanych obrazków.
+site.f5	Nawet bez ekranu
+site.f5t	W gry turowe można grać dźwiękiem i dotykiem: plansza jest czytana na głos, każda komórka ma własny ton i wibrację, a każda partia staje się krótkim utworem, którego można posłuchać i który można zapisać.
+site.f6	Napisz własnego gracza
+site.f6t	Na Arenie nie grasz: piszesz kilka reguł dla automatu, a potem hodujesz go przez mutacje. W Architekcie budujesz poziomy, które automat przegrywa. To programowanie podane jako zabawa.
+site.hGames	Gry
+site.gamesNote	Dotknij gry, aby ją otworzyć. Wszystkie nazwy, reguły i poziomy są oryginalne.
+site.hShots	Z aplikacji
+site.c1	Widok 3D, napisany ręcznie w WebGL
+site.c2	Gra w czasie rzeczywistym
+site.c3	Widok stereoskopowy, do gogli
+site.c4	Menu, każda funkcja po nazwie
+site.c5	Mapa: zbiór Mandelbrota
+site.c6	Turniej na sali, z kodem partii
+site.hHow	Jak zacząć
+site.h1	Otwórz stronę gry. Nic się nie instaluje i o nic się nie pyta.
+site.h2	Wybierz grę i ziarno albo naciśnij "Ziarno dnia", aby dostać partię, którą dziś mają wszyscy.
+site.h3	Zapisz stronę gry na telefonie albo pendrivie: działa bez internetu tak długo, jak chcesz.
+site.hClean	Clean-room i uczciwość
+site.clean	PolyArcade wyszło od gatunków z katalogu gier casualowych, ale nie zawiera z niego niczego: żadnego tytułu, fabuły, poziomu, obrazka ani linii kodu. Gier wzorcowych nigdy nie pobierano, nie uruchamiano ani nie dezasemblowano. Każda reguła jest napisana od nowa i pokryta testami.
+site.limits	Czym jeszcze nie jest: nie zostało jeszcze sprawdzone na prawdziwych telefonach; widoków dźwiękowego i dotykowego nie wypróbowano z niewidomymi użytkownikami; tłumaczeń nie przejrzeli rodzimi użytkownicy języków; zmierzona trudność rozróżnia partie tylko w części gier. Grafika jest generowana, nie rysowana.
+site.hBuild	Dla tych, którzy chcą kodu
+site.build	Rust, bez żadnych zewnętrznych zależności; most do przeglądarki i renderer 3D są napisane ręcznie. Licencja Apache-2.0.
+site.footer	Niezależny projekt osobisty · Fără Frontiere · trade-free
+site.contact	Pytania i poprawki
+site.version	Wersja
+site.updated	Ostatnia aktualizacja
+site.rPlay	Graj w przeglądarce
+site.rDoc	Dokumentacja
+site.rGuide	Pełny przewodnik techniczny (po rumuńsku): każda gra i funkcja, z jej ograniczeniami
+site.rChanges	Historia wersji
+site.rClean	Zasada clean-room
+site.rLic	Licencja
+site.rBuild	Budowanie
+site.skip	Przejdź do treści

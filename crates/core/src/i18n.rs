@@ -251,9 +251,68 @@ fn column(lang: &str) -> usize {
     FULL.iter().position(|&l| l == lang).unwrap_or(1) // limbă necunoscută: engleză
 }
 
-/// Textul cheii în limba dată, dacă cheia există.
+/// Celelalte limbi: câte un fișier `i18n/<limbă>.tsv`, cu o linie `cheie <TAB> text` pentru fiecare text tradus.
+/// Cheile fără prefix sunt textele din tabelul `T`; `game.<id>` sunt numele jocurilor, iar `site.<cheie>` textele
+/// paginii de prezentare (citite de `tools/build-site.mjs`). O cheie care lipsește dintr-un fișier cade pe engleză.
+pub const EXTRA: [(&str, &str); 19] = [
+    ("nl", include_str!("../../../i18n/nl.tsv")),
+    ("pl", include_str!("../../../i18n/pl.tsv")),
+    ("cs", include_str!("../../../i18n/cs.tsv")),
+    ("sk", include_str!("../../../i18n/sk.tsv")),
+    ("bg", include_str!("../../../i18n/bg.tsv")),
+    ("el", include_str!("../../../i18n/el.tsv")),
+    ("sv", include_str!("../../../i18n/sv.tsv")),
+    ("da", include_str!("../../../i18n/da.tsv")),
+    ("fi", include_str!("../../../i18n/fi.tsv")),
+    ("et", include_str!("../../../i18n/et.tsv")),
+    ("lv", include_str!("../../../i18n/lv.tsv")),
+    ("lt", include_str!("../../../i18n/lt.tsv")),
+    ("sl", include_str!("../../../i18n/sl.tsv")),
+    ("hr", include_str!("../../../i18n/hr.tsv")),
+    ("mt", include_str!("../../../i18n/mt.tsv")),
+    ("ga", include_str!("../../../i18n/ga.tsv")),
+    ("uk", include_str!("../../../i18n/uk.tsv")),
+    ("tr", include_str!("../../../i18n/tr.tsv")),
+    ("ru", include_str!("../../../i18n/ru.tsv")),
+];
+
+fn extra_map(lang: &str) -> Option<&'static std::collections::HashMap<&'static str, &'static str>> {
+    static MAPS: std::sync::OnceLock<Vec<(&'static str, std::collections::HashMap<&'static str, &'static str>)>> = std::sync::OnceLock::new();
+    let maps = MAPS.get_or_init(|| {
+        EXTRA
+            .iter()
+            .map(|(l, text)| (*l, text.lines().filter_map(|line| line.split_once('\t')).filter(|(_, t)| !t.is_empty()).collect()))
+            .collect()
+    });
+    maps.iter().find(|(l, _)| *l == lang).map(|(_, m)| m)
+}
+
+/// Un text dintr-un fișier de traduceri, după cheie (`game.sudoku`, `hint`…), dacă limba și cheia există.
+pub fn extra(lang: &str, key: &str) -> Option<&'static str> {
+    extra_map(lang)?.get(key).copied()
+}
+
+/// Limbile în care aplicația e tradusă complet: cele opt de bază și limbile suplimentare care au toate cheile tabelului.
+pub fn complete_langs() -> Vec<&'static str> {
+    let mut all: Vec<&'static str> = FULL.to_vec();
+    all.extend(EXTRA.iter().map(|(l, _)| *l).filter(|l| T.iter().all(|(k, _)| extra(l, k).is_some())));
+    all
+}
+
+/// Câte chei are tradusă o limbă suplimentară.
+pub fn extra_count(lang: &str) -> usize {
+    extra_map(lang).map_or(0, |m| m.len())
+}
+
+/// Textul cheii în limba dată, dacă cheia există. Limbile suplimentare cad pe engleză la cheile netraduse.
 pub fn tr(lang: &str, key: &str) -> Option<&'static str> {
-    T.iter().find(|(k, _)| *k == key).map(|(_, row)| row[column(lang)])
+    let row = T.iter().find(|(k, _)| *k == key).map(|(_, row)| row)?;
+    Some(extra(lang, key).unwrap_or(row[column(lang)]))
+}
+
+/// Toate cheile tabelului, cu textul englezesc: sursa din care se traduc limbile suplimentare.
+pub fn english() -> impl Iterator<Item = (&'static str, &'static str)> {
+    T.iter().map(|(k, row)| (*k, row[1]))
 }
 
 /// Înlocuiește fiecare `{cheie}` din șablon cu textul ei. Cheile necunoscute rămân neschimbate.
@@ -281,6 +340,24 @@ pub fn render(lang: &str, template: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn extra_languages_only_translate_known_keys_and_keep_placeholders() {
+        let holes = |t: &str| t.matches('{').count();
+        for (lang, text) in EXTRA {
+            for line in text.lines().filter(|l| !l.is_empty()) {
+                let (key, value) = line.split_once('\t').unwrap_or_else(|| panic!("{lang}: linie fără tab: {line}"));
+                assert!(!value.trim().is_empty(), "{lang}: {key} e gol");
+                if !key.starts_with("game.") && !key.starts_with("site.") {
+                    let en = T.iter().find(|(k, _)| *k == key).unwrap_or_else(|| panic!("{lang}: cheie necunoscută {key}")).1[1];
+                    assert_eq!(holes(value), holes(en), "{lang}: {key}");
+                    assert_eq!(tr(lang, key), Some(value));
+                }
+            }
+        }
+        // O limbă fără traducere pentru o cheie primește textul englezesc, nu un gol.
+        assert_eq!(tr("xx", "hint"), tr("en", "hint"));
+    }
 
     #[test]
     fn table_is_complete_and_keys_are_unique() {

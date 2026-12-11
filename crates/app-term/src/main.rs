@@ -13,6 +13,16 @@ fn main() {
             "--seed" => seed = it.next().and_then(|s| s.parse::<u64>().ok()),
             "--lang" => lang = it.next().cloned().unwrap_or(lang),
             "--list" => list = true,
+            "--i18n-source" => {
+                // Sursa traducerilor: fiecare cheie cu textul ei englezesc, apoi numele jocurilor.
+                for (key, text) in polyarcade_core::i18n::english() {
+                    println!("{key}\t{text}");
+                }
+                for g in polyarcade_catalog::GAMES {
+                    println!("game.{}\t{}", g.id, g.name("en"));
+                }
+                return;
+            }
             "--verify" => {
                 // Rejoacă o dovadă și spune cum s-a terminat partida de fapt.
                 let text = it.next().cloned().unwrap_or_default();

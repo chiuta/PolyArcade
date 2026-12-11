@@ -1,0 +1,300 @@
+won	You won!
+lost	Game over.
+over	Game finished.
+hint	Hint
+no_hint	This game has no hint right now.
+to_move	to move
+winner	wins
+duel_help	move, then send the 🔗 link to your opponent
+stage	Stage
+stages_won	stages won
+next_stage	click for the next stage
+portrait	Portrait of the game
+portrait_help	The picture comes from your moves: the same game always gives the same portrait.
+listen	Listen to the game
+save_image	Save the picture
+save_sound	Save the music (WAV)
+sound	Sound
+gallery	Gallery
+aquarium	Aquarium: the games play themselves
+audio_mode	Audio mode: play without the screen
+audio_help	Alt+arrows move the cursor · Alt+Enter presses · Alt+R plays the row · Alt+S reads the status
+row	row
+col	column
+empty	empty
+selected	selected
+raised	height
+grade	Grade
+turning	Turning point: move
+chance_fell	your winning chance fell from
+to	to
+retry_here	Retry from here
+map	The map: the Mandelbrot set
+map_help	Tap a point: it is the level. The + button zooms in around the last point you chose.
+intruders_left	Intruders left
+h_intruder	the picture follows a rule; click the cells that break it
+notes	Annotated game
+notes_key	?? blunder · ? mistake · ! good move · = the hint's move · numbers: winning chance before → after
+your_chance	your chance
+playing	Playing
+choose	Choose a game
+seed	Seed
+new	New game
+help_term	Commands: "x y" = click a cell · a key/word = command · q = quit
+help_3d	In 3D: drag to rotate, wheel or two fingers to zoom, short tap to play.
+undo	Undo the last move
+daily	Seed of the day
+proof	Copy the game proof
+proof_copied	Proof copied: anyone who opens it can replay and verify the game.
+proof_ok	Proof verified by replay
+proof_bad	Invalid proof
+ghost	Ghost
+resumed	Game resumed where you left off.
+score	Score
+moves	Moves
+moves_left	moves left
+tiles_left	Tiles left
+to_find	To find
+mistakes	Mistakes
+length	Length
+you	You
+computer	computer
+opponent	opponent
+draw	draw
+finished	game finished
+gold	Gold
+lives	lives
+wave	wave
+downed	Downed
+food	food
+wood	wood
+workers	free workers
+time	time
+coins	Coins
+days_left	days left
+diffs_left	Differences left
+distance	Distance
+kicks	kicks
+ceiling_in	shots until the ceiling drops
+reserve	rows in reserve
+ceiling_stopped	the ceiling has stopped
+h_arrows	arrows: left, right, up, down
+h_sudoku	Click a cell, then 1–9 (0 clears)
+h_lights	switch off every light
+h_cards	click the source, then the destination; a second click on the same card sends it up
+h_tiles	match two identical free tiles
+h_words	click the first and the last letter
+h_letter	type a letter
+h_gems	swap two neighbouring gems
+h_picture	Click: filled → marked empty → cleared. The numbers give the filled groups in each row and column.
+h_column	click a column
+h_snake	arrows, or click in the direction you want
+h_reversi	play on a marked square
+h_tower	click off the trail: tower
+h_lane	arrows, or click a column
+h_crew	click a pile or an obstacle
+h_garden	pick the crop below; click a bed to sow or harvest
+h_diff	click a cell that differs between the two pictures
+n_shoot	your shot: pick a zone
+n_keep	you keep: pick where to dive
+t_goal	Goal!
+t_saved	The keeper saved it.
+t_over	Over the bar.
+t_conceded	You conceded.
+t_you_saved	You saved it!
+t_they_over	The opponent shot over the bar.
+h_arch	left: the board as found · right: the starting board · reconstruct the moves
+why	Why it works
+no_why	This game has no explanation yet.
+w_lights	Two presses on the same cell cancel out, and the order of presses does not matter. The board was built by presses from a dark one, so repeating them switches it off. Marked cells, to press once each:
+w_sudoku	A Sudoku grid is valid only if it has exactly one solution; the program counts them all before handing it to you. The marked clues are irreplaceable: without any one of them the grid would have several solutions. Irreplaceable out of all:
+w_rule0	Sierpinski triangle: cell (x, y) is filled exactly when x and y, written in base 2, never have a 1 in the same position.
+w_rule1	Sierpinski carpet: cell (x, y) is empty exactly when x and y, written in base 3, have the digit 1 in the same position.
+w_rule2	Thue–Morse board: cell (x, y) is filled exactly when x XOR y, written in base 2, has an even number of 1s.
+w_rule3	Cantor dust: cell (x, y) is filled exactly when neither x nor y, written in base 3, contains the digit 1.
+w_mirror	Counting starts at 0, from a corner; the picture may be mirrored. Marked cells are the ones already found.
+w_julia	Every point z of the picture is replaced again and again by z² + c, where c is the scene's constant. The colour shows after how many steps the point escapes; the points that never escape form the Julia set.
+w_arch	A move pushes every tile to one side and merges equal pairs once. Moves cannot be undone by the rules, but there are few of them: four directions and four moves give at most 256 paths, and the program tries them all to give you a hint.
+relics	Relics
+relic_found	Relic discovered
+relic0	Centre of the cardioid (c = 0): z² has the fixed point 0, and the Julia set is a perfect circle.
+relic1	Centre of the period-2 bulb (c = −1): 0 goes to −1 and back to 0, forever. The Julia set here is called the Basilica.
+relic2	The neck by Seahorse Valley (c = −0.75): here the cardioid and the bulb touch. Straight above it, at height ε, the number of steps to escape times ε approaches π.
+relic3	The Misiurewicz point c = i: 0 neither escapes nor repeats from the start; after two steps it lands in a cycle of length 2. The Julia set is a dendrite, with no interior.
+relic4	The tip of the antenna (c = −2): 0 goes to −2, then to 2, and stays there. The Julia set is the segment from −2 to 2.
+relic5	Centre of the period-3 bulb (c ≈ −0.1226 + 0.7449i): 0 returns to itself every three steps. The Julia set here is the Douady rabbit.
+hall	Room tournament
+hall_help	Players scan the code, play on their phones and show this screen the code of their proof. Ranking: winners first, then fewest moves.
+hall_scan	Scan proofs
+hall_paste	or paste a proof link here
+hall_no_cam	This browser cannot read QR codes with the camera; paste the proof link.
+hall_bad	Proof rejected: another game, another seed, an unfinished game or a damaged code.
+hall_ok	Proof verified
+name	Your name
+qr_long	The game is too long for a QR code; send the proof link.
+my_qr	QR code of the proof
+train	Training
+train_intro	Training: this is where you went wrong in an earlier game. Find the better move.
+train_good	Correct. This exercise returns in (days):
+train_bad	Not yet: there was a better move. The exercise returns tomorrow.
+train_none	No exercise is due now. They come from the turning points of lost games.
+duet_paste	Duet: paste a friend's proof of the same game
+duet_split	You parted ways at move
+duet_same	You played identically, from the first move to the last.
+duet_bad	The proof cannot be read or belongs to another game.
+duet_back	Replay from the parting
+friend	your friend
+feel	Touch
+feel_help	Slide a finger over the board: each kind of cell has its own vibration and tone. A double tap presses.
+coop	Co-op
+coop_guide	You are the guide: you see only what your partner cannot, and you cannot press anything. Tell them aloud what to do. The code is for their phone.
+coop_pilot	You are the pilot: you play without seeing the clues. Listen to your guide.
+coop_none	This game cannot be played as a pair with roles. Try Picture from Numbers, Fractal Picture or The Archaeologist.
+arena	Automaton arena
+arena_help	You do not play: you write rules, one per line, and the automaton plays the game of the day. At each step the first rule that applies is executed. Conditions: until N, after N, every N.
+arena_run	Run on the game of the day
+arena_err	Rule not understood at line
+h_inv	click a group of matching cells, at least
+inv_left	cells left
+w_inv	Nobody wrote the rules of this game: the program chose the grid size, colours, group size, gravity, refill and target, then kept the variant only because a greedy automaton (always taking the largest group, the marked one) wins it and six automata pressing at random do not. The target sits halfway between them. Attempt that passed the sieve:
+worlds	Continents
+world0	The continent of logic
+world1	The island of matches
+world2	The antenna of real time
+world3	The shores of pictures and words
+target	target difficulty
+h_restore	moves are missing from this game; put them back so that it still ends won. Coming next:
+challenge	Challenge
+con0	win without a single click in column
+con1	win with an even number of moves
+con2	win so that the columns of your clicks read the same from both ends
+con3	win without two clicks in a row on the same row
+place	The game of this place
+place_ok	The game of this place: everyone in the same area today (about 500 m) gets the same seed. Your location never leaves the phone.
+place_no	The browser did not give a location, so the game of this place cannot be computed.
+menu	More
+words	Type a name or a verse: it becomes a game
+words_ok	The game of these words. Anyone who types the same text gets the same game:
+fair	Fair duel
+fair_ok	Fair duel: of today's games, this is the one that best fits your level. Each player presses on their own phone; whoever wins their own game wins.
+fair_no	This game has no measured grade, so a game cannot be fitted to you.
+mosaic	Event mosaic
+fair_flat	In this game all of today's games have the same grade, so the duel cannot be fitted to levels; the first one was chosen.
+sheet	Printable sheet
+sheet_help	Solve on paper; scan the code to open the same game on a phone and check.
+book	Opening book
+book_none	You have no finished games of this game yet. The book is written from your own games, without hints.
+book_head	first moves · games · won
+vault	The vault
+vault_first	The vault is locked with a won game of Sudoku or The Fractal Intruder: win it first, then write the message.
+vault_msg	the message to lock
+vault_lock	Lock with this game
+vault_locked	🔒 A message is locked with this game. Win it to read it.
+vault_open	🔓 The message from the vault:
+vault_no	The vault cannot be used here: the browser offers no encryption on this page, or the message is damaged.
+h_build	clicking a cell changes its colour; build a board the greedy automaton loses but which can be cleared
+arch_greedy	the greedy one is left with
+arch_solution	solution
+arch_code	level code
+h_built	clear the board: click a group of at least two matching cells; the ones above fall
+built_play	Play the built level
+breed	New generation
+breed_help	Offspring of your program, each with one to three mutations and its result on the game of the day. Press one to keep it.
+chain_stage	stage
+chain	Chain of games
+chain_help	Pick two or three games. Each stage has a move budget, and what you save in one is added to the next.
+chain_go	Start the chain
+story	The story of the game
+relay	Relay
+relay_on	Relay: you make three moves, then show the code to the next player, who continues the same game.
+relay_pass	Your turn is over. The next player scans the code and makes the next three moves.
+fossil	The fossil
+fossil_on	The fossil: the marked cells are the ones you press most often in this game. Win without touching them.
+fossil_none	You do not have enough finished games of this game yet to leave traces.
+fossil_ok	you won while avoiding the fossils
+fossil_hit	you touched a fossil or did not win
+stereo	Stereoscopic view (for goggles)
+game.diferente-in-fractal	Fractal Differences
+game.intrusul-din-fractal	The Fractal Intruder
+game.arhitectul	The Architect
+game.tabla-construita	The Built Board
+game.jocul-inventat	The Invented Game
+game.schimb-de-pietre	Gem Swap
+game.echipa-de-drum	Road Crew
+game.sapte-coloane	Seven Columns
+game.perechi-de-piese	Tile Pairs
+game.bile-pe-coloane	Column Bubbles
+game.tablou-fractal	Fractal Picture
+game.tablou-din-cifre	Picture by Numbers
+game.sarpele	Snake
+game.drumul-fractal	Fractal Road
+game.paznicul-stelar	Star Warden
+game.turnuri-pe-traseu	Towers on the Trail
+game.reversi	Reversi
+game.reversi-duel	Reversi for Two
+game.vanatoare-de-cuvinte	Word Hunt
+game.ghiceste-cuvantul	Guess the Word
+game.puteri-de-doi	Powers of Two
+game.sudoku	Sudoku
+game.lant	Chain of games
+game.restauratorul	The Restorer
+game.arheologul	The Archaeologist
+game.stinge-luminile	Lights Off
+game.lovituri-de-departajare	Penalty Shootout
+game.gradina	The Garden
+game.maraton	The Marathon
+site.title	PolyArcade — games you can prove
+site.badge	Free · Offline · No account
+site.tagline	An arcade in a single file.
+site.lead	{n} original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.
+site.play	Play now
+site.source	Source code
+site.live	What you see below is not a video: these are the games, playing themselves, right now.
+site.sGames	original games
+site.sFam	genre families
+site.sLang	complete languages
+site.sSize	KB, the whole thing
+site.sSent	bytes sent
+site.hDiff	What it has that others don't
+site.f1	Proofs, not scores
+site.f1t	A game boils down to a short string: the game, the seed and the moves. Whoever receives it replays it and sees exactly the same result. A ranking built this way cannot be cheated and needs no account.
+site.f2	Together, without internet
+site.f2t	A room tournament, two-phone co-op, a relay, a duel by letters: everything travels through QR codes and links. A big screen shows the game, the phones play it, and the host verifies every proof.
+site.f3	Chess-style analysis
+site.f3t	After a game you see the move where you lost, every move with its mark, and exercises made from your own mistakes that come back days later. The automatic players doing this are the same ones that measure difficulty.
+site.f4	Fractals are the content
+site.f4t	The level map is the Mandelbrot set: every point is a game, and the places with names in mathematics hide relics. Scenes, roads and the portrait of each game come from the same formulas, not from drawn images.
+site.f5	Even without a screen
+site.f5t	Turn-based games can be played by sound and touch: the board is read aloud, every cell has its own tone and vibration, and every game becomes a short piece you can listen to and save.
+site.f6	Write your own player
+site.f6t	In the Arena you do not play: you write a few rules for an automaton, then breed it through mutations. In the Architect you build levels the automaton loses. It is programming, presented as play.
+site.hGames	The games
+site.gamesNote	Tap a game to open it. All names, rules and levels are original.
+site.hShots	From the app
+site.c1	The 3D view, hand-written in WebGL
+site.c2	A real-time game
+site.c3	The stereoscopic view, for goggles
+site.c4	The menu, every feature by name
+site.c5	The map: the Mandelbrot set
+site.c6	The room tournament, with the game's code
+site.hHow	How to start
+site.h1	Open the play page. Nothing is installed and nothing is asked.
+site.h2	Pick a game and a seed, or press "Seed of the day" to get the game everyone has today.
+site.h3	Save the play page to your phone or a USB stick: it works without internet for as long as you like.
+site.hClean	Clean-room and honesty
+site.clean	PolyArcade started from the genres of a casual-games catalogue but contains nothing from it: no title, story, level, image or line of code. The reference games were never downloaded, run or disassembled. Every rule is written anew and covered by tests.
+site.limits	What it is not yet: it has not yet been verified on real phones; the sound and touch views have not been tried with blind users; the translations have not been reviewed by native speakers; measured difficulty tells games apart for only part of the catalogue. The graphics are generated, not drawn.
+site.hBuild	For those who want the code
+site.build	Rust, with no external dependency; the browser bridge and the 3D renderer are hand-written. Apache-2.0 licence.
+site.footer	An independent personal project · Fără Frontiere · trade-free
+site.contact	Questions and corrections
+site.version	Version
+site.updated	Last updated
+site.rPlay	Play in the browser
+site.rDoc	Documentation
+site.rGuide	The full technical guide (in Romanian): every game and feature, with its limits
+site.rChanges	Version history
+site.rClean	The clean-room rule
+site.rLic	Licence
+site.rBuild	Building
+site.skip	Skip to content

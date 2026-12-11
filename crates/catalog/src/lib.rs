@@ -18,10 +18,18 @@ pub struct Entry {
     pub names: [&'static str; 8],
 }
 
+/// Numele unui joc într-o limbă suplimentară (`game.<id>` în `i18n/<limbă>.tsv`).
+fn extra_name(lang: &str, id: &str) -> Option<&'static str> {
+    polyarcade_core::i18n::extra(lang, &format!("game.{id}"))
+}
+
 impl Entry {
     /// Numele în limba dată; limbile necunoscute primesc numele englezesc.
     pub fn name(&self, lang: &str) -> &'static str {
-        self.names[FULL.iter().position(|&l| l == lang).unwrap_or(1)]
+        match FULL.iter().position(|&l| l == lang) {
+            Some(col) => self.names[col],
+            None => extra_name(lang, self.id).unwrap_or(self.names[1]),
+        }
     }
 }
 
