@@ -104,6 +104,21 @@ send("sarpele\tro\t9"); ex.pa_new(); assert.equal(out(ex.pa_why()), "", "jocuril
 send("arheologul\thu\t9"); ex.pa_new(); assert.ok(out(ex.pa_why()).startsWith("Egy lépés"));
 for (let n = 0; n < 4; n++) { const h = ex.pa_hint(); assert.ok(h, "există indiciu"); ex.pa_click(h & 255, (h >> 8) & 255); }
 assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
+// Compozitorul: mutările după indiciu sunt „1”, cele greșite „2”; relicvele sunt șase.
+{
+send("stinge-luminile\tro\t9"); ex.pa_new(); const hh = ex.pa_hint(); ex.pa_click(hh & 255, (hh >> 8) & 255);
+const h2 = ex.pa_hint(), off = ((h2 & 255) + 1) % 5; ex.pa_click(off, (h2 >> 8) & 255); ex.pa_click(off, (h2 >> 8) & 255);
+send(out(ex.pa_proof())); const har = out(ex.pa_harmony()); assert.equal(har.length, 6); assert.equal(har[0], "1"); assert.equal(har[2], "2");
+send("PA1~sarpele~9~ro~aLaR");
+assert.ok(/^(0\d){2}$/.test(out(ex.pa_harmony())), "tastele nu se compară cu indiciul");
+assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
+}
+{ // Verificarea unei dovezi nu atinge partida curentă.
+  send("arheologul\tro\t9"); ex.pa_new(); for (let n = 0; n < 4; n++) { const h = ex.pa_hint(); ex.pa_click(h & 255, (h >> 8) & 255); }
+  const won = out(ex.pa_proof()); send("sarpele\tro\t1"); ex.pa_new(); const before = out(ex.pa_view());
+  send(won); assert.equal(out(ex.pa_verify()), "won\t4"); assert.equal(out(ex.pa_view()), before);
+  send("PA1~arheologul~9~ro~"); assert.equal(out(ex.pa_verify()), "playing\t0"); send("prostii"); assert.equal(out(ex.pa_verify()), "");
+}
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");

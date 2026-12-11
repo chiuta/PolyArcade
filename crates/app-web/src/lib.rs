@@ -192,6 +192,18 @@ pub extern "C" fn pa_load() -> u32 {
     code
 }
 
+/// Intrare: o dovadă. O rejoacă fără să atingă partida curentă. Ieșire: `stare \t mutări` (fără pașii de timp),
+/// sau gol dacă dovada nu se poate citi ori jocul nu există.
+#[no_mangle]
+pub extern "C" fn pa_verify() -> *const u8 {
+    let checked = Proof::parse(&input()).and_then(|p| {
+        let game = p.replay()?;
+        let moves = p.log.iter().filter(|i| **i != Input::Tick).count();
+        Some(format!("{}\t{moves}", polyarcade_core::status_key(game.status())))
+    });
+    output(checked.unwrap_or_default())
+}
+
 /// Anulează ultima mutare (doar în jocurile pe ture). Întoarce 1 dacă a anulat ceva.
 #[no_mangle]
 pub extern "C" fn pa_undo() -> u32 {
@@ -286,6 +298,35 @@ pub extern "C" fn pa_hint() -> u32 {
         }
         s.game.hint().map_or(0, |(x, y)| 1 << 16 | (y as u32) << 8 | x as u32)
     })
+}
+
+/// Locurile cu nume de pe hartă: câte o linie `re \t im` pentru fiecare relicvă, în ordinea cheilor `relic0`…
+#[no_mangle]
+pub extern "C" fn pa_relics() -> *const u8 {
+    output(polyarcade_core::fractal::RELICS.iter().map(|(re, im)| format!("{re}\t{im}\n")).collect())
+}
+
+/// Intrare: o dovadă. Ieșire: două cifre pentru fiecare mutare (fără pașii de timp): cum stă față de
+/// indiciul de dinaintea ei (0 = fără indiciu, 1 = chiar indiciul, 2 = altceva) și cât de plină era tabla (0–9).
+#[no_mangle]
+pub extern "C" fn pa_harmony() -> *const u8 {
+    let Some(proof) = Proof::parse(&input()) else { return output(String::new()) };
+    let Some(mut game) = polyarcade_catalog::create(&proof.id, proof.seed, &proof.lang) else { return output(String::new()) };
+    let mut s = String::new();
+    for step in &proof.log {
+        if *step != Input::Tick {
+            let v = game.view();
+            // Plină = celule cu ceva pe ele; fundalurile „gol” (0) și „stins” (8) nu se numără.
+            let full = v.cells.iter().filter(|c| !c.text.is_empty() || (c.bg != 0 && c.bg != 8)).count() * 9 / v.cells.len().max(1);
+            let kind = match (game.hint(), step) {
+                (Some(h), Input::Click(x, y)) => 1 + (h != (*x, *y)) as u8,
+                _ => 0, // fără indiciu, sau o tastă: nu se poate compara
+            };
+            s.push_str(&format!("{kind}{full}"));
+        }
+        replay::apply(game.as_mut(), step);
+    }
+    output(s)
 }
 
 /// „De ce merge”: prima linie e explicația, în limba partidei; a doua, celulele marcate, `x,y` despărțite prin spații.

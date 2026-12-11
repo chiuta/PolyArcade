@@ -60,6 +60,21 @@ pub fn carpet(mut x: usize, mut y: usize) -> bool {
     true
 }
 
+/// Locurile cu nume ale mulțimii Mandelbrot, ca (re, im): centrul cardioidei, centrul bulbului de perioadă 2,
+/// gâtul dintre ele, punctul Misiurewicz i, vârful antenei și centrul bulbului de perioadă 3.
+pub const RELICS: [(f64, f64); 6] = [(0.0, 0.0), (-1.0, 0.0), (-0.75, 0.0), (0.0, 1.0), (-2.0, 0.0), (-0.122_561_166_876_654, 0.744_861_766_619_744)];
+
+/// Orbita lui 0 sub z → z² + c, primii `n` termeni după 0.
+pub fn orbit(c: (f64, f64), n: usize) -> Vec<(f64, f64)> {
+    let (mut x, mut y) = (0.0f64, 0.0f64);
+    (0..n)
+        .map(|_| {
+            (x, y) = (x * x - y * y + c.0, 2.0 * x * y + c.1);
+            (x, y)
+        })
+        .collect()
+}
+
 /// Profil fractal 1D prin deplasarea punctului de mijloc: 2^levels + 1 valori în jurul lui 0.
 /// `rough` în (0, 1): cu cât e mai mare, cu atât profilul e mai zbuciumat.
 pub fn midpoint(rng: &mut Rng, levels: u32, rough: f64) -> Vec<f64> {
@@ -195,6 +210,24 @@ pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn relics_are_what_their_texts_say() {
+        let near = |a: (f64, f64), b: (f64, f64)| (a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9;
+        assert!(near(orbit(RELICS[0], 5)[4], (0.0, 0.0))); // punct fix
+        let o = orbit(RELICS[1], 4);
+        assert!(near(o[0], (-1.0, 0.0)) && near(o[1], (0.0, 0.0)) && near(o[3], (0.0, 0.0))); // perioadă 2
+        let o = orbit(RELICS[3], 6); // i → −1+i → −i → −1+i → −i: ciclu de lungime 2 după doi pași
+        assert!(near(o[1], (-1.0, 1.0)) && near(o[2], (0.0, -1.0)) && near(o[3], o[1]) && near(o[4], o[2]));
+        let o = orbit(RELICS[4], 5);
+        assert!(near(o[0], (-2.0, 0.0)) && near(o[1], (2.0, 0.0)) && near(o[4], (2.0, 0.0)));
+        let o = orbit(RELICS[5], 3);
+        assert!(o[2].0.abs() < 1e-9 && o[2].1.abs() < 1e-9, "perioadă 3: {:?}", o[2]);
+        // Gâtul: deasupra lui c = −0,75, pașii până la evadare × ε se apropie de π.
+        let eps = 0.001;
+        let steps = orbit((-0.75, eps), 10_000).iter().position(|z| z.0 * z.0 + z.1 * z.1 > 4.0).unwrap() + 1;
+        assert!((steps as f64 * eps - std::f64::consts::PI).abs() < 0.01, "{}", steps as f64 * eps);
+    }
 
     #[test]
     fn julia_escape_times() {

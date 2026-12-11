@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.17.0)
+## Stare (v0.18.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -88,6 +88,9 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Șansa ta**: lângă grad, pagina arată șansa ta de a câștiga partida aceea. Vine dintr-un nivel pe fiecare joc, pe aceeași scară cu gradul, ținut doar în browser și corectat după fiecare partidă jucată fără indicii, fără reluări și în afara acvariului.
 - După sfârșitul unei partide nu se mai înregistrează nicio intrare: dovada se oprește la ultima mutare.
 - **De ce merge** (❓): matematica din spatele jocului, pe tabla curentă, în cele opt limbi. La Stinge luminile marchează celulele care mai trebuie apăsate (și se actualizează după fiecare apăsare); la Sudoku, indiciile de neînlocuit; la Intrusul din fractal spune regula desenului; la Diferențe în fractal, de unde vine mulțimea Julia. Celelalte jocuri nu au încă o explicație. Deschiderea ei contează ca ajutor pentru „Șansa ta”.
+- **Relicve**: harta are șase locuri cu nume (centrul cardioidei, centrul bulbului de perioadă 2, gâtul de la −0,75, punctul Misiurewicz *i*, vârful antenei, centrul bulbului de perioadă 3). Cine alege un punct aproape de unul îl descoperă și citește ce e special acolo; afirmațiile din texte sunt verificate de testul `relics_are_what_their_texts_say`.
+- **Compozitorul**: în jocurile cu indicii, cât de plină e tabla alege acordul (dominantă, subdominantă, tonică), o mutare care e chiar indiciul cântă o notă din acord, iar una care se abate cântă o secundă mică sau un triton peste fundamentală. Partitura și fișierul WAV folosesc aceleași voci (`pa_harmony`). Tastele și jocurile fără indicii păstrează nota pentatonică.
+- **Turneul din sală** (🏟): ecranul gazdă arată codul QR al partidei (`#s=joc~sămânță`); participanții o joacă pe telefon, apasă ▦ după sfârșit și arată codul dovezii lor, cu nume. Gazda rejoacă fiecare dovadă (`pa_verify`) și ține clasamentul local: câștigătorii întâi, apoi cele mai puține mutări. Scanarea cu camera folosește `BarcodeDetector`, care lipsește din unele browsere; acolo se lipește linkul dovezii. Codificatorul QR e scris de mână (`qrMatrix`); `node tools/qr-check.mjs && python3 tools/qr-reference.py` îl compară modul cu modul cu biblioteca `qrcode`, pentru toate cele 40 de versiuni.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii
