@@ -305,3 +305,6 @@ conj_miss	Kontraŭekzemplo: ĉe semo %S la aŭtomata ludanto tute ne venkas. La 
 conj_none	Neniu kontraŭekzemplo inter %N provitaj semoj. Tio ne pruvas la aserton; premu denove por serĉi pli longe.
 clock	Mura horloĝo: la ludo de duuma horloĝo ludas sin mem kaj montras la horon
 game.ceasul-binar	Duuma horloĝo
+silence	Silento: ĉiu vidas nur sian duonon
+silence_on	Silento: vi vidas nur vian duonon de la tabulo kaj via partnero vidas la sian. Ne parolu: via movo estas la sola maniero diri ion al via partnero. Faru unu movon, poste transdonu la kodon.
+silence_pass	Movo farita. Via partnero skanas la kodon aŭ malfermas la ligilon kaj respondas per movo.

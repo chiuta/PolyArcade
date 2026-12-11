@@ -4,7 +4,7 @@
 
 **An arcade in a single file.** Free · Offline · No account.
 
-Version: 0.31.0 · Last updated: 2026-12-11
+Version: 0.32.0 · Last updated: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

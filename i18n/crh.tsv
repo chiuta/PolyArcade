@@ -305,3 +305,6 @@ conj_miss	Qarşı misal: %S seed’inde avtomat oyuncı aslâ yeñmey. Oyun yük
 conj_none	Deñelgen %N seed arasında qarşı misal yoq. Bu iddianı isbat etmey; daa ileri qıdırmaq içün qaytadan basıñız.
 clock	Duvar saatı: ekilik saat oyunı kendi oynay ve vaqıtnı köstere
 game.ceasul-binar	Ekilik saat
+silence	Sükût: er kes yalnız öz yarısını köre
+silence_on	Sükût: tahtanıñ yalnız öz yarısını köresiñiz, ortağıñız ise öz yarısını köre. Laf etmeñiz: ğamleñiz oña bir şey añlatmaqnıñ yegâne yolu. Bir ğamle yapıñız, soñra kodnı beriñiz.
+silence_pass	Ğamle yapıldı. Ortağıñız kodnı skanerley yaki bağlantını açıp, ğamle ile cevap bere.

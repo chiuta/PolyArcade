@@ -2,6 +2,10 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.32.0
+
+- Tăcerea (🤫, ideea 48): cooperare fără vorbe. Fiecare jucător vede doar jumătatea lui de tablă (stânga sau dreapta), nu poate apăsa în cealaltă și nu primește indicii; fac o mutare pe rând în aceeași dovadă, trecută prin cod QR sau link (`#r=…&r=3|4`). Merge la orice joc pe ture. Trei texte noi, în toate cele 27 de limbi.
+
 ## 0.31.0 — 2026-12-11
 
 Ceasul care se joacă.

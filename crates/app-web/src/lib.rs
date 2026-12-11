@@ -80,6 +80,11 @@ fn act(input: Input) {
             if s.game.status() != polyarcade_core::Status::Playing || ROLE.get() == 1 {
                 return;
             }
+            if let Input::Click(x, _) = input {
+                if !in_half(ROLE.get(), s.game.view().w, x) {
+                    return; // Tăcerea: nu poți apăsa ce nu vezi
+                }
+            }
             replay::apply(s.game.as_mut(), &input);
             if s.proof.log.len() < replay::MAX_STEPS {
                 s.proof.log.push(input);
@@ -187,8 +192,27 @@ pub extern "C" fn pa_view() -> *const u8 {
 }
 
 /// Vederea unui rol: ghidul vede doar celulele lui, pilotul doar restul. Celulele ascunse sunt goale.
+/// Tăcerea: rolul 3 vede coloanele din stânga, rolul 4 pe cele din dreapta (coloana din mijloc, dacă e una, o văd amândoi).
+pub fn in_half(role: u8, w: usize, x: usize) -> bool {
+    match role {
+        3 => x < w.div_ceil(2),
+        4 => x >= w / 2,
+        _ => true,
+    }
+}
+
 pub fn role_text(g: &dyn Game, lang: &str, role: u8) -> String {
     let text = view_text(g, lang);
+    if role == 3 || role == 4 {
+        let w = g.view().w;
+        let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
+        for i in 0..lines.len().saturating_sub(2) {
+            if !in_half(role, w, i % w) {
+                lines[i + 2] = "0\t0\t0\t".to_string();
+            }
+        }
+        return lines.join("\n") + "\n";
+    }
     let Some(mask) = g.split().filter(|_| role == 1 || role == 2) else { return text };
     let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
     for (i, guide_only) in mask.iter().enumerate() {
@@ -205,9 +229,15 @@ pub fn role_text(g: &dyn Game, lang: &str, role: u8) -> String {
 /// altfel rolul rămâne 0.
 #[no_mangle]
 pub extern "C" fn pa_role(role: u32) -> u32 {
-    let can = SESSION.with(|s| s.borrow().as_ref().is_some_and(|s| s.game.split().is_some()));
-    ROLE.set(if can && role <= 2 { role as u8 } else { 0 });
-    can as u32
+    let (split, turns) = SESSION.with(|s| s.borrow().as_ref().map_or((false, false), |s| (s.game.split().is_some(), s.game.tick_ms() == 0)));
+    // Rolurile 3 și 4 (Tăcerea) merg la orice joc pe ture; 1 și 2 doar la jocurile care se pot împărți.
+    let ok = match role {
+        1 | 2 => split,
+        3 | 4 => turns,
+        _ => false,
+    };
+    ROLE.set(if ok { role as u8 } else { 0 });
+    if role >= 3 { ok as u32 } else { split as u32 }
 }
 
 /// Intrare: `joc \t limbă \t sămânță`, apoi, de la a doua linie, programul unui automat.
@@ -397,6 +427,9 @@ pub extern "C" fn pa_hint() -> u32 {
         let Some(s) = s.as_ref() else { return 0 };
         if s.game.status() != Status::Playing {
             return 0;
+        }
+        if ROLE.get() >= 3 {
+            return 0; // în Tăcere nu ajută nimeni
         }
         s.game.hint().map_or(0, |(x, y)| 1 << 16 | (y as u32) << 8 | x as u32)
     })

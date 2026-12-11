@@ -305,3 +305,6 @@ conj_miss	Protipříklad: na seedu %S automatický hráč nevyhraje vůbec. Hra 
 conj_none	Mezi %N vyzkoušenými seedy není žádný protipříklad. To tvrzení nedokazuje; stiskněte znovu a hledejte dál.
 clock	Nástěnné hodiny: hra „Binární hodiny“ hraje sama a ukazuje čas
 game.ceasul-binar	Binární hodiny
+silence	Ticho: každý vidí jen svou polovinu
+silence_on	Ticho: vidíte jen svou polovinu desky a váš partner vidí tu svou. Nemluvte: váš tah je jediný způsob, jak mu cokoli sdělit. Udělejte jeden tah a předejte kód.
+silence_pass	Tah je proveden. Váš partner naskenuje kód nebo otevře odkaz a odpoví tahem.

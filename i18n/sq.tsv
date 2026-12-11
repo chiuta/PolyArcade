@@ -305,3 +305,6 @@ conj_miss	Kundërshembull: te fara %S lojtari automatik nuk fiton fare. Loja u n
 conj_none	Asnjë kundërshembull mes %N farave të provuara. Kjo nuk e provon pohimin; shtyp përsëri për të kërkuar më tej.
 clock	Ora e murit: loja e orës binare luan vetë dhe tregon kohën
 game.ceasul-binar	Ora binare
+silence	Heshtje: secili sheh vetëm gjysmën e vet
+silence_on	Heshtje: ju shihni vetëm gjysmën tuaj të tabelës, ndërsa partneri juaj shikon të tijën. Mos flisni: lëvizja juaj është e vetmja mënyrë për t'i thënë diçka. Bëni një lëvizje, pastaj dorëzoni kodin.
+silence_pass	Lëvizja u bë. Partneri juaj skanon kodin ose hap lidhjen dhe përgjigjet me një lëvizje.

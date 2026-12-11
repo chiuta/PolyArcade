@@ -305,3 +305,6 @@ conj_miss	Kontrprzykład: na ziarnie %S automatyczny gracz w ogóle nie wygrywa.
 conj_none	Wśród %N sprawdzonych ziaren nie ma kontrprzykładu. To nie dowodzi twierdzenia; naciśnij ponownie, aby szukać dalej.
 clock	Zegar ścienny: gra „Zegar binarny” gra sama i pokazuje godzinę
 game.ceasul-binar	Zegar binarny
+silence	Cisza: każdy widzi tylko swoją połowę
+silence_on	Cisza: widzisz tylko swoją połowę planszy, a Twój partner swoją. Nie rozmawiaj: Twój ruch to jedyny sposób, by cokolwiek mu przekazać. Wykonaj jeden ruch, a potem przekaż kod.
+silence_pass	Ruch wykonany. Partner skanuje kod lub otwiera link i odpowiada ruchem.

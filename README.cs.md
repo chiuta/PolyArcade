@@ -4,7 +4,7 @@
 
 **Arkáda v jediném souboru.** Zdarma · Offline · Bez účtu.
 
-Verze: 0.31.0 · Poslední aktualizace: 2026-12-11
+Verze: 0.32.0 · Poslední aktualizace: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

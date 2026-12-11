@@ -181,6 +181,9 @@ conj_hit	Counterexample: on seed %S the automatic player needs %N inputs, above 
 conj_miss	Counterexample: on seed %S the automatic player does not win at all. The game is loaded.
 conj_none	No counterexample among %N seeds tried. That does not prove the claim; press again to search further.
 clock	Wall clock: the binary clock game plays itself and shows the time
+silence	Silence: each sees only their half
+silence_on	Silence: you see only your half of the board and your partner sees theirs. Do not talk: your move is the only way to tell them anything. Make one move, then hand over the code.
+silence_pass	Move made. Your partner scans the code or opens the link and answers with a move.
 fair	Fair duel
 fair_ok	Fair duel: of today's games, this is the one that best fits your level. Each player presses on their own phone; whoever wins their own game wins.
 fair_no	This game has no measured grade, so a game cannot be fitted to you.

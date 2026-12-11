@@ -305,3 +305,6 @@ site.rBuild	Compilatio
 site.skip	Ad contenta transi
 clock	Horologium parietale: ludus horologii binarii se ipse ludit et tempus ostendit
 game.ceasul-binar	Horologium binarium
+silence	Silentium: uterque suam tantum partem videt
+silence_on	Silentium: tu tantum tuam tabulae partem vides, socius autem suam. Noli loqui: motus tuus sola via est eum aliquid certiorem faciendi. Unum motum fac, deinde codicem trade.
+silence_pass	Motus factus est. Socius tuus codicem scrutatur vel nexum aperit et motu respondet.

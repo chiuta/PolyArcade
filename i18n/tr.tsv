@@ -305,3 +305,6 @@ conj_miss	Karşı örnek: %S tohumunda otomatik oyuncu hiç kazanamıyor. Oyun y
 conj_none	Denenen %N tohum arasında karşı örnek yok. Bu, iddiayı kanıtlamaz; daha ileri aramak için yeniden basın.
 clock	Duvar saati: ikili saat oyunu kendi kendine oynanır ve saati gösterir
 game.ceasul-binar	İkili Saat
+silence	Sessizlik: herkes yalnızca kendi yarısını görür
+silence_on	Sessizlik: tahtanın yalnızca kendi yarısını görürsünüz, partneriniz de kendi yarısını görür. Konuşmayın: hamleniz ona bir şey anlatmanın tek yoludur. Bir hamle yapın, sonra kodu iletin.
+silence_pass	Hamle yapıldı. Partneriniz kodu tarar veya bağlantıyı açar ve bir hamleyle yanıt verir.
