@@ -141,6 +141,20 @@ impl Game for FractalRoad {
         }
     }
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        // Banda liberă de pe rândul următor din care drumul mai continuă: cea de acum, dacă se poate.
+        let d = self.dist;
+        if d >= self.finish() {
+            return None;
+        }
+        let open = |d: usize, x: i32| d >= self.finish() || (x - 1..=x + 1).any(|n| self.is_clear(d + 1, n));
+        [self.x, self.x - 1, self.x + 1]
+            .into_iter()
+            .filter(|&n| (0..W).contains(&n) && self.is_clear(d + 1, n))
+            .find(|&n| open(d + 1, n))
+            .map(|n| (n as usize, CAR_ROW as usize))
+    }
+
     fn tick_ms(&self) -> u32 {
         170
     }

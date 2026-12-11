@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.13.0)
+## Stare (v0.14.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -72,9 +72,15 @@ La sfârșitul unei partide, pagina arată **portretul** ei: o imagine Julia ale
 
 Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de sămânță: coloana dă treapta, rândul dă registrul. Butonul ♪ cântă toată partida, iar partitura se poate salva ca WAV. Sunetul e sintetizat pe loc; proiectul nu conține nicio înregistrare.
 
+## Vederea sonoră și acvariul
+
+**Modul audio** (👂) este a patra vedere, pe lângă terminal, 2D și 3D, pentru joc fără ecran. Alt+săgeți mută un cursor pe grilă; fiecare celulă e descrisă într-o regiune `aria-live` (pentru cititoarele de ecran) și rostită prin sinteza vocală a browserului, iar un ton îi dă felul prin înălțime și locul prin stânga–dreapta. Alt+Enter apasă celula, Alt+R cântă și citește rândul, Alt+S spune starea. Schimbările liniei de informații se anunță singure în jocurile pe ture.
+
+**Acvariul** (🐠) lasă jocurile să se joace singure, după indicii, unul după altul, cu camera 3D plimbându-se și cu mutările drept muzică.
+
 ## Indicii
 
-Butonul 💡 arată o celulă pe care merită făcut clic. Treisprezece jocuri dau indicii (`Game::hint`); la șapte dintre ele un test verifică faptul că, urmate de la început până la capăt, indiciile câștigă partida. Indiciile nu intră în dovadă, fiindcă nu schimbă partida.
+Butonul 💡 arată o celulă pe care merită făcut clic. Șaisprezece jocuri dau indicii; în cele trei în timp real indiciul e un pilot (urmat la fiecare pas, termină toate cele 20 de trasee încercate din Drumul fractal). Dintre ele, treisprezece dau indicii (`Game::hint`); la șapte dintre ele un test verifică faptul că, urmate de la început până la capăt, indiciile câștigă partida. Indiciile nu intră în dovadă, fiindcă nu schimbă partida.
 
 ## Traduceri
 

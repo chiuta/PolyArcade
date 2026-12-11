@@ -131,6 +131,10 @@ impl Game for StarWarden {
         }
     }
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        self.lowest_foe().map(|(x, _)| (x as usize, (H - 1) as usize)) // sub intrusul cel mai de jos
+    }
+
     fn tick_ms(&self) -> u32 {
         130
     }

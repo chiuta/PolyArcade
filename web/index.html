@@ -20,6 +20,8 @@
   #stage { touch-action:none; cursor:grab; aspect-ratio:1 / 1; }
   #info { color:var(--mute); min-height:3em; margin:10px 0; font-size:.92rem; }
   #state { font-weight:600; color:var(--gold); }
+  #sr { color:#b9e6ff; font-size:.9rem; min-height:1.3em; }
+  button.on { border-color:var(--gold); color:var(--gold); }
   #ghostline { color:#6cc7e6; font-size:.88rem; min-height:1.3em; }
   #note { color:var(--gold); font-size:.88rem; margin:4px 0; }
   #link { width:100%; font-size:.8rem; margin-bottom:6px; }
@@ -46,12 +48,15 @@
     <button id="hint">💡</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
+    <button id="aqua">🐠</button>
+    <button id="ears">👂</button>
     <button id="mute">🔊</button>
     <button id="mode" title="2D / 3D">3D</button>
   </div>
   <canvas id="stage" hidden></canvas>
   <canvas id="board" width="640" height="320"></canvas>
   <div id="info"><span id="state"></span> <span id="text"></span></div>
+  <div id="sr" role="status" aria-live="polite"></div>
   <div id="ghostline"></div>
   <div id="note"></div>
   <input id="link" readonly hidden aria-label="Link">
@@ -78,7 +83,7 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
-let lastStatus = "playing", actx = null, muted = false;
+let lastStatus = "playing", actx = null, muted = false, ears = false, cur = [0, 0], lastInfo = "", aquarium = false, aqSteps = 0, aqWait = 0;
 let ex, view = null, ghost = null, hintAt = null, hintTimer = 0, clockMs = -1, timer = 0, use3d = false, stage = null;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
@@ -97,7 +102,11 @@ function refresh() {
   const gt = out(ex.pa_ghost_view()); ghost = gt ? parse(gt) : null;
   // Fantoma se vede prin vehiculul ei (▲) și prin primele două cifre din linia ei de informații.
   const marks = ghost ? ghost.cells.map((c, i) => c.text === "▲" ? [i % ghost.w, Math.floor(i / ghost.w)] : null).filter(Boolean) : [];
-  if (use3d) { stage.setView(view, { game: $("game").value, realtime: realtime() }); stage.setGhost(marks); stage.setHint(hintAt); } else draw(marks);
+  cur = [Math.min(cur[0], view.w - 1), Math.min(cur[1], view.h - 1)];
+  if (use3d) { stage.setView(view, { game: $("game").value, realtime: realtime() }); stage.setGhost(marks); stage.setHint(hintAt); stage.setCursor(ears ? cur : null); } else draw(marks);
+  // În modul audio, orice schimbare a liniei de informații se anunță (nu și în timp real, unde s-ar îneca în vorbe).
+  if (ears && view.info !== lastInfo && (!realtime() || view.status !== "playing")) say((view.status === "playing" ? "" : text(view.status) + " ") + view.info);
+  lastInfo = view.info;
   if (ex.pa_tick_ms() !== clockMs) retime();   // maratonul schimbă ritmul de la o etapă la alta
   $("state").textContent = view.status === "playing" ? "" : text(view.status);
   $("text").textContent = view.info;
@@ -130,6 +139,7 @@ function draw(marks = []) {
   g.strokeStyle = "#6cc7e6"; g.lineWidth = 2; g.setLineDash([4, 3]);
   marks.forEach(([cx, cy]) => { g.beginPath(); g.roundRect(off + cx * size + 4, cy * size + 4, size - 8, size - 8, 6); g.stroke(); });
   g.setLineDash([]);
+  if (ears) { g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.beginPath(); g.roundRect(off + cur[0] * size + 1, cur[1] * size + 1, size - 2, size - 2, 6); g.stroke(); }
   if (hintAt) { g.strokeStyle = "#7dff9a"; g.lineWidth = 4; g.beginPath(); g.roundRect(off + hintAt[0] * size + 3, hintAt[1] * size + 3, size - 6, size - 6, 6); g.stroke(); }
 }
 
@@ -262,7 +272,7 @@ function makeStage(cv, onPick) {
   }
 
   const cam = { yaw: 0, pitch: .95, dist: 12, sway: true };
-  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], marks = [], hintCell = null, opts = {}, t0 = performance.now(), last = t0, raf = 0;
+  let boxes = [], grid = { w: 1, h: 1 }, cells = [], heights = [], pops = [], parts = [], marks = [], hintCell = null, cursor = null, opts = {}, t0 = performance.now(), last = t0, raf = 0;
   const SUN = M.norm([.42, .8, .38]);
   const solid = c => c && !(c.bg === 0 && !c.text && !c.h);
   const ball = c => c.text === "●" || c.text === "○";
@@ -320,6 +330,7 @@ function makeStage(cv, onPick) {
         push(x, slab * (j + .5), z, w, slab - (n > 1 ? .025 : 0), w, top ? col : col.map(v => v * .7), top ? hi : 0, top ? glyph(c.text) : NO, ink, 0, cx, cy); }
     });
     for (const [cx, cy] of marks) push(cx - grid.w / 2 + .5, 1.05 + .08 * Math.sin(performance.now() / 300), cy - grid.h / 2 + .5, .34, .34, .34, [.15, .7, 1], 3, NO, Z, 1, -1, -1); // fantoma
+    if (cursor) push(cursor[0] - grid.w / 2 + .5, 1.6, cursor[1] - grid.h / 2 + .5, .26, .26, .26, [1, 1, 1], 3, NO, Z, 1, -1, -1); // cursorul modului audio
     if (hintCell) push(hintCell[0] - grid.w / 2 + .5, 1.25 + .15 * Math.sin(performance.now() / 180), hintCell[1] - grid.h / 2 + .5, .44, .44, .44, [.15, 1, .35], 3, NO, Z, 1, -1, -1); // indiciul
     for (const q of parts) { q.life -= dt; q.v[1] -= 9.8 * dt; for (let a = 0; a < 3; a++) q.p[a] += q.v[a] * dt;
       if (q.p[1] < q.r) { q.p[1] = q.r; q.v[1] *= -.45; q.v[0] *= .7; q.v[2] *= .7; }
@@ -329,6 +340,7 @@ function makeStage(cv, onPick) {
   }
 
   function basis() {
+    if (cam.spin) cam.yaw += .0022;                                   // acvariul: camera se plimbă singură
     const cp = Math.cos(cam.pitch), yaw = cam.yaw + (cam.sway ? Math.sin((performance.now() - t0) / 4200) * .05 : 0);
     const eye = [Math.sin(yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist, Math.cos(yaw) * cp * cam.dist];
     const f = M.norm(eye.map(v => -v)), r = M.norm(M.cross(f, [0, 1, 0])), u = M.cross(r, f);
@@ -396,7 +408,7 @@ function makeStage(cv, onPick) {
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   cv.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.min(60, Math.max(3, cam.dist * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
 
-  return { setView, setGhost(m) { marks = m; }, setHint(c) { hintCell = c; }, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
+  return { setView, setGhost(m) { marks = m; }, setHint(c) { hintCell = c; }, setCursor(c) { cursor = c; }, pick, cam, start() { if (!raf) frame(); }, stop() { cancelAnimationFrame(raf); raf = 0; } };
 }
 
 // ------------------------------------------------------------------ pagină
@@ -448,10 +460,11 @@ function score(proof) {    // [secunda, frecvența] pentru fiecare notă a parti
   return { notes, length: at + .6 };
 }
 function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { muted = true; } } return actx; }
-function beep(f, when = 0, vol = .16) {
+function beep(f, when = 0, vol = .16, pan = 0) {
   const ac = audio(); if (!ac || muted) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
   o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + .42);
-  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .45);
+  let end = g; if (pan && ac.createStereoPanner) { end = ac.createStereoPanner(); end.pan.value = pan; g.connect(end); }
+  o.connect(g); end.connect(ac.destination); o.start(t); o.stop(t + .45);
 }
 const sing = tok => beep(freq(tok, +$("seed").value));
 function listen() { const was = muted; muted = false; score($("after").dataset.proof || out(ex.pa_proof())).notes.forEach(([at, f]) => beep(f, at + .05)); muted = was; }
@@ -466,6 +479,51 @@ function wav(proof) {      // aceeași partitură, sintetizată în fișier: mon
   for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
   return new Blob([buf], { type: "audio/wav" });
 }
+
+// ---------------------------------------------------------------- vederea sonoră
+// A patra vedere, pe lângă terminal, 2D și 3D: un cursor mutat din taste, o descriere rostită a
+// celulei (regiune aria-live pentru cititoarele de ecran, plus sinteza vocală a browserului) și
+// un ton care îi dă felul prin înălțime și locul prin stânga–dreapta.
+function say(msg) {
+  $("sr").textContent = msg;
+  try { if (!muted && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(msg); u.lang = $("lang").value; u.rate = 1.15; speechSynthesis.speak(u); } } catch {}
+}
+const cellAt = (x, y) => view.cells[y * view.w + x];
+function describe(x, y) { const c = cellAt(x, y);
+  return `${text("row")} ${y + 1}, ${text("col")} ${x + 1}: ${c.text || (c.bg === 0 ? text("empty") : "·")}${c.h > 1 ? `, ${text("raised")} ${c.h}` : ""}${c.hi ? ", " + text("selected") : ""}`; }
+function tone(x, y, when = 0) { const c = cellAt(x, y), bare = c.bg === 0 && !c.text;
+  beep(bare ? 110 : 196 * Math.pow(2, (c.bg * 2 + (c.h || 0) * 3 + (c.text ? 5 : 0)) / 12), when, bare ? .05 : .15, view.w > 1 ? x / (view.w - 1) * 1.6 - .8 : 0); }
+function earsKey(e) {   // întoarce true dacă tasta a fost a modului audio
+  if (!ears || !e.altKey) return false;
+  const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (move) { cur = [Math.max(0, Math.min(view.w - 1, cur[0] + move[0])), Math.max(0, Math.min(view.h - 1, cur[1] + move[1]))]; tone(...cur); say(describe(...cur)); refresh(); }
+  else if (e.key === "Enter") { hintAt = null; ex.pa_click(cur[0], cur[1]); const before = lastInfo; refresh(); tone(...cur); if (view.info === before) say(describe(...cur)); }
+  else if (e.key.toLowerCase() === "r") { for (let x = 0; x < view.w; x++) tone(x, cur[1], x * .13); say(`${text("row")} ${cur[1] + 1}: ` + Array.from({ length: view.w }, (_, x) => cellAt(x, cur[1]).text || "–").join(" ")); }
+  else if (e.key.toLowerCase() === "s") say((view.status === "playing" ? "" : text(view.status) + " ") + view.info);
+  else return false;
+  e.preventDefault(); return true;
+}
+function setEars(on) { ears = on; $("ears").classList.toggle("on", on); $("sr").textContent = on ? text("audio_help") : ""; lastInfo = view ? view.info : ""; if (view) refresh(); if (on) say(text("audio_help")); }
+
+// ---------------------------------------------------------------- acvariul
+// Nu joacă nimeni: jocurile se joacă singure, după indicii, unul după altul, iar mutările lor sunt muzica.
+function aquaStep() {
+  if (!aquarium || !view) return;
+  if (view.status !== "playing" || aqSteps > 110) {             // partidă încheiată sau împotmolită: următorul joc
+    if (!aqWait) aqWait = setTimeout(() => { aqWait = 0; aqSteps = 0; if (!aquarium) return;
+      const g = $("game"); g.selectedIndex = Math.floor(Math.random() * g.options.length); $("seed").value = Math.floor(Math.random() * 1e6); start(); }, view.status !== "playing" ? 2800 : 0);
+    return;
+  }
+  aqSteps++;
+  const h = ex.pa_hint(), rnd = n => Math.floor(Math.random() * n);
+  if (h) { const x = h & 255, y = (h >> 8) & 255; if (!realtime() || aqSteps % 3 === 0) sing({ t: "c", x, y }); ex.pa_click(x, y); if (realtime()) aqSteps -= .9; }
+  else if (realtime()) { if (Math.random() < .25) { send(["left", "right", "up", "down"][rnd(4)]); ex.pa_key(); } aqSteps -= .5; }
+  else { const x = rnd(view.w), y = rnd(view.h); sing({ t: "c", x, y }); ex.pa_click(x, y);
+    if (Math.random() < .4) { send("ABCDEFGHIJKLMNOPRSTUVZ123456789"[rnd(31)]); ex.pa_key(); } }
+  refresh();
+}
+function setAquarium(on) { aquarium = on; aqSteps = 0; $("aqua").classList.toggle("on", on); if (stage) { stage.cam.spin = on; if (on) stage.cam.sway = true; }
+  $("note").textContent = on ? text("aquarium") : ""; }
 
 function retime() {  // (re)pornește ceasul jocurilor în timp real
   clearInterval(timer); clockMs = ex.pa_tick_ms();
@@ -515,7 +573,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -539,6 +597,8 @@ async function boot() {
   $("listen").onclick = listen;
   $("savepng").onclick = () => download("polyarcade-portret.png", $("portrait").toDataURL("image/png"));
   $("savewav").onclick = () => { const u = URL.createObjectURL(wav($("after").dataset.proof)); download("polyarcade-partida.wav", u); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+  $("aqua").onclick = () => setAquarium(!aquarium); $("ears").onclick = () => setEars(!ears);
+  setInterval(aquaStep, 430);
   gallery();
   $("game").onchange = $("seed").onchange = () => start();
   $("lang").onchange = () => { names(); start(); };
@@ -554,6 +614,8 @@ async function boot() {
   if (!stage) $("mode").hidden = true;
   addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (earsKey(e)) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const arrows = { ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down" };
     const k = arrows[e.key] || (e.key.length === 1 ? e.key : null);
     if (k) { e.preventDefault(); key(k); }

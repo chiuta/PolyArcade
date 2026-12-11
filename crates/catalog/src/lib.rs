@@ -382,6 +382,30 @@ mod tests {
         }
     }
 
+    /// În jocurile în timp real, indiciul e un pilot: urmat la fiecare pas, ține partida în viață.
+    #[test]
+    fn realtime_hints_steer_well() {
+        let play = |id: &str, seed: u64, follow: bool| {
+            let mut g = create(id, seed, "ro").unwrap();
+            let mut ticks = 0;
+            while g.status() == Status::Playing && ticks < 6000 {
+                if follow {
+                    if let Some((x, y)) = g.hint() {
+                        g.click(x, y);
+                    }
+                }
+                g.tick();
+                ticks += 1;
+            }
+            g.status()
+        };
+        let wins = |id: &str, follow: bool| (0..20).filter(|&s| play(id, s, follow) == Status::Won).count();
+        let (road, ship, snake) = (wins("drumul-fractal", true), wins("paznicul-stelar", true), wins("sarpele", true));
+        println!("pilot din indicii, din 20: drum {road}, paznic {ship}, șarpe {snake}");
+        assert_eq!(road, 20);
+        assert!(ship > wins("paznicul-stelar", false) && snake > wins("sarpele", false));
+    }
+
     #[test]
     fn daily_seeds_differ_by_day_and_by_game() {
         let day = 20_798; // 11 decembrie 2026

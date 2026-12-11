@@ -114,6 +114,20 @@ impl Game for Snake {
         }
     }
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        // Pătratul vecin liber cel mai apropiat de hrană, fără întoarcere pe loc.
+        let (hx, hy) = self.head();
+        let tail = *self.body.back()?;
+        let mut options = [(1, 0), (-1, 0), (0, 1), (0, -1)];
+        options.sort_by_key(|d| (hx + d.0 - self.food.0).abs() + (hy + d.1 - self.food.1).abs());
+        options
+            .into_iter()
+            .filter(|&d| d != (-self.dir.0, -self.dir.1))
+            .map(|d| (hx + d.0, hy + d.1))
+            .find(|&p| (0..W).contains(&p.0) && (0..H).contains(&p.1) && (!self.body.contains(&p) || p == tail))
+            .map(|p| (p.0 as usize, p.1 as usize))
+    }
+
     fn tick_ms(&self) -> u32 {
         170
     }
