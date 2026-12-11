@@ -240,6 +240,12 @@ pub extern "C" fn pa_breed() -> *const u8 {
     })
 }
 
+/// Jocurile care pot intra într-un lanț, câte un id pe linie, în ordinea în care le numără sămânța lanțului.
+#[no_mangle]
+pub extern "C" fn pa_chain_pool() -> *const u8 {
+    output(polyarcade_catalog::chain::POOL.join("\n"))
+}
+
 /// Dovada partidei de până acum: joc, sămânță, limbă și toate intrările.
 #[no_mangle]
 pub extern "C" fn pa_proof() -> *const u8 {

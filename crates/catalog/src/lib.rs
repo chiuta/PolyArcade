@@ -1,6 +1,7 @@
 //! Catalogul PolyArcade: un joc = o intrare + un motor.
 pub mod analysis;
 pub mod arena;
+pub mod chain;
 pub mod continents;
 pub mod extras;
 use polyarcade_core::{
@@ -52,6 +53,7 @@ pub const GAMES: &[Entry] = &[
     e("ghiceste-cuvantul", "F13", ["Ghicește cuvântul", "Guess the Word", "Devinez le mot", "Indovina la parola", "Adivina la palabra", "Adivinha a palavra", "Errate das Wort", "Találd ki a szót"]),
     e("puteri-de-doi", "F14", ["Puteri de doi", "Powers of Two", "Puissances de deux", "Potenze di due", "Potencias de dos", "Potências de dois", "Zweierpotenzen", "Kettő hatványai"]),
     e("sudoku", "F14", ["Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Szudoku"]),
+    e("lant", "F14", ["Lanț de jocuri", "Chain of games", "Chaîne de jeux", "Catena di giochi", "Cadena de juegos", "Cadeia de jogos", "Spielekette", "Játéklánc"]),
     e("restauratorul", "F14", ["Restauratorul", "The Restorer", "Le Restaurateur", "Il Restauratore", "El Restaurador", "O Restaurador", "Der Restaurator", "A restaurátor"]),
     e("arheologul", "F14", ["Arheologul", "The Archaeologist", "L'Archéologue", "L'Archeologo", "El Arqueólogo", "O Arqueólogo", "Der Archäologe", "A régész"]),
     e("stinge-luminile", "F14", ["Stinge luminile", "Lights Off", "Éteignez les lumières", "Spegni le luci", "Apaga las luces", "Apaga as luzes", "Lichter aus", "Oltsd le a lámpákat"]),
@@ -87,6 +89,7 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "sudoku" => Box::new(engine_logic::Sudoku::new(seed)),
         "arheologul" => Box::new(engine_logic::Archaeologist::new(seed)),
         "restauratorul" => Box::new(extras::Restorer::new(seed, lang)),
+        "lant" => Box::new(chain::Chain::new(seed, lang)),
         "stinge-luminile" => Box::new(engine_logic::LightsOut::new(seed)),
         "lovituri-de-departajare" => Box::new(engine_sport::Shootout::new(seed)),
         "gradina" => Box::new(engine_sim::Garden::new(seed)),

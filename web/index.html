@@ -37,7 +37,8 @@
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
-  #bookbox, #vaultbox { border-left:3px solid #8fd6a1; padding:6px 10px; margin:8px 0; font-size:.88rem; } #booklist { padding-left:1.4em; font-variant-numeric:tabular-nums; }
+  #storybox { border-left:3px solid #d9a441; padding:6px 10px; margin:8px 0; font-size:.92rem; line-height:1.5; font-style:italic; } #chainbox select { max-width:31%; }
+  #chainbox, #bookbox, #vaultbox { border-left:3px solid #8fd6a1; padding:6px 10px; margin:8px 0; font-size:.88rem; } #booklist { padding-left:1.4em; font-variant-numeric:tabular-nums; }
   #vaultmsg, #vaultlink { width:100%; max-width:420px; box-sizing:border-box; background:#0d1016; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; } #vaultqr { border-radius:6px; margin-top:6px; }
   #sheet { background:#fff; color:#000; padding:24px; margin-top:16px; } #sheet h1 { font-size:18px; margin:0 0 12px; } #sheetboard { max-width:100%; } #sheetfoot { display:flex; gap:16px; align-items:center; margin-bottom:12px; font-size:13px; } #sheetqr { width:110px; height:110px; flex:0 0 auto; }
   @media print { body { background:#fff !important; } body > *:not(#sheet) { display:none !important; } #sheet { display:block !important; margin:0; padding:0; } #sheetboard { width:78%; } }
@@ -82,6 +83,7 @@
     <button id="bookbtn">📖</button>
     <button id="vaultbtn">🔐</button>
     <button id="sheetbtn">🖨</button>
+    <button id="chainbtn">⛓</button>
     <button id="coop">🤝</button>
     <button id="hallbtn">🏟</button>
     <button id="arenabtn">🤖</button>
@@ -107,6 +109,8 @@
       <label><input type="checkbox" id="worlds" checked> <span id="worldslabel"></span></label>
       <div class="keys"><button id="mapin">+</button><button id="mapout">−</button><button id="mapreset">⟲</button></div></div>
   </section>
+  <div id="chainbox" hidden><strong id="chaintitle"></strong><p id="chainhelp"></p><select id="chain1"></select> <select id="chain2"></select> <select id="chain3"></select>
+    <div class="keys"><button id="chaingo"></button></div></div>
   <div id="bookbox" hidden><strong id="booktitle"></strong><p id="bookhead"></p><ol id="booklist"></ol></div>
   <div id="vaultbox" hidden><strong id="vaulttitle"></strong><p id="vaulttext"></p>
     <textarea id="vaultmsg" rows="3" maxlength="600"></textarea>
@@ -138,11 +142,12 @@ random</textarea>
     <div>
       <strong id="ptitle"></strong>
       <p id="phelp"></p>
-      <div class="keys"><button id="myqr">▦</button><button id="annot">📝</button><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
+      <div class="keys"><button id="myqr">▦</button><button id="annot">📝</button><button id="storybtn">📜</button><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
     </div>
   </section>
   <div id="duet"><input id="duetin"><p id="duettext"></p><button id="duetback" hidden></button></div>
   <div id="qrbox" hidden><input id="myname" maxlength="20"><br><canvas id="myqrcv" width="10" height="10"></canvas></div>
+  <div id="storybox" hidden><strong id="storytitle"></strong><p id="storytext"></p></div>
   <div id="notes" hidden><strong id="notestitle"></strong><p id="noteskey"></p><ol id="noteslist"></ol></div>
   <div id="gallery"></div>
   <div class="keys" id="arrows"></div>
@@ -514,7 +519,7 @@ function gallery() {
   return list;
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
-  $("notes").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duettext").textContent = ""; $("duetback").hidden = true;
+  $("notes").hidden = true; $("storybox").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duettext").textContent = ""; $("duetback").hidden = true;
   if (!seen) { turning(); visit(proof); if (!byBot && !assisted && !aquarium && view.status !== "over") bookAdd(proof, view.status === "won"); learn(); vaultTry(); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
@@ -727,6 +732,60 @@ async function vaultTry() {   // după un câștig: dacă un mesaj așteaptă, �
 }
 function setVault(on) { $("vaultbox").hidden = !on; $("vaulttitle").textContent = text("vault"); $("vaultmsg").hidden = false; $("vaultlock").hidden = false; $("vaultmsg").placeholder = text("vault_msg"); $("vaultlock").textContent = "🔐 " + text("vault_lock");
   $("vaulttext").textContent = out(ex.pa_secret()) ? "" : text("vault_first"); }
+
+// ---------------------------------------------------------------- lanțul de jocuri
+function chainOpen() {
+  const box = $("chainbox"); box.hidden = !box.hidden; if (box.hidden) return;
+  const pool = out(ex.pa_chain_pool()).split("\n"), name = id => [...$("game").options].find(o => o.value === id)?.textContent || id;
+  $("chaintitle").textContent = text("chain"); $("chainhelp").textContent = text("chain_help"); $("chaingo").textContent = "⛓ " + text("chain_go");
+  for (const [sel, none] of [["chain1", false], ["chain2", false], ["chain3", true]]) { if ($(sel).options.length) continue;
+    $(sel).replaceChildren(...(none ? [new Option("—", 8)] : []), ...pool.map((id, k) => new Option(name(id), k))); }
+  if (!$("chain2").dataset.set) { $("chain2").value = 1; $("chain2").dataset.set = 1; }
+}
+function chainGo() {   // sămânța lanțului: baza înmulțită cu 1024, plus jocurile alese
+  const base = Math.floor(Math.random() * 1e6); $("game").value = "lant"; $("seed").value = base * 1024 + (+$("chain3").value << 6) + (+$("chain2").value << 3) + +$("chain1").value; start();
+}
+
+// ---------------------------------------------------------------- povestea din dovadă
+// Fiecare partidă încheiată devine o povestire scurtă: mutările bune, cele proaste și sfârșitul aleg frazele,
+// iar celula apăsată alege locul și obiectul. Aceeași dovadă dă mereu aceeași poveste.
+// GRAMATICA DE MAI JOS ESTE O MOSTRĂ: e gândită să fie înlocuită cu frazele autorului (vezi README).
+const STORY = {
+  ro: {
+    open: ["Nava a ieșit din salt deasupra unei lumi pe care nicio hartă nu o pomenea.", "În a patra zi după tăcerea radioului, echipajul a hotărât să coboare.", "Arhivista a deschis jurnalul și a scris: «Astăzi încercăm din nou.»"],
+    calm: ["Am trecut pe lângă {loc} fără să atingem nimic.", "La {loc} am lăsat {obj}, ca să găsim drumul înapoi.", "Cineva a numărat pașii până la {loc}; au ieșit prea mulți.", "{obj} a rămas la {loc}, unde nu deranja pe nimeni."],
+    good: ["La {loc}, {obj} s-a aprins de la sine, de parcă ne aștepta.", "Am înțeles abia la {loc} ce voia să spună semnalul.", "{obj} s-a potrivit din prima la {loc}; nimeni nu a îndrăznit să respire."],
+    bad: ["La {loc} am greșit, și {obj} a plătit pentru asta.", "Nimeni nu a vrut să spună cu voce tare ce s-a pierdut la {loc}.", "Am luat-o spre {loc} dintr-o încăpățânare pe care o regret și acum."],
+    won: ["Când s-a făcut liniște, lumea aceea ne-a lăsat să plecăm cu tot ce venisem să aflăm.", "Seara, jurnalul s-a închis cu un singur cuvânt: «Acasă.»"],
+    lost: ["Am plecat cu mâinile goale, dar cu harta desenată; data viitoare vom ști unde să nu călcăm.", "Jurnalul se oprește aici. Pagina următoare a rămas albă."],
+    loc: ["puntea de nord", "valea de sticlă", "poarta a treia", "țărmul fără valuri", "turnul vechi", "câmpul de antene", "podul rupt", "sala oglinzilor", "marginea craterului", "grădina de sub dom"],
+    obj: ["felinarul", "cheia de cupru", "sonda", "busola", "ultimul cablu", "cutia sigilată", "steagul", "oglinda", "harta", "ceasul"],
+  },
+  en: {
+    open: ["The ship left the jump above a world no chart had ever mentioned.", "On the fourth day after the radio fell silent, the crew decided to go down.", "The Archivist opened the log and wrote: \"Today we try again.\""],
+    calm: ["We passed {loc} without touching anything.", "At {loc} we left {obj}, to find the way back.", "Someone counted the steps to {loc}; there were too many.", "{obj} stayed at {loc}, where it bothered no one."],
+    good: ["At {loc}, {obj} lit up by itself, as if it had been waiting.", "Only at {loc} did we understand what the signal meant.", "{obj} fitted at {loc} on the first try; no one dared to breathe."],
+    bad: ["At {loc} we made a mistake, and {obj} paid for it.", "No one wanted to say aloud what was lost at {loc}.", "We headed for {loc} out of a stubbornness I still regret."],
+    won: ["When it grew quiet, that world let us leave with everything we had come to learn.", "That evening the log closed with a single word: \"Home.\""],
+    lost: ["We left empty-handed but with the map drawn; next time we will know where not to step.", "The log stops here. The next page stayed blank."],
+    loc: ["the north deck", "the glass valley", "the third gate", "the waveless shore", "the old tower", "the antenna field", "the broken bridge", "the hall of mirrors", "the crater's edge", "the garden under the dome"],
+    obj: ["the lantern", "the copper key", "the probe", "the compass", "the last cable", "the sealed box", "the flag", "the mirror", "the map", "the clock"],
+  },
+};
+function story() {
+  const box = $("storybox"); box.hidden = !box.hidden; if (box.hidden) return;
+  const g = STORY[$("lang").value] || STORY.en, proof = $("after").dataset.proof, seed = +proof.split("~")[2] % 9973, cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  let notes = out(ex.pa_annotate()).trim().split("\n").filter(Boolean).map(l => { const [, move, , , mark, x, y] = l.split("\t"); return { n: +move, kind: mark.includes("?") ? "bad" : mark === "!" || mark === "=" ? "good" : "calm", x: Math.max(0, +x), y: Math.max(0, +y) }; });
+  if (!notes.length) notes = tokens(proof.split("~")[4] || "").filter(t => t.t !== "t").map((t, i) => ({ n: i + 1, kind: "calm", x: t.x ?? i, y: t.y ?? 0 }));
+  const marked = notes.filter(n => n.kind !== "calm").slice(0, 4), calm = notes.filter(n => n.kind === "calm"), want = Math.max(0, 6 - marked.length);
+  const picked = [...marked, ...calm.filter((_, i) => want && i % Math.max(1, Math.ceil(calm.length / want)) === 0).slice(0, want)].sort((a, b) => a.n - b.n);
+  const used = {}, lines = picked.map(n => { const set = g[n.kind]; let k = (seed + n.n * 7 + n.x * 3 + n.y) % set.length;
+    for (let tries = 0; used[n.kind + k] && tries < set.length; tries++) k = (k + 1) % set.length;   // aceeași frază nu apare de două ori cât mai sunt altele
+    used[n.kind + k] = true; const tpl = set[k];
+    return cap(tpl.replace("{loc}", g.loc[(n.x + seed) % g.loc.length]).replace("{obj}", g.obj[(n.y + n.n + seed) % g.obj.length])); });
+  const end = view.status === "won" ? g.won : g.lost;
+  $("storytitle").textContent = text("story"); $("storytext").textContent = [g.open[seed % g.open.length], ...lines, end[seed % end.length]].join(" ");
+}
 
 // ---------------------------------------------------------------- duetul
 // Două dovezi ale aceleiași partide: unde s-au despărțit și cum sună împreună (tu în stânga, prietenul în dreapta).
@@ -1080,7 +1139,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("sheetbtn").title = text("sheet"); $("bookbtn").title = text("book"); $("vaultbtn").title = text("vault"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("storybtn").title = text("story"); $("chainbtn").title = text("chain"); $("sheetbtn").title = text("sheet"); $("bookbtn").title = text("book"); $("vaultbtn").title = text("vault"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -1101,7 +1160,7 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen; $("annot").onclick = annotate; $("arenabreed").onclick = arenaBreed; $("sheetbtn").onclick = sheet; $("bookbtn").onclick = () => { $("bookbox").hidden = !$("bookbox").hidden; bookDraw(); }; $("vaultbtn").onclick = () => setVault($("vaultbox").hidden); $("vaultlock").onclick = vaultLock; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("mosaicbtn").onclick = mosaic;
+  $("listen").onclick = listen; $("annot").onclick = annotate; $("storybtn").onclick = story; $("chainbtn").onclick = chainOpen; $("chaingo").onclick = chainGo; $("arenabreed").onclick = arenaBreed; $("sheetbtn").onclick = sheet; $("bookbtn").onclick = () => { $("bookbox").hidden = !$("bookbox").hidden; bookDraw(); }; $("vaultbtn").onclick = () => setVault($("vaultbox").hidden); $("vaultlock").onclick = vaultLock; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("mosaicbtn").onclick = mosaic;
   $("words").onchange = e => words(e.target.value); $("place").onclick = place; $("coop").onclick = () => setRole((role + 1) % 3); $("arenabtn").onclick = () => setArena($("arena").hidden); $("arenarun").onclick = arenaRun; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
   $("board").addEventListener("pointerdown", feelMove); $("board").addEventListener("pointermove", feelMove); $("board").addEventListener("pointerup", feelUp);
   $("duetin").onchange = e => { if (e.target.value) duet(e.target.value); }; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;

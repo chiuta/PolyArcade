@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 28);
+assert.ok(games.length >= 29);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -176,6 +176,12 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send("stinge-luminile\tro\t7\t1\nzbor"); assert.equal(out(ex.pa_breed()), "err\t1");
   send("tabla-construita\tro\t0"); ex.pa_new(); ex.pa_click(2, 2); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
   send("arhitectul\tro\t0"); ex.pa_new(); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "playing"); assert.equal(ex.pa_hint(), 0);
+}
+{ // Lanțul: sămânța poartă compoziția, iar cine urmează indiciile trece prin toate etapele.
+  const pool = out(ex.pa_chain_pool()).split("\n"); assert.equal(pool.length, 8);
+  send(`lant\tro\t${5 * 1024 + (8 << 6) + (1 << 3) + 0}`); ex.pa_new(); assert.ok(out(ex.pa_view()).split("\n")[1].includes("1/2"));
+  let n = 0, sawSecond = false; for (let h; (h = ex.pa_hint()) && n < 300; n++) { ex.pa_click(h & 255, (h >> 8) & 255); sawSecond ||= out(ex.pa_view()).split("\n")[1].includes("2/2"); }
+  assert.ok(sawSecond); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
 }
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
