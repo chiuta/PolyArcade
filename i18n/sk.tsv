@@ -308,3 +308,7 @@ game.ceasul-binar	Binárne hodiny
 silence	Ticho: každý vidí iba svoju polovicu
 silence_on	Ticho: vidíte iba svoju polovicu dosky a váš partner vidí tú svoju. Nehovorte: váš ťah je jediný spôsob, ako mu niečo oznámiť. Urobte jeden ťah a potom odovzdajte kód.
 silence_pass	Ťah je hotový. Váš partner naskenuje kód alebo otvorí odkaz a odpovie ťahom.
+sound_send	Prehrať dôkaz ako zvuk
+sound_hear	🎙 Počúvať dôkazy
+sound_wait	Počúvam. Priložte telefón reproduktorom blízko k mikrofónu na tichom mieste.
+sound_no_mic	Zvuk tu nefunguje: prehliadač nedal prístup k mikrofónu ani reproduktoru.

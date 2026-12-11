@@ -54,6 +54,54 @@ pub struct Level {
     pub target: u8,
     /// Gradul măsurat al seminței alese; `None` la jocurile fără grad.
     pub grade: Option<u8>,
+    /// Mutările soluției automate, când gradul nu variază și sămânța s-a ales după ele.
+    pub effort: Option<usize>,
+}
+
+/// Câte semințe vecine se încearcă cel mult pentru un punct.
+const NEIGHBOURS: u64 = 16;
+
+/// Mutările din soluția găsită de automat: măsura de rezervă a dificultății la jocurile care nu se pierd
+/// niciodată (gradul lor e mereu 1, oricât ar fi de lungi).
+fn effort(id: &str, seed: u64, lang: &str) -> Option<usize> {
+    analysis::bot_proof(id, seed, lang).map(|p| p.log.iter().filter(|i| matches!(i, polyarcade_core::replay::Input::Click(..))).count())
+}
+
+/// Alege dintre semințele vecine una care se apropie de gradul țintă. Întâi gradul măsurat; dacă toți vecinii au
+/// același grad (jocul nu se pierde), se ordonează după lungimea soluției și se ia locul care corespunde țintei.
+/// Întoarce sămânța, gradul ei și mutările soluției (când s-au măsurat).
+pub fn pick(id: &str, base: u64, target: u8, lang: &str) -> (u64, Option<u8>, Option<usize>) {
+    let seed_of = |k: u64| if k == 0 { base } else { fractal::MAP_FLAG | ((base & (fractal::MAP_FLAG - 1)) ^ k) };
+    let far = |g: Option<u8>| g.map_or(u8::MAX, |g| g.abs_diff(target));
+    let first = analysis::grade(id, base, lang);
+    let mut best = (base, first);
+    if first.is_some() {
+        let mut grades = vec![first];
+        for k in 1..NEIGHBOURS {
+            if k >= 6 && far(best.1) <= 1 {
+                break; // destul de aproape: nu mai căutăm
+            }
+            let seed = seed_of(k);
+            let g = analysis::grade(id, seed, lang);
+            grades.push(g);
+            if far(g) < far(best.1) {
+                best = (seed, g);
+            }
+        }
+        let spread = grades.iter().flatten().max().zip(grades.iter().flatten().min()).map_or(0, |(a, b)| a - b);
+        if spread >= 2 {
+            return (best.0, best.1, None);
+        }
+    }
+    // Jocul nu variază după grad: ordonăm vecinii după lungimea soluției.
+    let mut cand: Vec<(usize, u64)> = (0..NEIGHBOURS).filter_map(|k| effort(id, seed_of(k), lang).map(|e| (e, seed_of(k)))).collect();
+    if cand.len() < 3 {
+        return (best.0, best.1, None);
+    }
+    cand.sort();
+    let at = ((target.clamp(1, 10) as usize - 1) * (cand.len() - 1) + 4) / 9;
+    let (e, seed) = cand[at];
+    (seed, analysis::grade(id, seed, lang), Some(e))
 }
 
 /// Nivelul unui punct al hărții.
@@ -63,19 +111,8 @@ pub fn level(re: f64, im: f64, lang: &str) -> Level {
     let games = WORLDS[w];
     let id = games[(base.wrapping_mul(0x9e37_79b9_7f4a_7c15) >> 33) as usize % games.len()];
     let target = [2u8, 4, 6, 9][nearness(re, im) as usize];
-    // Vecinii: aceeași coloană a rețelei de pe hartă, la câțiva pași de 4/2^20 distanță.
-    let mut best = (base, analysis::grade(id, base, lang));
-    if best.1.is_some() {
-        for k in 1..6u64 {
-            let seed = fractal::MAP_FLAG | ((base & (fractal::MAP_FLAG - 1)) ^ k);
-            let g = analysis::grade(id, seed, lang);
-            let far = |g: Option<u8>| g.map_or(u8::MAX, |g| g.abs_diff(target));
-            if far(g) < far(best.1) {
-                best = (seed, g);
-            }
-        }
-    }
-    Level { world: w, id, seed: best.0, target, grade: best.1 }
+    let (seed, grade, effort) = pick(id, base, target, lang);
+    Level { world: w, id, seed, target, grade, effort }
 }
 
 #[cfg(test)]
@@ -110,5 +147,17 @@ mod tests {
                 assert!(g.abs_diff(l.target) <= g0.abs_diff(l.target), "({re}, {im})");
             }
         }
+    }
+
+    #[test]
+    fn games_that_cannot_be_lost_still_get_harder_levels() {
+        // „stinge-luminile” are gradul 1 la orice sămânță; ținta mare trebuie totuși să dea o soluție mai lungă.
+        let base = fractal::map_seed(-0.75, 0.03);
+        let (_, g_easy, e_easy) = pick("stinge-luminile", base, 2, "ro");
+        let (_, _, e_hard) = pick("stinge-luminile", base, 9, "ro");
+        assert_eq!(g_easy, Some(1));
+        assert!(e_easy.is_some() && e_hard.is_some() && e_easy <= e_hard, "{e_easy:?} {e_hard:?}");
+        // Un joc care variază după grad nu folosește măsura de rezervă.
+        assert!(pick("jocul-inventat", base, 4, "ro").2.is_none());
     }
 }

@@ -308,3 +308,7 @@ game.ceasul-binar	Ekilik saat
 silence	Sükût: er kes yalnız öz yarısını köre
 silence_on	Sükût: tahtanıñ yalnız öz yarısını köresiñiz, ortağıñız ise öz yarısını köre. Laf etmeñiz: ğamleñiz oña bir şey añlatmaqnıñ yegâne yolu. Bir ğamle yapıñız, soñra kodnı beriñiz.
 silence_pass	Ğamle yapıldı. Ortağıñız kodnı skanerley yaki bağlantını açıp, ğamle ile cevap bere.
+sound_send	Isbatnı ses olaraq oynat
+sound_hear	🎙 Isbatlarnı tınla
+sound_wait	Tınlayman. Telefonnı dinamigi mikrofonğa yaqın tutıñız, sakin bir yerde.
+sound_no_mic	Ses bu yerde işlemey: brauzer mikrofonğa yaki dinamikke ruhset bermey.

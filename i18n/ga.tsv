@@ -1,3 +1,7 @@
 silence	Ciúnas: ní fheiceann gach duine ach a leath féin
 silence_on	Ciúnas: ní fheiceann tú ach do leath féin den bhord agus feiceann do chompánach an leath eile. Ná labhair: is é do bheart an t-aon bhealach le haon rud a insint dóibh. Déan beart amháin, ansin tabhair an cód ar aghaidh.
 silence_pass	Beart déanta. Scanálfaidh do chompánach an cód nó osclóidh sé an nasc agus freagróidh sé le beart.
+sound_send	Seinn an cruthúnas mar fhuaim
+sound_hear	🎙 Éist le cruthúnais
+sound_wait	Ag éisteacht. Coinnigh an fón lena chaidéal labhartha gar don mhicreafón, in áit chiúin.
+sound_no_mic	Ní oibríonn fuaim anseo: ní thugann an brabhsálaí rochtain ar an micreafón ná ar an gcaidéal labhartha.

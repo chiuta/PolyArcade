@@ -308,3 +308,7 @@ game.ceasul-binar	Binarni sat
 silence	Tišina: svatko vidi samo svoju polovicu
 silence_on	Tišina: vidite samo svoju polovicu ploče, a vaš partner vidi svoju. Ne razgovarajte: vaš potez jedini je način da mu išta priopćite. Odigrajte jedan potez, a zatim predajte kod.
 silence_pass	Potez je odigran. Vaš partner skenira kod ili otvara poveznicu i odgovara potezom.
+sound_send	Reproduciraj dokaz kao zvuk
+sound_hear	🎙 Slušaj dokaze
+sound_wait	Slušam. Drži telefon zvučnikom blizu mikrofona, na mirnom mjestu.
+sound_no_mic	Zvuk ovdje ne radi: preglednik ne daje pristup mikrofonu ili zvučniku.

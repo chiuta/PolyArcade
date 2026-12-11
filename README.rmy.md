@@ -4,7 +4,7 @@
 
 **Jekh arkada ande jekh fajlo.** Bi lovengo · Bi internet · Bi konto.
 
-Versija: 0.32.0 · Agorutno nevjaripen: 2026-12-11
+Versija: 0.33.0 · Agorutno nevjaripen: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

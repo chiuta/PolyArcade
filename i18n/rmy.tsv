@@ -308,3 +308,7 @@ game.ceasul-binar	Binaro sahati
 silence	Ćhup: sako dikhel faqe peskiro paš
 silence_on	Ćhup: tu dikhes faqe ćiro paš e tablako, thaj ćiro partneri dikhel pesko. Ma vorbis: ćiro ćhuvipe si o jekh drom te phenes les vareso. Ker jekh ćhuvipe, pale de o kodo.
 silence_pass	Ćhuvipe kerdo. Ćiro partneri skenil o kodo vaj putrel e linka thaj del pheripe jekhe ćhuvipeha.
+sound_send	Bajav o dokaz sar zvuko
+sound_hear	🎙 Ašun e dokaza
+sound_wait	Ašunav. Rakh o telefono le zvučnikosa paše o mikrofono, ande jekh shanto than.
+sound_no_mic	O zvuko kathe na kerel buti: o browseri na del drom ko mikrofono vaj ko zvučniko.

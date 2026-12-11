@@ -308,3 +308,7 @@ game.ceasul-binar	Ora binare
 silence	Heshtje: secili sheh vetëm gjysmën e vet
 silence_on	Heshtje: ju shihni vetëm gjysmën tuaj të tabelës, ndërsa partneri juaj shikon të tijën. Mos flisni: lëvizja juaj është e vetmja mënyrë për t'i thënë diçka. Bëni një lëvizje, pastaj dorëzoni kodin.
 silence_pass	Lëvizja u bë. Partneri juaj skanon kodin ose hap lidhjen dhe përgjigjet me një lëvizje.
+sound_send	Luaje provën si tingull
+sound_hear	🎙 Dëgjo provat
+sound_wait	Po dëgjoj. Mbaje telefonin me altoparlantin afër mikrofonit, në një vend të qetë.
+sound_no_mic	Tingulli nuk funksionon këtu: shfletuesi nuk jep qasje te mikrofoni ose altoparlanti.

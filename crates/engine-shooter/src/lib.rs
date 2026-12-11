@@ -84,7 +84,7 @@ impl Game for StarWarden {
     }
 
     fn click(&mut self, x: usize, _y: usize) {
-        if (x as i32) < W {
+        if x < W as usize {
             self.target = x as i32;
         }
     }

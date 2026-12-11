@@ -6,7 +6,7 @@ const bytes = await readFile(new URL("../dist/polyarcade_web.wasm", import.meta.
 const ex = (await WebAssembly.instantiate(bytes, {})).instance.exports;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len()));
-const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
+const send = s => { const b = enc.encode(s), p = ex.pa_in(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); };   // întâi alocarea: memoria poate crește
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
 assert.ok(games.length >= 30);

@@ -19,7 +19,8 @@ pub fn check(files: &[(String, String)]) -> Result<Vec<Record>, Vec<String>> {
     for (path, text) in files {
         let norm = path.replace('\\', "/");
         let parts: Vec<&str> = norm.rsplit('/').take(3).collect(); // nume, sămânță, joc
-        if parts.len() < 3 || !parts[0].ends_with(".proof") {
+        let hostile = norm.starts_with('/') || norm.split('/').any(|c| c.is_empty() || c == "." || c == "..") || norm.contains(':');
+        if hostile || parts.len() < 3 || !parts[0].ends_with(".proof") {
             bad.push(format!("{path}: calea trebuie să fie records/<joc>/<sămânță>/<nume>.proof"));
             continue;
         }

@@ -3,6 +3,8 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-26.04
@@ -17,6 +19,8 @@ jobs:
       - run: cargo test --workspace
       - run: bash tools/build-web.sh
       - run: node tools/smoke-web.mjs
+      - run: node tools/modem-test.mjs
+      - run: node tools/fuzz-web.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: polyarcade-web

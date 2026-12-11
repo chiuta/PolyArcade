@@ -1,3 +1,7 @@
 silence	Tišina: vsak vidi le svojo polovico
 silence_on	Tišina: vidite le svojo polovico plošče, vaš partner pa svojo. Ne govorite: vaša poteza je edini način, da mu kaj sporočite. Odigrajte eno potezo, nato predajte kodo.
 silence_pass	Poteza je odigrana. Vaš partner skenira kodo ali odpre povezavo in odgovori s potezo.
+sound_send	Predvajaj dokaz kot zvok
+sound_hear	🎙 Poslušaj dokaze
+sound_wait	Poslušam. Telefon z zvočnikom približajte mikrofonu na tihem mestu.
+sound_no_mic	Zvok tu ne deluje: brskalnik ne omogoča dostopa do mikrofona ali zvočnika.

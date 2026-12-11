@@ -32,11 +32,15 @@ fn main() {
                     let Ok(rd) = std::fs::read_dir(&d) else { continue };
                     for e in rd.flatten() {
                         let p = e.path();
-                        if p.is_dir() {
+                        let Ok(kind) = e.file_type() else { continue };
+                        if kind.is_symlink() {
+                            continue; // nici legături simbolice (bucle, ieșiri din director)
+                        } else if kind.is_dir() {
                             stack.push(p);
                         } else if p.extension().is_some_and(|x| x == "proof") {
                             let Ok(text) = std::fs::read_to_string(&p) else { continue };
-                            files.push((p.to_string_lossy().into_owned(), text));
+                            let rel = p.strip_prefix(&dir).unwrap_or(&p);   // calea față de director: <joc>/<sămânță>/<nume>.proof
+                            files.push((rel.to_string_lossy().into_owned(), text));
                         }
                     }
                 }

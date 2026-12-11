@@ -308,3 +308,7 @@ game.ceasul-binar	Zegar binarny
 silence	Cisza: każdy widzi tylko swoją połowę
 silence_on	Cisza: widzisz tylko swoją połowę planszy, a Twój partner swoją. Nie rozmawiaj: Twój ruch to jedyny sposób, by cokolwiek mu przekazać. Wykonaj jeden ruch, a potem przekaż kod.
 silence_pass	Ruch wykonany. Partner skanuje kod lub otwiera link i odpowiada ruchem.
+sound_send	Odtwórz dowód jako dźwięk
+sound_hear	🎙 Nasłuchuj dowodów
+sound_wait	Nasłuchiwanie. Trzymaj telefon głośnikiem blisko mikrofonu, w cichym miejscu.
+sound_no_mic	Dźwięk tu nie działa: przeglądarka nie daje dostępu do mikrofonu ani głośnika.

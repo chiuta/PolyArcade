@@ -72,7 +72,7 @@ impl Game for Snake {
 
     fn click(&mut self, x: usize, y: usize) {
         let (hx, hy) = self.head();
-        let (dx, dy) = (x as i32 - hx, y as i32 - hy);
+        let (dx, dy) = ((x.min(1 << 20) as i32).saturating_sub(hx), (y.min(1 << 20) as i32).saturating_sub(hy));
         if dx == 0 && dy == 0 {
             return;
         }

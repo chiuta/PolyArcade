@@ -4,7 +4,7 @@
 
 **Bir dosyada bütün bir arkada.** Bedava · İnternetsiz · Hesapsız.
 
-Versiya: 0.32.0 · Soñki yañıruv: 2026-12-11
+Versiya: 0.33.0 · Soñki yañıruv: 2026-12-11
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

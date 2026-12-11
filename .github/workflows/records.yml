@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths: ['records/**']
+permissions:
+  contents: read
 jobs:
   board:
     runs-on: ubuntu-26.04

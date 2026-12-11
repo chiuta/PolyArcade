@@ -9,6 +9,9 @@ python3 - <<'PY'
 import base64, pathlib
 wasm = pathlib.Path("dist/polyarcade_web.wasm").read_bytes()
 html = pathlib.Path("web/index.html").read_text(encoding="utf-8")
+modem = pathlib.Path("web/modem.js").read_text(encoding="utf-8").replace("if (typeof module !== \"undefined\") module.exports = Modem;", "")
+assert html.count("/*__MODEM__*/") == 1
+html = html.replace("/*__MODEM__*/", modem)
 assert html.count("__WASM_B64__") == 1
 pathlib.Path("dist/index.html").write_text(html.replace("__WASM_B64__", base64.b64encode(wasm).decode()), encoding="utf-8")
 print(f"dist/index.html: {len(wasm)} octeți WASM înglobați")

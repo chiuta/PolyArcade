@@ -308,3 +308,7 @@ game.ceasul-binar	Бинарни сат
 silence	Tišina: svako vidi samo svoju polovinu
 silence_on	Tišina: vi vidite samo svoju polovinu table, a vaš partner svoju. Ne razgovarajte: vaš potez je jedini način da mu išta poručite. Odigrajte jedan potez, pa predajte kod.
 silence_pass	Potez je odigran. Vaš partner skenira kod ili otvara link i odgovara potezom.
+sound_send	Пусти доказ као звук
+sound_hear	🎙 Слушај доказе
+sound_wait	Слушам. Држи телефон са звучником близу микрофона, на тихом месту.
+sound_no_mic	Звук овде не ради: прегледач не даје приступ микрофону или звучнику.

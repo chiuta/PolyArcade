@@ -308,3 +308,7 @@ game.ceasul-binar	İkili Saat
 silence	Sessizlik: herkes yalnızca kendi yarısını görür
 silence_on	Sessizlik: tahtanın yalnızca kendi yarısını görürsünüz, partneriniz de kendi yarısını görür. Konuşmayın: hamleniz ona bir şey anlatmanın tek yoludur. Bir hamle yapın, sonra kodu iletin.
 silence_pass	Hamle yapıldı. Partneriniz kodu tarar veya bağlantıyı açar ve bir hamleyle yanıt verir.
+sound_send	Kanıtı ses olarak çal
+sound_hear	🎙 Kanıtları dinle
+sound_wait	Dinleniyor. Telefonu hoparlörü mikrofona yakın olacak şekilde sessiz bir yerde tutun.
+sound_no_mic	Ses burada çalışmıyor: tarayıcı mikrofona veya hoparlöre erişim vermiyor.
