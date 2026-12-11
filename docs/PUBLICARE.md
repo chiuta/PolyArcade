@@ -1,0 +1,38 @@
+# Publicare
+
+Depozitul este pregătit pentru GitHub (`chiuta/PolyArcade`) și pentru GitHub Pages pe un subdomeniu al chiuta.ro.
+
+## Ce se publică
+
+| Ce | Unde | Cum se construiește |
+| --- | --- | --- |
+| Codul | `chiuta/PolyArcade`, ramura `main` | — |
+| Pagina de prezentare, în 8 limbi | `/`, `/ro/`, `/en/`, … | `node tools/build-site.mjs` |
+| Jocul, un singur fișier | `/play/` | `bash tools/build-web.sh` |
+| README în 8 limbi | rădăcina depozitului | același `build-site.mjs`, din aceleași texte |
+
+`site/` și `dist/` nu se țin în git: le construiește fluxul `.github/workflows/pages.yml` la fiecare `push` pe `main`.
+
+## Pași, o singură dată
+
+1. Creează depozitul public `chiuta/PolyArcade` și împinge ramura `main`.
+2. În depozit: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. La furnizorul de DNS al chiuta.ro: o înregistrare `CNAME` pentru `polyarcade` către `chiuta.github.io`.
+4. În **Settings → Pages → Custom domain** scrie `polyarcade.chiuta.ro` și bifează **Enforce HTTPS** după ce apare certificatul.
+
+Subdomeniul `polyarcade.chiuta.ro` este o presupunere, după modelul celorlalte aplicații. Dacă vrei altul, schimbă constanta `DOMAIN` din `tools/build-site.mjs` și rulează din nou scriptul: se actualizează paginile, fișierul `CNAME` și README-urile.
+
+## La fiecare versiune
+
+1. Schimbă `version` în `Cargo.toml`.
+2. `cargo test --workspace && bash tools/build-web.sh && node tools/smoke-web.mjs`
+3. `node tools/build-site.mjs` (reface README-urile cu versiunea și data noi).
+4. Dacă s-a schimbat interfața: `python3 tools/site-shots.py` (reface capturile din `web/site/img`).
+5. Adaugă versiunea în `CHANGELOG.md`, apoi `git commit` și `git push`.
+
+## De verificat după prima publicare
+
+- Pagina de joc se deschide și offline, salvată pe telefon.
+- Locația (Partida locului), criptarea (Seiful) și camera (Turneul din sală) cer HTTPS: merg pe domeniul publicat, nu neapărat din fișierul local.
+- Codurile QR conțin adresa de pe care e deschisă pagina; după publicare vor purta domeniul final.
+- Cardul de pe chiuta.ro: PolyArcade ar intra la „Rust games”, lângă TurboCursa și PolyTabletop.

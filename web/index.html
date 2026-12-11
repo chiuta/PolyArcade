@@ -37,6 +37,7 @@
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
+  body.vitrina { margin:0; overflow:hidden; } body.vitrina main { padding:0; margin:0; max-width:none; } body.vitrina main > *:not(#stage) { display:none !important; } body.vitrina #stage { width:100vw; height:100vh; max-height:none; border-radius:0; border:0; }
   #relaybox { border-left:3px solid #ff9f6b; padding:6px 10px; margin:8px 0; font-size:.88rem; } #relayqr { border-radius:6px; } #fossilline { color:#c99a72; font-size:.86rem; }
   #storybox { border-left:3px solid #d9a441; padding:6px 10px; margin:8px 0; font-size:.92rem; line-height:1.5; font-style:italic; } #chainbox select { max-width:31%; }
   #chainbox, #bookbox, #vaultbox { border-left:3px solid #8fd6a1; padding:6px 10px; margin:8px 0; font-size:.88rem; } #booklist { padding-left:1.4em; font-variant-numeric:tabular-nums; }
@@ -208,7 +209,7 @@ function refresh() {
   $("ghostline").textContent = ghost ? `${text("ghost")}: ${ghost.info.split("·").slice(0, 2).join("·").trim()}${ghost.status === "playing" ? "" : " · " + text(ghost.status)}` : "";
   $("undo").disabled = realtime();
   const proof = out(ex.pa_proof());
-  if (!realtime()) store.set("pa-last", proof);                       // reluare după închiderea paginii
+  if (!realtime() && !aquarium && !byBot) store.set("pa-last", proof);                       // reluare după închiderea paginii
   else if (view.status !== "playing") store.set(ghostKey(), proof);    // ultima cursă devine fantoma următoarei
   if (view.status !== "playing" && lastStatus === "playing") finished(proof);
   if (view.status === "playing") $("after").hidden = true;
@@ -1184,7 +1185,7 @@ function open() {
     if (parts.length === 5 && [...$("game").options].some(o => o.value === parts[1])) {
       $("game").value = parts[1]; $("seed").value = parts[2]; store.set(ghostKey(), val); start(); return; }
     $("note").textContent = text("proof_bad"); }
-  const last = !h && store.get("pa-last");   // se reia doar o partidă începută și neterminată
+  const last = !h && !/[?&](joc|vitrina)=/.test(location.search) && store.get("pa-last");   // se reia doar o partidă începută și neterminată
   if (last && last.split("~")[4] && load(last) === 1) { $("note").textContent = text("resumed"); return; }
   start(true);
 }
@@ -1259,6 +1260,10 @@ async function boot() {
   addEventListener("resize", () => view && !use3d && draw());
   setMode(new URLSearchParams(location.search).get("mod") !== "2d");
   open();
+  // Parametri pentru pagina de prezentare: ?joc=id[&samanta=N] deschide un joc anume; ?vitrina=1 arată doar scena, cu jocurile jucându-se singure.
+  const q = new URLSearchParams(location.search), pickGame = q.get("joc");
+  if (pickGame && !location.hash && [...$("game").options].some(o => o.value === pickGame)) { $("game").value = pickGame; if (/^\d+$/.test(q.get("samanta") || "")) $("seed").value = q.get("samanta"); start(); }
+  if (q.get("vitrina")) { document.body.classList.add("vitrina"); if (!use3d) setMode(true); setAquarium(true); }
 }
 boot();
 </script>
