@@ -178,6 +178,10 @@ impl Game for ColumnBubbles {
         }
     }
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        Some((self.best_column(), H)) // rândul tunului, sub tablă
+    }
+
     fn status(&self) -> Status {
         if self.crushed || self.b[(H - 1) * W..].iter().any(|&c| c != 0) {
             Status::Lost

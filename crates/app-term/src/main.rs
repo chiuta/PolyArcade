@@ -18,11 +18,7 @@ fn main() {
                 let text = it.next().cloned().unwrap_or_default();
                 match polyarcade_catalog::Proof::parse(&text).and_then(|p| p.replay().map(|g| (p, g))) {
                     Some((p, g)) => {
-                        let key = match g.status() {
-                            Status::Won => "won",
-                            Status::Lost => "lost",
-                            Status::Playing => "playing",
-                        };
+                        let key = polyarcade_core::status_key(g.status());
                         println!("{}: {} · {} {} · {} ({} intrări)", t(&p.lang, "proof_ok"), p.id, t(&p.lang, "seed"), p.seed, t(&p.lang, key), p.log.len());
                     }
                     None => {
@@ -76,10 +72,8 @@ fn main() {
         let mut view = game.view();
         view.info = polyarcade_core::i18n::render(&lang, &view.info);
         print!("\n{}", view.to_text());
-        match game.status() {
-            Status::Won => return println!("{}", t(&lang, "won")),
-            Status::Lost => return println!("{}", t(&lang, "lost")),
-            Status::Playing => {}
+        if game.status() != Status::Playing {
+            return println!("{}", t(&lang, polyarcade_core::status_key(game.status())));
         }
         print!("> ");
         io::stdout().flush().ok();

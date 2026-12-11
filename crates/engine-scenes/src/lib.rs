@@ -109,6 +109,10 @@ impl Game for FractalDifferences {
 
     fn key(&mut self, _k: &str) {}
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        (0..N * N).find(|&i| self.left[i] != self.right[i] && !self.found[i]).map(|i| (i % N, i / N))
+    }
+
     fn status(&self) -> Status {
         if self.remaining() == 0 {
             Status::Won

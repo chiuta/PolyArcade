@@ -233,6 +233,13 @@ impl Game for RoadCrew {
 
     fn key(&mut self, _k: &str) {}
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        self.available().first().map(|t| match *t {
+            Target::Obstacle(k) => self.path[self.obs[k].at],
+            Target::Pile(k) => self.piles[k].cell,
+        })
+    }
+
     fn tick(&mut self) {
         if self.status() != Status::Playing {
             return;

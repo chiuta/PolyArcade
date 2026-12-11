@@ -86,7 +86,7 @@ impl GemSwap {
     }
 
     /// O mutare validă, ca două celule (x, y).
-    pub fn hint(&self) -> Option<((usize, usize), (usize, usize))> {
+    pub fn hint_pair(&self) -> Option<((usize, usize), (usize, usize))> {
         find_move(&self.b).map(|(i, j)| ((i % N, i / N), (j % N, j / N)))
     }
     pub fn score(&self) -> u32 {
@@ -168,6 +168,12 @@ impl Game for GemSwap {
 
     fn key(&mut self, _k: &str) {}
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        // Dacă prima piatră a perechii e deja aleasă, indiciul arată a doua.
+        let (a, b) = self.hint_pair()?;
+        Some(if self.sel == Some(a.1 * N + a.0) { b } else { a })
+    }
+
     fn status(&self) -> Status {
         if self.score >= Self::TARGET {
             Status::Won
@@ -188,7 +194,7 @@ mod tests {
         for seed in 0..50 {
             let g = GemSwap::new(seed);
             assert!(!any_match(&g.b), "seed {seed}");
-            assert!(g.hint().is_some(), "seed {seed}");
+            assert!(g.hint_pair().is_some(), "seed {seed}");
             assert!(g.b.iter().all(|&k| (k as usize) < KINDS));
         }
         assert_eq!(GemSwap::new(8).view(), GemSwap::new(8).view());
@@ -219,12 +225,12 @@ mod tests {
     fn a_valid_swap_scores_and_leaves_a_settled_board() {
         for seed in 0..30 {
             let mut g = GemSwap::new(seed);
-            let (a, b) = g.hint().unwrap();
+            let (a, b) = g.hint_pair().unwrap();
             g.click(a.0, a.1);
             g.click(b.0, b.1);
             assert!(g.score() >= 30, "seed {seed}");
             assert_eq!(g.moves_left(), GemSwap::MOVES - 1);
-            assert!(!any_match(&g.b) && g.hint().is_some(), "seed {seed}");
+            assert!(!any_match(&g.b) && g.hint_pair().is_some(), "seed {seed}");
         }
     }
 
@@ -235,7 +241,7 @@ mod tests {
             let mut g = GemSwap::new(seed);
             let mut steps = 0;
             while g.status() == Status::Playing {
-                let (a, b) = g.hint().unwrap();
+                let (a, b) = g.hint_pair().unwrap();
                 g.click(a.0, a.1);
                 g.click(b.0, b.1);
                 steps += 1;

@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 20);
+assert.ok(games.length >= 22);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -54,5 +54,17 @@ send(run); assert.equal(ex.pa_ghost(), 1);
 for (let i = 0; i < 30; i++) ex.pa_tick();
 assert.equal(out(ex.pa_ghost_view()), carAfter30, "fantoma ajunge exact unde a ajuns cursa înregistrată");
 send("drumul-fractal\tro"); ex.pa_new(5); send(run); assert.equal(ex.pa_ghost(), 0, "fantoma altei semințe e refuzată");
-console.log("dovadă, anulare, sămânța zilei și fantomă: corect");
+// Indicii: urmate până la capăt, sting tabla; nu apar în dovadă.
+send("stinge-luminile\tro"); ex.pa_new(12);
+let guard = 0;
+for (let h = ex.pa_hint(); h; h = ex.pa_hint()) { ex.pa_click(h & 255, (h >> 8) & 255); assert.ok(++guard < 60); }
+assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
+assert.equal(out(ex.pa_proof()).split("~")[4].length, guard * 3);
+// Duel: doi oameni mută pe rând prin aceeași dovadă; finalul e neutru.
+send("reversi-duel\tro"); ex.pa_new(1); ex.pa_click(2, 3);
+const afterBlack = out(ex.pa_proof()); send(afterBlack); assert.equal(ex.pa_load(), 1);
+const h2 = ex.pa_hint(); ex.pa_click(h2 & 255, (h2 >> 8) & 255);
+assert.equal(out(ex.pa_proof()).split("~")[4].length, 6);
+assert.match(out(ex.pa_view()).split("\n")[1], /● la mutare/);
+console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
 console.log("modulul web răspunde corect");

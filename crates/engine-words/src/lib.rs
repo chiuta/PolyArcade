@@ -113,6 +113,11 @@ impl Game for WordHunt {
         }
     }
     fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        let k = self.list.iter().position(|w| !w.1)?;
+        let (start, end) = self.placed[k];
+        Some(if self.sel == Some(start) { end } else { start })
+    }
     fn status(&self) -> Status {
         if self.list.iter().all(|w| w.1) { Status::Won } else { Status::Playing }
     }

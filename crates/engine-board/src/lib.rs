@@ -77,6 +77,9 @@ pub struct Reversi {
     b: Board,
     rng: Rng,
     last_ai: Option<usize>,
+    /// Duel între doi oameni: fără calculator, mută pe rând.
+    duel: bool,
+    turn: u8,
 }
 
 impl Reversi {
@@ -86,7 +89,16 @@ impl Reversi {
         b[36] = AI;
         b[28] = ME;
         b[35] = ME;
-        Reversi { b, rng: Rng::new(seed), last_ai: None }
+        Reversi { b, rng: Rng::new(seed), last_ai: None, duel: false, turn: ME }
+    }
+
+    /// Aceeași tablă, pentru doi oameni care își trimit partida unul altuia.
+    pub fn duel(seed: u64) -> Self {
+        Reversi { duel: true, ..Self::new(seed) }
+    }
+    /// Cine e la mutare: 1 = ●, 2 = ○.
+    pub fn to_move(&self) -> u8 {
+        self.turn
     }
 
     pub fn count(&self, who: u8) -> usize {
@@ -114,7 +126,7 @@ impl Reversi {
 impl Game for Reversi {
     fn view(&self) -> View {
         let mut v = View::new(8, 8);
-        let legal = moves(&self.b, ME);
+        let legal = moves(&self.b, self.turn);
         for i in 0..64 {
             let (t, c) = match self.b[i] {
                 ME => ("●", bg::BLACK_CARD),
@@ -132,12 +144,29 @@ impl Game for Reversi {
         } else {
             "{finished}"
         };
-        v.info = format!("{{you}} ●: {me}  ·  {{computer}} ○: {ai}  ·  {tail}");
+        v.info = if !self.duel {
+            format!("{{you}} ●: {me}  ·  {{computer}} ○: {ai}  ·  {tail}")
+        } else if !self.over() {
+            format!("●: {me}  ·  ○: {ai}  ·  {} {{to_move}}  ·  {{duel_help}}", if self.turn == ME { "●" } else { "○" })
+        } else if me == ai {
+            format!("●: {me}  ·  ○: {ai}  ·  {{draw}}")
+        } else {
+            format!("●: {me}  ·  ○: {ai}  ·  {} {{winner}}", if me > ai { "●" } else { "○" })
+        };
         v
     }
 
     fn click(&mut self, x: usize, y: usize) {
-        if x >= 8 || y >= 8 || !play(&mut self.b, y * 8 + x, ME) {
+        if x >= 8 || y >= 8 || !play(&mut self.b, y * 8 + x, self.turn) {
+            return;
+        }
+        if self.duel {
+            // Rândul trece la celălalt, afară de cazul în care nu are nicio mutare.
+            self.last_ai = Some(y * 8 + x);
+            let other = 3 - self.turn;
+            if !moves(&self.b, other).is_empty() {
+                self.turn = other;
+            }
             return;
         }
         // Calculatorul răspunde; dacă jucătorul rămâne fără mutări, calculatorul continuă.
@@ -146,9 +175,16 @@ impl Game for Reversi {
 
     fn key(&mut self, _k: &str) {}
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        let who = self.turn;
+        moves(&self.b, who).into_iter().max_by_key(|&i| flips(&self.b, i, who).len() as i32 + weight(i)).map(|i| (i % 8, i / 8))
+    }
+
     fn status(&self) -> Status {
         if !self.over() {
             Status::Playing
+        } else if self.duel {
+            Status::Over
         } else if self.count(ME) > self.count(AI) {
             Status::Won
         } else {
@@ -191,6 +227,37 @@ mod tests {
         g.click(2, 3);
         assert_eq!(g.count(ME) + g.count(AI), 6);
         assert!(g.last_ai.is_some());
+    }
+
+    #[test]
+    fn duel_alternates_passes_when_stuck_and_ends_neutral() {
+        let mut g = Reversi::duel(1);
+        let mut rng = Rng::new(3);
+        let (mut turns, mut passes) = (0, 0);
+        while g.status() == Status::Playing {
+            let who = g.to_move();
+            let options = moves(&g.b, who);
+            assert!(!options.is_empty(), "cel la mutare are mereu o mutare");
+            let i = options[rng.below(options.len())];
+            let before = g.count(who);
+            g.click(i % 8, i / 8);
+            assert!(g.count(who) > before);
+            if g.status() == Status::Playing && g.to_move() == who {
+                passes += 1; // adversarul nu a avut mutare
+            }
+            turns += 1;
+            assert!(turns <= 64);
+        }
+        assert_eq!(g.status(), Status::Over);
+        assert!(g.view().info.contains("{winner}") || g.view().info.contains("{draw}"));
+        assert!(g.hint().is_none());
+        // Mutarea pe un pătrat nepermis nu schimbă rândul.
+        let mut g = Reversi::duel(1);
+        g.click(0, 0);
+        assert_eq!(g.to_move(), ME);
+        g.click(2, 3);
+        assert_eq!(g.to_move(), AI);
+        let _ = passes;
     }
 
     #[test]

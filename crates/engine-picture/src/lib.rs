@@ -129,6 +129,10 @@ impl Game for PictureGrid {
         }
     }
     fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        // Prima celulă care contrazice desenul generat: plină pe nedrept sau încă goală.
+        (0..N * N).find(|&i| (self.st[i] == 1) != self.pic[i]).map(|i| (i % N + 1, i / N + 1))
+    }
     fn status(&self) -> Status {
         let (pic, st) = (&self.pic, &self.st);
         let goal = |i: usize| pic[i];

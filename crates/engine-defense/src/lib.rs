@@ -139,6 +139,13 @@ impl Game for TowerTrail {
 
     fn key(&mut self, _k: &str) {}
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        if self.gold < TOWER_COST {
+            return None;
+        }
+        (0..W * H).map(|i| (i % W, i / W)).filter(|&(x, y)| self.can_build(x, y)).max_by_key(|&(x, y)| self.coverage(x, y))
+    }
+
     fn tick(&mut self) {
         if self.status() != Status::Playing {
             return;

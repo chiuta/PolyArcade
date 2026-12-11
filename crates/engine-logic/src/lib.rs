@@ -261,6 +261,10 @@ impl Game for Sudoku {
             }
         }
     }
+    fn hint(&self) -> Option<(usize, usize)> {
+        // Prima celulă goală sau greșită; cifrele greșite se văd deja colorate.
+        (0..81).find(|&i| self.b[i] != self.sol[i]).map(|i| (i % 9, i / 9))
+    }
     fn status(&self) -> Status {
         if self.b == self.sol { Status::Won } else { Status::Playing }
     }
@@ -271,12 +275,14 @@ pub struct LightsOut {
     on: [bool; 25],
     moves: u32,
     recipe: Vec<usize>,
+    /// Celulele care mai trebuie apăsate o dată ca tabla să se stingă.
+    need: [bool; 25],
 }
 
 impl LightsOut {
     pub fn new(seed: u64) -> Self {
         let mut rng = Rng::new(seed);
-        let mut g = LightsOut { on: [false; 25], moves: 0, recipe: Vec::new() };
+        let mut g = LightsOut { on: [false; 25], moves: 0, recipe: Vec::new(), need: [false; 25] };
         // Pornind de la tabla stinsă, orice șir de apăsări dă o tablă rezolvabilă.
         while g.recipe.len() < 10 || g.on.iter().all(|&l| !l) {
             let i = rng.below(25);
@@ -286,6 +292,7 @@ impl LightsOut {
         g
     }
     fn toggle(&mut self, x: usize, y: usize) {
+        self.need[y * 5 + x] ^= true; // două apăsări pe aceeași celulă se anulează
         let mut flip = |x: i32, y: i32| {
             if (0..5).contains(&x) && (0..5).contains(&y) {
                 let i = (y * 5 + x) as usize;
@@ -322,6 +329,9 @@ impl Game for LightsOut {
         }
     }
     fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        self.need.iter().position(|&n| n).map(|i| (i % 5, i / 5))
+    }
     fn status(&self) -> Status {
         if self.on.iter().all(|&l| !l) { Status::Won } else { Status::Playing }
     }

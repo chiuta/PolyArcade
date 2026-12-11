@@ -40,6 +40,8 @@ pub enum Status {
     Playing,
     Won,
     Lost,
+    /// Partidă încheiată fără „câștigat” sau „pierdut” pentru cel din fața ecranului (jocuri de doi).
+    Over,
 }
 
 /// Culori logice; platforma le traduce în paleta ei.
@@ -126,6 +128,10 @@ pub trait Game {
     /// Tastă sau comandă: "left", "right", "up", "down", o literă, o cifră.
     fn key(&mut self, k: &str);
     fn status(&self) -> Status;
+    /// O celulă pe care merită făcut clic acum, dacă jocul știe să dea un indiciu.
+    fn hint(&self) -> Option<(usize, usize)> {
+        None
+    }
     /// Un pas de timp, pentru jocurile în timp real. Implicit nu face nimic.
     fn tick(&mut self) {}
     /// Intervalul dintre pași, în milisecunde; 0 = joc pe ture.
@@ -141,6 +147,16 @@ pub const LANGS: [&str; 27] = [
 ];
 
 /// Text de interfață în limba dată (gol dacă cheia nu există). Vezi `i18n`.
+/// Cheia de text a unei stări.
+pub fn status_key(s: Status) -> &'static str {
+    match s {
+        Status::Playing => "playing",
+        Status::Won => "won",
+        Status::Lost => "lost",
+        Status::Over => "over",
+    }
+}
+
 pub fn t(lang: &str, key: &str) -> &'static str {
     i18n::tr(lang, key).unwrap_or("")
 }

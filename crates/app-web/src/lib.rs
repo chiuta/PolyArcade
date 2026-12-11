@@ -51,11 +51,7 @@ pub fn catalog_text(lang: &str) -> String {
 
 pub fn view_text(g: &dyn Game, lang: &str) -> String {
     let v = g.view();
-    let status = match g.status() {
-        Status::Playing => "playing",
-        Status::Won => "won",
-        Status::Lost => "lost",
-    };
+    let status = polyarcade_core::status_key(g.status());
     let mut s = format!("{}\t{}\t{}\n{}\n", v.w, v.h, status, i18n::render(lang, &v.info).replace('\n', " "));
     for c in &v.cells {
         s.push_str(&format!("{}\t{}\t{}\t{}\n", c.bg, c.hi as u8, c.height, c.text));
@@ -68,6 +64,7 @@ fn status_code(s: Status) -> u32 {
         Status::Playing => 1,
         Status::Won => 2,
         Status::Lost => 3,
+        Status::Over => 4,
     }
 }
 
@@ -178,7 +175,7 @@ pub extern "C" fn pa_proof() -> *const u8 {
 }
 
 /// Intrare: o dovadă. O rejoacă și o face partida curentă.
-/// Întoarce 0 dacă e invalidă, altfel 1 = în joc, 2 = câștigată, 3 = pierdută.
+/// Întoarce 0 dacă e invalidă, altfel 1 = în joc, 2 = câștigată, 3 = pierdută, 4 = încheiată.
 #[no_mangle]
 pub extern "C" fn pa_load() -> u32 {
     let Some(proof) = Proof::parse(&input()) else { return 0 };
@@ -200,6 +197,20 @@ pub extern "C" fn pa_undo() -> u32 {
         }
         s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
         1
+    })
+}
+
+/// Indiciu pentru partida curentă: `1 << 16 | y << 8 | x`, sau 0 dacă jocul nu are unul acum.
+/// Nu se înregistrează: un indiciu nu schimbă partida.
+#[no_mangle]
+pub extern "C" fn pa_hint() -> u32 {
+    SESSION.with(|s| {
+        let s = s.borrow();
+        let Some(s) = s.as_ref() else { return 0 };
+        if s.game.status() != Status::Playing {
+            return 0;
+        }
+        s.game.hint().map_or(0, |(x, y)| 1 << 16 | (y as u32) << 8 | x as u32)
     })
 }
 

@@ -2,7 +2,7 @@
 use polyarcade_core::{
     i18n::FULL,
     replay::{self, Input},
-    Game, Rng,
+    Game, Rng, Status, View,
 };
 
 pub struct Entry {
@@ -39,6 +39,7 @@ pub const GAMES: &[Entry] = &[
     e("paznicul-stelar", "F10", ["Paznicul stelar", "Star Warden", "Le gardien stellaire", "Il guardiano stellare", "El guardián estelar", "O guardião estelar", "Der Sternenwächter", "A csillagőr"]),
     e("turnuri-pe-traseu", "F11", ["Turnuri pe traseu", "Towers on the Trail", "Tours sur le chemin", "Torri sul percorso", "Torres en el camino", "Torres no caminho", "Türme am Weg", "Tornyok az úton"]),
     e("reversi", "F12", ["Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi"]),
+    e("reversi-duel", "F12", ["Reversi în doi", "Reversi for Two", "Reversi à deux", "Reversi in due", "Reversi para dos", "Reversi a dois", "Reversi zu zweit", "Reversi kettesben"]),
     e("vanatoare-de-cuvinte", "F13", ["Vânătoare de cuvinte", "Word Hunt", "Chasse aux mots", "Caccia alle parole", "Caza de palabras", "Caça-palavras", "Wortjagd", "Szóvadászat"]),
     e("ghiceste-cuvantul", "F13", ["Ghicește cuvântul", "Guess the Word", "Devinez le mot", "Indovina la parola", "Adivina la palabra", "Adivinha a palavra", "Errate das Wort", "Találd ki a szót"]),
     e("puteri-de-doi", "F14", ["Puteri de doi", "Powers of Two", "Puissances de deux", "Potenze di due", "Potencias de dos", "Potências de dois", "Zweierpotenzen", "Kettő hatványai"]),
@@ -46,6 +47,7 @@ pub const GAMES: &[Entry] = &[
     e("stinge-luminile", "F14", ["Stinge luminile", "Lights Off", "Éteignez les lumières", "Spegni le luci", "Apaga las luces", "Apaga as luzes", "Lichter aus", "Oltsd le a lámpákat"]),
     e("lovituri-de-departajare", "F15", ["Lovituri de departajare", "Penalty Shootout", "Tirs au but", "Calci di rigore", "Tanda de penaltis", "Grandes penalidades", "Elfmeterschießen", "Tizenegyespárbaj"]),
     e("gradina", "F16", ["Grădina", "The Garden", "Le jardin", "Il giardino", "El huerto", "A horta", "Der Garten", "A kert"]),
+    e("maraton", "★", ["Maratonul", "The Marathon", "Le marathon", "La maratona", "El maratón", "A maratona", "Der Marathon", "A maraton"]),
 ];
 
 pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
@@ -63,6 +65,8 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "paznicul-stelar" => Box::new(engine_shooter::StarWarden::new(seed)),
         "turnuri-pe-traseu" => Box::new(engine_defense::TowerTrail::new(seed)),
         "reversi" => Box::new(engine_board::Reversi::new(seed)),
+        "reversi-duel" => Box::new(engine_board::Reversi::duel(seed)),
+        "maraton" => Box::new(Marathon::new(seed, lang)),
         "vanatoare-de-cuvinte" => Box::new(engine_words::WordHunt::new(seed, lang)),
         "ghiceste-cuvantul" => Box::new(engine_words::GuessWord::new(seed, lang)),
         "puteri-de-doi" => Box::new(engine_logic::PowersOfTwo::new(seed)),
@@ -72,6 +76,115 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "gradina" => Box::new(engine_sim::Garden::new(seed)),
         _ => return None,
     })
+}
+
+/// Maratonul: cinci jocuri scurte la rând, alese și semănate de aceeași sămânță.
+/// Se câștigă cu cel puțin trei etape din cinci; dovada acoperă toată proba.
+pub struct Marathon {
+    lang: String,
+    seed: u64,
+    stages: Vec<&'static str>,
+    at: usize,
+    game: Box<dyn Game>,
+    won: u32,
+    settled: bool,
+}
+
+/// Jocurile care pot fi etape: partide scurte, cu final limpede.
+const SPRINTS: [&str; 12] = [
+    "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal",
+    "perechi-de-piese", "sarpele", "drumul-fractal", "paznicul-stelar", "tablou-fractal", "bile-pe-coloane", "reversi",
+];
+
+impl Marathon {
+    pub const STAGES: usize = 5;
+
+    pub fn new(seed: u64, lang: &str) -> Self {
+        let mut pool = SPRINTS.to_vec();
+        Rng::new(seed ^ 0x4d41_5241).shuffle(&mut pool);
+        pool.truncate(Self::STAGES);
+        let game = create(pool[0], Self::stage_seed(seed, 0), lang).expect("etapele sunt în catalog");
+        Marathon { lang: lang.to_string(), seed, stages: pool, at: 0, game, won: 0, settled: false }
+    }
+    fn stage_seed(seed: u64, k: usize) -> u64 {
+        seed.wrapping_mul(31).wrapping_add(k as u64 + 1) % 1_000_000
+    }
+    pub fn stages(&self) -> &[&'static str] {
+        &self.stages
+    }
+    pub fn stage(&self) -> usize {
+        self.at
+    }
+    pub fn stages_won(&self) -> u32 {
+        self.won
+    }
+    fn settle(&mut self) {
+        if !self.settled && self.game.status() != Status::Playing {
+            self.settled = true;
+            self.won += (self.game.status() == Status::Won) as u32;
+        }
+    }
+    fn finished(&self) -> bool {
+        self.settled && self.at + 1 == self.stages.len()
+    }
+    /// Etapa s-a încheiat: următoarea intrare a jucătorului pornește etapa următoare.
+    fn advance(&mut self) -> bool {
+        if !self.settled || self.finished() {
+            return false;
+        }
+        self.at += 1;
+        self.game = create(self.stages[self.at], Self::stage_seed(self.seed, self.at), &self.lang).expect("etapele sunt în catalog");
+        self.settled = false;
+        true
+    }
+}
+
+impl Game for Marathon {
+    fn view(&self) -> View {
+        let mut v = self.game.view();
+        let result = match (self.settled, self.game.status()) {
+            (true, Status::Won) => "  ·  {won}",
+            (true, _) => "  ·  {lost}",
+            _ => "",
+        };
+        let next = if self.settled && !self.finished() { "  ·  {next_stage}" } else { "" };
+        v.info = format!("{{stage}} {}/{}  ·  {{stages_won}}: {}{result}{next}  ·  {}", self.at + 1, self.stages.len(), self.won, v.info);
+        v
+    }
+    fn click(&mut self, x: usize, y: usize) {
+        if !self.finished() && !self.advance() {
+            self.game.click(x, y);
+            self.settle();
+        }
+    }
+    fn key(&mut self, k: &str) {
+        if !self.finished() && !self.advance() {
+            self.game.key(k);
+            self.settle();
+        }
+    }
+    fn tick(&mut self) {
+        if self.settled {
+            return; // între etape și după final, timpul stă
+        }
+        self.game.tick();
+        self.settle();
+    }
+    fn tick_ms(&self) -> u32 {
+        if self.settled { 0 } else { self.game.tick_ms() }
+    }
+    fn hint(&self) -> Option<(usize, usize)> {
+        if self.settled { None } else { self.game.hint() }
+    }
+    fn status(&self) -> Status {
+        if !self.finished() {
+            Status::Playing
+        } else if self.won as usize * 2 > self.stages.len() {
+            Status::Won
+        } else {
+            Status::Lost
+        }
+    }
 }
 
 /// Dovada unei partide: tot ce trebuie pentru a o rejuca identic, oriunde.
@@ -125,7 +238,7 @@ pub fn daily_seed(id: &str, day: u32) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use polyarcade_core::{i18n, Status};
+    use polyarcade_core::i18n;
 
     #[test]
     fn every_entry_builds_and_is_deterministic() {
@@ -205,6 +318,67 @@ mod tests {
         assert_eq!(Proof::parse("PA1~tablou-din-cifre~5~ro~").unwrap().replay().unwrap().status(), Status::Playing);
         for bad in ["", "PA2~sudoku~1~ro~", "PA1~joc-inexistent~1~ro~", "PA1~sudoku~x~ro~", "PA1~sudoku~1~ro~zz", "PA1~sudoku~1"] {
             assert!(Proof::parse(bad).is_none(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn marathon_runs_five_distinct_stages_and_counts_wins() {
+        for seed in 0..12 {
+            let mut m = Marathon::new(seed, "ro");
+            let mut names = m.stages().to_vec();
+            names.sort();
+            names.dedup();
+            assert_eq!(names.len(), Marathon::STAGES, "seed {seed}");
+            assert_eq!(Marathon::new(seed, "ro").stages(), m.stages());
+            let mut rng = Rng::new(seed + 9);
+            let mut steps = 0;
+            while m.status() == Status::Playing {
+                // Joacă după indicii unde există; altfel la întâmplare, cu pași de timp.
+                match m.hint() {
+                    Some((x, y)) if rng.below(8) != 0 => m.click(x, y),
+                    _ if m.tick_ms() > 0 => m.tick(),
+                    _ => {
+                        m.click(rng.below(17), rng.below(13));
+                        m.key(&((b'A' + rng.below(26) as u8) as char).to_string()); // jocurile de cuvinte
+                    }
+                }
+                if m.tick_ms() > 0 {
+                    m.tick();
+                }
+                steps += 1;
+                assert!(steps < 200_000, "seed {seed}: blocat la etapa {} ({})", m.stage() + 1, m.stages()[m.stage()]);
+            }
+            assert_eq!(m.stage() + 1, Marathon::STAGES);
+            assert!(m.stages_won() as usize <= Marathon::STAGES);
+            assert_eq!(m.status() == Status::Won, m.stages_won() >= 3);
+            let end = m.view();
+            m.click(0, 0);
+            m.tick();
+            assert_eq!(m.view(), end);
+            for lang in i18n::FULL {
+                assert!(!i18n::render(lang, &end.info).contains('{'));
+            }
+        }
+    }
+
+    /// Cine urmează indiciile câștigă: indiciile sunt corecte, nu doar permise.
+    #[test]
+    fn following_hints_wins_the_games_that_promise_it() {
+        for id in ["stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
+            for seed in 0..8 {
+                let mut g = create(id, seed, "ro").unwrap();
+                let mut steps = 0;
+                while g.status() == Status::Playing {
+                    match g.hint() {
+                        Some((x, y)) => g.click(x, y),
+                        None => g.tick(), // echipa de drum: se așteaptă muncitorii
+                    }
+                    steps += 1;
+                    assert!(steps < 5000, "{id} seed {seed}");
+                }
+                assert_eq!(g.status(), Status::Won, "{id} seed {seed}");
+                assert!(g.hint().is_none() || id == "tablou-din-cifre" || id == "tablou-fractal", "{id}: indiciu după final");
+            }
         }
     }
 

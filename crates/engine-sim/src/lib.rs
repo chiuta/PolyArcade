@@ -132,6 +132,12 @@ impl Game for Garden {
         }
     }
 
+    fn hint(&self) -> Option<(usize, usize)> {
+        let ripe = (0..W * H).find(|&i| self.is_ripe(i));
+        let empty = (0..W * H).find(|&i| self.is_empty(i)).filter(|_| self.can_afford(self.sel));
+        ripe.or(empty).map(|i| (i % W, i / W))
+    }
+
     fn tick(&mut self) {
         if self.status() != Status::Playing {
             return;

@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.11.0)
+## Stare (v0.12.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altce
 | F8 Arcade | `engine-arcade` | Șarpele (primul joc în timp real) |
 | F10 Tir | `engine-shooter` | Paznicul stelar (shooter vertical, 40 de intruși) |
 | F11 Apărare | `engine-defense` | Turnuri pe traseu (8 valuri, traseu generat) |
-| F12 Masă | `engine-board` | Reversi împotriva calculatorului |
+| F12 Masă | `engine-board` | Reversi împotriva calculatorului; Reversi în doi, prin linkuri |
 | F13 Cuvinte | `engine-words` | Vânătoare de cuvinte, Ghicește cuvântul |
 | F14 Logică | `engine-logic` | Puteri de doi, Sudoku (soluție unică), Stinge luminile |
 | F15 Sport | `engine-sport` | Lovituri de departajare (tragi și aperi, cinci serii, apoi moarte subită) |
@@ -61,7 +61,14 @@ Fiindcă jocurile sunt deterministe, o partidă întreagă este jocul, sămânț
 - **sămânța zilei** (☀): aceeași partidă pentru toată lumea, calculată din data UTC și din joc;
 - **fantoma**: în jocurile în timp real, ultima cursă pe aceeași sămânță rulează alături de cea nouă; un link de provocare trimite fantoma altcuiva.
 
+- **duelul prin corespondență**: în „Reversi în doi” fiecare jucător mută și trimite linkul 🔗 celuilalt, care continuă aceeași partidă;
+- **maratonul**: cinci jocuri scurte la rând, alese de sămânță, cu o singură dovadă pentru toată proba; se câștigă cu trei etape din cinci.
+
 Nimic din toate acestea nu folosește un server.
+
+## Indicii
+
+Butonul 💡 arată o celulă pe care merită făcut clic. Treisprezece jocuri dau indicii (`Game::hint`); la șapte dintre ele un test verifică faptul că, urmate de la început până la capăt, indiciile câștigă partida. Indiciile nu intră în dovadă, fiindcă nu schimbă partida.
 
 ## Traduceri
 

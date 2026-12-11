@@ -145,6 +145,16 @@ impl Game for TilePairs {
         }
     }
     fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        let free: Vec<usize> = (0..self.pos.len()).filter(|&i| is_free(&self.pos, &self.present, i)).collect();
+        // Întâi perechea următoare din soluția generatorului, care duce sigur la capăt;
+        // dacă jucătorul a ieșit de pe acel drum, orice pereche liberă.
+        let planned = self.solution.iter().copied().find(|&(a, b)| self.present[a] && self.present[b]).filter(|(a, b)| free.contains(a) && free.contains(b));
+        let any = || free.iter().enumerate().find_map(|(k, &a)| free[k + 1..].iter().find(|&&b| self.face[a] == self.face[b]).map(|&b| (a, b)));
+        let (a, b) = planned.or_else(any)?;
+        let pick = if self.sel == Some(a) { b } else { a };
+        Some((self.pos[pick].0, self.pos[pick].1))
+    }
     fn status(&self) -> Status {
         if self.present.iter().all(|&p| !p) {
             Status::Won
