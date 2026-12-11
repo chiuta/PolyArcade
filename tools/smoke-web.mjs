@@ -119,6 +119,12 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send(won); assert.equal(out(ex.pa_verify()), "won\t4"); assert.equal(out(ex.pa_view()), before);
   send("PA1~arheologul~9~ro~"); assert.equal(out(ex.pa_verify()), "playing\t0"); send("prostii"); assert.equal(out(ex.pa_verify()), "");
 }
+{ // Tăierea unei dovezi: starea de dinaintea unei mutări, doar dacă partida mai e în joc acolo.
+  send("arheologul\tro\t9"); ex.pa_new(); for (let n = 0; n < 4; n++) { const h = ex.pa_hint(); ex.pa_click(h & 255, (h >> 8) & 255); }
+  const full = out(ex.pa_proof()); send(full + "\t2"); const cut = out(ex.pa_cut()); assert.ok(cut && full.startsWith(cut) && cut.length < full.length);
+  send(cut); assert.equal(out(ex.pa_verify()), "playing\t2");
+  send(full + "\t4"); assert.equal(out(ex.pa_cut()), "", "o partidă încheiată nu e exercițiu"); send(full + "\t9"); assert.equal(out(ex.pa_cut()), "");
+}
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");

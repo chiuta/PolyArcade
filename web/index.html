@@ -38,7 +38,7 @@
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
   #hall { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; } #hall[hidden] { display:none; } #hallqr, #myqrcv { border-radius:6px; max-width:100%; }
-  #hallcam { width:100%; max-width:260px; border-radius:8px; } #hallrank { padding-left:1.4em; } #hallpaste, #myname { width:100%; max-width:260px; margin:6px 0; }
+  #hallcam { width:100%; max-width:260px; border-radius:8px; } #hallrank { padding-left:1.4em; } #duet { margin:8px 0; font-size:.88rem; } #hallpaste, #myname, #duetin { width:100%; max-width:260px; margin:6px 0; }
   #whybox { border-left:3px solid #ffc857; padding:6px 10px; margin:8px 0; font-size:.88rem; line-height:1.4; }
   #turn { color:#ffb199; font-size:.9rem; margin:8px 0; }
   #after { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
@@ -61,6 +61,8 @@
     <button id="hint">💡</button>
     <button id="why">❓</button>
     <button id="hallbtn">🏟</button>
+    <button id="train">🎯</button>
+    <button id="feel">✋</button>
     <button id="undo">↶</button>
     <button id="share">🔗</button>
     <button id="mapbtn">🗺</button>
@@ -100,6 +102,7 @@
       <div class="keys"><button id="myqr">▦</button><button id="annot">📝</button><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
     </div>
   </section>
+  <div id="duet"><input id="duetin"><p id="duettext"></p><button id="duetback" hidden></button></div>
   <div id="qrbox" hidden><input id="myname" maxlength="20"><br><canvas id="myqrcv" width="10" height="10"></canvas></div>
   <div id="notes" hidden><strong id="notestitle"></strong><p id="noteskey"></p><ol id="noteslist"></ol></div>
   <div id="gallery"></div>
@@ -469,7 +472,7 @@ function gallery() {
   return list;
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
-  $("notes").hidden = true; $("qrbox").hidden = true;
+  $("notes").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duettext").textContent = ""; $("duetback").hidden = true;
   if (!seen) { turning(); visit(proof); learn(); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
@@ -518,10 +521,77 @@ function turning() {
   const t = out(ex.pa_turning()); if (!t) return;
   const [at, move, before, after, x, y] = t.split("\t").map(Number);
   $("turntext").textContent = `${text("turning")} ${move} · ${text("chance_fell")} ${before}% ${text("to")} ${after}%.`;
+  if (x >= 0) trainAdd(at);
   $("retry").textContent = "↩ " + text("retry_here"); $("turn").hidden = false;
   $("retry").onclick = () => { if (!ex.pa_rewind(at)) return; assisted = true; clearTimeout(hintTimer); hintAt = x >= 0 ? [x, y] : null;
     lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; clockMs = -1; refresh(); };
 }
+
+// ---------------------------------------------------------------- antrenamentul țintit
+// Fiecare punct de cotitură devine un exercițiu: starea de dinaintea greșelii, reconstituită din dovada tăiată acolo.
+// Revine după o zi; fiecare răspuns bun dublează intervalul (2, 4, 8, 16 zile), unul greșit îl readuce la o zi.
+const DAY = 864e5; let drillOn = null;
+function trainList() { try { return JSON.parse(store.get("pa-train") || "[]"); } catch { return []; } }
+const trainDue = () => trainList().filter(t => t.due <= Date.now()).sort((a, b) => a.due - b.due);
+function trainBadge() { const n = trainDue().length; $("train").textContent = "🎯" + (n ? " " + n : ""); }
+function trainAdd(at) {
+  send(out(ex.pa_proof()) + "\t" + at); const cut = out(ex.pa_cut()); if (!cut) return;
+  const list = trainList().filter(t => t.proof !== cut); list.push({ proof: cut, due: Date.now() + DAY, step: 0 }); store.set("pa-train", JSON.stringify(list.slice(-50))); trainBadge();
+}
+function train() {
+  const next = trainDue()[0]; if (!next) { $("note").textContent = text("train_none"); return; }
+  if (load(next.proof) !== 1) { store.set("pa-train", JSON.stringify(trainList().filter(t => t.proof !== next.proof))); trainBadge(); return train(); }
+  drillOn = next; assisted = true; $("note").textContent = text("train_intro");
+}
+function drill(x, y) {    // prima mutare a unui exercițiu se compară cu indiciul din acel moment
+  if (!drillOn) return; const t = drillOn, h = ex.pa_hint(), ok = !!h && (h & 255) === x && ((h >> 8) & 255) === y; drillOn = null;
+  t.step = ok ? t.step + 1 : 0; const days = ok ? 2 ** t.step : 1; t.due = Date.now() + days * DAY;
+  const list = trainList().filter(e => e.proof !== t.proof); if (t.step < 5) list.push(t);   // cinci reușite la rând: exercițiul e învățat
+  store.set("pa-train", JSON.stringify(list)); trainBadge(); drillNote = ok ? `${text("train_good")} ${days}` : text("train_bad");
+}
+let drillNote = "";
+function press(x, y) {    // o apăsare pe tablă, din orice vedere
+  hintAt = null; drill(x, y); sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); if (drillNote) { $("note").textContent = drillNote; drillNote = ""; }
+}
+
+// ---------------------------------------------------------------- duetul
+// Două dovezi ale aceleiași partide: unde s-au despărțit și cum sună împreună (tu în stânga, prietenul în dreapta).
+function duet(raw) {
+  const mine = $("after").dataset.proof, h = raw.includes("#") ? raw.slice(raw.indexOf("#") + 1) : raw; let theirs = "";
+  try { theirs = decodeURIComponent(h.trim().replace(/^[pg]=/, "").split("&n=")[0]); } catch {}
+  const a = mine.split("~"), b = theirs.split("~"); send(theirs); const [status, moves] = out(ex.pa_verify()).split("\t"); $("duetback").hidden = true;
+  if (!status || b[1] !== a[1] || b[2] !== a[2]) { $("duettext").textContent = text("duet_bad"); return false; }
+  const ta = tokens(a[4] || ""), tb = tokens(b[4] || ""); let k = 0; while (k < ta.length && k < tb.length && JSON.stringify(ta[k]) === JSON.stringify(tb[k])) k++;
+  const same = k === ta.length && k === tb.length, common = ta.slice(0, k), at = common.reduce((n, t) => n + (t.t === "t" ? t.n : 1), 0), moveNo = common.filter(t => t.t !== "t").length + 1;
+  $("duettext").textContent = (same ? text("duet_same") : `${text("duet_split")} ${moveNo}.`) + ` ${text("friend")}: ${status === "won" ? "✓" : status === "lost" ? "✗" : "–"} · ${text("moves")}: ${moves}`;
+  const was = muted; muted = false;
+  for (const [proof, pan] of [[mine, -.7], [theirs, .7]]) score(proof).notes.forEach(([t, f, vol]) => beep(f, t + .05, .14 * vol, pan));
+  muted = was;
+  if (!same && k < ta.length) { $("duetback").hidden = false; $("duetback").textContent = "↩ " + text("duet_back");
+    $("duetback").onclick = () => { if (out(ex.pa_proof()) !== mine && !load(mine)) return; if (!ex.pa_rewind(at)) return;
+      assisted = true; lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; $("duet").hidden = true; clockMs = -1; refresh(); }; }
+  return true;
+}
+
+// ---------------------------------------------------------------- atingere și vibrații
+// Tabla citită cu degetul, în vederea 2D: la intrarea într-o celulă, telefonul vibrează după felul ei și cântă tonul ei.
+// O atingere simplă nu apasă nimic; dubla atingere pe aceeași celulă apasă.
+let feel = false, feelAt = null, feelTap = [0, -1, -1];
+const BUZZ = { bare: 6, plain: 40, text: [25, 30, 25], marked: [15, 40, 15, 40, 15] };
+const kindOf = c => c.hi ? "marked" : c.text ? "text" : c.bg === 0 ? "bare" : "plain";
+function feelCell(e) { const r = $("board").getBoundingClientRect(), x = Math.floor((e.clientX - r.left - view.off) / view.size), y = Math.floor((e.clientY - r.top) / view.size);
+  return x >= 0 && x < view.w && y >= 0 && y < view.h ? [x, y] : null; }
+function feelMove(e) {
+  if (!feel || (e.pointerType === "mouse" && !e.buttons)) return; const c = feelCell(e);
+  if (!c) { feelAt = null; return; } if (feelAt && c[0] === feelAt[0] && c[1] === feelAt[1]) return; feelAt = c;
+  try { if (navigator.vibrate) navigator.vibrate(BUZZ[kindOf(cellAt(...c))]); } catch {}
+  tone(...c); if (ears) say(describe(...c));
+}
+function feelUp(e) {
+  if (!feel) return; const c = feelCell(e), now = performance.now(); feelAt = null; if (!c) return;
+  if (now - feelTap[0] < 450 && feelTap[1] === c[0] && feelTap[2] === c[1]) { feelTap = [0, -1, -1]; press(c[0], c[1]); } else feelTap = [now, c[0], c[1]];
+}
+function setFeel(on) { feel = on; $("feel").classList.toggle("on", on); $("board").style.touchAction = on ? "none" : ""; if (on) { if (use3d) setMode(false); $("note").textContent = text("feel_help"); } }
 
 // ---------------------------------------------------------------- harta: mulțimea Mandelbrot
 // Fiecare punct al hărții este un nivel: coordonata lui, împachetată în sămânță, alege partida,
@@ -740,7 +810,7 @@ function earsKey(e) {   // întoarce true dacă tasta a fost a modului audio
   if (!ears || !e.altKey) return false;
   const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (move) { cur = [Math.max(0, Math.min(view.w - 1, cur[0] + move[0])), Math.max(0, Math.min(view.h - 1, cur[1] + move[1]))]; tone(...cur); say(describe(...cur)); refresh(); }
-  else if (e.key === "Enter") { hintAt = null; ex.pa_click(cur[0], cur[1]); const before = lastInfo; refresh(); tone(...cur); if (view.info === before) say(describe(...cur)); }
+  else if (e.key === "Enter") { hintAt = null; drill(cur[0], cur[1]); ex.pa_click(cur[0], cur[1]); const before = lastInfo; refresh(); if (drillNote) { $("note").textContent = drillNote; say(drillNote); drillNote = ""; } tone(...cur); if (view.info === before) say(describe(...cur)); }
   else if (e.key.toLowerCase() === "r") { for (let x = 0; x < view.w; x++) tone(x, cur[1], x * .13); say(`${text("row")} ${cur[1] + 1}: ` + Array.from({ length: view.w }, (_, x) => cellAt(x, cur[1]).text || "–").join(" ")); }
   else if (e.key.toLowerCase() === "s") say((view.status === "playing" ? "" : text(view.status) + " ") + view.info);
   else return false;
@@ -775,7 +845,7 @@ function retime() {  // (re)pornește ceasul jocurilor în timp real
 function showGrade() { $("grade").textContent = ""; gradeNow = 0; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
   setTimeout(() => { const g = gradeNow = ex.pa_grade(); chanceNow = g ? expect(g, skills()[$("game").value] ?? 5) : 0;
     $("grade").textContent = g ? `· ${text("grade")} ${g}/10 · ${text("your_chance")} ${Math.round(chanceNow * 100)}%` : ""; }, 30); }
-function run() { assisted = false; if (whyOn) { whyOn = false; whyCells = []; $("whybox").hidden = true; } $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
+function run() { assisted = false; drillOn = null; if (whyOn) { whyOn = false; whyCells = []; $("whybox").hidden = true; } $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
   if (!h) { hintAt = null; $("note").textContent = text("no_hint"); refresh(); return; }
@@ -822,7 +892,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -843,7 +913,9 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen; $("annot").onclick = annotate; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;
+  $("listen").onclick = listen; $("annot").onclick = annotate; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
+  $("board").addEventListener("pointerdown", feelMove); $("board").addEventListener("pointermove", feelMove); $("board").addEventListener("pointerup", feelUp);
+  $("duetin").onchange = e => { if (e.target.value) duet(e.target.value); }; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;
   $("hallpaste").onchange = e => { if (e.target.value && hallTake(e.target.value)) e.target.value = ""; };
   $("myqr").onclick = () => { const b = $("qrbox"); b.hidden = !b.hidden; if (!b.hidden) { $("myname").placeholder = text("name"); $("myname").value = store.get("pa-name") || ""; myQr(); } }; $("myname").oninput = myQr; $("why").onclick = why;
   $("savepng").onclick = () => download("polyarcade-portret.png", $("portrait").toDataURL("image/png"));
@@ -863,9 +935,9 @@ async function boot() {
   $("board").onclick = e => {
     const r = e.target.getBoundingClientRect();
     const x = Math.floor((e.clientX - r.left - view.off) / view.size), y = Math.floor((e.clientY - r.top) / view.size);
-    if (x >= 0 && x < view.w && y >= 0) { hintAt = null; sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); }
+    if (!feel && x >= 0 && x < view.w && y >= 0) press(x, y);
   };
-  try { stage = makeStage($("stage"), (x, y) => { hintAt = null; sing({ t: "c", x, y }); ex.pa_click(x, y); refresh(); }); }
+  try { stage = makeStage($("stage"), press); }
   catch (err) { console.warn("3D indisponibil:", err); stage = null; }
   window.polyStage = stage;
   $("mode").onclick = () => setMode(!use3d);

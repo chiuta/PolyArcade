@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.18.0)
+## Stare (v0.19.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -91,6 +91,9 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Relicve**: harta are șase locuri cu nume (centrul cardioidei, centrul bulbului de perioadă 2, gâtul de la −0,75, punctul Misiurewicz *i*, vârful antenei, centrul bulbului de perioadă 3). Cine alege un punct aproape de unul îl descoperă și citește ce e special acolo; afirmațiile din texte sunt verificate de testul `relics_are_what_their_texts_say`.
 - **Compozitorul**: în jocurile cu indicii, cât de plină e tabla alege acordul (dominantă, subdominantă, tonică), o mutare care e chiar indiciul cântă o notă din acord, iar una care se abate cântă o secundă mică sau un triton peste fundamentală. Partitura și fișierul WAV folosesc aceleași voci (`pa_harmony`). Tastele și jocurile fără indicii păstrează nota pentatonică.
 - **Turneul din sală** (🏟): ecranul gazdă arată codul QR al partidei (`#s=joc~sămânță`); participanții o joacă pe telefon, apasă ▦ după sfârșit și arată codul dovezii lor, cu nume. Gazda rejoacă fiecare dovadă (`pa_verify`) și ține clasamentul local: câștigătorii întâi, apoi cele mai puține mutări. Scanarea cu camera folosește `BarcodeDetector`, care lipsește din unele browsere; acolo se lipește linkul dovezii. Codificatorul QR e scris de mână (`qrMatrix`); `node tools/qr-check.mjs && python3 tools/qr-reference.py` îl compară modul cu modul cu biblioteca `qrcode`, pentru toate cele 40 de versiuni.
+- **Antrenamentul țintit** (🎯): fiecare punct de cotitură cu indiciu devine un exercițiu, păstrat ca dovadă tăiată la acel punct (`pa_cut`). Revine după o zi; un răspuns bun (mutarea indiciului) dublează intervalul — 2, 4, 8, 16 zile —, unul greșit îl readuce la o zi, iar după cinci reușite la rând exercițiul dispare. Totul stă în browser.
+- **Duetul**: după o partidă, lipești dovada unui prieten pentru aceeași sămânță. Pagina o rejoacă, arată mutarea la care v-ați despărțit, cântă cele două partituri împreună (tu în stânga, prietenul în dreapta) și te poate întoarce la despărțire. Cele două partide nu sunt încă redate vizual una lângă alta.
+- **Atingere și vibrații** (✋, în vederea 2D): degetul plimbat pe tablă primește la fiecare celulă o vibrație după felul ei (goală, simplă, cu text, marcată) și tonul ei; dubla atingere apasă. Unde browserul nu are `navigator.vibrate` (de pildă pe iPhone) rămân doar tonurile.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

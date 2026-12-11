@@ -204,6 +204,20 @@ pub extern "C" fn pa_verify() -> *const u8 {
     output(checked.unwrap_or_default())
 }
 
+/// Intrare: `dovadă \t index`. Ieșire: aceeași dovadă, tăiată la primele `index` intrări, dacă partida
+/// mai este în joc în acel punct; altfel gol. Din ea se reconstituie starea unui exercițiu.
+#[no_mangle]
+pub extern "C" fn pa_cut() -> *const u8 {
+    let text = input();
+    let cut = text.rsplit_once('\t').and_then(|(proof, at)| {
+        let mut p = Proof::parse(proof)?;
+        let at: usize = at.parse().ok()?;
+        (at <= p.log.len()).then(|| p.log.truncate(at))?;
+        (p.replay()?.status() == Status::Playing).then(|| p.to_text())
+    });
+    output(cut.unwrap_or_default())
+}
+
 /// Anulează ultima mutare (doar în jocurile pe ture). Întoarce 1 dacă a anulat ceva.
 #[no_mangle]
 pub extern "C" fn pa_undo() -> u32 {
