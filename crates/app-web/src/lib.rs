@@ -221,6 +221,25 @@ pub extern "C" fn pa_arena() -> *const u8 {
     })
 }
 
+/// Intrare: `joc \t limbă \t sămânță \t generație`, apoi programul părinte. Ieșire: câte un urmaș pe linie,
+/// `stare \t mutări \t program` (liniile programului despărțite prin ` | `), sau `err \t linie`.
+#[no_mangle]
+pub extern "C" fn pa_breed() -> *const u8 {
+    use polyarcade_catalog::arena;
+    let text = input();
+    let (head, program) = text.split_once('\n').unwrap_or((&text, ""));
+    let mut h = head.split('\t');
+    let (id, lang) = (h.next().unwrap_or(""), h.next().unwrap_or("ro"));
+    let (seed, generation) = (h.next().and_then(|t| t.parse().ok()).unwrap_or(0), h.next().and_then(|t| t.parse().ok()).unwrap_or(0));
+    output(match arena::parse(program) {
+        Err(line) => format!("err\t{line}"),
+        Ok(rules) => arena::litter(id, seed, lang, &rules, generation, 4)
+            .iter()
+            .map(|(r, status, moves)| format!("{}\t{moves}\t{}\n", polyarcade_core::status_key(*status), arena::print(r).replace('\n', " | ")))
+            .collect(),
+    })
+}
+
 /// Dovada partidei de până acum: joc, sămânță, limbă și toate intrările.
 #[no_mangle]
 pub extern "C" fn pa_proof() -> *const u8 {

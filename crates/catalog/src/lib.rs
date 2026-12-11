@@ -32,6 +32,8 @@ const fn e(id: &'static str, family: &'static str, names: [&'static str; 8]) -> 
 pub const GAMES: &[Entry] = &[
     e("diferente-in-fractal", "F1", ["Diferențe în fractal", "Fractal Differences", "Différences fractales", "Differenze nel frattale", "Diferencias en el fractal", "Diferenças no fractal", "Fraktal-Unterschiede", "Fraktálkülönbségek"]),
     e("intrusul-din-fractal", "F1", ["Intrusul din fractal", "The Fractal Intruder", "L'intrus du fractal", "L'intruso nel frattale", "El intruso del fractal", "O intruso do fractal", "Der Eindringling im Fraktal", "Betolakodó a fraktálban"]),
+    e("arhitectul", "F2", ["Arhitectul", "The Architect", "L'Architecte", "L'Architetto", "El Arquitecto", "O Arquiteto", "Der Architekt", "Az építész"]),
+    e("tabla-construita", "F2", ["Tabla construită", "The Built Board", "La grille construite", "La griglia costruita", "El tablero construido", "O tabuleiro construído", "Das gebaute Brett", "A megépített tábla"]),
     e("jocul-inventat", "F2", ["Jocul inventat", "The Invented Game", "Le jeu inventé", "Il gioco inventato", "El juego inventado", "O jogo inventado", "Das erfundene Spiel", "A kitalált játék"]),
     e("schimb-de-pietre", "F2", ["Schimb de pietre", "Gem Swap", "Échange de gemmes", "Scambio di gemme", "Cambio de gemas", "Troca de gemas", "Steintausch", "Kőcsere"]),
     e("echipa-de-drum", "F3", ["Echipa de drum", "Road Crew", "L'équipe de la route", "La squadra della strada", "La cuadrilla del camino", "A equipa da estrada", "Der Straßentrupp", "Útépítő brigád"]),
@@ -64,6 +66,8 @@ pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
         "intrusul-din-fractal" => Box::new(engine_scenes::FractalIntruder::new(seed)),
         "schimb-de-pietre" => Box::new(engine_grid::GemSwap::new(seed)),
         "jocul-inventat" => Box::new(engine_grid::Invented::new(seed)),
+        "arhitectul" => Box::new(engine_grid::build::Architect::new(seed)),
+        "tabla-construita" => Box::new(engine_grid::build::Built::new(seed)),
         "echipa-de-drum" => Box::new(engine_crew::RoadCrew::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
         "perechi-de-piese" => Box::new(engine_tiles::TilePairs::new(seed)),

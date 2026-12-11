@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 26);
+assert.ok(games.length >= 28);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -169,6 +169,13 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   assert.equal(out(ex.pa_secret()), a, "alt drum, aceeași cheie");
   send("intrusul-din-fractal\tro\t7"); ex.pa_new(); for (let h, n = 0; (h = ex.pa_hint()) && n < 20; n++) ex.pa_click(h & 255, (h >> 8) & 255); assert.notEqual(out(ex.pa_secret()), a);
   send("stinge-luminile\tro\t6"); ex.pa_new(); for (let h, n = 0; (h = ex.pa_hint()) && n < 30; n++) ex.pa_click(h & 255, (h >> 8) & 255); assert.equal(out(ex.pa_secret()), "", "jocurile fără soluție unică nu au cheie");
+}
+{ // Crescătoria: patru urmași valizi; tabla construită: codul 0 (o singură culoare) se golește dintr-un clic.
+  send("stinge-luminile\tro\t7\t1\nhint 60%\nrandom"); const kids = out(ex.pa_breed()).trim().split("\n").map(l => l.split("\t"));
+  assert.equal(kids.length, 4); for (const k of kids) { assert.ok(["won", "lost", "playing"].includes(k[0])); send(`stinge-luminile\tro\t7\n${k[2].split(" | ").join("\n")}`); assert.ok(out(ex.pa_arena()).startsWith("ok")); }
+  send("stinge-luminile\tro\t7\t1\nzbor"); assert.equal(out(ex.pa_breed()), "err\t1");
+  send("tabla-construita\tro\t0"); ex.pa_new(); ex.pa_click(2, 2); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won");
+  send("arhitectul\tro\t0"); ex.pa_new(); assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "playing"); assert.equal(ex.pa_hint(), 0);
 }
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");

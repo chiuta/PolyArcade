@@ -4,12 +4,12 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.24.0)
+## Stare (v0.25.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
 | F1 Scene | `engine-scenes` | Diferențe în fractal (două imagini Julia, șase diferențe); Intrusul din fractal (un desen făcut după o regulă — triunghiul lui Sierpinski, covorul, șirul Thue–Morse sau praful lui Cantor — cu cinci celule care o încalcă; trei greșeli permise) |
-| F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări); Jocul inventat (regulile sunt alese de program din piese — grilă, culori, mărimea grupului, gravitație, reumplere, țintă — și păstrate doar dacă un automat lacom câștigă, iar șase automate la întâmplare nu) |
+| F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări); Arhitectul (colorezi o tablă 5×5 până când automatul lacom o pierde, deși are soluție; programul verifică amândouă condițiile) și Tabla construită (nivelul făcut de un arhitect, cu sămânța egală cu codul tablei); Jocul inventat (regulile sunt alese de program din piese — grilă, culori, mărimea grupului, gravitație, reumplere, țintă — și păstrate doar dacă un automat lacom câștigă, iar șase automate la întâmplare nu) |
 | F3 Gestiune | `engine-crew` | Echipa de drum (muncitori, resurse, obstacole, limită de timp) |
 | F4 Cărți | `engine-cards` | Șapte coloane |
 | F5 Piese | `engine-tiles` | Perechi de piese (așezări generate, mereu rezolvabile) |
@@ -107,6 +107,8 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Foaia tipărită** (🖨): tabla de la începutul partidei, în negru pe alb, cu un cod QR care deschide aceeași sămânță pe telefon. La tipar se vede doar foaia. Gândită pentru Sudoku și tablourile din cifre; merge la orice joc, dar la multe nu are sens pe hârtie.
 - **Cartea de deschideri** (📖): din partidele tale terminate fără indicii, primele una și două mutări, de câte ori le-ai jucat și cât de des ai câștigat după ele. Se ține în browser, pe fiecare joc.
 - **Seiful** (🔐): după ce câștigi o partidă de Sudoku sau de Intrusul din fractal, poți încuia un mesaj cu ea. Cheia AES-GCM se scoate cu SHA-256 din soluția unică a partidei (`Game::secret`), deci linkul sau codul QR se deschide doar pentru cine câștigă aceeași partidă. Soluția se poate afla și cu indicii, deci seiful e o joacă, nu o protecție. Cere un browser care oferă `crypto.subtle` pe pagina respectivă.
+- **Crescătoria de automate** (🧬, în Arenă): patru urmași ai programului din casetă, fiecare cu una până la trei mutații (o regulă schimbată, adăugată, scoasă sau mutată) și cu rezultatul lui pe partida zilei; apeși pe cel pe care îl păstrezi (`arena::mutate`, `arena::litter`). Limită: regula `hint` este un oracol, așa că selecția ajunge repede la ea; evoluția ar fi interesantă abia cu un limbaj fără indiciu.
+- **Arhitectul**: când tabla ta e o capcană reușită, apare „Joacă nivelul construit”, care o deschide ca Tabla construită; codul ei e o sămânță obișnuită, deci se trimite prin link sau cod QR. Limită: capcanele sunt dese pe 5×5 — în verificare, recolorări la întâmplare au dat una din nouă clicuri — deci provocarea e mai ușoară decât sună.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

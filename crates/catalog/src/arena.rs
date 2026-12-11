@@ -131,9 +131,123 @@ pub fn run(id: &str, seed: u64, lang: &str, rules: &[Rule]) -> Option<Proof> {
     Some(proof)
 }
 
+/// Programul scris înapoi ca text, în vocabularul englezesc; `parse(&print(r)) == r`.
+pub fn print(rules: &[Rule]) -> String {
+    rules
+        .iter()
+        .map(|r| {
+            let when = match r.when {
+                When::Always => String::new(),
+                When::Every(k) => format!("every {k}: "),
+                When::Until(k) => format!("until {k}: "),
+                When::After(k) => format!("after {k}: "),
+            };
+            let act = match &r.act {
+                Act::Hint(100) => "hint".to_string(),
+                Act::Hint(p) => format!("hint {p}%"),
+                Act::Random => "random".to_string(),
+                Act::Key(k) => format!("key {k}"),
+                Act::Cell(x, y) => format!("cell {} {}", x + 1, y + 1),
+            };
+            when + &act
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// Un urmaș: programul părintelui cu una până la trei mutații (o regulă schimbată, adăugată, scoasă sau mutată).
+pub fn mutate(parent: &[Rule], rng: &mut Rng, w: usize, h: usize) -> Vec<Rule> {
+    let mut child = parent.to_vec();
+    let fresh = |rng: &mut Rng| Rule {
+        when: match rng.below(5) {
+            0 => When::Every(2 + rng.below(6) as u32),
+            1 => When::Until(1 + rng.below(12) as u32),
+            2 => When::After(1 + rng.below(12) as u32),
+            _ => When::Always,
+        },
+        act: match rng.below(4) {
+            0 => Act::Random,
+            1 => Act::Cell(rng.below(w.max(1)), rng.below(h.max(1))),
+            _ => Act::Hint(40 + 20 * rng.below(4) as u32),
+        },
+    };
+    for _ in 0..1 + rng.below(3) {
+        let at = rng.below(child.len().max(1));
+        match rng.below(4) {
+            0 => child.insert(at.min(child.len()), fresh(rng)),
+            1 if child.len() > 1 => {
+                child.remove(at);
+            }
+            2 if child.len() > 1 => {
+                let other = rng.below(child.len());
+                child.swap(at, other);
+            }
+            _ => {
+                if let Some(Act::Hint(p)) = child.get_mut(at).map(|r| &mut r.act) {
+                    *p = if rng.below(2) == 0 { (*p + 20).min(100) } else { p.saturating_sub(20).max(20) };
+                } else if !child.is_empty() {
+                    child[at] = fresh(rng);
+                }
+            }
+        }
+    }
+    child.truncate(8);
+    child
+}
+
+/// O generație: `count` urmași ai programului, fiecare jucat pe aceeași partidă. Aceeași generație dă aceiași urmași.
+pub fn litter(id: &str, seed: u64, lang: &str, parent: &[Rule], generation: u32, count: usize) -> Vec<(Vec<Rule>, Status, usize)> {
+    let Some(game) = create(id, seed, lang) else { return Vec::new() };
+    let v = game.view();
+    let stamp = print(parent).bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3));
+    (0..count)
+        .filter_map(|k| {
+            let mut rng = Rng::new(stamp ^ ((generation as u64) << 32) ^ k as u64);
+            let child = mutate(parent, &mut rng, v.w, v.h);
+            let proof = run(id, seed, lang, &child)?;
+            let moves = proof.log.iter().filter(|i| **i != Input::Tick).count();
+            Some((child, proof.replay()?.status(), moves))
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn programs_print_back_and_offspring_are_valid_and_varied() {
+        let parent = parse("until 3: cell 1 2\nevery 5: random\nhint 80%\nkey left").unwrap();
+        assert_eq!(parse(&print(&parent)).unwrap(), parent);
+        let kids = litter("stinge-luminile", 7, "ro", &parent, 1, 6);
+        assert_eq!(kids.len(), 6);
+        let texts: std::collections::HashSet<String> = kids.iter().map(|k| print(&k.0)).collect();
+        assert!(texts.len() >= 4, "urmașii trebuie să difere între ei");
+        for (rules, _, _) in &kids {
+            assert!(!rules.is_empty() && rules.len() <= 8);
+            assert_eq!(&parse(&print(rules)).unwrap(), rules, "orice urmaș e un program valid");
+        }
+        assert_eq!(litter("stinge-luminile", 7, "ro", &parent, 1, 6).iter().map(|k| print(&k.0)).collect::<Vec<_>>(), kids.iter().map(|k| print(&k.0)).collect::<Vec<_>>());
+        assert_ne!(print(&litter("stinge-luminile", 7, "ro", &parent, 2, 1)[0].0), print(&kids[0].0));
+    }
+
+    #[test]
+    fn selection_over_generations_improves_a_bad_program() {
+        // Pornim de la un program slab și păstrăm, în fiecare generație, cel mai bun urmaș (cum ar alege un crescător).
+        let score = |s: Status, m: usize| (s != Status::Won, m);
+        let mut best = parse("random").unwrap();
+        let first = run("stinge-luminile", 7, "ro", &best).unwrap();
+        let mut best_score = score(first.replay().unwrap().status(), first.log.len());
+        for generation in 0..12 {
+            for (rules, status, moves) in litter("stinge-luminile", 7, "ro", &best, generation, 6) {
+                if score(status, moves) < best_score {
+                    best_score = score(status, moves);
+                    best = rules;
+                }
+            }
+        }
+        assert!(!best_score.0, "după 12 generații selecția ajunge la un program care câștigă: {}", print(&best));
+    }
 
     #[test]
     fn programs_parse_in_both_vocabularies() {
