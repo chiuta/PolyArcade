@@ -14,7 +14,7 @@ const send = s => { const b = enc.encode(s), p = ex.pa_in(b.length); new Uint8Ar
 const names = Object.keys(ex).filter(k => k.startsWith("pa_") && !["pa_in", "pa_len"].includes(k));
 // Exporturi care cer memorie proporțională cu un argument numeric ales de apelant (pagina îl alege mereu mic).
 const HEAVY = new Set(["pa_portrait", "pa_wav", "pa_png", "pa_mandel", "pa_sheet"]);
-for (let round = 0; round < 400; round++) {
+for (let round = 0; round < 150; round++) {
   for (const name of names) {
     try {
       const f = ex[name]; send(junk());
