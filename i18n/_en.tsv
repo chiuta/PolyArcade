@@ -175,6 +175,11 @@ place_no	The browser did not give a location, so the game of this place cannot b
 menu	More
 words	Type a name or a verse: it becomes a game
 words_ok	The game of these words. Anyone who types the same text gets the same game:
+conj	Conjecture of the day
+conj_stmt	%G: on any seed, the automatic player wins in at most %L inputs. Searching for a counterexample.
+conj_hit	Counterexample: on seed %S the automatic player needs %N inputs, above the limit of %L. The game is loaded.
+conj_miss	Counterexample: on seed %S the automatic player does not win at all. The game is loaded.
+conj_none	No counterexample among %N seeds tried. That does not prove the claim; press again to search further.
 fair	Fair duel
 fair_ok	Fair duel: of today's games, this is the one that best fits your level. Each player presses on their own phone; whoever wins their own game wins.
 fair_no	This game has no measured grade, so a game cannot be fitted to you.

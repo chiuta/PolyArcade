@@ -431,6 +431,20 @@ pub extern "C" fn pa_place(lat_cell: i32, lon_cell: i32, day: u32) -> u32 {
     polyarcade_catalog::extras::place_seed(&input(), lat_cell, lon_cell, day) as u32
 }
 
+/// Intrare: `zi \t de-la \t câte`. Conjectura zilei și rezultatul căutării:
+/// `joc \t limită \t sămânță-contraexemplu (-1 = niciunul) \t intrări (-1 = jucătorul automat nu câștigă)`.
+#[no_mangle]
+pub extern "C" fn pa_conjecture() -> *const u8 {
+    let text = input();
+    let mut p = text.split('\t').map(|t| t.parse::<u64>().unwrap_or(0));
+    let (day, from, count) = (p.next().unwrap_or(0) as u32, p.next().unwrap_or(0), p.next().unwrap_or(0));
+    let c = polyarcade_catalog::conjecture::of_day(day);
+    output(match c.search(from, count) {
+        Some(w) => format!("{}\t{}\t{w}\t{}", c.id, c.limit, c.refuted_by(w).flatten().map_or(-1, |n| n as i64)),
+        None => format!("{}\t{}\t-1\t-1", c.id, c.limit),
+    })
+}
+
 /// Seiful: soluția partidei curente, dacă jocul are una singură și partida e câștigată; altfel gol.
 #[no_mangle]
 pub extern "C" fn pa_secret() -> *const u8 {

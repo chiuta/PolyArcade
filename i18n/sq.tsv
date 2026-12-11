@@ -1,0 +1,305 @@
+won	Fitove!
+lost	Loja mbaroi.
+over	Loja përfundoi.
+hint	Ndihmë
+no_hint	Kjo lojë nuk ka ndihmë tani.
+to_move	në radhë
+winner	fiton
+duel_help	bëj një lëvizje, pastaj dërgoji kundërshtarit lidhjen 🔗
+stage	Faza
+stages_won	faza të fituara
+next_stage	kliko për fazën tjetër
+portrait	Portreti i lojës
+portrait_help	Pamja vjen nga lëvizjet e tua: e njëjta lojë jep gjithmonë të njëjtin portret.
+listen	Dëgjo lojën
+save_image	Ruaj pamjen
+save_sound	Ruaj muzikën (WAV)
+sound	Zëri
+gallery	Galeria
+aquarium	Akuariumi: lojërat luajnë vetë
+audio_mode	Mënyra audio: luaj pa ekran
+audio_help	Alt+shigjetat lëvizin kursorin · Alt+Enter shtyp · Alt+R lexon rreshtin · Alt+S lexon gjendjen
+row	rreshti
+col	kolona
+empty	bosh
+selected	e zgjedhur
+raised	lartësia
+grade	Nota
+turning	Pika e kthesës: lëvizja
+chance_fell	shansi yt për të fituar ra nga
+to	në
+retry_here	Provo përsëri nga këtu
+map	Harta: bashkësia e Mandelbrotit
+map_help	Prek një pikë: ajo është niveli. Butoni + zmadhon rreth pikës së fundit që zgjodhe.
+intruders_left	Ndërhyrës të mbetur
+h_intruder	pamja ndjek një rregull; kliko qelizat që e thyejnë
+notes	Loja e komentuar
+notes_key	?? gabim i rëndë · ? gabim · ! lëvizje e mirë · = lëvizja e ndihmës · numrat: shansi për të fituar para → pas
+your_chance	shansi yt
+playing	Po luhet
+choose	Zgjidh një lojë
+seed	Fara
+new	Lojë e re
+help_term	Komanda: "x y" = kliko një qelizë · një tast/fjalë = komandë · q = dil
+help_3d	Në 3D: tërhiq për të rrotulluar, rrota ose dy gishta për të zmadhuar, prekje e shkurtër për të luajtur.
+undo	Zhbëj lëvizjen e fundit
+daily	Fara e ditës
+proof	Kopjo provën e lojës
+proof_copied	Prova u kopjua: kushdo që e hap mund ta riluajë dhe ta verifikojë lojën.
+proof_ok	Prova u verifikua me riluajtje
+proof_bad	Provë e pavlefshme
+ghost	Fantazma
+resumed	Loja vazhdoi aty ku e le.
+score	Pikët
+moves	Lëvizjet
+moves_left	lëvizje të mbetura
+tiles_left	Pllaka të mbetura
+to_find	Për t'u gjetur
+mistakes	Gabimet
+length	Gjatësia
+you	Ti
+computer	kompjuteri
+opponent	kundërshtari
+draw	barazim
+finished	loja përfundoi
+gold	Ari
+lives	jetë
+wave	vala
+downed	Rrëzuar
+food	ushqim
+wood	dru
+workers	punëtorë të lirë
+time	koha
+coins	Monedha
+days_left	ditë të mbetura
+diffs_left	Dallime të mbetura
+distance	Largësia
+kicks	goditje
+ceiling_in	gjuajtje deri sa të bjerë tavani
+reserve	rreshta rezervë
+ceiling_stopped	tavani është ndalur
+h_arrows	shigjetat: majtas, djathtas, lart, poshtë
+h_sudoku	Kliko një qelizë, pastaj 1–9 (0 e pastron)
+h_lights	fiki çdo dritë
+h_cards	kliko burimin, pastaj destinacionin; një klikim i dytë mbi të njëjtën letër e dërgon lart
+h_tiles	përputh dy pllaka të lira identike
+h_words	kliko shkronjën e parë dhe të fundit
+h_letter	shkruaj një shkronjë
+h_gems	këmbe dy gurë fqinjë
+h_picture	Kliko: e mbushur → e shënuar bosh → e pastruar. Numrat tregojnë grupet e mbushura në çdo rresht dhe kolonë.
+h_column	kliko një kolonë
+h_snake	shigjetat, ose kliko nga drejtimi që do
+h_reversi	luaj në një katror të shënuar
+h_tower	kliko jashtë shtegut: kullë
+h_lane	shigjetat, ose kliko një kolonë
+h_crew	kliko një grumbull ose një pengesë
+h_garden	zgjidh kulturën më poshtë; kliko një parcelë për të mbjellë ose korrur
+h_diff	kliko një qelizë që ndryshon mes dy pamjeve
+n_shoot	gjuajtja jote: zgjidh një zonë
+n_keep	ti mbron: zgjidh ku do të hidhesh
+t_goal	Gol!
+t_saved	Portieri e mbrojti.
+t_over	Mbi traversë.
+t_conceded	Pësove gol.
+t_you_saved	E mbrojte!
+t_they_over	Kundërshtari gjuajti mbi traversë.
+h_arch	majtas: tabela siç u gjet · djathtas: tabela fillestare · rindërto lëvizjet
+why	Pse funksionon
+no_why	Kjo lojë nuk ka ende shpjegim.
+w_lights	Dy shtypje mbi të njëjtën qelizë anulohen, dhe radha e shtypjeve nuk ka rëndësi. Tabela u ndërtua me shtypje nga një tabelë e errët, prandaj përsëritja e tyre e fik. Qelizat e shënuara, për t'u shtypur nga një herë:
+w_sudoku	Një rrjetë Sudoku është e vlefshme vetëm nëse ka saktësisht një zgjidhje; programi i numëron të gjitha para se ta marrësh. Treguesit e shënuar janë të pazëvendësueshëm: pa secilin prej tyre rrjeta do të kishte disa zgjidhje. Të pazëvendësueshëm nga të gjithë:
+w_rule0	Trekëndëshi i Sierpinskit: qeliza (x, y) është e mbushur saktësisht kur x dhe y, të shkruar në bazën 2, nuk kanë kurrë një 1 në të njëjtën pozicion.
+w_rule1	Qilimi i Sierpinskit: qeliza (x, y) është bosh saktësisht kur x dhe y, të shkruar në bazën 3, kanë shifrën 1 në të njëjtën pozicion.
+w_rule2	Tabela Thue–Morse: qeliza (x, y) është e mbushur saktësisht kur x XOR y, i shkruar në bazën 2, ka një numër çift shifrash 1.
+w_rule3	Pluhuri i Cantorit: qeliza (x, y) është e mbushur saktësisht kur as x as y, të shkruar në bazën 3, nuk përmbajnë shifrën 1.
+w_mirror	Numërimi fillon nga 0, nga një cep; pamja mund të jetë e pasqyruar. Qelizat e shënuara janë ato që u gjetën tashmë.
+w_julia	Çdo pikë z e pamjes zëvendësohet vazhdimisht me z² + c, ku c është konstantja e skenës. Ngjyra tregon pas sa hapash ikën pika; pikat që nuk ikin kurrë formojnë bashkësinë e Zhulias.
+w_arch	Një lëvizje shtyn çdo pllakë nga një anë dhe bashkon çiftet e barabarta një herë. Lëvizjet nuk mund të zhbëhen sipas rregullave, por janë pak: katër drejtime dhe katër lëvizje japin më së shumti 256 rrugë, dhe programi i provon të gjitha për të të dhënë një ndihmë.
+relics	Reliket
+relic_found	Reliku u zbulua
+relic0	Qendra e kardioidit (c = 0): z² ka pikën fikse 0, dhe bashkësia e Zhulias është një rreth i përsosur.
+relic1	Qendra e bulbit me periudhë 2 (c = −1): 0 shkon në −1 dhe kthehet në 0, përgjithmonë. Bashkësia e Zhulias këtu quhet Bazilika.
+relic2	Qafa pranë Luginës së Kalit të Detit (c = −0.75): këtu kardioidi dhe bulbi preken. Drejt sipër saj, në lartësinë ε, numri i hapave për t'u larguar shumëzuar me ε i afrohet π.
+relic3	Pika e Misiurewiczit c = i: 0 as ikën as përsëritet që nga fillimi; pas dy hapash bie në një cikël me gjatësi 2. Bashkësia e Zhulias është një dendrit, pa brendësi.
+relic4	Maja e antenës (c = −2): 0 shkon në −2, pastaj në 2, dhe mbetet aty. Bashkësia e Zhulias është segmenti nga −2 në 2.
+relic5	Qendra e bulbit me periudhë 3 (c ≈ −0.1226 + 0.7449i): 0 kthehet te vetja çdo tre hapa. Bashkësia e Zhulias këtu është lepuri i Duadit.
+hall	Turneu i sallës
+hall_help	Lojtarët skanojnë kodin, luajnë në telefonat e tyre dhe ia tregojnë këtij ekrani kodin e provës së tyre. Renditja: fituesit së pari, pastaj me më pak lëvizje.
+hall_scan	Skano prova
+hall_paste	ose ngjit këtu një lidhje prove
+hall_no_cam	Ky shfletues nuk mund t'i lexojë kodet QR me kamerën; ngjit lidhjen e provës.
+hall_bad	Prova u refuzua: lojë tjetër, farë tjetër, lojë e papërfunduar ose kod i dëmtuar.
+hall_ok	Prova u verifikua
+name	Emri yt
+qr_long	Loja është shumë e gjatë për një kod QR; dërgo lidhjen e provës.
+my_qr	Kodi QR i provës
+train	Stërvitje
+train_intro	Stërvitje: këtu gabove në një lojë të mëparshme. Gjej lëvizjen më të mirë.
+train_good	Saktë. Ky ushtrim kthehet pas (ditësh):
+train_bad	Jo ende: kishte një lëvizje më të mirë. Ushtrimi kthehet nesër.
+train_none	Asnjë ushtrim nuk është i caktuar tani. Ato vijnë nga pikat e kthesës së lojërave të humbura.
+duet_paste	Duet: ngjit provën e një shoku për të njëjtën lojë
+duet_split	U ndatë në lëvizjen
+duet_same	Luajtët njësoj, nga lëvizja e parë deri te e fundit.
+duet_bad	Prova nuk lexohet ose i përket një loje tjetër.
+duet_back	Riluaj nga ndarja
+friend	shoku yt
+feel	Prekja
+feel_help	Rrëshqit një gisht mbi tabelë: çdo lloj qelize ka dridhjen dhe tonin e vet. Një prekje e dyfishtë shtyp.
+coop	Bashkëpunim
+coop_guide	Ti je udhëheqësi: shikon vetëm atë që partneri yt nuk e shikon dhe nuk mund të shtypësh asgjë. Thuaji me zë çfarë të bëjë. Kodi është për telefonin e tij.
+coop_pilot	Ti je piloti: luan pa parë treguesit. Dëgjo udhëheqësin.
+coop_none	Kjo lojë nuk mund të luhet çift me role. Provo Pamjen me Numra, Pamjen Fraktale ose Arkeologun.
+arena	Arena e automatëve
+arena_help	Ti nuk luan: shkruan rregulla, një për rresht, dhe automati luan lojën e ditës. Në çdo hap zbatohet rregulli i parë që vlen. Kushtet: until N, after N, every N.
+arena_run	Ekzekuto në lojën e ditës
+arena_err	Rregull i pakuptuar në rreshtin
+h_inv	kliko një grup qelizash të njëjta, të paktën
+inv_left	qeliza të mbetura
+w_inv	Askush nuk i shkroi rregullat e kësaj loje: programi zgjodhi madhësinë e rrjetës, ngjyrat, madhësinë e grupit, gravitetin, mbushjen dhe objektivin, pastaj e mbajti variantin vetëm sepse një automat lakmitar (që merr gjithmonë grupin më të madh, të shënuarin) e fiton, kurse gjashtë automatë që shtypin rastësisht nuk e fitojnë. Objektivi qëndron në mes të tyre. Tentativa që kaloi sitën:
+worlds	Kontinentet
+world0	Kontinenti i logjikës
+world1	Ishulli i shkrepëseve
+world2	Antena e kohës reale
+world3	Brigjet e pamjeve dhe të fjalëve
+target	vështirësia e synuar
+h_restore	lëvizje mungojnë në këtë lojë; vëri përsëri që të përfundojë prapë me fitore. Vijon:
+challenge	Sfida
+con0	fito pa asnjë klikim në kolonën
+con1	fito me një numër çift lëvizjesh
+con2	fito që kolonat e klikimeve të tua të lexohen njësoj nga të dy skajet
+con3	fito pa dy klikime radhazi në të njëjtin rresht
+place	Loja e këtij vendi
+place_ok	Loja e këtij vendi: të gjithë në të njëjtën zonë sot (rreth 500 m) marrin të njëjtën farë. Vendndodhja jote nuk del kurrë nga telefoni.
+place_no	Shfletuesi nuk dha vendndodhje, ndaj loja e këtij vendi nuk mund të llogaritet.
+menu	Më shumë
+words	Shkruaj një emër ose një varg: bëhet lojë
+words_ok	Loja e këtyre fjalëve. Kushdo që shkruan të njëjtin tekst merr të njëjtën lojë:
+fair	Duel i drejtë
+fair_ok	Duel i drejtë: nga lojërat e sotme, kjo është ajo që i përshtatet më mirë nivelit tënd. Çdo lojtar shtyp në telefonin e vet; fiton ai që fiton lojën e vet.
+fair_no	Kjo lojë nuk ka notë të matur, ndaj një lojë nuk mund të përshtatet për ty.
+mosaic	Mozaiku i eventit
+fair_flat	Në këtë lojë të gjitha lojërat e sotme kanë të njëjtën notë, ndaj dueli nuk mund të përshtatet me nivelet; u zgjodh e para.
+sheet	Fletë e printueshme
+sheet_help	Zgjidhe në letër; skano kodin për të hapur të njëjtën lojë në telefon dhe për ta kontrolluar.
+book	Libri i hapjeve
+book_none	Nuk ke ende lojëra të përfunduara në këtë lojë. Libri shkruhet nga lojërat e tua, pa ndihma.
+book_head	lëvizjet e para · lojëra · fituar
+vault	Kasaforta
+vault_first	Kasaforta mbyllet me një lojë të fituar Sudoku ose të Ndërhyrësit Fraktal: fitoje së pari, pastaj shkruaj mesazhin.
+vault_msg	mesazhi për t'u mbyllur
+vault_lock	Mbyll me këtë lojë
+vault_locked	🔒 Një mesazh është mbyllur me këtë lojë. Fitoje për ta lexuar.
+vault_open	🔓 Mesazhi nga kasaforta:
+vault_no	Kasaforta nuk mund të përdoret këtu: shfletuesi nuk ofron enkriptim në këtë faqe, ose mesazhi është dëmtuar.
+h_build	klikimi i një qelize ndryshon ngjyrën e saj; ndërto një tabelë që automati lakmitar e humbet por që mund të pastrohet
+arch_greedy	lakmitari mbetet me
+arch_solution	zgjidhja
+arch_code	kodi i nivelit
+h_built	pastro tabelën: kliko një grup me të paktën dy qeliza të njëjta; ato sipër bien
+built_play	Luaj nivelin e ndërtuar
+breed	Brezi i ri
+breed_help	Pasardhës të programit tënd, secili me një deri në tri mutacione dhe rezultatin e tij në lojën e ditës. Shtype një për ta mbajtur.
+chain_stage	faza
+chain	Zinxhiri i lojërave
+chain_help	Zgjidh dy ose tri lojëra. Çdo fazë ka një buxhet lëvizjesh, dhe ajo që kurseh në njërën i shtohet tjetrës.
+chain_go	Nis zinxhirin
+story	Historia e lojës
+relay	Stafeta
+relay_on	Stafeta: bën tri lëvizje, pastaj ia tregon kodin lojtarit tjetër, që vazhdon të njëjtën lojë.
+relay_pass	Radha jote mbaroi. Lojtari tjetër skanon kodin dhe bën tri lëvizjet e ardhshme.
+fossil	Fosili
+fossil_on	Fosili: qelizat e shënuara janë ato që shtyp më shpesh në këtë lojë. Fito pa i prekur.
+fossil_none	Nuk ke ende mjaft lojëra të përfunduara në këtë lojë për të lënë gjurmë.
+fossil_ok	fitove duke shmangur fosilet
+fossil_hit	preke një fosil ose nuk fitove
+stereo	Pamje stereoskopike (për syze)
+game.diferente-in-fractal	Dallimet Fraktale
+game.intrusul-din-fractal	Ndërhyrësi Fraktal
+game.arhitectul	Arkitekti
+game.tabla-construita	Tabela e Ndërtuar
+game.jocul-inventat	Loja e Shpikur
+game.schimb-de-pietre	Këmbimi i Gurëve
+game.echipa-de-drum	Ekipi i Rrugës
+game.sapte-coloane	Shtatë Kolonat
+game.perechi-de-piese	Çiftet e Pllakave
+game.bile-pe-coloane	Flluskat e Kolonave
+game.tablou-fractal	Pamja Fraktale
+game.tablou-din-cifre	Pamja me Numra
+game.sarpele	Gjarpri
+game.drumul-fractal	Rruga Fraktale
+game.paznicul-stelar	Rojtari i Yjeve
+game.turnuri-pe-traseu	Kullat në Shteg
+game.reversi	Reversi
+game.reversi-duel	Reversi për Dy
+game.vanatoare-de-cuvinte	Gjuetia e Fjalëve
+game.ghiceste-cuvantul	Gjej Fjalën
+game.puteri-de-doi	Fuqitë e Dyshit
+game.sudoku	Sudoku
+game.lant	Zinxhiri i lojërave
+game.restauratorul	Restauruesi
+game.arheologul	Arkeologu
+game.stinge-luminile	Dritat Fikur
+game.lovituri-de-departajare	Penalltitë
+game.gradina	Kopshti
+game.maraton	Maratona
+site.title	PolyArcade — lojëra që mund t'i provosh
+site.badge	Falas · Pa internet · Pa llogari
+site.tagline	Një arkadë në një skedar të vetëm.
+site.lead	{n} lojëra origjinale, shkruar nga e para në Rust, të luajtshme në shfletues në 2D dhe 3D. Çdo lojë le një provë që kushdo mund ta riluajë dhe ta verifikojë — pa server, pa reklama, pa gjurmim.
+site.play	Luaj tani
+site.source	Kodi burim
+site.live	Ajo që sheh më poshtë nuk është video: këto janë vetë lojërat, që luajnë vetë, pikërisht tani.
+site.sGames	lojëra origjinale
+site.sFam	familje zhanresh
+site.sLang	gjuhë të plota
+site.sSize	KB, i gjithë projekti
+site.sSent	bajte të dërguara
+site.hDiff	Çfarë ka ai që të tjerët nuk e kanë
+site.f1	Prova, jo pikë
+site.f1t	Një lojë reduktohet në një varg të shkurtër: loja, fara dhe lëvizjet. Kushdo që e merr e riluan dhe sheh saktësisht të njëjtin rezultat. Një renditje e ndërtuar kështu nuk mund të mashtrohet dhe nuk kërkon llogari.
+site.f2	Së bashku, pa internet
+site.f2t	Një turne salle, bashkëpunim me dy telefona, një stafetë, një duel me shkronja: gjithçka udhëton nëpërmjet kodeve QR dhe lidhjeve. Një ekran i madh e shfaq lojën, telefonat e luajnë, dhe nikoqiri verifikon çdo provë.
+site.f3	Analizë në stilin e shahut
+site.f3t	Pas një loje sheh lëvizjen ku humbe, çdo lëvizje me notën e saj, dhe ushtrime të bëra nga gabimet e tua që kthehen ditë më vonë. Lojtarët automatikë që e bëjnë këtë janë të njëjtët që matin vështirësinë.
+site.f4	Fraktalet janë përmbajtja
+site.f4t	Harta e niveleve është bashkësia e Mandelbrotit: çdo pikë është një lojë, dhe vendet me emra në matematikë fshehin relike. Skenat, rrugët dhe portreti i çdo loje vijnë nga të njëjtat formula, jo nga imazhe të vizatuara.
+site.f5	Edhe pa ekran
+site.f5t	Lojërat me radhë mund të luhen me zë dhe prekje: tabela lexohet me zë, çdo qelizë ka tonin dhe dridhjen e vet, dhe çdo lojë bëhet një pjesë e shkurtër që mund ta dëgjosh dhe ta ruash.
+site.f6	Shkruaj lojtarin tënd
+site.f6t	Në Arenë nuk luan: shkruan disa rregulla për një automat, pastaj e shumon përmes mutacioneve. Te Arkitekti ndërton nivele që automati i humbet. Është programim, i paraqitur si lojë.
+site.hGames	Lojërat
+site.gamesNote	Prek një lojë për ta hapur. Të gjitha emrat, rregullat dhe nivelet janë origjinale.
+site.hShots	Nga aplikacioni
+site.c1	Pamja 3D, e shkruar me dorë në WebGL
+site.c2	Një lojë në kohë reale
+site.c3	Pamja stereoskopike, për syze
+site.c4	Menyja, çdo veçori me emër
+site.c5	Harta: bashkësia e Mandelbrotit
+site.c6	Turneu i sallës, me kodin e lojës
+site.hHow	Si të nisësh
+site.h1	Hap faqen e lojës. Nuk instalohet asgjë dhe nuk kërkohet asgjë.
+site.h2	Zgjidh një lojë dhe një farë, ose shtyp "Fara e ditës" për të marrë lojën që e ka sot çdokush.
+site.h3	Ruaje faqen e lojës në telefon ose në një USB: punon pa internet sa të duash.
+site.hClean	Clean-room dhe ndershmëri
+site.clean	PolyArcade nisi nga zhanret e një katalogu lojërash të rastësishme, por nuk përmban asgjë prej tij: asnjë titull, histori, nivel, imazh apo rresht kodi. Lojërat e referencës nuk u shkarkuan, nuk u ekzekutuan dhe nuk u çmontuan kurrë. Çdo rregull është shkruar nga e para dhe mbulohet me teste.
+site.limits	Çfarë nuk është ende: nuk është verifikuar ende në telefona të vërtetë; pamjet me zë dhe prekje nuk janë provuar me përdorues të verbër; përkthimet nuk janë shqyrtuar nga folës amtarë; vështirësia e matur dallon lojërat vetëm për një pjesë të katalogut. Grafika është e gjeneruar, jo e vizatuar.
+site.hBuild	Për ata që duan kodin
+site.build	Rust, pa varësi të jashtme; ura e shfletuesit dhe vizatuesi 3D janë shkruar me dorë. Licencë Apache-2.0.
+site.footer	Një projekt personal i pavarur · Fără Frontiere · trade-free
+site.contact	Pyetje dhe korrigjime
+site.version	Versioni
+site.updated	Përditësuar së fundi
+site.rPlay	Luaj në shfletues
+site.rDoc	Dokumentacioni
+site.rGuide	Udhëzuesi i plotë teknik (në rumanisht): çdo lojë dhe veçori, me kufijtë e saj
+site.rChanges	Historiku i versioneve
+site.rClean	Rregulli clean-room
+site.rLic	Licenca
+site.rBuild	Ndërtimi
+site.skip	Kalo te përmbajtja
+conj	Hamendja e ditës
+conj_stmt	%G: në çdo farë, lojtari automatik fiton me më së shumti %L lëvizje. Po kërkohet një kundërshembull.
+conj_hit	Kundërshembull: te fara %S lojtari automatik ka nevojë për %N lëvizje, mbi kufirin prej %L. Loja u ngarkua.
+conj_miss	Kundërshembull: te fara %S lojtari automatik nuk fiton fare. Loja u ngarkua.
+conj_none	Asnjë kundërshembull mes %N farave të provuara. Kjo nuk e provon pohimin; shtyp përsëri për të kërkuar më tej.

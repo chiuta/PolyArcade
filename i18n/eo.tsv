@@ -1,0 +1,305 @@
+won	Vi venkis!
+lost	La ludo finiĝis.
+over	La ludo finiĝis.
+hint	Helpo
+no_hint	Ĉi tiu ludo nun ne havas helpon.
+to_move	movas
+winner	venkas
+duel_help	faru movon, poste sendu la ligilon 🔗 al via kontraŭulo
+stage	Etapo
+stages_won	venkitaj etapoj
+next_stage	alklaku por la sekva etapo
+portrait	Portreto de la ludo
+portrait_help	La bildo venas de viaj movoj: la sama ludo ĉiam donas la saman portreton.
+listen	Aŭskulti la ludon
+save_image	Konservi la bildon
+save_sound	Konservi la muzikon (WAV)
+sound	Sono
+gallery	Galerio
+aquarium	Akvario: la ludoj ludas sin mem
+audio_mode	Aŭda reĝimo: ludu sen ekrano
+audio_help	Alt+sagoj movas la kursoron · Alt+Enter premas · Alt+R legas la vicon · Alt+S legas la staton
+row	vico
+col	kolumno
+empty	malplena
+selected	elektita
+raised	alto
+grade	Noto
+turning	Turnopunkto: movo
+chance_fell	via ŝanco venki falis de
+to	al
+retry_here	Reprovi ekde ĉi tie
+map	La mapo: la aro de Mandelbrot
+map_help	Tuŝetu punkton: ĝi estas la nivelo. La butono + zomas ĉirkaŭ la lasta elektita punkto.
+intruders_left	Restantaj entrudiĝintoj
+h_intruder	la bildo sekvas regulon; alklaku la ĉelojn, kiuj rompas ĝin
+notes	Komentita ludo
+notes_key	?? granda eraro · ? eraro · ! bona movo · = la movo de la helpo · nombroj: ŝanco venki antaŭ → post
+your_chance	via ŝanco
+playing	Ludado
+choose	Elektu ludon
+seed	Semo
+new	Nova ludo
+help_term	Komandoj: "x y" = alklaki ĉelon · klavo/vorto = komando · q = eliri
+help_3d	En 3D: trenu por turni, rado aŭ du fingroj por zomi, mallonga tuŝeto por ludi.
+undo	Malfari la lastan movon
+daily	Semo de la tago
+proof	Kopii la pruvon de la ludo
+proof_copied	Pruvo kopiita: ĉiu, kiu malfermas ĝin, povas reludi kaj kontroli la ludon.
+proof_ok	Pruvo kontrolita per reludo
+proof_bad	Nevalida pruvo
+ghost	Fantomo
+resumed	La ludo daŭris tie, kie vi ĝin lasis.
+score	Poentoj
+moves	Movoj
+moves_left	restantaj movoj
+tiles_left	Restantaj breketoj
+to_find	Trovotaj
+mistakes	Eraroj
+length	Longo
+you	Vi
+computer	komputilo
+opponent	kontraŭulo
+draw	remizo
+finished	ludo finiĝis
+gold	Oro
+lives	vivoj
+wave	ondo
+downed	Faligitaj
+food	manĝaĵo
+wood	ligno
+workers	liberaj laboristoj
+time	tempo
+coins	Moneroj
+days_left	restantaj tagoj
+diffs_left	Restantaj diferencoj
+distance	Distanco
+kicks	piedbatoj
+ceiling_in	ĵetoj ĝis la plafono falos
+reserve	vicoj en rezervo
+ceiling_stopped	la plafono haltis
+h_arrows	sagoj: maldekstren, dekstren, supren, malsupren
+h_sudoku	Alklaku ĉelon, poste 1–9 (0 forigas)
+h_lights	estingu ĉiun lumon
+h_cards	alklaku la fonton, poste la celon; dua alklako sur la sama karto sendas ĝin supren
+h_tiles	kongruigu du identajn liberajn breketojn
+h_words	alklaku la unuan kaj la lastan literon
+h_letter	tajpu literon
+h_gems	interŝanĝu du najbarajn gemojn
+h_picture	Alklaku: plena → markita malplena → forigita. La nombroj donas la plenajn grupojn en ĉiu vico kaj kolumno.
+h_column	alklaku kolumnon
+h_snake	sagoj, aŭ alklaku en la dezirata direkto
+h_reversi	ludu sur markita kvadrato
+h_tower	alklaku ekster la vojeto: turo
+h_lane	sagoj, aŭ alklaku kolumnon
+h_crew	alklaku stakon aŭ obstaklon
+h_garden	elektu la kulturon malsupre; alklaku bedon por semi aŭ rikolti
+h_diff	alklaku ĉelon, kiu diferencas inter la du bildoj
+n_shoot	via ĵeto: elektu zonon
+n_keep	vi gardas: elektu kien salti
+t_goal	Golo!
+t_saved	La golulo kaptis ĝin.
+t_over	Super la trabo.
+t_conceded	Vi lasis golon enir.
+t_you_saved	Vi kaptis ĝin!
+t_they_over	La kontraŭulo pafis super la trabon.
+h_arch	maldekstre: la tabulo kiel trovita · dekstre: la komenca tabulo · rekonstruu la movojn
+why	Kial ĝi funkcias
+no_why	Ĉi tiu ludo ankoraŭ ne havas klarigon.
+w_lights	Du premoj sur la sama ĉelo nuligas unu la alian, kaj la ordo de la premoj ne gravas. La tabulo estis konstruita per premoj el malluma tabulo, do ripeti ilin estingas ĝin. Markitaj ĉeloj, premotaj po unufoje:
+w_sudoku	Sudoku-krado validas nur se ĝi havas ĝuste unu solvon; la programo kalkulas ilin ĉiujn antaŭ ol doni ĝin al vi. La markitaj indikoj estas nemalŝanĝeblaj: sen iu ajn el ili la krado havus plurajn solvojn. Nemalŝanĝeblaj el ĉiuj:
+w_rule0	Triangulo de Sierpinski: ĉelo (x, y) estas plena ĝuste kiam x kaj y, skribitaj en bazo 2, neniam havas 1 en la sama pozicio.
+w_rule1	Tapiŝo de Sierpinski: ĉelo (x, y) estas malplena ĝuste kiam x kaj y, skribitaj en bazo 3, havas la ciferon 1 en la sama pozicio.
+w_rule2	Tabulo de Thue–Morse: ĉelo (x, y) estas plena ĝuste kiam x XOR y, skribita en bazo 2, havas paran nombron da ciferoj 1.
+w_rule3	Polvo de Cantor: ĉelo (x, y) estas plena ĝuste kiam nek x nek y, skribitaj en bazo 3, enhavas la ciferon 1.
+w_mirror	La kalkulado komencas de 0, el angulo; la bildo povas esti spegulita. Markitaj ĉeloj estas tiuj jam trovitaj.
+w_julia	Ĉiu punkto z de la bildo estas ĉiam denove anstataŭigata per z² + c, kie c estas la konstanto de la sceno. La koloro montras post kiom da paŝoj la punkto forkuras; la punktoj, kiuj neniam forkuras, formas la aron de Julia.
+w_arch	Movo puŝas ĉiun breketon al unu flanko kaj kunfandas egalajn parojn unufoje. Movoj ne povas esti malfaritaj laŭ la reguloj, sed ili estas malmultaj: kvar direktoj kaj kvar movoj donas maksimume 256 vojojn, kaj la programo provas ĉiujn por doni al vi helpon.
+relics	Relikvoj
+relic_found	Relikvo malkovrita
+relic0	Centro de la kardioido (c = 0): z² havas la fikspunkton 0, kaj la aro de Julia estas perfekta cirklo.
+relic1	Centro de la bulbo de periodo 2 (c = −1): 0 iras al −1 kaj reen al 0, eterne. La aro de Julia ĉi tie nomiĝas la Baziliko.
+relic2	La kolo ĉe la Valo de la Ĉevaleto (c = −0.75): ĉi tie la kardioido kaj la bulbo tuŝiĝas. Rekte super ĝi, ĉe alto ε, la nombro de paŝoj ĝis forkuro multiplikita per ε proksimiĝas al π.
+relic3	La punkto de Misiurewicz c = i: 0 nek forkuras nek ripetiĝas de la komenco; post du paŝoj ĝi falas en ciklon de longo 2. La aro de Julia estas dendrito, sen interno.
+relic4	La pinto de la anteno (c = −2): 0 iras al −2, poste al 2, kaj restas tie. La aro de Julia estas la segmento de −2 al 2.
+relic5	Centro de la bulbo de periodo 3 (c ≈ −0.1226 + 0.7449i): 0 revenas al si ĉiun trian paŝon. La aro de Julia ĉi tie estas la kuniklo de Douady.
+hall	Ĉambra turniro
+hall_help	Ludantoj skanas la kodon, ludas per siaj telefonoj kaj montras al ĉi tiu ekrano la kodon de sia pruvo. Rangotabelo: unue venkintoj, poste malplej da movoj.
+hall_scan	Skani pruvojn
+hall_paste	aŭ algluu ĉi tien pruvan ligilon
+hall_no_cam	Ĉi tiu retumilo ne povas legi QR-kodojn per la kamerao; algluu la pruvan ligilon.
+hall_bad	Pruvo rifuzita: alia ludo, alia semo, nefinita ludo aŭ difektita kodo.
+hall_ok	Pruvo kontrolita
+name	Via nomo
+qr_long	La ludo estas tro longa por QR-kodo; sendu la pruvan ligilon.
+my_qr	QR-kodo de la pruvo
+train	Trejnado
+train_intro	Trejnado: ĉi tie vi eraris en pli frua ludo. Trovu la pli bonan movon.
+train_good	Ĝuste. Ĉi tiu ekzerco revenas post (tagoj):
+train_bad	Ankoraŭ ne: ekzistis pli bona movo. La ekzerco revenas morgaŭ.
+train_none	Neniu ekzerco nun estas ĉe vico. Ili venas el la turnopunktoj de perditaj ludoj.
+duet_paste	Duopo: algluu la pruvon de amiko pri la sama ludo
+duet_split	Vi disiĝis ĉe la movo
+duet_same	Vi ludis identece, de la unua movo ĝis la lasta.
+duet_bad	La pruvo ne legeblas aŭ apartenas al alia ludo.
+duet_back	Reludi ekde la disiĝo
+friend	via amiko
+feel	Tuŝo
+feel_help	Gliti fingron super la tabulo: ĉiu speco de ĉelo havas sian vibradon kaj tonon. Duobla tuŝeto premas.
+coop	Kunlaboro
+coop_guide	Vi estas la gvidanto: vi vidas nur tion, kion via partnero ne povas, kaj vi ne povas premi ion ajn. Diru al li voĉe, kion fari. La kodo estas por lia telefono.
+coop_pilot	Vi estas la piloto: vi ludas sen vidi la indikojn. Aŭskultu vian gvidanton.
+coop_none	Ĉi tiu ludo ne povas esti ludata duope kun roloj. Provu Bildon laŭ Nombroj, Frakta Bildo aŭ La Arkeologo.
+arena	Aŭtomata areno
+arena_help	Vi ne ludas: vi skribas regulojn, unu po vico, kaj la aŭtomato ludas la ludon de la tago. Ĉe ĉiu paŝo la unua aplikebla regulo estas plenumata. Kondiĉoj: until N, after N, every N.
+arena_run	Ruli sur la ludo de la tago
+arena_err	Regulo ne komprenita en la vico
+h_inv	alklaku grupon da kongruaj ĉeloj, almenaŭ
+inv_left	restantaj ĉeloj
+w_inv	Neniu skribis la regulojn de ĉi tiu ludo: la programo elektis la grandon de la krado, la kolorojn, la grandon de la grupo, gravitadon, replenigon kaj celon, poste konservis la variaĵon nur ĉar avida aŭtomato (kiu ĉiam prenas la plej grandan grupon, la markitan) venkas ĝin kaj ses aŭtomatoj premantaj hazarde ne venkas. La celo troviĝas duonvoje inter ili. Provo, kiu trapasis la kribrilon:
+worlds	Kontinentoj
+world0	La kontinento de logiko
+world1	La insulo de alumetoj
+world2	La anteno de reala tempo
+world3	La bordoj de bildoj kaj vortoj
+target	cela malfacileco
+h_restore	movoj mankas en ĉi tiu ludo; remetu ilin, por ke ĝi ankoraŭ finiĝu venke. Venonta:
+challenge	Defio
+con0	venku sen unu sola alklako en kolumno
+con1	venku per para nombro da movoj
+con2	venku tiel, ke la kolumnoj de viaj alklakoj legiĝu same de ambaŭ finoj
+con3	venku sen du alklakoj sinsekve sur la sama vico
+place	La ludo de ĉi tiu loko
+place_ok	La ludo de ĉi tiu loko: ĉiuj en la sama areo hodiaŭ (ĉirkaŭ 500 m) ricevas la saman semon. Via loko neniam forlasas la telefonon.
+place_no	La retumilo ne donis lokon, do la ludo de ĉi tiu loko ne povas esti kalkulita.
+menu	Pli
+words	Tajpu nomon aŭ verson: ĝi fariĝas ludo
+words_ok	La ludo de ĉi tiuj vortoj. Ĉiu, kiu tajpas la saman tekston, ricevas la saman ludon:
+fair	Justa duelo
+fair_ok	Justa duelo: el la hodiaŭaj ludoj, ĉi tiu plej taŭgas por via nivelo. Ĉiu ludanto premas sur sia telefono; venkas tiu, kiu venkas sian ludon.
+fair_no	Ĉi tiu ludo ne havas mezuritan noton, do ludo ne povas esti adaptita al vi.
+mosaic	Mozaiko de evento
+fair_flat	En ĉi tiu ludo ĉiuj hodiaŭaj ludoj havas la saman noton, do la duelo ne povas esti adaptita al niveloj; la unua estis elektita.
+sheet	Printebla folio
+sheet_help	Solvu sur papero; skanu la kodon por malfermi la saman ludon sur telefono kaj kontroli.
+book	Malfermlibro
+book_none	Vi ankoraŭ ne havas finitajn ludojn de ĉi tiu ludo. La libro estas verkita el viaj propraj ludoj, sen helpoj.
+book_head	unuaj movoj · ludoj · venkitaj
+vault	La trezorejo
+vault_first	La trezorejo estas ŝlosita per venkita ludo de Sudoku aŭ de La Frakta Entrudiĝinto: venku ĝin unue, poste skribu la mesaĝon.
+vault_msg	la ŝlosenda mesaĝo
+vault_lock	Ŝlosi per ĉi tiu ludo
+vault_locked	🔒 Mesaĝo estas ŝlosita per ĉi tiu ludo. Venku ĝin por legi.
+vault_open	🔓 La mesaĝo el la trezorejo:
+vault_no	La trezorejo ne povas esti uzata ĉi tie: la retumilo ne proponas ĉifradon en ĉi tiu paĝo, aŭ la mesaĝo estas difektita.
+h_build	alklako de ĉelo ŝanĝas ĝian koloron; konstruu tabulon, kiun la avida aŭtomato malvenkas, sed kiu povas esti malplenigita
+arch_greedy	la avida restas kun
+arch_solution	solvo
+arch_code	nivela kodo
+h_built	malplenigu la tabulon: alklaku grupon de almenaŭ du kongruaj ĉeloj; tiuj supre falas
+built_play	Ludi la konstruitan nivelon
+breed	Nova generacio
+breed_help	Idoj de via programo, ĉiu kun unu ĝis tri mutacioj kaj ĝia rezulto sur la ludo de la tago. Premu unu por konservi ĝin.
+chain_stage	etapo
+chain	Ĉeno de ludoj
+chain_help	Elektu du aŭ tri ludojn. Ĉiu etapo havas buĝeton de movoj, kaj kion vi ŝparas en unu, tion oni aldonas al la sekva.
+chain_go	Komenci la ĉenon
+story	La historio de la ludo
+relay	Relajso
+relay_on	Relajso: vi faras tri movojn, poste montras la kodon al la sekva ludanto, kiu daŭrigas la saman ludon.
+relay_pass	Via vico finiĝis. La sekva ludanto skanas la kodon kaj faras la sekvajn tri movojn.
+fossil	La fosilio
+fossil_on	La fosilio: la markitaj ĉeloj estas tiuj, kiujn vi plej ofte premas en ĉi tiu ludo. Venku sen tuŝi ilin.
+fossil_none	Vi ankoraŭ ne havas sufiĉe da finitaj ludoj de ĉi tiu ludo por lasi spurojn.
+fossil_ok	vi venkis evitante la fosiliojn
+fossil_hit	vi tuŝis fosilion aŭ ne venkis
+stereo	Stereoskopa vido (por okulvitroj)
+game.diferente-in-fractal	Fraktaj Diferencoj
+game.intrusul-din-fractal	La Frakta Entrudiĝinto
+game.arhitectul	La Arkitekto
+game.tabla-construita	La Konstruita Tabulo
+game.jocul-inventat	La Inventita Ludo
+game.schimb-de-pietre	Gem-Interŝanĝo
+game.echipa-de-drum	Vojlaboristoj
+game.sapte-coloane	Sep Kolumnoj
+game.perechi-de-piese	Parigo de Breketoj
+game.bile-pe-coloane	Kolumnaj Vezikoj
+game.tablou-fractal	Frakta Bildo
+game.tablou-din-cifre	Bildo laŭ Nombroj
+game.sarpele	Serpento
+game.drumul-fractal	Frakta Vojo
+game.paznicul-stelar	Stelgardisto
+game.turnuri-pe-traseu	Turoj sur la Vojeto
+game.reversi	Reversi
+game.reversi-duel	Reversi por Du
+game.vanatoare-de-cuvinte	Vortoĉaso
+game.ghiceste-cuvantul	Diveni la Vorton
+game.puteri-de-doi	Potencoj de Du
+game.sudoku	Sudoku
+game.lant	Ĉeno de ludoj
+game.restauratorul	La Restaŭristo
+game.arheologul	La Arkeologo
+game.stinge-luminile	Lumoj Estingitaj
+game.lovituri-de-departajare	Punpafoj
+game.gradina	La Ĝardeno
+game.maraton	La Maratono
+site.title	PolyArcade — ludoj, kiujn oni povas pruvi
+site.badge	Senpaga · Senreta · Sen konto
+site.tagline	Ludhalo en unu sola dosiero.
+site.lead	{n} originalaj ludoj, skribitaj de nulo en Rust, ludeblaj en la retumilo en 2D kaj 3D. Ĉiu ludo lasas pruvon, kiun ĉiu povas reludi kaj kontroli — sen servilo, sen reklamoj, sen spurado.
+site.play	Ludi nun
+site.source	Fontkodo
+site.live	Tio, kion vi vidas sube, ne estas filmo: tio estas la ludoj mem, ludantaj sin mem, ĝuste nun.
+site.sGames	originalaj ludoj
+site.sFam	ĝenraj familioj
+site.sLang	kompletaj lingvoj
+site.sSize	KB, la tuto
+site.sSent	bajtoj senditaj
+site.hDiff	Kion ĝi havas, kion aliaj ne havas
+site.f1	Pruvoj, ne poentoj
+site.f1t	Ludo reduktiĝas al mallonga ĉeno: la ludo, la semo kaj la movoj. Kiu ĝin ricevas, reludas ĝin kaj vidas precize la saman rezulton. Rangotabelo konstruita tiel ne povas esti trompita kaj ne bezonas konton.
+site.f2	Kune, sen interreto
+site.f2t	Ĉambra turniro, dutelefona kunlaboro, relajso, duelo per literoj: ĉio vojaĝas per QR-kodoj kaj ligiloj. Granda ekrano montras la ludon, la telefonoj ludas ĝin, kaj la gastiganto kontrolas ĉiun pruvon.
+site.f3	Analizo laŭ ŝaka stilo
+site.f3t	Post ludo vi vidas la movon, kie vi perdis, ĉiun movon kun ĝia noto, kaj ekzercojn faritajn el viaj propraj eraroj, kiuj revenas post tagoj. La aŭtomataj ludantoj, kiuj tion faras, estas la samaj, kiuj mezuras la malfacilecon.
+site.f4	Fraktaloj estas la enhavo
+site.f4t	La nivela mapo estas la aro de Mandelbrot: ĉiu punkto estas ludo, kaj la lokoj kun nomoj en matematiko kaŝas relikvojn. Scenoj, vojoj kaj la portreto de ĉiu ludo venas el la samaj formuloj, ne el desegnitaj bildoj.
+site.f5	Eĉ sen ekrano
+site.f5t	Vicaj ludoj povas esti ludataj per sono kaj tuŝo: la tabulo estas laŭte legata, ĉiu ĉelo havas sian tonon kaj vibradon, kaj ĉiu ludo fariĝas mallonga peco, kiun oni povas aŭskulti kaj konservi.
+site.f6	Skribu vian propran ludanton
+site.f6t	En la Areno vi ne ludas: vi skribas kelkajn regulojn por aŭtomato, poste bredas ĝin per mutacioj. En la Arkitekto vi konstruas nivelojn, kiujn la aŭtomato malvenkas. Tio estas programado, prezentita kiel ludo.
+site.hGames	La ludoj
+site.gamesNote	Tuŝetu ludon por malfermi ĝin. Ĉiuj nomoj, reguloj kaj niveloj estas originalaj.
+site.hShots	El la aplikaĵo
+site.c1	La 3D-vido, mane skribita en WebGL
+site.c2	Realtempa ludo
+site.c3	La stereoskopa vido, por okulvitroj
+site.c4	La menuo, ĉiu funkcio laŭ nomo
+site.c5	La mapo: la aro de Mandelbrot
+site.c6	La ĉambra turniro, kun la kodo de la ludo
+site.hHow	Kiel komenci
+site.h1	Malfermu la ludpaĝon. Nenio estas instalata kaj nenio estas petata.
+site.h2	Elektu ludon kaj semon, aŭ premu "Semo de la tago" por ricevi la ludon, kiun ĉiuj havas hodiaŭ.
+site.h3	Konservu la ludpaĝon sur via telefono aŭ USB-bastono: ĝi funkcias sen interreto tiel longe, kiel vi volas.
+site.hClean	Clean-room kaj honesteco
+site.clean	PolyArcade komenciĝis el la ĝenroj de katalogo de senpretendaj ludoj, sed enhavas nenion el ĝi: neniun titolon, rakonton, nivelon, bildon aŭ linion de kodo. La referencaj ludoj neniam estis elŝutitaj, rulitaj aŭ malmuntitaj. Ĉiu regulo estas skribita denove kaj kovrita per testoj.
+site.limits	Kio ĝi ankoraŭ ne estas: ĝi ankoraŭ ne estas kontrolita sur realaj telefonoj; la sonaj kaj tuŝaj vidoj ne estis provitaj kun blindaj uzantoj; la tradukoj ne estis reviziitaj de denaskaj parolantoj; la mezurita malfacileco distingas ludojn nur por parto de la katalogo. La grafikaĵoj estas generitaj, ne desegnitaj.
+site.hBuild	Por tiuj, kiuj volas la kodon
+site.build	Rust, sen ekstera dependeco; la ponto al la retumilo kaj la 3D-bildigilo estas mane skribitaj. Licenco Apache-2.0.
+site.footer	Sendependa persona projekto · Fără Frontiere · trade-free
+site.contact	Demandoj kaj korektoj
+site.version	Versio
+site.updated	Laste ĝisdatigita
+site.rPlay	Ludi en la retumilo
+site.rDoc	Dokumentaro
+site.rGuide	La plena teknika gvidilo (en la rumana): ĉiu ludo kaj funkcio, kun siaj limoj
+site.rChanges	Historio de versioj
+site.rClean	La clean-room regulo
+site.rLic	Licenco
+site.rBuild	Konstruado
+site.skip	Salti al la enhavo
+conj	Konjekto de la tago
+conj_stmt	%G: ĉe ĉiu semo, la aŭtomata ludanto venkas per maksimume %L movoj. Serĉado de kontraŭekzemplo.
+conj_hit	Kontraŭekzemplo: ĉe semo %S la aŭtomata ludanto bezonas %N movojn, super la limo de %L. La ludo estas ŝargita.
+conj_miss	Kontraŭekzemplo: ĉe semo %S la aŭtomata ludanto tute ne venkas. La ludo estas ŝargita.
+conj_none	Neniu kontraŭekzemplo inter %N provitaj semoj. Tio ne pruvas la aserton; premu denove por serĉi pli longe.

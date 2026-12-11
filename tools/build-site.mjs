@@ -114,7 +114,7 @@ ${SHOWN.map(i => `<link rel="alternate" hreflang="${LANGS[i]}" href="https://${D
   * { box-sizing:border-box; } html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:var(--blue); } a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
-  .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--gold); color:#000; padding:8px 12px; border-radius:8px; z-index:9; }
+  .skip { position:absolute; left:0; top:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .skip:focus { left:12px; top:12px; width:auto; height:auto; clip-path:none; overflow:visible; background:var(--gold); color:#000; padding:8px 12px; border-radius:8px; z-index:9; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
   nav.langs { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:flex-end; padding:14px 0; font-size:.86rem; } nav.langs a { color:var(--mute); text-decoration:none; } nav.langs a[aria-current] { color:var(--gold); font-weight:600; }
   header.hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }

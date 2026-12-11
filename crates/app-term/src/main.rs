@@ -23,6 +23,60 @@ fn main() {
                 }
                 return;
             }
+            "--board" => {
+                // Clasamentul din depozit: rejoacă toate fișierele `*.proof` din director.
+                let dir = it.next().cloned().unwrap_or_else(|| "records".into());
+                let mut files = Vec::new();
+                let mut stack = vec![std::path::PathBuf::from(&dir)];
+                while let Some(d) = stack.pop() {
+                    let Ok(rd) = std::fs::read_dir(&d) else { continue };
+                    for e in rd.flatten() {
+                        let p = e.path();
+                        if p.is_dir() {
+                            stack.push(p);
+                        } else if let Ok(text) = std::fs::read_to_string(&p) {
+                            files.push((p.to_string_lossy().into_owned(), text));
+                        }
+                    }
+                }
+                files.sort();
+                match polyarcade_catalog::board::check(&files) {
+                    Ok(r) => print!("{}", polyarcade_catalog::board::table(&polyarcade_catalog::board::best(r))),
+                    Err(bad) => {
+                        for b in bad {
+                            eprintln!("{b}");
+                        }
+                        std::process::exit(1);
+                    }
+                }
+                return;
+            }
+            "--conjecture" => {
+                // Conjectura zilei: `--conjecture [zi] [de-la] [câte]`; caută un contraexemplu.
+                let day = it.next().and_then(|s| s.parse().ok()).unwrap_or_else(|| (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs() / 86400)) as u32);
+                let from = it.next().and_then(|s| s.parse().ok()).unwrap_or(polyarcade_catalog::conjecture::SAMPLE);
+                let count = it.next().and_then(|s| s.parse().ok()).unwrap_or(300u64);
+                let c = polyarcade_catalog::conjecture::of_day(day);
+                println!("{}: pe orice sămânță, jucătorul automat câștigă în cel mult {} intrări", c.id, c.limit);
+                match c.search(from, count) {
+                    Some(w) => println!("contraexemplu: sămânța {w} ({:?})", c.refuted_by(w).unwrap()),
+                    None => println!("niciun contraexemplu în semințele {from}..{} (asta nu dovedește afirmația)", from + count),
+                }
+                return;
+            }
+            "--record" => {
+                // Tipărește dovada unei partide câștigate de jucătorul automat: `--record joc sămânță`.
+                let rid = it.next().cloned().unwrap_or_default();
+                let rseed = it.next().and_then(|s| s.parse::<u64>().ok()).unwrap_or(1);
+                match polyarcade_catalog::analysis::bot_proof(&rid, rseed, &lang) {
+                    Some(p) => println!("{}", p.to_text()),
+                    None => {
+                        eprintln!("jucătorul automat nu câștigă {rid} cu sămânța {rseed}");
+                        std::process::exit(1);
+                    }
+                }
+                return;
+            }
             "--verify" => {
                 // Rejoacă o dovadă și spune cum s-a terminat partida de fapt.
                 let text = it.next().cloned().unwrap_or_default();

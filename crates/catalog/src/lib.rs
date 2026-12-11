@@ -1,7 +1,9 @@
 //! Catalogul PolyArcade: un joc = o intrare + un motor.
 pub mod analysis;
 pub mod arena;
+pub mod board;
 pub mod chain;
+pub mod conjecture;
 pub mod continents;
 pub mod extras;
 use polyarcade_core::{

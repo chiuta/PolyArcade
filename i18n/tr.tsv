@@ -1,0 +1,305 @@
+won	Kazandınız!
+lost	Oyun bitti.
+over	Oyun tamamlandı.
+hint	İpucu
+no_hint	Bu oyunda şu an ipucu yok.
+to_move	oynama sırası
+winner	kazandı
+duel_help	hamlenizi yapın, sonra 🔗 bağlantısını rakibinize gönderin
+stage	Aşama
+stages_won	aşama kazanıldı
+next_stage	sonraki aşama için tıklayın
+portrait	Oyunun portresi
+portrait_help	Resim hamlelerinizden doğar: aynı oyun her zaman aynı portreyi verir.
+listen	Oyunu dinle
+save_image	Resmi kaydet
+save_sound	Müziği kaydet (WAV)
+sound	Ses
+gallery	Galeri
+aquarium	Akvaryum: oyunlar kendi kendine oynanır
+audio_mode	Sesli mod: ekransız oynayın
+audio_help	Alt+oklar imleci taşır · Alt+Enter basar · Alt+R satırı çalar · Alt+S durumu okur
+row	satır
+col	sütun
+empty	boş
+selected	seçili
+raised	yükseklik
+grade	Not
+turning	Dönüm noktası: hamle
+chance_fell	kazanma şansınız şundan düştü
+to	şuna
+retry_here	Buradan yeniden dene
+map	Harita: Mandelbrot kümesi
+map_help	Bir noktaya dokunun: seviye odur. + düğmesi, seçtiğiniz son noktanın çevresine yaklaştırır.
+intruders_left	Kalan davetsiz misafir
+h_intruder	resim bir kurala uyar; kuralı bozan hücrelere tıklayın
+notes	Notlu oyun
+notes_key	?? büyük hata · ? hata · ! iyi hamle · = ipucunun hamlesi · sayılar: kazanma şansı önce → sonra
+your_chance	şansınız
+playing	Oynanıyor
+choose	Bir oyun seçin
+seed	Tohum
+new	Yeni oyun
+help_term	Komutlar: "x y" = bir hücreye tıkla · bir tuş/sözcük = komut · q = çıkış
+help_3d	3D'de: döndürmek için sürükleyin, yakınlaştırmak için tekerlek veya iki parmak kullanın, oynamak için kısa dokunun.
+undo	Son hamleyi geri al
+daily	Günün tohumu
+proof	Oyun kanıtını kopyala
+proof_copied	Kanıt kopyalandı: açan herkes oyunu yeniden oynayıp doğrulayabilir.
+proof_ok	Kanıt yeniden oynatılarak doğrulandı
+proof_bad	Geçersiz kanıt
+ghost	Hayalet
+resumed	Oyun kaldığınız yerden devam etti.
+score	Skor
+moves	Hamle
+moves_left	hamle kaldı
+tiles_left	Kalan taş
+to_find	Bulunacak
+mistakes	Hata
+length	Uzunluk
+you	Siz
+computer	bilgisayar
+opponent	rakip
+draw	berabere
+finished	oyun bitti
+gold	Altın
+lives	can
+wave	dalga
+downed	Vurulan
+food	yiyecek
+wood	odun
+workers	boştaki işçi
+time	süre
+coins	Madeni para
+days_left	gün kaldı
+diffs_left	Kalan fark
+distance	Mesafe
+kicks	vuruş
+ceiling_in	tavan inene kadar atış
+reserve	yedek satır
+ceiling_stopped	tavan durdu
+h_arrows	oklar: sol, sağ, yukarı, aşağı
+h_sudoku	Bir hücreye tıklayın, sonra 1–9 (0 siler)
+h_lights	tüm ışıkları söndürün
+h_cards	önce kaynağa, sonra hedefe tıklayın; aynı karta ikinci tıklama onu yukarı gönderir
+h_tiles	serbest iki özdeş taşı eşleştirin
+h_words	ilk ve son harfe tıklayın
+h_letter	bir harf yazın
+h_gems	iki komşu mücevheri değiştirin
+h_picture	Tıklama: dolu → boş işaretli → temiz. Sayılar her satır ve sütundaki dolu grupları verir.
+h_column	bir sütuna tıklayın
+h_snake	oklar veya istediğiniz yöne tıklayın
+h_reversi	işaretli bir kareye oynayın
+h_tower	patikanın dışına tıklayın: kule
+h_lane	oklar veya bir sütuna tıklayın
+h_crew	bir yığına veya engele tıklayın
+h_garden	aşağıdan ürünü seçin; ekmek veya hasat için bir tarlaya tıklayın
+h_diff	iki resim arasında farklı olan bir hücreye tıklayın
+n_shoot	atışınız: bir bölge seçin
+n_keep	kaleci sizsiniz: nereye atlayacağınızı seçin
+t_goal	Gol!
+t_saved	Kaleci kurtardı.
+t_over	Üstten auta gitti.
+t_conceded	Gol yediniz.
+t_you_saved	Kurtardınız!
+t_they_over	Rakip topu üstten auta attı.
+h_arch	solda: bulunan tahta · sağda: başlangıç tahtası · hamleleri yeniden kurun
+why	Neden işe yarar
+no_why	Bu oyunun henüz bir açıklaması yok.
+w_lights	Aynı hücreye iki basış birbirini götürür ve basışların sırası önemli değildir. Tahta, karanlık bir tahtadan basışlarla kuruldu; bu yüzden onları tekrarlamak tahtayı söndürür. İşaretli hücreler, her birine bir kez basılacak:
+w_sudoku	Bir Sudoku ızgarası ancak tam olarak tek çözümü varsa geçerlidir; program size vermeden önce hepsini sayar. İşaretli ipuçları vazgeçilmezdir: herhangi biri olmasa ızgaranın birden çok çözümü olurdu. Toplam içinde vazgeçilmez olanlar:
+w_rule0	Sierpinski üçgeni: (x, y) hücresi, ancak x ve y 2 tabanında yazıldığında hiçbir basamakta aynı anda 1 bulunmuyorsa doludur.
+w_rule1	Sierpinski halısı: (x, y) hücresi, ancak x ve y 3 tabanında yazıldığında aynı basamakta 1 rakamı bulunuyorsa boştur.
+w_rule2	Thue–Morse tahtası: (x, y) hücresi, ancak x XOR y 2 tabanında yazıldığında çift sayıda 1 içeriyorsa doludur.
+w_rule3	Cantor tozu: (x, y) hücresi, ancak ne x ne de y 3 tabanında yazıldığında 1 rakamını içeriyorsa doludur.
+w_mirror	Sayma 0'dan, bir köşeden başlar; resim ayna görüntüsü olabilir. İşaretli hücreler zaten bulunmuş olanlardır.
+w_julia	Resmin her z noktası defalarca z² + c ile değiştirilir; burada c sahnenin sabitidir. Renk, noktanın kaç adımda kaçtığını gösterir; hiç kaçmayan noktalar Julia kümesini oluşturur.
+w_arch	Bir hamle tüm taşları bir yana iter ve eşit çiftleri bir kez birleştirir. Kurallara göre hamleler geri alınamaz, ama sayıları azdır: dört yön ve dört hamle en fazla 256 yol verir ve program size ipucu vermek için hepsini dener.
+relics	Kalıntılar
+relic_found	Kalıntı keşfedildi
+relic0	Kardioidin merkezi (c = 0): z²'nin sabit noktası 0'dır ve Julia kümesi mükemmel bir çemberdir.
+relic1	2. periyot yumrusunun merkezi (c = −1): 0, −1'e gider ve sonsuza dek 0'a döner. Buradaki Julia kümesine Basilika denir.
+relic2	Denizatı Vadisi'nin boynu (c = −0.75): kardioid ile yumru burada birbirine değer. Hemen üstünde, ε yüksekliğinde, kaçış adımı sayısı çarpı ε, π'ye yaklaşır.
+relic3	Misiurewicz noktası c = i: 0 başlangıçtan itibaren ne kaçar ne tekrarlar; iki adım sonra uzunluğu 2 olan bir çevrime düşer. Julia kümesi iç bölgesi olmayan bir dendrittir.
+relic4	Antenin ucu (c = −2): 0, −2'ye, sonra 2'ye gider ve orada kalır. Julia kümesi, −2'den 2'ye uzanan doğru parçasıdır.
+relic5	3. periyot yumrusunun merkezi (c ≈ −0.1226 + 0.7449i): 0 her üç adımda kendine döner. Buradaki Julia kümesi Douady tavşanıdır.
+hall	Oda turnuvası
+hall_help	Oyuncular kodu tarar, telefonlarında oynar ve kanıtlarının kodunu bu ekrana gösterir. Sıralama: önce kazananlar, sonra en az hamle.
+hall_scan	Kanıtları tara
+hall_paste	veya kanıt bağlantısını buraya yapıştırın
+hall_no_cam	Bu tarayıcı kamerayla QR kodu okuyamıyor; kanıt bağlantısını yapıştırın.
+hall_bad	Kanıt reddedildi: başka oyun, başka tohum, bitmemiş oyun veya bozuk kod.
+hall_ok	Kanıt doğrulandı
+name	Adınız
+qr_long	Oyun bir QR kodu için çok uzun; kanıt bağlantısını gönderin.
+my_qr	Kanıtın QR kodu
+train	Antrenman
+train_intro	Antrenman: burası daha önceki bir oyunda hata yaptığınız yer. Daha iyi hamleyi bulun.
+train_good	Doğru. Bu alıştırma şu kadar gün sonra geri gelir:
+train_bad	Henüz değil: daha iyi bir hamle vardı. Alıştırma yarın geri gelir.
+train_none	Şu an zamanı gelmiş alıştırma yok. Alıştırmalar kaybedilen oyunların dönüm noktalarından gelir.
+duet_paste	Düet: aynı oyunun bir arkadaşınızın kanıtını yapıştırın
+duet_split	Yolunuz şu hamlede ayrıldı
+duet_same	İlk hamleden sonuncuya kadar aynı oynadınız.
+duet_bad	Kanıt okunamıyor veya başka bir oyuna ait.
+duet_back	Ayrılma noktasından yeniden oynat
+friend	arkadaşınız
+feel	Dokunma
+feel_help	Parmağınızı tahtanın üzerinde kaydırın: her hücre türünün kendi titreşimi ve sesi vardır. Çift dokunuş basar.
+coop	Birlikte
+coop_guide	Rehbersiniz: yalnızca ortağınızın göremediğini görürsünüz ve hiçbir şeye basamazsınız. Ne yapacağını ona sesli söyleyin. Kod, onun telefonu içindir.
+coop_pilot	Pilotsunuz: ipuçlarını görmeden oynarsınız. Rehberinizi dinleyin.
+coop_none	Bu oyun rollerle çift olarak oynanamaz. Sayılarla Resim, Fraktal Resim veya Arkeolog'u deneyin.
+arena	Otomat arenası
+arena_help	Siz oynamazsınız: her satıra bir kural yazarsınız ve otomat günün oyununu oynar. Her adımda uygulanabilen ilk kural çalıştırılır. Koşullar: until N, after N, every N.
+arena_run	Günün oyununda çalıştır
+arena_err	Kural şu satırda anlaşılamadı
+h_inv	eşleşen hücrelerden oluşan bir gruba tıklayın, en az
+inv_left	hücre kaldı
+w_inv	Bu oyunun kurallarını kimse yazmadı: program ızgara boyutunu, renkleri, grup boyutunu, yerçekimini, yenilemeyi ve hedefi seçti; ardından varyantı yalnızca açgözlü bir otomat (her zaman en büyük grubu, yani işaretli olanı alan) kazandığı ve rastgele basan altı otomat kazanamadığı için tuttu. Hedef ikisinin tam ortasındadır. Eleği geçen deneme:
+worlds	Kıtalar
+world0	Mantık kıtası
+world1	Eşleşme adası
+world2	Gerçek zaman anteni
+world3	Resim ve sözcük kıyıları
+target	hedef zorluk
+h_restore	hamle bu oyundan eksik; oyun yine kazanılarak bitsin diye onları yerine koyun. Sırada:
+challenge	Meydan okuma
+con0	şu sütunda tek tıklama yapmadan kazanın
+con1	çift sayıda hamleyle kazanın
+con2	tıklamalarınızın sütunları iki uçtan aynı okunacak şekilde kazanın
+con3	aynı satırda arka arkaya iki tıklama yapmadan kazanın
+place	Bu yerin oyunu
+place_ok	Bu yerin oyunu: bugün aynı bölgede (yaklaşık 500 m) olan herkes aynı tohumu alır. Konumunuz telefondan asla çıkmaz.
+place_no	Tarayıcı konum vermedi; bu yerin oyunu hesaplanamıyor.
+menu	Daha fazla
+words	Bir ad veya dize yazın: oyuna dönüşür
+words_ok	Bu sözcüklerin oyunu. Aynı metni yazan herkes aynı oyunu alır:
+fair	Adil düello
+fair_ok	Adil düello: bugünün oyunları arasında seviyenize en uygun olan budur. Her oyuncu kendi telefonunda basar; kendi oyununu kazanan kazanır.
+fair_no	Bu oyunun ölçülmüş bir notu yok, bu yüzden size uygun bir oyun seçilemiyor.
+mosaic	Etkinlik mozaiği
+fair_flat	Bu oyunda bugünün tüm oyunları aynı nota sahip, bu yüzden düello seviyelere göre ayarlanamıyor; ilki seçildi.
+sheet	Yazdırılabilir sayfa
+sheet_help	Kâğıt üzerinde çözün; aynı oyunu telefonda açıp denetlemek için kodu tarayın.
+book	Açılış kitabı
+book_none	Bu oyunda henüz bitmiş oyununuz yok. Kitap, ipucu kullanılmadan, kendi oyunlarınızdan yazılır.
+book_head	ilk hamleler · oyunlar · kazanılan
+vault	Kasa
+vault_first	Kasa, Sudoku veya Fraktal Davetsiz Misafir'de kazanılmış bir oyunla kilitlenir: önce kazanın, sonra mesajı yazın.
+vault_msg	kilitlenecek mesaj
+vault_lock	Bu oyunla kilitle
+vault_locked	🔒 Bu oyunla bir mesaj kilitlendi. Okumak için oyunu kazanın.
+vault_open	🔓 Kasadaki mesaj:
+vault_no	Kasa burada kullanılamıyor: tarayıcı bu sayfada şifreleme sunmuyor veya mesaj bozuk.
+h_build	bir hücreye tıklamak rengini değiştirir; açgözlü otomatın kaybettiği ama temizlenebilen bir tahta kurun
+arch_greedy	açgözlü olanın elinde kalan
+arch_solution	çözüm
+arch_code	seviye kodu
+h_built	tahtayı temizleyin: eşleşen en az iki hücrelik bir gruba tıklayın; üstündekiler düşer
+built_play	Kurulan seviyeyi oyna
+breed	Yeni nesil
+breed_help	Programınızın yavruları; her birinde bir ila üç mutasyon ve günün oyunundaki sonucu var. Tutmak için birine basın.
+chain_stage	aşama
+chain	Oyun zinciri
+chain_help	İki veya üç oyun seçin. Her aşamanın bir hamle bütçesi vardır ve birinde kazandığınız sonrakine eklenir.
+chain_go	Zinciri başlat
+story	Oyunun hikâyesi
+relay	Bayrak yarışı
+relay_on	Bayrak yarışı: üç hamle yaparsınız, sonra kodu aynı oyunu sürdüren sıradaki oyuncuya gösterirsiniz.
+relay_pass	Sıranız bitti. Sıradaki oyuncu kodu tarar ve sonraki üç hamleyi yapar.
+fossil	Fosil
+fossil_on	Fosil: işaretli hücreler bu oyunda en sık bastıklarınızdır. Onlara dokunmadan kazanın.
+fossil_none	İz bırakmak için bu oyunda henüz yeterince bitmiş oyununuz yok.
+fossil_ok	fosillerden kaçınarak kazandınız
+fossil_hit	bir fosile dokundunuz veya kazanamadınız
+stereo	Stereoskopik görünüm (gözlük için)
+game.diferente-in-fractal	Fraktal Farklar
+game.intrusul-din-fractal	Fraktal Davetsiz Misafir
+game.arhitectul	Mimar
+game.tabla-construita	Kurulan Tahta
+game.jocul-inventat	Uydurulan Oyun
+game.schimb-de-pietre	Mücevher Takası
+game.echipa-de-drum	Yol Ekibi
+game.sapte-coloane	Yedi Sütun
+game.perechi-de-piese	Taş Çiftleri
+game.bile-pe-coloane	Sütun Balonları
+game.tablou-fractal	Fraktal Resim
+game.tablou-din-cifre	Sayılarla Resim
+game.sarpele	Yılan
+game.drumul-fractal	Fraktal Yol
+game.paznicul-stelar	Yıldız Bekçisi
+game.turnuri-pe-traseu	Patikadaki Kuleler
+game.reversi	Reversi
+game.reversi-duel	İki Kişilik Reversi
+game.vanatoare-de-cuvinte	Sözcük Avı
+game.ghiceste-cuvantul	Sözcüğü Tahmin Et
+game.puteri-de-doi	İkinin Kuvvetleri
+game.sudoku	Sudoku
+game.lant	Oyun zinciri
+game.restauratorul	Restoratör
+game.arheologul	Arkeolog
+game.stinge-luminile	Işıklar Sönsün
+game.lovituri-de-departajare	Penaltı Atışları
+game.gradina	Bahçe
+game.maraton	Maraton
+site.title	PolyArcade — kanıtlayabileceğiniz oyunlar
+site.badge	Ücretsiz · Çevrimdışı · Hesapsız
+site.tagline	Tek dosyada bir oyun salonu.
+site.lead	Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen {n} özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.
+site.play	Şimdi oyna
+site.source	Kaynak kod
+site.live	Aşağıda gördüğünüz bir video değil: bunlar oyunların kendisi ve şu anda kendi kendilerine oynuyorlar.
+site.sGames	özgün oyun
+site.sFam	tür ailesi
+site.sLang	tam dil
+site.sSize	KB, her şey dahil
+site.sSent	gönderilen bayt
+site.hDiff	Başkalarında olmayan neleri var
+site.f1	Skor değil, kanıt
+site.f1t	Bir oyun kısa bir dizeye indirgenir: oyun, tohum ve hamleler. Onu alan yeniden oynar ve tıpatıp aynı sonucu görür. Bu şekilde kurulan bir sıralamada hile yapılamaz ve hesap gerekmez.
+site.f2	İnternetsiz birlikte
+site.f2t	Oda turnuvası, iki telefonlu iş birliği, bayrak yarışı, harflerle düello: her şey QR kodları ve bağlantılarla taşınır. Büyük ekran oyunu gösterir, telefonlar oynar, ev sahibi her kanıtı doğrular.
+site.f3	Satranç tarzı analiz
+site.f3t	Bir oyundan sonra kaybettiğiniz hamleyi, her hamlenin notunu ve kendi hatalarınızdan üretilip günler sonra geri gelen alıştırmaları görürsünüz. Bunu yapan otomatik oyuncular, zorluğu ölçenlerle aynıdır.
+site.f4	İçerik fraktallardır
+site.f4t	Seviye haritası Mandelbrot kümesidir: her nokta bir oyundur ve matematikte adı olan yerler kalıntılar saklar. Sahneler, yollar ve her oyunun portresi çizilmiş resimlerden değil, aynı formüllerden gelir.
+site.f5	Ekran olmadan bile
+site.f5t	Sıra tabanlı oyunlar ses ve dokunmayla oynanabilir: tahta sesli okunur, her hücrenin kendi sesi ve titreşimi vardır ve her oyun dinleyip kaydedebileceğiniz kısa bir parçaya dönüşür.
+site.f6	Kendi oyuncunuzu yazın
+site.f6t	Arena'da oynamazsınız: bir otomat için birkaç kural yazar, sonra onu mutasyonlarla geliştirirsiniz. Mimar'da otomatın kaybettiği seviyeler kurarsınız. Bu, oyun olarak sunulan programlamadır.
+site.hGames	Oyunlar
+site.gamesNote	Açmak için bir oyuna dokunun. Tüm adlar, kurallar ve seviyeler özgündür.
+site.hShots	Uygulamadan
+site.c1	WebGL ile elle yazılmış 3D görünüm
+site.c2	Gerçek zamanlı bir oyun
+site.c3	Gözlük için stereoskopik görünüm
+site.c4	Menü, her özellik adıyla
+site.c5	Harita: Mandelbrot kümesi
+site.c6	Oda turnuvası, oyunun koduyla
+site.hHow	Nasıl başlanır
+site.h1	Oyun sayfasını açın. Hiçbir şey kurulmaz ve hiçbir şey istenmez.
+site.h2	Bir oyun ve bir tohum seçin veya bugün herkesin oynadığı oyunu almak için "Günün tohumu"na basın.
+site.h3	Oyun sayfasını telefonunuza veya bir USB belleğe kaydedin: istediğiniz kadar internetsiz çalışır.
+site.hClean	Temiz oda ve dürüstlük
+site.clean	PolyArcade bir hafif oyunlar kataloğunun türlerinden yola çıktı ama ondan hiçbir şey içermez: ne başlık, ne hikâye, ne seviye, ne resim, ne de tek satır kod. Referans oyunlar hiçbir zaman indirilmedi, çalıştırılmadı veya sökülmedi. Her kural yeniden yazıldı ve testlerle kapsandı.
+site.limits	Henüz olmadığı şeyler: gerçek telefonlarda henüz doğrulanmadı; ses ve dokunma görünümleri görme engelli kullanıcılarla denenmedi; çeviriler anadili konuşanlarca gözden geçirilmedi; ölçülen zorluk, kataloğun yalnızca bir bölümünde oyunları birbirinden ayırır. Grafikler çizilmedi, üretildi.
+site.hBuild	Kodu isteyenler için
+site.build	Rust, harici bağımlılık olmadan; tarayıcı köprüsü ve 3D oluşturucu elle yazılmıştır. Apache-2.0 lisansı.
+site.footer	Bağımsız kişisel bir proje · Fără Frontiere · trade-free
+site.contact	Sorular ve düzeltmeler
+site.version	Sürüm
+site.updated	Son güncelleme
+site.rPlay	Tarayıcıda oyna
+site.rDoc	Belgeler
+site.rGuide	Tam teknik kılavuz (Romence): her oyun ve özellik, sınırlarıyla
+site.rChanges	Sürüm geçmişi
+site.rClean	Temiz oda kuralı
+site.rLic	Lisans
+site.rBuild	Derleme
+site.skip	İçeriğe geç
+conj	Günün sanısı
+conj_stmt	%G: her tohumda otomatik oyuncu en çok %L hamlede kazanır. Karşı örnek aranıyor.
+conj_hit	Karşı örnek: %S tohumunda otomatik oyuncu %N hamle gerektiriyor, bu %L sınırının üzerinde. Oyun yüklendi.
+conj_miss	Karşı örnek: %S tohumunda otomatik oyuncu hiç kazanamıyor. Oyun yüklendi.
+conj_none	Denenen %N tohum arasında karşı örnek yok. Bu, iddiayı kanıtlamaz; daha ileri aramak için yeniden basın.

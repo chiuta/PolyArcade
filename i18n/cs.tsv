@@ -1,0 +1,305 @@
+won	Vyhráli jste!
+lost	Konec hry.
+over	Hra je dokončena.
+hint	Nápověda
+no_hint	Tato hra momentálně nemá nápovědu.
+to_move	na tahu
+winner	vyhrává
+duel_help	udělejte tah a pak pošlete odkaz 🔗 soupeři
+stage	Etapa
+stages_won	vyhraných etap
+next_stage	klikněte na další etapu
+portrait	Portrét hry
+portrait_help	Obrázek vzniká z vašich tahů: stejná hra dá vždy stejný portrét.
+listen	Poslechnout hru
+save_image	Uložit obrázek
+save_sound	Uložit hudbu (WAV)
+sound	Zvuk
+gallery	Galerie
+aquarium	Akvárium: hry hrají samy sebe
+audio_mode	Zvukový režim: hrajte bez obrazovky
+audio_help	Alt+šipky posouvají kurzor · Alt+Enter stiskne · Alt+R přehraje řádek · Alt+S přečte stav
+row	řádek
+col	sloupec
+empty	prázdné
+selected	vybrané
+raised	výška
+grade	Hodnocení
+turning	Zlomový bod: tah
+chance_fell	vaše šance na výhru klesla z
+to	na
+retry_here	Zkusit znovu odtud
+map	Mapa: Mandelbrotova množina
+map_help	Klepněte na bod: to je úroveň. Tlačítko + přiblíží okolo posledního zvoleného bodu.
+intruders_left	Zbývající vetřelci
+h_intruder	obrázek se řídí pravidlem; klikněte na buňky, které ho porušují
+notes	Hra s poznámkami
+notes_key	?? hrubá chyba · ? chyba · ! dobrý tah · = tah z nápovědy · čísla: šance na výhru před → po
+your_chance	vaše šance
+playing	Hraje se
+choose	Vyberte hru
+seed	Seed
+new	Nová hra
+help_term	Příkazy: "x y" = kliknout na buňku · klávesa/slovo = příkaz · q = konec
+help_3d	Ve 3D: tažením otáčejte, kolečkem nebo dvěma prsty přibližujte, krátkým klepnutím hrajte.
+undo	Vzít zpět poslední tah
+daily	Seed dne
+proof	Zkopírovat důkaz hry
+proof_copied	Důkaz zkopírován: kdokoli, kdo ho otevře, může hru znovu přehrát a ověřit.
+proof_ok	Důkaz ověřen přehráním
+proof_bad	Neplatný důkaz
+ghost	Duch
+resumed	Hra pokračovala tam, kde jste skončili.
+score	Skóre
+moves	Tahy
+moves_left	tahů zbývá
+tiles_left	Zbývající kameny
+to_find	K nalezení
+mistakes	Chyby
+length	Délka
+you	Vy
+computer	počítač
+opponent	soupeř
+draw	remíza
+finished	hra dokončena
+gold	Zlato
+lives	životy
+wave	vlna
+downed	Sestřeleno
+food	jídlo
+wood	dřevo
+workers	volní dělníci
+time	čas
+coins	Mince
+days_left	dnů zbývá
+diffs_left	Zbývající rozdíly
+distance	Vzdálenost
+kicks	kopy
+ceiling_in	střel do spuštění stropu
+reserve	řádků v záloze
+ceiling_stopped	strop se zastavil
+h_arrows	šipky: vlevo, vpravo, nahoru, dolů
+h_sudoku	Klikněte na buňku a pak 1–9 (0 maže)
+h_lights	zhasněte všechna světla
+h_cards	klikněte na zdroj a pak na cíl; druhé kliknutí na stejnou kartu ji pošle nahoru
+h_tiles	spárujte dva stejné volné kameny
+h_words	klikněte na první a poslední písmeno
+h_letter	napište písmeno
+h_gems	vyměňte dva sousední drahokamy
+h_picture	Kliknutí: vyplněno → označeno jako prázdné → vyčištěno. Čísla udávají vyplněné skupiny v každém řádku a sloupci.
+h_column	klikněte na sloupec
+h_snake	šipky nebo klikněte v požadovaném směru
+h_reversi	hrajte na označené pole
+h_tower	klikněte mimo cestu: věž
+h_lane	šipky nebo klikněte na sloupec
+h_crew	klikněte na hromadu nebo překážku
+h_garden	vyberte plodinu níže; kliknutím na záhon zasejete nebo sklidíte
+h_diff	klikněte na buňku, která se mezi obrázky liší
+n_shoot	vaše střela: vyberte zónu
+n_keep	chytáte vy: vyberte, kam skočíte
+t_goal	Gól!
+t_saved	Brankář chytil.
+t_over	Nad břevno.
+t_conceded	Inkasovali jste.
+t_you_saved	Chytili jste!
+t_they_over	Soupeř vystřelil nad břevno.
+h_arch	vlevo: nalezená deska · vpravo: výchozí deska · zrekonstruujte tahy
+why	Proč to funguje
+no_why	Tato hra zatím nemá vysvětlení.
+w_lights	Dvě stisknutí téže buňky se ruší a pořadí stisknutí nezáleží. Deska vznikla stisky z tmavé desky, takže jejich opakování ji zhasne. Označené buňky, každou stisknout jednou:
+w_sudoku	Sudoku mřížka je platná, jen když má právě jedno řešení; program je všechna spočítá, než vám ji předá. Označená zadání jsou nenahraditelná: bez kteréhokoli z nich by měla mřížka více řešení. Nenahraditelných ze všech:
+w_rule0	Sierpińského trojúhelník: buňka (x, y) je vyplněná právě tehdy, když x a y zapsané ve dvojkové soustavě (základ 2) nemají nikdy 1 na stejné pozici.
+w_rule1	Sierpińského koberec: buňka (x, y) je prázdná právě tehdy, když x a y zapsané v trojkové soustavě (základ 3) mají číslici 1 na stejné pozici.
+w_rule2	Thueho–Morseova deska: buňka (x, y) je vyplněná právě tehdy, když x XOR y zapsané ve dvojkové soustavě (základ 2) má sudý počet číslic 1.
+w_rule3	Cantorův prach: buňka (x, y) je vyplněná právě tehdy, když ani x, ani y zapsané v trojkové soustavě (základ 3) neobsahuje číslici 1.
+w_mirror	Počítání začíná od 0, z rohu; obrázek může být zrcadlený. Označené buňky jsou ty, které už byly nalezeny.
+w_julia	Každý bod z obrázku se opakovaně nahrazuje výrazem z² + c, kde c je konstanta scény. Barva ukazuje, po kolika krocích bod uniká; body, které nikdy neuniknou, tvoří Juliovu množinu.
+w_arch	Tah posune všechny kameny na jednu stranu a stejné dvojice spojí jednou. Pravidla nedovolují tahy vracet, ale je jich málo: čtyři směry a čtyři tahy dávají nejvýše 256 cest a program je všechny vyzkouší, aby vám dal nápovědu.
+relics	Relikvie
+relic_found	Relikvie objevena
+relic0	Střed kardioidy (c = 0): z² má pevný bod 0 a Juliova množina je dokonalá kružnice.
+relic1	Střed bubliny periody 2 (c = −1): 0 jde do −1 a zpět do 0, navždy. Juliova množina se zde jmenuje Bazilika.
+relic2	Krček u Údolí mořských koníků (c = −0.75): zde se kardioida a bublina dotýkají. Přímo nad ním, ve výšce ε, se počet kroků do úniku krát ε blíží k π.
+relic3	Misiurewiczův bod c = i: 0 od začátku ani neuniká, ani se neopakuje; po dvou krocích skončí v cyklu délky 2. Juliova množina je dendrit, bez vnitřku.
+relic4	Hrot antény (c = −2): 0 jde do −2, pak do 2 a tam zůstane. Juliova množina je úsečka od −2 do 2.
+relic5	Střed bubliny periody 3 (c ≈ −0.1226 + 0.7449i): 0 se vrací do sebe každé tři kroky. Juliova množina je zde Douadyho králík.
+hall	Turnaj v místnosti
+hall_help	Hráči naskenují kód, hrají na telefonech a této obrazovce ukážou kód svého důkazu. Pořadí: nejdřív vítězové, pak nejméně tahů.
+hall_scan	Skenovat důkazy
+hall_paste	nebo sem vložte odkaz na důkaz
+hall_no_cam	Tento prohlížeč neumí číst QR kódy kamerou; vložte odkaz na důkaz.
+hall_bad	Důkaz zamítnut: jiná hra, jiný seed, nedokončená hra nebo poškozený kód.
+hall_ok	Důkaz ověřen
+name	Vaše jméno
+qr_long	Hra je na QR kód příliš dlouhá; pošlete odkaz na důkaz.
+my_qr	QR kód důkazu
+train	Trénink
+train_intro	Trénink: tady jste se v dřívější hře spletli. Najděte lepší tah.
+train_good	Správně. Toto cvičení se vrátí za (dnů):
+train_bad	Ještě ne: existoval lepší tah. Cvičení se vrátí zítra.
+train_none	Teď nečeká žádné cvičení. Pocházejí ze zlomových bodů prohraných her.
+duet_paste	Duet: vložte důkaz přítele ze stejné hry
+duet_split	Rozešli jste se u tahu
+duet_same	Hráli jste stejně, od prvního tahu po poslední.
+duet_bad	Důkaz nelze přečíst nebo patří jiné hře.
+duet_back	Přehrát od rozchodu
+friend	váš přítel
+feel	Dotyk
+feel_help	Posouvejte prst po desce: každý druh buňky má vlastní vibraci a tón. Dvojité klepnutí stiskne.
+coop	Spolupráce
+coop_guide	Jste průvodce: vidíte jen to, co váš partner nevidí, a nemůžete nic stisknout. Řekněte mu nahlas, co má dělat. Kód je pro jeho telefon.
+coop_pilot	Jste pilot: hrajete, aniž byste viděli zadání. Poslouchejte svého průvodce.
+coop_none	Tuto hru nelze hrát ve dvojici s rolemi. Zkuste Obrázek podle čísel, Fraktální obrázek nebo Archeologa.
+arena	Aréna automatů
+arena_help	Nehrajete vy: píšete pravidla, jedno na řádek, a automat hraje hru dne. V každém kroku se provede první pravidlo, které platí. Podmínky: until N, after N, every N.
+arena_run	Spustit na hře dne
+arena_err	Pravidlu se nerozumí na řádku
+h_inv	klikněte na skupinu shodných buněk, alespoň
+inv_left	buněk zbývá
+w_inv	Pravidla této hry nikdo nenapsal: program zvolil velikost mřížky, barvy, velikost skupiny, gravitaci, doplňování a cíl a variantu si ponechal jen proto, že ji chamtivý automat (který vždy bere největší skupinu, tu označenou) vyhraje a šest automatů klikajících náhodně ne. Cíl leží v polovině mezi nimi. Pokus, který prošel sítem:
+worlds	Kontinenty
+world0	Kontinent logiky
+world1	Ostrov shod
+world2	Anténa reálného času
+world3	Pobřeží obrázků a slov
+target	cílová obtížnost
+h_restore	v této hře chybí tahy; vraťte je tak, aby se stále skončila výhrou. Následují:
+challenge	Výzva
+con0	vyhrajte bez jediného kliknutí ve sloupci
+con1	vyhrajte se sudým počtem tahů
+con2	vyhrajte tak, aby se sloupce vašich kliknutí četly stejně z obou stran
+con3	vyhrajte bez dvou kliknutí za sebou ve stejném řádku
+place	Hra tohoto místa
+place_ok	Hra tohoto místa: všichni, kdo jsou dnes ve stejné oblasti (asi 500 m), dostanou stejný seed. Vaše poloha nikdy neopustí telefon.
+place_no	Prohlížeč neposkytl polohu, proto nelze hru tohoto místa vypočítat.
+menu	Více
+words	Napište jméno nebo verš: stane se z toho hra
+words_ok	Hra těchto slov. Kdo napíše stejný text, dostane stejnou hru:
+fair	Férový souboj
+fair_ok	Férový souboj: z dnešních her je tato ta, která nejlépe sedí vaší úrovni. Každý hráč mačká na vlastním telefonu; kdo vyhraje svou hru, vyhrává.
+fair_no	Tato hra nemá naměřenou obtížnost, proto nelze hru přizpůsobit vám.
+mosaic	Mozaika události
+fair_flat	V této hře mají všechny dnešní hry stejnou obtížnost, takže souboj nelze přizpůsobit úrovním; vybrala se první.
+sheet	Tisknutelný list
+sheet_help	Řešte na papíře; naskenujte kód, abyste stejnou hru otevřeli v telefonu a zkontrolovali ji.
+book	Kniha zahájení
+book_none	V této hře zatím nemáte dokončené hry. Kniha se píše z vašich vlastních her, bez nápovědy.
+book_head	první tahy · hry · vyhrané
+vault	Trezor
+vault_first	Trezor se zamyká vyhranou hrou Sudoku nebo Fraktálního vetřelce: nejdřív ji vyhrajte, pak napište zprávu.
+vault_msg	zpráva k zamčení
+vault_lock	Zamknout touto hrou
+vault_locked	🔒 Zpráva je touto hrou zamčena. Vyhrajte ji, abyste ji přečetli.
+vault_open	🔓 Zpráva z trezoru:
+vault_no	Trezor zde nelze použít: prohlížeč na této stránce nenabízí šifrování nebo je zpráva poškozená.
+h_build	kliknutí na buňku mění její barvu; vytvořte desku, kterou chamtivý automat prohraje, ale lze ji vyčistit
+arch_greedy	chamtivému zbude
+arch_solution	řešení
+arch_code	kód úrovně
+h_built	vyčistěte desku: klikněte na skupinu alespoň dvou shodných buněk; ty nad nimi spadnou
+built_play	Hrát vytvořenou úroveň
+breed	Nová generace
+breed_help	Potomci vašeho programu, každý s jednou až třemi mutacemi a svým výsledkem ve hře dne. Stiskněte jednoho, abyste ho ponechali.
+chain_stage	etapa
+chain	Řetěz her
+chain_help	Vyberte dvě nebo tři hry. Každá etapa má rozpočet tahů a to, co ušetříte v jedné, se přičte k další.
+chain_go	Spustit řetěz
+story	Příběh hry
+relay	Štafeta
+relay_on	Štafeta: uděláte tři tahy a pak ukážete kód dalšímu hráči, který pokračuje ve stejné hře.
+relay_pass	Váš tah skončil. Další hráč naskenuje kód a udělá další tři tahy.
+fossil	Fosilie
+fossil_on	Fosilie: označené buňky jsou ty, které v této hře mačkáte nejčastěji. Vyhrajte, aniž byste se jich dotkli.
+fossil_none	V této hře zatím nemáte dost dokončených her na zanechání stop.
+fossil_ok	vyhráli jste bez doteku fosilií
+fossil_hit	dotkli jste se fosilie nebo jste nevyhráli
+stereo	Stereoskopický pohled (pro brýle)
+game.diferente-in-fractal	Fraktální rozdíly
+game.intrusul-din-fractal	Fraktální vetřelec
+game.arhitectul	Architekt
+game.tabla-construita	Postavená deska
+game.jocul-inventat	Vymyšlená hra
+game.schimb-de-pietre	Výměna drahokamů
+game.echipa-de-drum	Silniční četa
+game.sapte-coloane	Sedm sloupců
+game.perechi-de-piese	Páry kamenů
+game.bile-pe-coloane	Bubliny ve sloupcích
+game.tablou-fractal	Fraktální obrázek
+game.tablou-din-cifre	Obrázek podle čísel
+game.sarpele	Had
+game.drumul-fractal	Fraktální cesta
+game.paznicul-stelar	Strážce hvězd
+game.turnuri-pe-traseu	Věže na stezce
+game.reversi	Reversi
+game.reversi-duel	Reversi pro dva
+game.vanatoare-de-cuvinte	Lov slov
+game.ghiceste-cuvantul	Uhodni slovo
+game.puteri-de-doi	Mocniny dvojky
+game.sudoku	Sudoku
+game.lant	Řetěz her
+game.restauratorul	Restaurátor
+game.arheologul	Archeolog
+game.stinge-luminile	Zhasni světla
+game.lovituri-de-departajare	Penaltový rozstřel
+game.gradina	Zahrada
+game.maraton	Maraton
+site.title	PolyArcade — hry, které lze dokázat
+site.badge	Zdarma · Offline · Bez účtu
+site.tagline	Arkáda v jediném souboru.
+site.lead	{n} původních her, napsaných od nuly v Rustu, hratelných v prohlížeči ve 2D a 3D. Každá hra zanechá důkaz, který může kdokoli znovu přehrát a ověřit — bez serveru, bez reklam, bez sledování.
+site.play	Hrát hned
+site.source	Zdrojový kód
+site.live	To, co vidíte níže, není video: jsou to samotné hry, které se právě teď hrají samy.
+site.sGames	původních her
+site.sFam	rodin žánrů
+site.sLang	úplných jazyků
+site.sSize	KB, všechno dohromady
+site.sSent	odeslaných bajtů
+site.hDiff	Co mají, co jiné nemají
+site.f1	Důkazy, ne skóre
+site.f1t	Hra se zredukuje na krátký řetězec: hra, seed a tahy. Kdo ho dostane, přehraje ho a uvidí přesně stejný výsledek. Žebříček postavený takto nelze podvádět a nepotřebuje účet.
+site.f2	Společně, bez internetu
+site.f2t	Turnaj v místnosti, spolupráce na dvou telefonech, štafeta, souboj po písmenech: všechno putuje přes QR kódy a odkazy. Velká obrazovka ukazuje hru, telefony ji hrají a hostitel ověřuje každý důkaz.
+site.f3	Analýza jako v šachu
+site.f3t	Po hře uvidíte tah, ve kterém jste prohráli, každý tah s hodnocením a cvičení vytvořená z vašich vlastních chyb, která se vrátí za několik dní. Automatičtí hráči, kteří to dělají, jsou titíž, kteří měří obtížnost.
+site.f4	Fraktály jsou obsah
+site.f4t	Mapa úrovní je Mandelbrotova množina: každý bod je hra a místa se jmény v matematice ukrývají relikvie. Scény, cesty a portrét každé hry pocházejí ze stejných vzorců, ne z nakreslených obrázků.
+site.f5	I bez obrazovky
+site.f5t	Tahové hry lze hrát zvukem a dotykem: deska se čte nahlas, každá buňka má vlastní tón a vibraci a každá hra se stane krátkou skladbou, kterou můžete poslouchat a uložit.
+site.f6	Napište si vlastního hráče
+site.f6t	V Aréně nehrajete: napíšete několik pravidel pro automat a pak ho šlechtíte mutacemi. V Architektovi stavíte úrovně, které automat prohraje. Je to programování, podané jako hra.
+site.hGames	Hry
+site.gamesNote	Klepnutím na hru ji otevřete. Všechny názvy, pravidla a úrovně jsou původní.
+site.hShots	Z aplikace
+site.c1	3D pohled, ručně napsaný ve WebGL
+site.c2	Hra v reálném čase
+site.c3	Stereoskopický pohled, pro brýle
+site.c4	Nabídka, každá funkce jménem
+site.c5	Mapa: Mandelbrotova množina
+site.c6	Turnaj v místnosti s kódem hry
+site.hHow	Jak začít
+site.h1	Otevřete stránku pro hraní. Nic se neinstaluje a nic se nepožaduje.
+site.h2	Vyberte hru a seed nebo stiskněte „Seed dne“, abyste dostali hru, kterou mají dnes všichni.
+site.h3	Uložte stránku pro hraní do telefonu nebo na USB flash disk: funguje bez internetu, jak dlouho chcete.
+site.hClean	Clean-room a upřímnost
+site.clean	PolyArcade vznikl ze žánrů katalogu nenáročných her, ale nic z něj neobsahuje: žádný název, příběh, úroveň, obrázek ani řádek kódu. Referenční hry se nikdy nestahovaly, nespouštěly ani nerozebíraly. Každé pravidlo je napsáno znovu a pokryto testy.
+site.limits	Co ještě není: ještě nebyl ověřen na skutečných telefonech; zvukové a dotykové zobrazení nebyla vyzkoušena s nevidomými uživateli; překlady neprošly kontrolou rodilými mluvčími; naměřená obtížnost rozlišuje hry jen v části katalogu. Grafika je generovaná, ne kreslená.
+site.hBuild	Pro ty, kdo chtějí kód
+site.build	Rust, bez externích závislostí; most do prohlížeče a 3D renderer jsou napsány ručně. Licence Apache-2.0.
+site.footer	Nezávislý osobní projekt · Fără Frontiere · trade-free
+site.contact	Otázky a opravy
+site.version	Verze
+site.updated	Poslední aktualizace
+site.rPlay	Hrát v prohlížeči
+site.rDoc	Dokumentace
+site.rGuide	Úplná technická příručka (v rumunštině): každá hra a funkce s jejími omezeními
+site.rChanges	Historie verzí
+site.rClean	Pravidlo čisté místnosti
+site.rLic	Licence
+site.rBuild	Sestavení
+site.skip	Přejít na obsah
+conj	Hypotéza dne
+conj_stmt	%G: na libovolném seedu automatický hráč vyhraje nejvýše za %L tahů. Hledáme protipříklad.
+conj_hit	Protipříklad: na seedu %S potřebuje automatický hráč %N tahů, což překračuje limit %L. Hra je načtena.
+conj_miss	Protipříklad: na seedu %S automatický hráč nevyhraje vůbec. Hra je načtena.
+conj_none	Mezi %N vyzkoušenými seedy není žádný protipříklad. To tvrzení nedokazuje; stiskněte znovu a hledejte dál.

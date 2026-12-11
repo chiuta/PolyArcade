@@ -298,3 +298,8 @@ site.rClean	Zasada clean-room
 site.rLic	Licencja
 site.rBuild	Budowanie
 site.skip	Przejdź do treści
+conj	Hipoteza dnia
+conj_stmt	%G: na dowolnym ziarnie automatyczny gracz wygrywa w co najwyżej %L ruchach. Szukamy kontrprzykładu.
+conj_hit	Kontrprzykład: na ziarnie %S automatyczny gracz potrzebuje %N ruchów, czyli więcej niż limit %L. Gra została wczytana.
+conj_miss	Kontrprzykład: na ziarnie %S automatyczny gracz w ogóle nie wygrywa. Gra została wczytana.
+conj_none	Wśród %N sprawdzonych ziaren nie ma kontrprzykładu. To nie dowodzi twierdzenia; naciśnij ponownie, aby szukać dalej.

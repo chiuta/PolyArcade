@@ -2,6 +2,15 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.30.0 — 2026-12-11
+
+Clasamentul din depozit, Conjectura zilei și toate limbile.
+
+- ideea 32, Clasament prin pull request: fișiere `records/<joc>/<sămânță>/<nume>.proof`; `polyarcade --board records` rejoacă fiecare dovadă și respinge falsurile (cale care nu se potrivește cu dovada, partidă necâștigată); un flux CI (`records.yml`) rulează verificarea la fiecare pull request și scrie clasamentul în rezumat; `--record <joc> <sămânță>` tipărește dovada jucătorului automat
+- ideea 37, Conjectura zilei: în fiecare zi, „pe orice sămânță, jucătorul automat câștigă în cel mult N intrări" pentru un joc din 13; N e maximul pe primele 40 de semințe; butonul ∄ din meniu caută mai departe (150 de semințe la fiecare apăsare) și, dacă găsește un contraexemplu, îl încarcă; „niciun contraexemplu" nu dovedește afirmația; `--conjecture [zi]` în terminal
+- limbile: încă 13 limbi complete (24 din 27 ale portofoliului); toate sunt traduceri făcute cu IA, nerevizuite de vorbitori nativi; yi și la urmează
+- 110 teste Rust, testul modulului web
+
 ## 0.29.0 — 2026-12-11
 
 Limbi suplimentare.

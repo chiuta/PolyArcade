@@ -1,0 +1,305 @@
+won	Vicisti!
+lost	Ludus finitus est.
+over	Ludus confectus est.
+hint	Indicium
+no_hint	Hic ludus nunc indicium non habet.
+to_move	movet
+winner	vincit
+duel_help	move, deinde nexum 🔗 adversario mitte
+stage	Stadium
+stages_won	stadia victa
+next_stage	preme ad stadium proximum
+portrait	Effigies ludi
+portrait_help	Pictura e motibus tuis oritur: idem ludus semper eandem effigiem dat.
+listen	Ludum audi
+save_image	Picturam serva
+save_sound	Musicam serva (WAV)
+sound	Sonus
+gallery	Pinacotheca
+aquarium	Aquarium: ludi se ipsi ludunt
+audio_mode	Modus sonorus: sine scrinio lude
+audio_help	Alt+sagittae cursorem movent · Alt+Enter premit · Alt+R versum canit · Alt+S statum legit
+row	versus
+col	columna
+empty	vacua
+selected	selecta
+raised	altitudo
+grade	Difficultas
+turning	Momentum discriminis: motus
+chance_fell	spes tua vincendi cecidit a
+to	ad
+retry_here	Hinc iterum tempta
+map	Mappa: copia Mandelbrotiana
+map_help	Punctum tange: id est gradus. Bulla + circa punctum postremo electum amplificat.
+intruders_left	Intrusores reliqui
+h_intruder	pictura regulam sequitur; preme cellulas quae eam violant
+notes	Ludus annotatus
+notes_key	?? error gravis · ? error · ! motus bonus · = motus indicii · numeri: spes vincendi ante → post
+your_chance	spes tua
+playing	Luditur
+choose	Ludum elige
+seed	Semen
+new	Ludus novus
+help_term	Iussa: "x y" = cellulam premere · clavis/verbum = iussum · q = exire
+help_3d	In 3D: trahe ut vertas, rota vel duobus digitis amplifica, tactu brevi lude.
+undo	Motum ultimum revoca
+daily	Semen diei
+proof	Probationem ludi transcribe
+proof_copied	Probatio transcripta: quisquis eam aperit ludum iterare et verificare potest.
+proof_ok	Probatio iteratione verificata
+proof_bad	Probatio irrita
+ghost	Larva
+resumed	Ludus resumptus est ubi desieras.
+score	Puncta
+moves	Motus
+moves_left	motus reliqui
+tiles_left	Tesserae reliquae
+to_find	Invenienda
+mistakes	Errores
+length	Longitudo
+you	Tu
+computer	computatrum
+opponent	adversarius
+draw	ludus aequus
+finished	ludus confectus
+gold	Aurum
+lives	vitae
+wave	unda
+downed	Deiecti
+food	cibus
+wood	lignum
+workers	operarii vacui
+time	tempus
+coins	Nummi
+days_left	dies reliqui
+diffs_left	Differentiae reliquae
+distance	Distantia
+kicks	ictus
+ceiling_in	iactus donec tectum descendat
+reserve	ordines in subsidio
+ceiling_stopped	tectum constitit
+h_arrows	sagittae: sinistrorsum, dextrorsum, sursum, deorsum
+h_sudoku	Cellulam preme, deinde 1–9 (0 delet)
+h_lights	omnia lumina exstingue
+h_cards	preme originem, deinde locum quo mittas; charta eadem iterum pressa sursum mittitur
+h_tiles	duas tesseras liberas easdemque coniunge
+h_words	primam et ultimam litteram preme
+h_letter	litteram scribe
+h_gems	duas gemmas vicinas permuta
+h_picture	Pressus: plena → vacua notata → purgata. Numeri greges plenos in quoque versu et columna indicant.
+h_column	columnam preme
+h_snake	sagittis, vel preme quo ire vis
+h_reversi	in quadro notato lude
+h_tower	extra semitam preme: turris
+h_lane	sagittis, vel columnam preme
+h_crew	acervum vel impedimentum preme
+h_garden	fruges infra elige; aream preme ut seras vel metas
+h_diff	preme cellulam quae inter duas picturas differt
+n_shoot	ictus tuus: regionem elige
+n_keep	portam custodis: elige quo te proicias
+t_goal	Porta!
+t_saved	Custos portae servavit.
+t_over	Super trabem.
+t_conceded	Adversarius portam tuam cepit.
+t_you_saved	Servasti!
+t_they_over	Adversarius super trabem misit.
+h_arch	sinistra: tabula ut inventa est · dextra: tabula initialis · motus restitue
+why	Cur valeat
+no_why	Hic ludus explicationem nondum habet.
+w_lights	Duo pressus in eandem cellulam se tollunt, nec ordo pressuum refert. Tabula e tabula obscura pressibus facta est, ergo iidem repetiti eam exstinguunt. Cellulae notatae, semel quaeque premendae:
+w_sudoku	Tabula Sudoku tum demum valet, cum unam tantum solutionem habet; programma omnes numerat antequam eam tibi tradit. Numeri dati notati necessarii sunt: quolibet eorum sublato tabula plures solutiones haberet. Necessarii ex omnibus:
+w_rule0	Triangulum Sierpinskianum: cellula (x, y) plena est tum demum, cum x et y, basi 2 scripti, numquam 1 eodem loco habent.
+w_rule1	Tapete Sierpinskianum: cellula (x, y) vacua est tum demum, cum x et y, basi 3 scripti, cifram 1 eodem loco habent.
+w_rule2	Tabula Thue–Morse: cellula (x, y) plena est tum demum, cum x XOR y, basi 2 scriptum, numerum parem cifrarum 1 habet.
+w_rule3	Pulvis Cantorianus: cellula (x, y) plena est tum demum, cum nec x nec y, basi 3 scripti, cifram 1 continent.
+w_mirror	Numeratio a 0 incipit, ab angulo; pictura inversa esse potest. Cellulae notatae eae sunt quae iam inventae sunt.
+w_julia	Quodque punctum z picturae iterum atque iterum in z² + c mutatur, ubi c constans scaenae est. Color ostendit post quot gradus punctum effugiat; puncta quae numquam effugiunt copiam Iuliam efficiunt.
+w_arch	Motus omnes tesseras in unam partem pellit et paria aequalia semel coniungit. Motus secundum regulas revocari non possunt, sed pauci sunt: quattuor directiones et quattuor motus summum 256 vias dant, quas programma omnes temptat ut indicium tibi det.
+relics	Reliquiae
+relic_found	Reliquiae inventae
+relic0	Centrum cardioidis (c = 0): z² punctum fixum 0 habet, et copia Iulia circulus perfectus est.
+relic1	Centrum bullae periodi 2 (c = −1): 0 ad −1 it et ad 0 redit, in aeternum. Copia Iulia hic Basilica vocatur.
+relic2	Collum iuxta Vallem Hippocamporum (c = −0.75): hic cardiois et bulla se tangunt. Recta supra, in altitudine ε, numerus graduum ad effugiendum per ε multiplicatus ad π accedit.
+relic3	Punctum Misiurewiczianum c = i: 0 nec effugit nec ab initio repetitur; post duos gradus in cyclum longitudinis 2 incidit. Copia Iulia dendrites est, sine interiore.
+relic4	Apex antennae (c = −2): 0 ad −2 it, deinde ad 2, ibique manet. Copia Iulia segmentum est a −2 ad 2.
+relic5	Centrum bullae periodi 3 (c ≈ −0.1226 + 0.7449i): 0 tertio quoque gradu ad se redit. Copia Iulia hic cuniculus Douadianus est.
+hall	Certamen conclavis
+hall_help	Lusores codicem lustrant, in telephonis ludunt et huic scrinio codicem probationis suae ostendunt. Ordo: primum victores, deinde motus paucissimi.
+hall_scan	Probationes lustra
+hall_paste	vel nexum probationis hic insere
+hall_no_cam	Hoc navigatrum codices QR camera legere non potest; nexum probationis insere.
+hall_bad	Probatio reiecta: alius ludus, aliud semen, ludus imperfectus vel codex corruptus.
+hall_ok	Probatio verificata
+name	Nomen tuum
+qr_long	Ludus longior est quam ut codex QR eum capiat; nexum probationis mitte.
+my_qr	Codex QR probationis
+train	Exercitatio
+train_intro	Exercitatio: hic in ludo priore erravisti. Motum meliorem inveni.
+train_good	Recte. Haec exercitatio redibit post (dies):
+train_bad	Nondum: motus melior erat. Exercitatio cras redibit.
+train_none	Nulla exercitatio nunc instat. E momentis discriminis ludorum amissorum oriuntur.
+duet_paste	Bicinium: probationem amici eiusdem ludi insere
+duet_split	Viae vestrae discesserunt motu
+duet_same	Eodem modo lusistis, a primo motu ad ultimum.
+duet_bad	Probatio legi non potest aut alterius ludi est.
+duet_back	A discessu iterum lude
+friend	amicus tuus
+feel	Tactus
+feel_help	Digitum per tabulam duc: quodque cellulae genus suam vibrationem et sonum habet. Tactus duplex premit.
+coop	Cooperatio
+coop_guide	Tu dux es: ea tantum vides quae socius videre non potest, nec quicquam premere potes. Clara voce ei dic quid faciat. Codex telephono eius destinatur.
+coop_pilot	Tu gubernator es: ludis signis non visis. Ducem tuum audi.
+coop_none	Hic ludus a duobus cum partibus ludi non potest. Tempta Picturam e Numeris, Picturam Fractalem vel Archaeologum.
+arena	Arena automatorum
+arena_help	Tu non ludis: regulas scribis, singulas in singulis versibus, et automaton ludum diei ludit. Quoque gradu prima regula quae convenit perficitur. Condiciones: until N, after N, every N.
+arena_run	In ludo diei age
+arena_err	Regula non intellecta in versu
+h_inv	preme gregem cellularum similium, saltem
+inv_left	cellulae reliquae
+w_inv	Nemo regulas huius ludi scripsit: programma magnitudinem tabulae, colores, magnitudinem gregis, gravitatem, suppletionem et metam elegit, deinde variantem ideo tantum servavit, quod automaton avidum (quod semper gregem maximum, id est notatum, capit) eam vincit, sex autem automata temere prementia non vincunt. Meta inter haec media sita est. Conatus qui cribrum transiit:
+worlds	Continentes
+world0	Continens logicae
+world1	Insula parium
+world2	Antenna temporis realis
+world3	Litora picturarum et verborum
+target	difficultas petita
+h_restore	motus huic ludo desunt; eos repone ita ut tamen victoria finiatur. Sequuntur:
+challenge	Provocatio
+con0	vince sine ullo pressu in columna
+con1	vince numero pari motuum
+con2	vince ita ut columnae pressuum tuorum ab utraque parte eaedem legantur
+con3	vince sine duobus pressibus continuis in eodem versu
+place	Ludus huius loci
+place_ok	Ludus huius loci: omnes qui hodie in eadem regione sunt (circiter 500 m) idem semen accipiunt. Locus tuus telephonum numquam relinquit.
+place_no	Navigatrum locum non dedit, ergo ludus huius loci computari non potest.
+menu	Plura
+words	Nomen vel versum scribe: ludus fit
+words_ok	Ludus horum verborum. Quisquis eundem textum scribit eundem ludum accipit:
+conj	Coniectura diei
+conj_stmt	%G: quolibet semine lusor automaticus summum %L actionibus vincit. Exemplum contrarium quaeritur.
+conj_hit	Exemplum contrarium: semine %S lusor automaticus %N actionibus eget, supra limitem %L. Ludus paratus est.
+conj_miss	Exemplum contrarium: semine %S lusor automaticus omnino non vincit. Ludus paratus est.
+conj_none	Nullum exemplum contrarium inter %N semina temptata. Id sententiam non probat; iterum preme ut ultra quaeras.
+fair	Duellum aequum
+fair_ok	Duellum aequum: ex ludis hodiernis hic peritiae tuae maxime convenit. Quisque lusor in suo telephono premit; qui ludum suum vincit, vincit.
+fair_no	Hic ludus difficultatem mensam non habet, ergo ludus tibi aptari non potest.
+mosaic	Opus musivum eventus
+fair_flat	In hoc ludo omnes ludi hodierni eandem difficultatem habent, ergo duellum peritiae aptari non potest; primus electus est.
+sheet	Folium imprimendum
+sheet_help	In charta solve; codicem lustra ut eundem ludum in telephono aperias et inspicias.
+book	Liber initiorum
+book_none	Nullos adhuc ludos confectos huius ludi habes. Liber e ludis tuis ipsius scribitur, sine indiciis.
+book_head	motus primi · ludi · victoriae
+vault	Arca
+vault_first	Arca ludo victo Sudoku vel Intrusoris Fractalis clauditur: prius vince, deinde nuntium scribe.
+vault_msg	nuntius claudendus
+vault_lock	Hoc ludo claude
+vault_locked	🔒 Nuntius hoc ludo clausus est. Vince ut eum legas.
+vault_open	🔓 Nuntius ex arca:
+vault_no	Arca hic adhiberi non potest: navigatrum in hac pagina cryptographiam non praebet, aut nuntius corruptus est.
+h_build	cellula pressa colorem mutat; tabulam strue in qua automaton avidum vincatur, sed quae purgari possit
+arch_greedy	avido relinquuntur
+arch_solution	solutio
+arch_code	codex gradus
+h_built	tabulam purga: preme gregem saltem duarum cellularum similium; superiores cadunt
+built_play	Gradum structum lude
+breed	Generatio nova
+breed_help	Proles programmatis tui, quaeque cum una ad tres mutationibus et exitu suo in ludo diei. Unam preme ut eam serves.
+chain_stage	stadium
+chain	Catena ludorum
+chain_help	Duos vel tres ludos elige. Cuique stadio motuum modus est, et quod in uno servas proximo additur.
+chain_go	Catenam incipe
+story	Historia ludi
+relay	Cursus per vices
+relay_on	Cursus per vices: tres motus facis, deinde codicem proximo lusori ostendis, qui eundem ludum pergit.
+relay_pass	Vices tuae finitae sunt. Lusor proximus codicem lustrat et tres motus sequentes facit.
+fossil	Fossile
+fossil_on	Fossile: cellulae notatae eae sunt quas in hoc ludo saepissime premis. Vince eis non tactis.
+fossil_none	Nondum satis ludorum confectorum huius ludi habes ut vestigia relinquas.
+fossil_ok	vicisti fossilibus vitatis
+fossil_hit	fossile tetigisti aut non vicisti
+stereo	Aspectus stereoscopicus (perspicillis)
+game.diferente-in-fractal	Differentiae Fractales
+game.intrusul-din-fractal	Intrusor Fractalis
+game.arhitectul	Architectus
+game.tabla-construita	Tabula Structa
+game.jocul-inventat	Ludus Excogitatus
+game.schimb-de-pietre	Gemmae Permutandae
+game.echipa-de-drum	Viarum Munitores
+game.sapte-coloane	Septem Columnae
+game.perechi-de-piese	Paria Tesserarum
+game.bile-pe-coloane	Bullae in Columnis
+game.tablou-fractal	Pictura Fractalis
+game.tablou-din-cifre	Pictura e Numeris
+game.sarpele	Serpens
+game.drumul-fractal	Via Fractalis
+game.paznicul-stelar	Custos Stellarum
+game.turnuri-pe-traseu	Turres ad Semitam
+game.reversi	Reversi
+game.reversi-duel	Reversi Duobus
+game.vanatoare-de-cuvinte	Venatio Verborum
+game.ghiceste-cuvantul	Verbum Divina
+game.puteri-de-doi	Potestates Binarii
+game.sudoku	Sudoku
+game.lant	Catena ludorum
+game.restauratorul	Restitutor
+game.arheologul	Archaeologus
+game.stinge-luminile	Lumina Exstincta
+game.lovituri-de-departajare	Ictus Poenales
+game.gradina	Hortus
+game.maraton	Marathon
+site.title	PolyArcade — ludi quos probare potes
+site.badge	Gratis · Sine nexu · Sine ratione
+site.tagline	Porticus ludorum in fasciculo unico.
+site.lead	{n} ludi proprii, lingua Rust ab integro scripti, in navigatro 2D et 3D ludendi. Quisque ludus probationem relinquit quam quilibet iterare et verificare potest — sine servitro, sine praeconiis, sine vestigatione.
+site.play	Lude nunc
+site.source	Codex fontalis
+site.live	Quod infra vides pellicula non est: ipsi ludi sunt, qui nunc se ipsi ludunt.
+site.sGames	ludi proprii
+site.sFam	familiae generum
+site.sLang	linguae integrae
+site.sSize	KB, totum
+site.sSent	octeti missi
+site.hDiff	Quid habeat quod ceteri non habent
+site.f1	Probationes, non puncta
+site.f1t	Ludus in brevem seriem signorum redigitur: ludus, semen, motus. Qui eam accipit iterat et eundem prorsus exitum videt. Ordo sic factus falli non potest nec ratione eget.
+site.f2	Una, sine interreti
+site.f2t	Certamen conclavis, cooperatio duorum telephonorum, cursus per vices, duellum per litteras: omnia per codices QR et nexus eunt. Scrinium magnum ludum ostendit, telephona eum ludunt, et hospes quamque probationem verificat.
+site.f3	Analysis more scaccorum
+site.f3t	Post ludum vides motum quo amisisti, quemque motum cum nota sua, et exercitationes ex erroribus tuis factas quae post dies redeunt. Lusores automatici qui hoc faciunt iidem sunt qui difficultatem metiuntur.
+site.f4	Fractalia ipsa materia sunt
+site.f4t	Mappa graduum copia Mandelbrotiana est: quodque punctum ludus est, et loca quae in mathematica nomina habent reliquias celant. Scaenae, viae et effigies cuiusque ludi ex iisdem formulis oriuntur, non ex imaginibus pictis.
+site.f5	Etiam sine scrinio
+site.f5t	Ludi per vices sono et tactu ludi possunt: tabula clara voce legitur, quaeque cellula suum sonum et vibrationem habet, et quisque ludus fit breve carmen quod audire et servare potes.
+site.f6	Lusorem tuum scribe
+site.f6t	In Arena non ludis: paucas regulas automato scribis, deinde id per mutationes propagas. In Architecto gradus struis in quibus automaton vincitur. Programmatio est, ludi specie.
+site.hGames	Ludi
+site.gamesNote	Ludum tange ut eum aperias. Omnia nomina, regulae et gradus propria sunt.
+site.hShots	Ex applicatione
+site.c1	Aspectus 3D, manu in WebGL scriptus
+site.c2	Ludus temporis realis
+site.c3	Aspectus stereoscopicus, perspicillis
+site.c4	Index, quaeque functio nomine suo
+site.c5	Mappa: copia Mandelbrotiana
+site.c6	Certamen conclavis, cum codice ludi
+site.hHow	Quomodo incipias
+site.h1	Paginam ludi aperi. Nihil instituitur, nihil quaeritur.
+site.h2	Ludum et semen elige, vel preme "Semen diei" ut ludum accipias quem hodie omnes habent.
+site.h3	Paginam ludi in telephono vel in clave USB serva: sine interreti valet quamdiu libet.
+site.hClean	Clean-room et probitas
+site.clean	PolyArcade a generibus catalogi ludorum levium profectum est, sed nihil ex eo continet: nullum titulum, fabulam, gradum, imaginem, versum codicis. Ludi exemplares numquam deprompti, acti aut resoluti sunt. Quaeque regula denuo scripta et examinibus tecta est.
+site.limits	Quid nondum sit: in telephonis veris nondum verificatum est; aspectus soni et tactus cum usoribus caecis non temptati sunt; translationes a locutoribus nativis non recognitae sunt; difficultas mensa ludos in parte tantum catalogi distinguit. Graphica generata sunt, non picta.
+site.hBuild	Iis qui codicem volunt
+site.build	Rust, sine ulla dependentia externa; pons navigatri et redditor 3D manu scripti sunt. Licentia Apache-2.0.
+site.footer	Inceptum privatum sui iuris · Fără Frontiere · trade-free
+site.contact	Quaestiones et correctiones
+site.version	Versio
+site.updated	Novissime renovatum
+site.rPlay	In navigatro lude
+site.rDoc	Documenta
+site.rGuide	Enchiridion technicum plenum (Dacoromanice): quisque ludus et functio, cum finibus suis
+site.rChanges	Historia versionum
+site.rClean	Regula clean-room
+site.rLic	Licentia
+site.rBuild	Compilatio
+site.skip	Ad contenta transi

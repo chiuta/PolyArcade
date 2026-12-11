@@ -1,0 +1,305 @@
+won	Siz yeñdiñiz!
+lost	Oyun bitti.
+over	Oyun tamamlandı.
+hint	İşmar
+no_hint	Bu oyunda şimdi işmar yoq.
+to_move	yürmeli
+winner	yeñe
+duel_help	yürüş yapıñız, soñra 🔗 bağlantısını raqibiñizge yiberiñiz
+stage	Basamaq
+stages_won	yeñilgen basamaqlar
+next_stage	nevbetteki basamaq içün basıñız
+portrait	Oyunnıñ portreti
+portrait_help	Resim siziñ yürüşleriñizden doğa: aynı oyun er vaqıt aynı portretni bere.
+listen	Oyunnı diñleñiz
+save_image	Resimni saqlañız
+save_sound	Muzıkanı saqlañız (WAV)
+sound	Ses
+gallery	Galereya
+aquarium	Akvarium: oyunlar özleri oynay
+audio_mode	Ses rejimi: ekransız oynañız
+audio_help	Alt+oqlar kursornı yürsete · Alt+Enter basa · Alt+R satırnı çala · Alt+S vaziyetni oquy
+row	satır
+col	sütun
+empty	boş
+selected	saylanğan
+raised	yükseklik
+grade	Derece
+turning	Burulış noqtası: yürüş
+chance_fell	yeñüv şansıñız şundan tüşti
+to	şuña
+retry_here	Bu yerden qaytadan deñeñiz
+map	Harita: Mandelbrot küllesi
+map_help	Bir noqtağa toqunıñız: o seviyedir. + dögmesi soñki saylağan noqtañıznıñ etrafını yaqınlaştıra.
+intruders_left	Qalğan yabancılar
+h_intruder	resim bir qaidege boysuna; onı bozğan hücrelerge basıñız
+notes	Şerhli oyun
+notes_key	?? qaba hata · ? hata · ! yahşı yürüş · = işmarnıñ yürüşi · sayılar: yeñüv şansı evel → soñ
+your_chance	siziñ şansıñız
+playing	Oynalmaqta
+choose	Oyun saylañız
+seed	Seed
+new	Yañı oyun
+help_term	Emirler: "x y" = hücrege basmaq · tuş/söz = emir · q = çıqış
+help_3d	3D-de: aylandırmaq içün süyreñiz, yaqınlaştırmaq içün tekerçik yaki eki parmaq, oynamaq içün qısqa toqunuv.
+undo	Soñki yürüşni keri alıñız
+daily	Künniñ seed’i
+proof	Oyun isbatını kopiyalañız
+proof_copied	İsbat kopiyalandı: onı açqan er kes oyunnı qaytadan oynap tekşire bile.
+proof_ok	İsbat qaytadan oynav ile tekşerildi
+proof_bad	Yañlış isbat
+ghost	Kölge
+resumed	Oyun qaldırğan yeriñizden devam ete.
+score	Esap
+moves	Yürüşler
+moves_left	yürüş qaldı
+tiles_left	Qalğan taşlar
+to_find	Tapmalı
+mistakes	Hatalar
+length	Uzunlıq
+you	Siz
+computer	kompyuter
+opponent	raqip
+draw	beraberlik
+finished	oyun tamamlandı
+gold	Altın
+lives	can
+wave	dalğa
+downed	Urulğan
+food	aş
+wood	odun
+workers	boş işçiler
+time	vaqıt
+coins	Aqçalar
+days_left	kün qaldı
+diffs_left	Qalğan farqlar
+distance	Mesafe
+kicks	uruşlar
+ceiling_in	tavan tüşkence qalğan atışlar
+reserve	ihtiyattaki satırlar
+ceiling_stopped	tavan toqtadı
+h_arrows	oqlar: sol, oñ, yuqarı, aşağı
+h_sudoku	Hücrege basıñız, soñra 1–9 (0 temizley)
+h_lights	bütün çıraqlarnı söndüriñiz
+h_cards	menbağa, soñra hedefke basıñız; aynı kartqa ekinci basuv onı yuqarı yibere
+h_tiles	eki aynı boş taşnı çiftleñiz
+h_words	birinci ve soñki arifke basıñız
+h_letter	bir arif yazıñız
+h_gems	eki qomşu cevherniñ yerini deñiştiriñiz
+h_picture	Basuv: toldurılğan → boş dep işaretlengen → temizlengen. Sayılar er satır ve sütundaki toldurılğan gruppalarnı köstere.
+h_column	bir sütunğa basıñız
+h_snake	oqlar, yaki istegen yöneliş tarafına basıñız
+h_reversi	işaretlengen kvadratqa oynañız
+h_tower	yoldan tışqa basıñız: qulle
+h_lane	oqlar, yaki bir sütunğa basıñız
+h_crew	bir obağa yaki maniağa basıñız
+h_garden	aşağıda ekinni saylañız; saçmaq yaki cıymaq içün evlekke basıñız
+h_diff	eki resim arasında farqlı olğan hücrege basıñız
+n_shoot	siziñ uruşıñız: zona saylañız
+n_keep	siz qapıcısıñız: qayda atılacağıñıznı saylañız
+t_goal	Gol!
+t_saved	Qapıcı toptı tuttı.
+t_over	Direkniñ üstünden.
+t_conceded	Siz gol yediñiz.
+t_you_saved	Siz tuttıñız!
+t_they_over	Raqip direkniñ üstünden urdı.
+h_arch	sol: tapılğan tahta · oñ: başlanğıç tahta · yürüşlerni qaytadan quruñız
+why	Ne içün çalışa
+no_why	Bu oyunnıñ izaatı daa yoq.
+w_lights	Aynı hücrege eki basuv biri-birini yoq ete, basuvlarnıñ sırası ise emiyetsizdir. Tahta qaranğı tahtadan basuvlar ile qurulğan, şunıñ içün olarnı tekrarlamaq onı söndüre. İşaretlengen hücreler, er birine bir kere basmalı:
+w_sudoku	Sudoku tablosı tek bir çezimi olğanda kerçek sayıla; programma onı sizge bermezden evel episini saya. İşaretlengen sayılar deñiştirilmezdir: olardan er angi biri olmasa, tablonıñ bir qaç çezimi olur edi. Episinden deñiştirilmez olğanlar:
+w_rule0	Sierpinski üçkölü: (x, y) hücresi tek o vaqıt toldurılğan ki, 2 esasında yazılğan x ve y iç bir vaqıt aynı yerde 1 taşımay.
+w_rule1	Sierpinski kilimi: (x, y) hücresi tek o vaqıt boş ki, 3 esasında yazılğan x ve y aynı yerde 1 raqamını taşıy.
+w_rule2	Thue–Morse tahtası: (x, y) hücresi tek o vaqıt toldurılğan ki, 2 esasında yazılğan x XOR y içinde 1-lerniñ sayısı çifttir.
+w_rule3	Cantor tozı: (x, y) hücresi tek o vaqıt toldurılğan ki, 3 esasında yazılğan x de, y de 1 raqamını taşımay.
+w_mirror	Sayuv 0-dan, bir köşeden başlana; resim küzgüdeki kibi çevirilgen ola bile. İşaretlengen hücreler endi tapılğanlardır.
+w_julia	Resimniñ er bir z noqtası tekrar-tekrar z² + c ile deñiştirile, mında c sahnanıñ sabitidir. Reñk noqtanıñ qaç adımdan soñ qaçqanını köstere; iç bir vaqıt qaçmağan noqtalar Julia küllesini teşkil ete.
+w_arch	Bir yürüş bütün taşlarnı bir tarafqa ite ve teñ çiftlerni bir kere birleştire. Qaidelerge köre yürüşler keri alınmay, amma olar azdır: dört yöneliş ve dört yürüş eñ çoq 256 yol bere, programma ise sizge işmar bermek içün episini deñey.
+relics	Yadikârlıqlar
+relic_found	Yadikârlıq tapıldı
+relic0	Kardioidanıñ merkezi (c = 0): z² sabit 0 noqtasına saip, Julia küllesi ise mükemmel bir çemberdir.
+relic1	2 devirli tomurçıqnıñ merkezi (c = −1): 0 −1-ge kete ve 0-ğa qayta, ebediyen. Mındaki Julia küllesi Bazilika dep adlandırıla.
+relic2	Deñiz Atları Vadiysi yanındaki boyun (c = −0.75): mında kardioida ve tomurçıq biri-birine tiye. Onıñ tam üstünde, ε yüksekliginde, qaçuvğa qadar adımlar sayısınıñ ε-ge köbeytmesi π-ge yaqınlaşa.
+relic3	Misiurewicz noqtası c = i: 0 ne qaça, ne de baştan tekrarlana; eki adımdan soñ 2 uzunlığındaki çevrimge tüşe. Julia küllesi dendrittir, içi yoq.
+relic4	Antennanıñ uçı (c = −2): 0 −2-ge, soñra 2-ge kete ve anda qala. Julia küllesi −2-den 2-ge qadar kesimdir.
+relic5	3 devirli tomurçıqnıñ merkezi (c ≈ −0.1226 + 0.7449i): 0 er üç adımda özüne qayta. Mındaki Julia küllesi Douady tavşanıdır.
+hall	Oda turniri
+hall_help	Oyuncılar kodnı skaner ete, telefonlarında oynay ve bu ekranğa öz isbatınıñ kodını köstere. Reyting: evel yeñgenler, soñra eñ az yürüşler.
+hall_scan	İsbatlarnı skaner etiñiz
+hall_paste	yaki isbat bağlantısını mında yapıştırıñız
+hall_no_cam	Bu brauzer QR kodlarını kamera ile oqup olamay; isbat bağlantısını yapıştırıñız.
+hall_bad	İsbat red etildi: başqa oyun, başqa seed, bitmegen oyun yaki bozulğan kod.
+hall_ok	İsbat tekşerildi
+name	Adıñız
+qr_long	Oyun QR kodı içün pek uzun; isbat bağlantısını yiberiñiz.
+my_qr	İsbatnıñ QR kodı
+train	Talim
+train_intro	Talim: evelki bir oyunda mında hata yaptıñız. Daa yahşı yürüşni tapıñız.
+train_good	Doğru. Bu meşq qaytacaq (kün):
+train_bad	Daa degil: daa yahşı yürüş bar edi. Meşq yarın qaytacaq.
+train_none	Şimdi vaqtı kelgen meşq yoq. Olar ğayıp etilgen oyunlarnıñ burulış noqtalarından kele.
+duet_paste	Duet: dostuñıznıñ aynı oyundaki isbatını yapıştırıñız
+duet_split	Yollarıñız ayırılğan yürüş
+duet_same	Siz birinci yürüşten soñkisine qadar aynı oynadıñız.
+duet_bad	İsbat oqulmay yaki başqa oyunğa aittir.
+duet_back	Ayırıluv yerinden qaytadan oynañız
+friend	dostuñız
+feel	Toqunuv
+feel_help	Parmağıñıznı tahta üstünden yürsetiñiz: er hücre çeşitiniñ öz titremesi ve tonı bar. Eki kere toqunuv basa.
+coop	Ko-op
+coop_guide	Siz reberdirsiz: tek ortağıñız körip olamağan şeyni köresiz ve iç bir şeyge basıp olamaysız. Oña ne yapacağını sesli aytıñız. Kod onıñ telefonı içündir.
+coop_pilot	Siz pilotsız: işaretlerni körmeyip oynaysız. Reberiñizni diñleñiz.
+coop_none	Bu oyun rollernen çift olıp oynalmay. Sayılardan Resim, Fraktal Resim yaki Arheolog oyunlarını deñeñiz.
+arena	Avtomatlar arenası
+arena_help	Siz oynamaysız: er satırğa bir qaide yazasız, avtomat ise künniñ oyunını oynay. Er adımda uyğun kelgen birinci qaide becerile. Şartlar: until N, after N, every N.
+arena_run	Künniñ oyunında çalıştırıñız
+arena_err	Qaide añlaşılmadı, satır
+h_inv	aynı çeşit hücreler gruppasına basıñız, eñ az
+inv_left	hücre qaldı
+w_inv	Bu oyunnıñ qaidelerini kimse yazmadı: programma tablonıñ büyükligini, reñklerni, gruppa büyükligini, çekim küçüni, qaytadan toldurmanı ve maqsatnı sayladı, soñra bu variantnı tek şunıñ içün qaldırdı ki, açköz avtomat (er vaqıt eñ büyük, işaretlengen gruppanı alğan) onı yeñe, tesadüfen basqan altı avtomat ise yeñmey. Maqsat olarnıñ ortasında tura. Elekten keçken deñev:
+worlds	Qıtalar
+world0	Mantıq qıtası
+world1	Çiftler adası
+world2	Kerçek vaqıt antennası
+world3	Resimler ve sözler yalıları
+target	maqsat qıyınlığı
+h_restore	yürüş bu oyunda yetişmey; oyun kene yeñüvnen bitecek şekilde olarnı yerine qoyuñız. Nevbetteki:
+challenge	Çağıruv
+con0	iç bir basuvsız yeñiñiz, sütun
+con1	çift sayıda yürüş ile yeñiñiz
+con2	basuvlarıñıznıñ sütunları eki uçtan da aynı oqulacaq şekilde yeñiñiz
+con3	aynı satırda ard-arda eki basuv yapmadan yeñiñiz
+place	Bu yerniñ oyunı
+place_ok	Bu yerniñ oyunı: bugün aynı mıntıqada (taqriben 500 m) olğan er kes aynı seed’ni ala. Yeriñiz iç bir vaqıt telefondan çıqmay.
+place_no	Brauzer yer malümatını bermedi, şunıñ içün bu yerniñ oyunı esaplanıp olamay.
+menu	Daa
+words	Bir ad yaki bir beyit yazıñız: o oyunğa çevirile
+words_ok	Bu sözlerniñ oyunı. Aynı metinni yazğan er kes aynı oyunnı ala:
+fair	Adaletli duel
+fair_ok	Adaletli duel: bugünki oyunlardan seviyeñizge eñ uyğun kelgeni budır. Er oyuncı öz telefonında basa; öz oyununı yeñgen yeñe.
+fair_no	Bu oyunnıñ ölçengen derecesi yoq, şunıñ içün sizge uyğun oyun saylanıp olamay.
+mosaic	Tedbir mozaikası
+fair_flat	Bu oyunda bugünki bütün oyunlarnıñ derecesi aynıdır, şunıñ içün duel seviyelerge uyğunlaştırılıp olamay; birincisi saylandı.
+sheet	Basılacaq yapraq
+sheet_help	Kâğıtta çeziñiz; aynı oyunnı telefonda açıp tekşermek içün kodnı skaner etiñiz.
+book	Açılışlar kitabı
+book_none	Sizde bu oyunnıñ bitirilgen oyunları daa yoq. Kitap öz oyunlarıñızdan, işmarsız yazıla.
+book_head	ilk yürüşler · oyunlar · yeñilgen
+vault	Sandıq
+vault_first	Sandıq yeñilgen Sudoku yaki Fraktal Yabancı oyunı ile kilitlene: evel onı yeñiñiz, soñra haberni yazıñız.
+vault_msg	kilitlenecek haber
+vault_lock	Bu oyun ile kilitleñiz
+vault_locked	🔒 Bu oyun ile bir haber kilitlengen. Oqumaq içün onı yeñiñiz.
+vault_open	🔓 Sandıqtaki haber:
+vault_no	Sandıq mında qullanılıp olamay: brauzer bu sayfada şifreleme teklif etmey, yaki haber bozulğan.
+h_build	hücrege basuv onıñ reñkini deñiştire; açköz avtomat ğayıp etken, amma temizlenmesi mümkün olğan tahta quruñız
+arch_greedy	açköz avtomatqa qala
+arch_solution	çezim
+arch_code	seviye kodı
+h_built	tahtanı temizleñiz: eñ az eki aynı çeşit hücreden ibaret gruppağa basıñız; üstündekiler tüşe
+built_play	Qurulğan seviyeni oynañız
+breed	Yañı nesil
+breed_help	Programmañıznıñ evlâtları, er birinde birden üçke qadar mutatsiya ve künniñ oyunındaki neticesi bar. Qaldırmaq içün birine basıñız.
+chain_stage	basamaq
+chain	Oyunlar zıncırı
+chain_help	Eki yaki üç oyun saylañız. Er basamaqnıñ yürüş byudjeti bar, birinde tasarruf etkeniñiz nevbettekine qoşula.
+chain_go	Zıncırnı başlañız
+story	Oyunnıñ ikâyesi
+relay	Estafeta
+relay_on	Estafeta: siz üç yürüş yapasız, soñra kodnı nevbetteki oyuncığa kösteresiz, o da aynı oyunnı devam ete.
+relay_pass	Siziñ nevbetiñiz bitti. Nevbetteki oyuncı kodnı skaner ete ve nevbetteki üç yürüşni yapa.
+fossil	Fosil
+fossil_on	Fosil: işaretlengen hücreler bu oyunda eñ sıq basqanlarıñızdır. Olarğa toqunmadan yeñiñiz.
+fossil_none	İz qaldırmaq içün sizde bu oyunnıñ bitirilgen oyunları daa yeterli degil.
+fossil_ok	fosillerden qaçınıp yeñdiñiz
+fossil_hit	fosilge toqundıñız yaki yeñmediñiz
+stereo	Stereoskopik körüniş (közlükler içün)
+game.diferente-in-fractal	Fraktal Farqlar
+game.intrusul-din-fractal	Fraktal Yabancı
+game.arhitectul	Mimar
+game.tabla-construita	Qurulğan Tahta
+game.jocul-inventat	Uydurılğan Oyun
+game.schimb-de-pietre	Cevher Deñiştirüv
+game.echipa-de-drum	Yol Brigadası
+game.sapte-coloane	Yedi Sütun
+game.perechi-de-piese	Taş Çiftleri
+game.bile-pe-coloane	Sütun Köpükleri
+game.tablou-fractal	Fraktal Resim
+game.tablou-din-cifre	Sayılardan Resim
+game.sarpele	Yılan
+game.drumul-fractal	Fraktal Yol
+game.paznicul-stelar	Yıldız Qaravulı
+game.turnuri-pe-traseu	Yoldaki Qulleler
+game.reversi	Reversi
+game.reversi-duel	Eki Kişilik Reversi
+game.vanatoare-de-cuvinte	Söz Avı
+game.ghiceste-cuvantul	Sözni Tap
+game.puteri-de-doi	Ekiniñ Dereceleri
+game.sudoku	Sudoku
+game.lant	Oyunlar zıncırı
+game.restauratorul	Restavrator
+game.arheologul	Arheolog
+game.stinge-luminile	Çıraqlarnı Söndür
+game.lovituri-de-departajare	Penaltiler
+game.gradina	Bağça
+game.maraton	Marafon
+site.title	PolyArcade — isbat etile bilgen oyunlar
+site.badge	Bedava · İnternetsiz · Hesapsız
+site.tagline	Bir dosyada bütün bir arkada.
+site.lead	{n} orijinal oyun, Rust tilinde sıfırdan yazılğan, brauzerde 2D ve 3D olaraq oynala. Er oyun er kes qaytadan oynap tekşire bilecek bir isbat qaldıra — serversiz, reklamsız, taqipsiz.
+site.play	Şimdi oynañız
+site.source	Menba kodı
+site.live	Aşağıda körgeniñiz video degil: bular oyunlardır, şu anda özleri oynay.
+site.sGames	orijinal oyun
+site.sFam	janr ailesi
+site.sLang	tam til
+site.sSize	KB, episi
+site.sSent	yiberilgen bayt
+site.hDiff	Başqalarında olmağan nesi bar
+site.f1	Esap degil, isbat
+site.f1t	Oyun qısqa bir satırğa sığa: oyun, seed ve yürüşler. Onı alğan kişi qaytadan oynay ve tam aynı neticeni köre. Böyle qurulğan reytingni aldatmaq mümkün degil, hesap da kerekmey.
+site.f2	Beraber, internetsiz
+site.f2t	Oda turniri, eki telefonlı ko-op, estafeta, mektüpler ile duel: er şey QR kodları ve bağlantılar vastasınen kete. Büyük ekran oyunnı köstere, telefonlar onı oynay, ev saibi ise er isbatnı tekşire.
+site.f3	Şahmattaki kibi taliliy
+site.f3t	Oyundan soñ ğayıp etken yürüşiñizni, işaretinen er yürüşni ve künler keçken soñ qaytqan, öz hatalarıñızdan yapılğan meşqlerni köresiz. Bunı yapqan avtomat oyuncılar qıyınlıqnı ölçegenlerniñ özüdir.
+site.f4	Fraktallar — mündericeniñ özü
+site.f4t	Seviyeler haritası Mandelbrot küllesidir: er noqta bir oyundır, riyaziyatta adı olğan yerler ise yadikârlıqlar saqlay. Sahnalar, yollar ve er oyunnıñ portreti çizilgen resimlerden degil, aynı formulalardan kele.
+site.f5	Ekransız da
+site.f5t	Nevbetli oyunlar ses ve toqunuv ile oynala bile: tahta sesli oqula, er hücreniñ öz tonı ve titremesi bar, er oyun ise diñlep saqlamaq mümkün olğan qısqa bir eserge çevirile.
+site.f6	Öz oyuncıñıznı yazıñız
+site.f6t	Arenada siz oynamaysız: avtomat içün bir qaç qaide yazasız, soñra onı mutatsiyalar ile yetiştiresiz. Mimarda avtomat ğayıp etken seviyeler qurasız. Bu — oyun kibi kösterilgen programmalavdır.
+site.hGames	Oyunlar
+site.gamesNote	Açmaq içün oyunğa toqunıñız. Bütün adlar, qaideler ve seviyeler orijinaldir.
+site.hShots	Uyğulamadan
+site.c1	WebGL-de qolnen yazılğan 3D körüniş
+site.c2	Kerçek vaqıt oyunı
+site.c3	Stereoskopik körüniş, közlükler içün
+site.c4	Menü, er fonksiya öz adınen
+site.c5	Harita: Mandelbrot küllesi
+site.c6	Oda turniri, oyun kodınen
+site.hHow	Nasıl başlamalı
+site.h1	Oyun sayfasını açıñız. İç bir şey qurulmay ve iç bir şey soralmay.
+site.h2	Oyun ve seed saylañız, yaki bugün er keste olğan oyunnı almaq içün "Künniñ seed’i" dögmesine basıñız.
+site.h3	Oyun sayfasını telefonıñızğa yaki USB fleşkağa saqlañız: istegeniñiz qadar internetsiz çalışa.
+site.hClean	Clean-room ve namuslılıq
+site.clean	PolyArcade bir casual oyunlar katalogınıñ janrlarından başladı, amma ondan iç bir şey taşımay: ne serleva, ne ikâye, ne seviye, ne resim, ne de kod satırı. Örnek oyunlar iç bir vaqıt yüklenmedi, çalıştırılmadı ve dizassembler etilmedi. Er qaide yañıdan yazılğan ve testler ile qaplanğan.
+site.limits	Daa ne degil: kerçek telefonlarda daa tekşerilmedi; ses ve toqunuv körünişleri kör qullanıcılar ile deñelmedi; tercimeler ana tili olğan kişiler tarafından közden keçirilmedi; ölçengen qıyınlıq oyunlarnı katalognıñ tek bir qısmında ayıra. Grafika çizilmegen, generatsiya etilgen.
+site.hBuild	Kodnı istegenler içün
+site.build	Rust, iç bir tış bağlılıqsız; brauzer köpüri ve 3D renderer qolnen yazılğan. Apache-2.0 litsenziyası.
+site.footer	Mustaqil şahsiy layiha · Fără Frontiere · trade-free
+site.contact	Sualler ve tüzetüvler
+site.version	Versiya
+site.updated	Soñki yañıruv
+site.rPlay	Brauzerde oynañız
+site.rDoc	Vesiqalar
+site.rGuide	Tam tehnik qullanma (romence): er oyun ve fonksiya, öz sıñırlarınen
+site.rChanges	Versiyalar tarihı
+site.rClean	Clean-room qaidesi
+site.rLic	Litsenziya
+site.rBuild	Quruv
+site.skip	Mündericege keçiñiz
+conj	Künniñ konjekturası
+conj_stmt	%G: er angi seed’te avtomat oyuncı eñ çoq %L yürüşte yeñe. Qarşı misal qıdırıla.
+conj_hit	Qarşı misal: %S seed’inde avtomat oyuncığa %N yürüş kerek, bu %L sıñırından çoq. Oyun yüklendi.
+conj_miss	Qarşı misal: %S seed’inde avtomat oyuncı aslâ yeñmey. Oyun yüklendi.
+conj_none	Deñelgen %N seed arasında qarşı misal yoq. Bu iddianı isbat etmey; daa ileri qıdırmaq içün qaytadan basıñız.

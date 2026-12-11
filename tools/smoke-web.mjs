@@ -42,6 +42,9 @@ assert.equal(ex.pa_undo(), 1);
 assert.equal(out(ex.pa_proof()), "PA1~stinge-luminile~9~ro~c11c32");
 send("PA1~stinge-luminile~9~ro~c1"); assert.equal(ex.pa_load(), 0);
 // Sămânța zilei: aceeași pentru aceeași zi, alta a doua zi.
+// Conjectura zilei: aceeași pe toată lumea, fără contraexemplu în eșantion, cu contraexemplu la o limită ruptă.
+send("20800\t40\t20"); const cj = out(ex.pa_conjecture()).split("\t"); send("20800\t40\t20"); assert.equal(out(ex.pa_conjecture()), cj.join("\t"));
+assert.ok(games.includes(cj[0]) && +cj[1] > 0 && cj[2] === "-1", "conjectura zilei: " + cj);
 send("sudoku"); const d1 = ex.pa_daily(20798); send("sudoku"); assert.equal(ex.pa_daily(20798), d1);
 send("sudoku"); assert.notEqual(ex.pa_daily(20799), d1);
 // Fantomă: o cursă înregistrată rulează alături de una nouă, pas cu pas.

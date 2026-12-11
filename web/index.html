@@ -82,6 +82,7 @@
     <button id="train">🎯</button>
     <button id="place">📍</button>
     <button id="fair">⚖</button>
+    <button id="conjbtn">∄</button>
     <button id="bookbtn">📖</button>
     <button id="vaultbtn">🔐</button>
     <button id="sheetbtn">🖨</button>
@@ -697,6 +698,17 @@ function fair() {
   $("seed").value = best.seed; start(); $("note").textContent = text(seen.size > 1 ? "fair_ok" : "fair_flat");
 }
 
+// ---------------------------------------------------------------- conjectura zilei
+// În fiecare zi, o afirmație despre un joc („pe orice sămânță, jucătorul automat câștigă în cel mult N intrări").
+// Fiecare apăsare caută mai departe printre semințe; un contraexemplu încarcă partida, ca s-o poți rejuca.
+function conjecture() {
+  const day = Math.floor(Date.now() / 864e5), key = "pa-conj-" + day, from = 40 + (+store.get(key) || 0), count = 150;
+  send(`${day}\t${from}\t${count}`); const [id, limit, seed, n] = out(ex.pa_conjecture()).split("\t"), lang = $("lang").value;
+  const fill = (k) => text(k).replaceAll("%G", ([...$("game").options].find(o => o.value === id)?.textContent || id).split(" · ")[0]).replaceAll("%L", limit).replaceAll("%S", seed).replaceAll("%N", n);
+  if (+seed < 0) { store.set(key, String(from - 40 + count)); $("note").textContent = `${fill("conj_stmt")} ${text("conj_none").replaceAll("%N", from - 40 + count)}`; return; }
+  $("game").value = id; $("seed").value = seed; start(); $("note").textContent = `${fill("conj_stmt")} ${fill(+n < 0 ? "conj_miss" : "conj_hit")}`;
+}
+
 // ---------------------------------------------------------------- foaia tipărită
 // Tabla de la începutul partidei, în negru pe alb, cu un cod QR care deschide aceeași sămânță pe telefon.
 function sheet() {
@@ -789,7 +801,7 @@ function setFossil(on) { fossilOn = on; $("fossilbtn").classList.toggle("on", on
 // ---------------------------------------------------------------- lanțul de jocuri
 function chainOpen() {
   const box = $("chainbox"); box.hidden = !box.hidden; if (box.hidden) return;
-  const pool = out(ex.pa_chain_pool()).split("\n"), name = id => [...$("game").options].find(o => o.value === id)?.textContent || id;
+  const pool = out(ex.pa_chain_pool()).split("\n"), name = id => ([...$("game").options].find(o => o.value === id)?.textContent || id).split(" · ")[0];
   $("chaintitle").textContent = text("chain"); $("chainhelp").textContent = text("chain_help"); $("chaingo").textContent = "⛓ " + text("chain_go");
   for (const [sel, none] of [["chain1", false], ["chain2", false], ["chain3", true]]) { if ($(sel).options.length) continue;
     $(sel).replaceChildren(...(none ? [new Option("—", 8)] : []), ...pool.map((id, k) => new Option(name(id), k))); }
@@ -1193,7 +1205,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("relaybtn").title = text("relay"); $("fossilbtn").title = text("fossil"); $("stereobtn").title = text("stereo"); $("storybtn").title = text("story"); $("chainbtn").title = text("chain"); $("sheetbtn").title = text("sheet"); $("bookbtn").title = text("book"); $("vaultbtn").title = text("vault"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("relaybtn").title = text("relay"); $("fossilbtn").title = text("fossil"); $("stereobtn").title = text("stereo"); $("storybtn").title = text("story"); $("chainbtn").title = text("chain"); $("sheetbtn").title = text("sheet"); $("bookbtn").title = text("book"); $("vaultbtn").title = text("vault"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("conjbtn").title = text("conj"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -1204,7 +1216,7 @@ async function boot() {
   ex = (await WebAssembly.instantiate(bytes, {})).instance.exports;
   LANGS = out(ex.pa_langs()).split(",");
   LANGS.forEach(l => $("lang").add(new Option(l.toUpperCase(), l)));
-  const want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ro").slice(0, 2).toLowerCase();
+  const want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ro").split(/[-_]/)[0].toLowerCase();
   $("lang").value = LANGS.includes(want) ? want : "ro"; names();
   $("seed").value = Math.floor(Math.random() * 1e6);
   keys("arrows", [["←","left"],["↑","up"],["↓","down"],["→","right"]]);
@@ -1216,7 +1228,7 @@ async function boot() {
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
   $("listen").onclick = listen; $("annot").onclick = annotate; $("relaybtn").onclick = () => setRelay(!relay.on); $("fossilbtn").onclick = () => setFossil(!fossilOn);
-  $("stereobtn").onclick = () => { if (!use3d) setMode(true); stage.cam.stereo = !stage.cam.stereo; $("stereobtn").classList.toggle("on", !!stage.cam.stereo); }; $("storybtn").onclick = story; $("chainbtn").onclick = chainOpen; $("chaingo").onclick = chainGo; $("arenabreed").onclick = arenaBreed; $("sheetbtn").onclick = sheet; $("bookbtn").onclick = () => { $("bookbox").hidden = !$("bookbox").hidden; bookDraw(); }; $("vaultbtn").onclick = () => setVault($("vaultbox").hidden); $("vaultlock").onclick = vaultLock; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("mosaicbtn").onclick = mosaic;
+  $("stereobtn").onclick = () => { if (!use3d) setMode(true); stage.cam.stereo = !stage.cam.stereo; $("stereobtn").classList.toggle("on", !!stage.cam.stereo); }; $("storybtn").onclick = story; $("chainbtn").onclick = chainOpen; $("chaingo").onclick = chainGo; $("arenabreed").onclick = arenaBreed; $("sheetbtn").onclick = sheet; $("bookbtn").onclick = () => { $("bookbox").hidden = !$("bookbox").hidden; bookDraw(); }; $("vaultbtn").onclick = () => setVault($("vaultbox").hidden); $("vaultlock").onclick = vaultLock; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("conjbtn").onclick = conjecture; $("mosaicbtn").onclick = mosaic;
   $("words").onchange = e => words(e.target.value); $("place").onclick = place; $("coop").onclick = () => setRole((role + 1) % 3); $("arenabtn").onclick = () => setArena($("arena").hidden); $("arenarun").onclick = arenaRun; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
   $("board").addEventListener("pointerdown", feelMove); $("board").addEventListener("pointermove", feelMove); $("board").addEventListener("pointerup", feelUp);
   $("duetin").onchange = e => { if (e.target.value) duet(e.target.value); }; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;

@@ -1,0 +1,305 @@
+won	Pobijedili ste!
+lost	Igra je gotova.
+over	Igra je završena.
+hint	Savjet
+no_hint	Ova igra trenutno nema savjet.
+to_move	na potezu
+winner	pobjeđuje
+duel_help	odigrajte potez, pa pošaljite vezu 🔗 protivniku
+stage	Razina
+stages_won	dobivenih razina
+next_stage	kliknite za sljedeću razinu
+portrait	Portret igre
+portrait_help	Slika nastaje iz vaših poteza: ista igra uvijek daje isti portret.
+listen	Poslušajte igru
+save_image	Spremi sliku
+save_sound	Spremi glazbu (WAV)
+sound	Zvuk
+gallery	Galerija
+aquarium	Akvarij: igre igraju same
+audio_mode	Zvučni način: igra bez zaslona
+audio_help	Alt+strelice pomiču kursor · Alt+Enter pritišće · Alt+R svira redak · Alt+S čita stanje
+row	redak
+col	stupac
+empty	prazno
+selected	odabrano
+raised	visina
+grade	Ocjena
+turning	Prijelomna točka: potez
+chance_fell	vaša šansa za pobjedu pala je s
+to	na
+retry_here	Pokušaj ponovno odavde
+map	Karta: Mandelbrotov skup
+map_help	Dodirnite točku: to je razina. Gumb + povećava oko posljednje odabrane točke.
+intruders_left	Preostali uljezi
+h_intruder	slika slijedi pravilo; kliknite polja koja ga krše
+notes	Komentirana igra
+notes_key	?? grubi propust · ? greška · ! dobar potez · = potez iz savjeta · brojevi: šansa za pobjedu prije → poslije
+your_chance	vaša šansa
+playing	U tijeku
+choose	Odaberite igru
+seed	Početni broj
+new	Nova igra
+help_term	Naredbe: „x y“ = klik na polje · tipka/riječ = naredba · q = izlaz
+help_3d	U 3D-u: povucite za rotaciju, kotačić ili dva prsta za zumiranje, kratki dodir za potez.
+undo	Poništi zadnji potez
+daily	Početni broj dana
+proof	Kopiraj dokaz igre
+proof_copied	Dokaz je kopiran: svatko tko ga otvori može ponoviti i provjeriti igru.
+proof_ok	Dokaz provjeren ponavljanjem
+proof_bad	Nevažeći dokaz
+ghost	Duh
+resumed	Igra je nastavljena gdje ste stali.
+score	Rezultat
+moves	Potezi
+moves_left	preostalih poteza
+tiles_left	Preostale pločice
+to_find	Za pronaći
+mistakes	Greške
+length	Duljina
+you	Vi
+computer	računalo
+opponent	protivnik
+draw	neriješeno
+finished	igra završena
+gold	Zlato
+lives	života
+wave	val
+downed	Oboreno
+food	hrana
+wood	drvo
+workers	slobodni radnici
+time	vrijeme
+coins	Novčići
+days_left	preostalih dana
+diffs_left	Preostale razlike
+distance	Udaljenost
+kicks	udaraca
+ceiling_in	hitaca do spuštanja stropa
+reserve	redaka u pričuvi
+ceiling_stopped	strop se zaustavio
+h_arrows	strelice: lijevo, desno, gore, dolje
+h_sudoku	Kliknite polje, zatim 1–9 (0 briše)
+h_lights	ugasite sva svjetla
+h_cards	kliknite izvor, zatim odredište; drugi klik na istu kartu šalje je gore
+h_tiles	spojite dvije jednake slobodne pločice
+h_words	kliknite prvo i zadnje slovo
+h_letter	upišite slovo
+h_gems	zamijenite dva susjedna dragulja
+h_picture	Klik: popunjeno → označeno prazno → očišćeno. Brojevi daju popunjene skupine u svakom retku i stupcu.
+h_column	kliknite stupac
+h_snake	strelice ili klik u željenom smjeru
+h_reversi	igrajte na označeno polje
+h_tower	kliknite izvan staze: toranj
+h_lane	strelice ili klik na stupac
+h_crew	kliknite hrpu ili prepreku
+h_garden	odaberite kulturu dolje; kliknite gredicu za sjetvu ili žetvu
+h_diff	kliknite polje koje se razlikuje na dvjema slikama
+n_shoot	vaš udarac: odaberite zonu
+n_keep	vi branite: odaberite kamo ćete se baciti
+t_goal	Gol!
+t_saved	Vratar je obranio.
+t_over	Preko grede.
+t_conceded	Primili ste gol.
+t_you_saved	Obranili ste!
+t_they_over	Protivnik je pucao preko grede.
+h_arch	lijevo: ploča kakva je nađena · desno: početna ploča · rekonstruirajte poteze
+why	Zašto radi
+no_why	Ova igra još nema objašnjenje.
+w_lights	Dva pritiska na isto polje poništavaju se, a redoslijed pritisaka nije važan. Ploča je napravljena pritiscima iz tamne, pa ih ponavljanje gasi. Označena polja, za pritisnuti po jednom:
+w_sudoku	Sudoku mreža vrijedi samo ako ima točno jedno rješenje; program ih sve prebroji prije nego vam je preda. Označeni tragovi su nezamjenjivi: bez bilo kojeg od njih mreža bi imala više rješenja. Nezamjenjivih od ukupno:
+w_rule0	Sierpińskijev trokut: polje (x, y) je popunjeno upravo kada x i y, zapisani u bazi 2, nikada nemaju 1 na istom mjestu.
+w_rule1	Sierpińskijev tepih: polje (x, y) je prazno upravo kada x i y, zapisani u bazi 3, imaju znamenku 1 na istom mjestu.
+w_rule2	Thue–Morseova ploča: polje (x, y) je popunjeno upravo kada x XOR y, zapisan u bazi 2, ima paran broj znamenki 1.
+w_rule3	Cantorova prašina: polje (x, y) je popunjeno upravo kada ni x ni y, zapisani u bazi 3, ne sadrže znamenku 1.
+w_mirror	Brojanje počinje od 0, od kuta; slika može biti zrcaljena. Označena polja su ona već pronađena.
+w_julia	Svaka točka z slike zamjenjuje se uvijek iznova sa z² + c, gdje je c konstanta scene. Boja pokazuje nakon koliko koraka točka pobjegne; točke koje nikad ne pobjegnu čine Juliain skup.
+w_arch	Potez gurne sve pločice na jednu stranu i spoji jednake parove jednom. Pravila ne dopuštaju poništavanje poteza, ali ih je malo: četiri smjera i četiri poteza daju najviše 256 putova, a program ih sve isproba da vam da savjet.
+relics	Relikvije
+relic_found	Otkrivena relikvija
+relic0	Središte kardioide (c = 0): z² ima fiksnu točku 0, a Juliain skup je savršena kružnica.
+relic1	Središte lukovice perioda 2 (c = −1): 0 ide u −1 i natrag u 0, zauvijek. Juliain skup ovdje zove se Bazilika.
+relic2	Grlo kraj Doline morskih konjica (c = −0.75): ovdje se kardioida i lukovica dodiruju. Točno iznad, na visini ε, broj koraka do bijega pomnožen s ε približava se π.
+relic3	Misiurewiczeva točka c = i: 0 od početka niti bježi niti se ponavlja; nakon dva koraka upada u ciklus duljine 2. Juliain skup je dendrit, bez unutrašnjosti.
+relic4	Vrh antene (c = −2): 0 ide u −2, zatim u 2 i tamo ostaje. Juliain skup je odsječak od −2 do 2.
+relic5	Središte lukovice perioda 3 (c ≈ −0.1226 + 0.7449i): 0 se vraća u sebe svaka tri koraka. Juliain skup ovdje je Douadyjev zec.
+hall	Turnir u dvorani
+hall_help	Igrači skeniraju kod, igraju na svojim telefonima i pokazuju ovom zaslonu kod svojeg dokaza. Poredak: prvo pobjednici, zatim najmanje poteza.
+hall_scan	Skeniraj dokaze
+hall_paste	ili ovdje zalijepite vezu na dokaz
+hall_no_cam	Ovaj preglednik ne može čitati QR kodove kamerom; zalijepite vezu na dokaz.
+hall_bad	Dokaz odbijen: druga igra, drugi početni broj, nedovršena igra ili oštećen kod.
+hall_ok	Dokaz provjeren
+name	Vaše ime
+qr_long	Igra je predugačka za QR kod; pošaljite vezu na dokaz.
+my_qr	QR kod dokaza
+train	Trening
+train_intro	Trening: ovdje ste pogriješili u ranijoj igri. Pronađite bolji potez.
+train_good	Točno. Ova vježba se vraća za (dana):
+train_bad	Još ne: postojao je bolji potez. Vježba se vraća sutra.
+train_none	Trenutno nema vježbi za rješavanje. Dolaze iz prijelomnih točaka izgubljenih igara.
+duet_paste	Dvoboj: zalijepite prijateljev dokaz iste igre
+duet_split	Razišli ste se u potezu
+duet_same	Igrali ste jednako, od prvog do zadnjeg poteza.
+duet_bad	Dokaz se ne može pročitati ili pripada drugoj igri.
+duet_back	Ponavljanje od razlaza
+friend	vaš prijatelj
+feel	Dodir
+feel_help	Prijeđite prstom po ploči: svaka vrsta polja ima svoju vibraciju i ton. Dvostruki dodir pritišće.
+coop	Suradnja
+coop_guide	Vi ste vodič: vidite samo ono što vaš partner ne može i ne možete ništa pritisnuti. Recite mu naglas što da radi. Kod je za njegov telefon.
+coop_pilot	Vi ste pilot: igrate bez uvida u tragove. Slušajte svojeg vodiča.
+coop_none	Ova se igra ne može igrati u paru s ulogama. Isprobajte Sliku po brojevima, Fraktalnu sliku ili Arheologa.
+arena	Arena automata
+arena_help	Vi ne igrate: pišete pravila, po jedno u retku, a automat igra igru dana. U svakom koraku izvršava se prvo primjenjivo pravilo. Uvjeti: until N, after N, every N.
+arena_run	Pokreni na igri dana
+arena_err	Pravilo nije razumljivo u retku
+h_inv	kliknite skupinu jednakih polja, najmanje
+inv_left	preostalih polja
+w_inv	Pravila ove igre nitko nije napisao: program je odabrao veličinu mreže, boje, veličinu skupine, gravitaciju, dopunjavanje i cilj, a varijantu je zadržao samo zato što ga pohlepni automat (uvijek uzima najveću skupinu, označenu) dobiva, a šest automata koji pritišću nasumce ne dobiva. Cilj je na pola puta između njih. Pokušaj koji je prošao sito:
+worlds	Kontinenti
+world0	Kontinent logike
+world1	Otok podudaranja
+world2	Antena stvarnog vremena
+world3	Obale slika i riječi
+target	ciljna težina
+h_restore	poteza nedostaje u ovoj igri; vratite ih tako da se i dalje završi pobjedom. Slijedi:
+challenge	Izazov
+con0	pobijedite bez ijednog klika u stupcu
+con1	pobijedite s parnim brojem poteza
+con2	pobijedite tako da se stupci vaših klikova čitaju jednako s oba kraja
+con3	pobijedite bez dva uzastopna klika u istom retku
+place	Igra ovog mjesta
+place_ok	Igra ovog mjesta: svi u istom području danas (oko 500 m) dobivaju isti početni broj. Vaša lokacija nikada ne napušta telefon.
+place_no	Preglednik nije dao lokaciju, pa se igra ovog mjesta ne može izračunati.
+menu	Više
+words	Upišite ime ili stih: postaje igra
+words_ok	Igra ovih riječi. Tko god upiše isti tekst dobiva istu igru:
+fair	Pošten dvoboj
+fair_ok	Pošten dvoboj: od današnjih igara ova najbolje odgovara vašoj razini. Svaki igrač pritišće na svojem telefonu; tko dobije svoju igru, pobjeđuje.
+fair_no	Ova igra nema izmjerenu ocjenu, pa se igra ne može prilagoditi vama.
+mosaic	Mozaik događaja
+fair_flat	U ovoj igri sve današnje igre imaju istu ocjenu, pa se dvoboj ne može prilagoditi razinama; odabrana je prva.
+sheet	List za ispis
+sheet_help	Rješavajte na papiru; skenirajte kod da biste istu igru otvorili na telefonu i provjerili.
+book	Knjiga otvaranja
+book_none	Još nemate završenih igara ove igre. Knjiga se piše iz vaših vlastitih igara, bez savjeta.
+book_head	prvi potezi · igre · dobivene
+vault	Trezor
+vault_first	Trezor je zaključan dobivenom igrom Sudokua ili Fraktalnog uljeza: prvo je dobijte, zatim napišite poruku.
+vault_msg	poruka za zaključavanje
+vault_lock	Zaključaj ovom igrom
+vault_locked	🔒 Poruka je zaključana ovom igrom. Dobijte je da je pročitate.
+vault_open	🔓 Poruka iz trezora:
+vault_no	Trezor se ovdje ne može koristiti: preglednik ne nudi šifriranje na ovoj stranici ili je poruka oštećena.
+h_build	klik na polje mijenja mu boju; izgradite ploču koju pohlepni automat gubi, ali se može očistiti
+arch_greedy	pohlepni ostaje s
+arch_solution	rješenje
+arch_code	kod razine
+h_built	očistite ploču: kliknite skupinu od najmanje dva jednaka polja; ona iznad padaju
+built_play	Igraj izgrađenu razinu
+breed	Nova generacija
+breed_help	Potomci vašeg programa, svaki s jednom do tri mutacije i svojim rezultatom na igri dana. Pritisnite jednog da ga zadržite.
+chain_stage	razina
+chain	Lanac igara
+chain_help	Odaberite dvije ili tri igre. Svaka razina ima proračun poteza, a ono što uštedite u jednoj dodaje se sljedećoj.
+chain_go	Pokreni lanac
+story	Priča igre
+relay	Štafeta
+relay_on	Štafeta: odigrate tri poteza, zatim pokažete kod sljedećem igraču, koji nastavlja istu igru.
+relay_pass	Vaš red je gotov. Sljedeći igrač skenira kod i igra sljedeća tri poteza.
+fossil	Fosil
+fossil_on	Fosil: označena polja su ona koja u ovoj igri najčešće pritišćete. Pobijedite bez dodirivanja.
+fossil_none	Još nemate dovoljno završenih igara ove igre da biste ostavili tragove.
+fossil_ok	pobijedili ste izbjegavši fosile
+fossil_hit	dodirnuli ste fosil ili niste pobijedili
+stereo	Stereoskopski prikaz (za naočale)
+game.diferente-in-fractal	Fraktalne razlike
+game.intrusul-din-fractal	Fraktalni uljez
+game.arhitectul	Arhitekt
+game.tabla-construita	Izgrađena ploča
+game.jocul-inventat	Izmišljena igra
+game.schimb-de-pietre	Zamjena dragulja
+game.echipa-de-drum	Cestovna ekipa
+game.sapte-coloane	Sedam stupaca
+game.perechi-de-piese	Parovi pločica
+game.bile-pe-coloane	Stupčasti mjehurići
+game.tablou-fractal	Fraktalna slika
+game.tablou-din-cifre	Slika po brojevima
+game.sarpele	Zmija
+game.drumul-fractal	Fraktalna cesta
+game.paznicul-stelar	Zvjezdani čuvar
+game.turnuri-pe-traseu	Tornjevi na stazi
+game.reversi	Reversi
+game.reversi-duel	Reversi za dvoje
+game.vanatoare-de-cuvinte	Lov na riječi
+game.ghiceste-cuvantul	Pogodi riječ
+game.puteri-de-doi	Potencije broja dva
+game.sudoku	Sudoku
+game.lant	Lanac igara
+game.restauratorul	Restaurator
+game.arheologul	Arheolog
+game.stinge-luminile	Ugasi svjetla
+game.lovituri-de-departajare	Raspucavanje jedanaesteraca
+game.gradina	Vrt
+game.maraton	Maraton
+site.title	PolyArcade — igre koje možete dokazati
+site.badge	Besplatno · Izvan mreže · Bez računa
+site.tagline	Arkada u jednoj datoteci.
+site.lead	{n} originalnih igara, napisanih od nule u Rustu, koje se igraju u pregledniku u 2D-u i 3D-u. Svaka igra ostavlja dokaz koji svatko može ponoviti i provjeriti — bez poslužitelja, bez reklama, bez praćenja.
+site.play	Igraj sada
+site.source	Izvorni kod
+site.live	Ono što vidite ispod nije videozapis: to su same igre koje se upravo sada igraju same.
+site.sGames	originalnih igara
+site.sFam	obitelji žanrova
+site.sLang	potpuno prevedenih jezika
+site.sSize	KB, cijelo
+site.sSent	poslanih bajtova
+site.hDiff	Što ima, a drugi nemaju
+site.f1	Dokazi, ne rezultati
+site.f1t	Igra se svodi na kratki niz znakova: igru, početni broj i poteze. Tko ga primi, ponovi ga i vidi točno isti ishod. Ljestvica izgrađena na taj način ne može se prevariti i ne treba račun.
+site.f2	Zajedno, bez interneta
+site.f2t	Turnir u dvorani, suradnja na dva telefona, štafeta, dvoboj slovima: sve putuje QR kodovima i vezama. Veliki zaslon prikazuje igru, telefoni je igraju, a domaćin provjerava svaki dokaz.
+site.f3	Analiza kao u šahu
+site.f3t	Nakon igre vidite potez u kojem ste izgubili, svaki potez s njegovom oznakom i vježbe izrađene od vaših vlastitih grešaka koje se vraćaju nakon nekoliko dana. Automatski igrači koji to rade isti su oni koji mjere težinu.
+site.f4	Fraktali su sadržaj
+site.f4t	Karta razina je Mandelbrotov skup: svaka točka je igra, a mjesta s imenima u matematici kriju relikvije. Scene, ceste i portret svake igre dolaze iz istih formula, a ne iz nacrtanih slika.
+site.f5	Čak i bez zaslona
+site.f5t	Igre na poteze mogu se igrati zvukom i dodirom: ploča se čita naglas, svako polje ima svoj ton i vibraciju, a svaka igra postaje kratka skladba koju možete slušati i spremiti.
+site.f6	Napišite vlastitog igrača
+site.f6t	U Areni ne igrate: pišete nekoliko pravila za automat, a zatim ga uzgajate mutacijama. U Arhitektu gradite razine koje automat gubi. To je programiranje predstavljeno kao igra.
+site.hGames	Igre
+site.gamesNote	Dodirnite igru da je otvorite. Svi nazivi, pravila i razine su originalni.
+site.hShots	Iz aplikacije
+site.c1	3D prikaz, ručno napisan u WebGL-u
+site.c2	Igra u stvarnom vremenu
+site.c3	Stereoskopski prikaz, za naočale
+site.c4	Izbornik, svaka značajka po imenu
+site.c5	Karta: Mandelbrotov skup
+site.c6	Turnir u dvorani, s kodom igre
+site.hHow	Kako započeti
+site.h1	Otvorite stranicu za igru. Ništa se ne instalira i ništa se ne traži.
+site.h2	Odaberite igru i početni broj ili pritisnite „Početni broj dana“ da dobijete igru koju danas svi imaju.
+site.h3	Spremite stranicu za igru na telefon ili USB stick: radi bez interneta koliko god želite.
+site.hClean	Clean-room i iskrenost
+site.clean	PolyArcade je krenuo od žanrova kataloga ležernih igara, ali ne sadrži ništa iz njega: ni naslov, ni priču, ni razinu, ni sliku, ni redak koda. Referentne igre nikada nisu preuzete, pokrenute ni rastavljene. Svako je pravilo napisano iznova i pokriveno testovima.
+site.limits	Što još nije: još nije provjeren na pravim telefonima; zvučni i dodirni prikaz nisu isprobani sa slijepim korisnicima; prijevode nisu pregledali izvorni govornici; izmjerena težina razlikuje igre samo za dio kataloga. Grafika je generirana, ne crtana.
+site.hBuild	Za one koji žele kod
+site.build	Rust, bez vanjskih ovisnosti; most prema pregledniku i 3D prikazivač napisani su ručno. Licenca Apache-2.0.
+site.footer	Neovisan osobni projekt · Fără Frontiere · trade-free
+site.contact	Pitanja i ispravci
+site.version	Verzija
+site.updated	Zadnje ažuriranje
+site.rPlay	Igraj u pregledniku
+site.rDoc	Dokumentacija
+site.rGuide	Cjeloviti tehnički vodič (na rumunjskom): svaka igra i značajka, s njezinim ograničenjima
+site.rChanges	Povijest verzija
+site.rClean	Pravilo clean-room
+site.rLic	Licenca
+site.rBuild	Izgradnja
+site.skip	Preskoči na sadržaj
+conj	Slutnja dana
+conj_stmt	%G: za svaki početni broj automatski igrač pobjeđuje u najviše %L poteza. Traži se protuprimjer.
+conj_hit	Protuprimjer: za početni broj %S automatskom igraču treba %N poteza, iznad granice od %L. Igra je učitana.
+conj_miss	Protuprimjer: za početni broj %S automatski igrač uopće ne pobjeđuje. Igra je učitana.
+conj_none	Među isprobanih %N početnih brojeva nema protuprimjera. To ne dokazuje tvrdnju; pritisnite ponovno za dalje traženje.

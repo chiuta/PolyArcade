@@ -38,6 +38,28 @@ fn autoplay_seeing(game: &mut dyn Game, rng: &mut Rng, slip: usize) -> (Status, 
 /// indiciul nu ajunge pentru a juca (cifra de la Sudoku, alegerea culturii în Grădină).
 const UNGRADED: [&str; 4] = ["maraton", "reversi-duel", "sudoku", "gradina"];
 
+/// Dovada unei partide câștigate de jucătorul automat (fără greșeli), sau `None` dacă nu câștigă.
+pub fn bot_proof(id: &str, seed: u64, lang: &str) -> Option<Proof> {
+    let mut game = create(id, seed, lang)?;
+    let mut log = Vec::new();
+    let mut steps = 0;
+    while game.status() == Status::Playing && steps < STEP_CAP {
+        let input = match game.hint() {
+            Some((x, y)) => replay::Input::Click(x, y),
+            None if game.tick_ms() > 0 => replay::Input::Tick,
+            None => return None,
+        };
+        replay::apply(game.as_mut(), &input);
+        log.push(input);
+        if game.tick_ms() > 0 && !matches!(log.last(), Some(replay::Input::Tick)) {
+            game.tick();
+            log.push(replay::Input::Tick);
+        }
+        steps += 1;
+    }
+    (game.status() == Status::Won).then(|| Proof { id: id.into(), seed, lang: lang.into(), log })
+}
+
 /// Gradul unei partide, de la 1 (iertătoare) la 10 (necruțătoare), măsurat prin 12 partide
 /// jucate automat cu tot mai multe greșeli. `None` dacă jocul nu are indicii.
 pub fn grade(id: &str, seed: u64, lang: &str) -> Option<u8> {

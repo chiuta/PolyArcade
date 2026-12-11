@@ -1,0 +1,305 @@
+won	Njerdan!
+lost	O khelipen agorisajlo.
+over	O khelipen si gata.
+hint	Sfato
+no_hint	Kado khelipen nane les sfato akana.
+to_move	miškil
+winner	njeril
+duel_help	miškisar, pala kodo bičhal o linko 🔗 ke tjo protivniko
+stage	Etapa
+stages_won	njerde etape
+next_stage	klik vaš e aver etapa
+portrait	Portreto e khelimasko
+portrait_help	O patreto avel katar tje miškimata: sa kodo khelipen del sagda sa kodo portreto.
+listen	Šun o khelipen
+save_image	Salvisar o patreto
+save_sound	Salvisar e muzika (WAV)
+sound	Glaso
+gallery	Galerija
+aquarium	Akvarijo: e khelimata khelen pes korkoro
+audio_mode	Audio modo: khel bi ekranosko
+audio_help	Alt+sageci miškin o kursoro · Alt+Enter kikidel · Alt+R bašavel o rindo · Alt+S ginavel o statuso
+row	rindo
+col	kolona
+empty	čučo
+selected	alosardo
+raised	učipen
+grade	Grado
+turning	Bolimasko momento: miškipen
+chance_fell	tji šansa te njeres peli katar
+to	ži ke
+retry_here	Zumav palem katar kathe
+map	E mapa: e Mandelbrot multimja
+map_help	Azba jekh punkto: vov si o nivelo. O butono + baravel paša o agorutno punkto so alosardan.
+intruders_left	Ačhile intrusura
+h_intruder	o patreto phirel pala jekh regula; klik pe celule so phagen la
+notes	Komentime khelipen
+notes_key	?? bari dož · ? dož · ! lačho miškipen · = o miškipen e sfatosko · numerura: šansa te njeres anglal → pala
+your_chance	tji šansa
+playing	Khelel pes
+choose	Alosar jekh khelipen
+seed	Seed
+new	Nevo khelipen
+help_term	Komande: "x y" = klik pe jekh celula · jekh klavija/lav = komanda · q = inkljipen
+help_3d	Ande 3D: cirde te boldes, e rota vaj duj naja vaš zoom, harno azbavipen te kheles.
+undo	Le palpale o agorutno miškipen
+daily	Seed e divesesko
+proof	Kopisar e dovada e khelimaski
+proof_copied	E dovada kopisardi: sako kon putrel la šaj khelel palem thaj verifikil o khelipen.
+proof_ok	E dovada verifikime prin khelipen palem
+proof_bad	Bivalido dovada
+ghost	Čoxano
+resumed	O khelipen džal maj dur katar kaj mukhlan les.
+score	Skoro
+moves	Miškimata
+moves_left	miškimata ačhile
+tiles_left	Ačhile kotora
+to_find	Te arakhes
+mistakes	Doša
+length	Lungipen
+you	Tu
+computer	kompjuteri
+opponent	protivniko
+draw	egalo
+finished	o khelipen si gata
+gold	Sumnakaj
+lives	trajura
+wave	valo
+downed	Peravde
+food	xabe
+wood	kašt
+workers	slobodne butjara
+time	vrjama
+coins	Monede
+days_left	dives ačhile
+diffs_left	Ačhile diference
+distance	Distanca
+kicks	malavimata
+ceiling_in	malavimata ži kaj o tavano mukhel pes tele
+reserve	rindura ande rezerva
+ceiling_stopped	o tavano ačhilo
+h_arrows	sageci: stingo, čačo, opre, tele
+h_sudoku	Klik pe jekh celula, pala kodo 1–9 (0 khosel)
+h_lights	mudar sa e lampi
+h_cards	klik pe sursa, pala kodo pe destinacija; o dujto klik pe sa kodi karta bičhalel la opre
+h_tiles	ker pereka duj identike slobodne kotora
+h_words	klik pe angluni thaj pe agorutni litera
+h_letter	ramosar jekh litera
+h_gems	paruv duj pašutne kuč bara
+h_picture	Klik: pherdi → semnome sar čuči → khosli. E numerura den e pherde grupe ande sako rindo thaj kolona.
+h_column	klik pe jekh kolona
+h_snake	sageci, vaj klik ande direkcija so kames
+h_reversi	khel pe jekh semnome kvadrato
+h_tower	klik avri katar o drom: turno
+h_lane	sageci, vaj klik pe jekh kolona
+h_crew	klik pe jekh gramada vaj pe jekh obstakolo
+h_garden	alosar e kultura tele; klik pe jekh stratura te sadis vaj te kides
+h_diff	klik pe jekh celula so si aver maškar e duj patretura
+n_shoot	tjo malavipen: alosar jekh zona
+n_keep	tu san portari: alosar kaj te xutes
+t_goal	Golo!
+t_saved	O portari astardas la.
+t_over	Opral e bara.
+t_conceded	Lian golo.
+t_you_saved	Astardan la!
+t_they_over	O protivniko malavdas opral e bara.
+h_arch	stingo: e tabla sar arakhli · čačo: e tabla katar o anglunipen · ker palem e miškimata
+why	Sostar kerel buti
+no_why	Kado khelipen nane les inke eksplikacija.
+w_lights	Duj kikidimata pe sa kodi celula khosen pes jekh avres, thaj o rindo e kikidimatengo či kerel khanči. E tabla sas kerdi prin kikidimata katar jekh kali tabla, anda kodo kana keres len palem voj mudarel pes. Semnome celule, te kikides sakone jekhvar:
+w_sudoku	Jekh Sudoku grila si valido numa kana si la čače jekh solucija; o programo ginel len sa anglal te del la tuke. E semnome indikacije či šaj paruvdjon: bi jekhaki lendar e grila avelas la maj but solucije. Biparuvimaske anda sa:
+w_rule0	O Sierpinski trijangulo: e celula (x, y) si pherdi čače kana x thaj y, ramome ande baza 2, nikana naj len 1 pe sa kodi pozicija.
+w_rule1	O Sierpinski kovoro: e celula (x, y) si čuči čače kana x thaj y, ramome ande baza 3, si len e cifra 1 pe sa kodi pozicija.
+w_rule2	E Thue–Morse tabla: e celula (x, y) si pherdi čače kana x XOR y, ramome ande baza 2, si les paro numero katar 1.
+w_rule3	O Cantor praxo: e celula (x, y) si pherdi čače kana či x či y, ramome ande baza 3, naj les e cifra 1.
+w_mirror	O ginipen astarel katar 0, katar jekh kolco; o patreto šaj avel boldo sar ande glinda. E semnome celule si kodola so sas aba arakhle.
+w_julia	Sako punkto z e patretosko si paruvdo palem thaj palem prin z² + c, kaj c si e konstanta e scenaki. E rang sikavel pala sode paša o punkto našel; e punktura so nikana či našen keren e Julia multimja.
+w_arch	Jekh miškipen spidel sa e kotora ande jekh rig thaj phandel e egale pereki jekhvar. Pala e regule e miškimata našti len pes palpale, numa si cerra: štar direkcije thaj štar miškimata den maj but 256 droma, thaj o programo zumavel len sa te del tuke jekh sfato.
+relics	Relikve
+relic_found	Relikva arakhli
+relic0	O centro e kardioidako (c = 0): z² si les o fiksno punkto 0, thaj e Julia multimja si jekh perfekto krugo.
+relic1	O centro e bulbosko e periodako 2 (c = −1): 0 džal ke −1 thaj palpale ke 0, sagda. E Julia multimja kathe bučhol Bazilika.
+relic2	E korr paša e Xar e Paneskere Grastengi (c = −0.75): kathe e kardioida thaj o bulbo azban pes. Vorta opral, ko učipen ε, o numero e pašengo ži ko našipen butjardo ε-sa pašol ke π.
+relic3	O Misiurewicz punkto c = i: 0 či našel, či boldel pes katar o anglunipen; pala duj paša perel ande jekh ciklo lungimasko 2. E Julia multimja si jekh dendrito, bi andrunimasko.
+relic4	O vïrfo e antenako (c = −2): 0 džal ke −2, pala kodo ke 2, thaj ačhel kothe. E Julia multimja si o segmento katar −2 ži ke 2.
+relic5	O centro e bulbosko e periodako 3 (c ≈ −0.1226 + 0.7449i): 0 boldel pes ke peste ke sako trin paša. E Julia multimja kathe si o Douady šošoj.
+hall	Turniro ande sala
+hall_help	E khelne skenin o kodo, khelen pe pengere telefonura thaj sikaven kale ekranoske o kodo pengere dovadako. Klasamento: anglal kon njerdas, pala kodo maj cerra miškimata.
+hall_scan	Skenisar dovade
+hall_paste	vaj lipisar kathe jekh linko dovadako
+hall_no_cam	Kado brauzero našti ginavel QR kodura e kamerasa; lipisar o linko e dovadako.
+hall_bad	E dovada či sas primime: aver khelipen, aver seed, biagorisardo khelipen vaj rimome kodo.
+hall_ok	E dovada verifikime
+name	Tjo anav
+qr_long	O khelipen si but lungo vaš jekh QR kodo; bičhal o linko e dovadako.
+my_qr	QR kodo e dovadako
+train	Treningo
+train_intro	Treningo: kathe kerdan dož ande jekh maj angluno khelipen. Arakh o maj lačho miškipen.
+train_good	Korekto. Kado ekzercicjo boldel pes ande (dives):
+train_bad	Inke na: sas jekh maj lačho miškipen. O ekzercicjo boldel pes tehara.
+train_none	Akana nane nijekh ekzercicjo. Von aven katar e bolimaske momentura e xasarde khelimatenge.
+duet_paste	Dueto: lipisar e dovada jekhe amaleski katar sa kodo khelipen
+duet_split	Ulavdilen ko miškipen
+duet_same	Kheldan identiko, katar o angluno miškipen ži ko agorutno.
+duet_bad	E dovada našti ginavel pes vaj si avere khelimaski.
+duet_back	Khel palem katar o ulavipen
+friend	tjo amal
+feel	Azbavipen
+feel_help	Cirde o naj pe tabla: sako fjalo celulako si les pesko vibracija thaj tono. Dujvar azbavipen kikidel.
+coop	Ko-op
+coop_guide	Tu san o gido: dikhes numa so tjo partnero našti dikhel, thaj našti kikides khanči. Phen leske zurales so te kerel. O kodo si vaš lesko telefono.
+coop_pilot	Tu san o piloto: kheles bi te dikhes e indikacije. Šun tje gidos.
+coop_none	Kado khelipen našti khelel pes ande duj žene rolenca. Zumav Patreto anda Numerura, Fraktalo Patreto vaj O Arxeologo.
+arena	Arena e automatonengi
+arena_help	Tu či kheles: ramos regule, jekh pe linija, thaj o automato khelel o khelipen e divesesko. Ke sako pašo kerel pes e angluni regula so šaj aplikil pes. Kondicije: until N, after N, every N.
+arena_run	Mukh les pe khelipen e divesesko
+arena_err	E regula či sas hakjardi ke linija
+h_inv	klik pe jekh grupa celule sa jekh fjaloske, minimum
+inv_left	celule ačhile
+w_inv	Khonik či ramosardas e regule kale khelimaske: o programo alosardas o baripen e grilako, e ranga, o baripen e grupako, e gravitacija, o pheripen palem thaj o cilo, pala kodo ikerdas e varianta numa anda kodo kaj jekh lakomo automato (so lel sagda e maj bari grupa, e semnome) njeril la thaj šov automatura so kikiden ko hazardo či njerin. O cilo si ko dopaš maškar lende. O zumavipen so nakhlo prin o sito:
+worlds	Kontinentura
+world0	O kontinento e logikako
+world1	E insula e perekengi
+world2	E antena e realone vrjamaki
+world3	E maluri e patretonge thaj e lavenge
+target	cilosko phariipen
+h_restore	miškimata naj ande kado khelipen; čhu len palpale kade te agorisarel pes sa njerdo. Avel:
+challenge	Provokacija
+con0	njer bi nijekhe klikosko ande kolona
+con1	njer paro numerosa miškimata
+con2	njer kade ke e kolone tje klikurenge ginaven pes sa jekh katar solduj agora
+con3	njer bi duje klikurengo jekh pala aver pe sa kodo rindo
+place	O khelipen kale thanesko
+place_ok	O khelipen kale thanesko: sa e manuša katar sa kodi zona adjes (karing 500 m) len sa kodo seed. Tji lokacija nikana či mukhel o telefono.
+place_no	O brauzero či dias lokacija, anda kodo o khelipen kale thanesko našti kalkulil pes.
+menu	Maj but
+words	Ramosar jekh anav vaj jekh verso: kerdjol khelipen
+words_ok	O khelipen kale lavengo. Sako kon ramosarel sa kodo teksto lel sa kodo khelipen:
+fair	Korekto duelo
+fair_ok	Korekto duelo: katar e adjesutne khelimata, kado si kodo so maj mišto avel tje niveloske. Sako khelno kikidel pe pesko telefono; kon njeril pesko khelipen, njeril.
+fair_no	Kado khelipen naj les mesurime grado, anda kodo našti alosarel pes jekh khelipen pala tjo nivelo.
+mosaic	Mozaiko e evenimentosko
+fair_flat	Ande kado khelipen sa e adjesutne khelimata si len sa kodo grado, anda kodo o duelo našti kerel pes pala nivelura; sas alosardo o angluno.
+sheet	Lil vaš printipen
+sheet_help	Ker les pe papiri; skenisar o kodo te putres sa kodo khelipen pe telefono thaj te verifikis.
+book	Pustik e putarimatengi
+book_none	Naj tut inke agorisarde khelimata kale khelimaske. E pustik ramosarel pes katar tje khelimata, bi sfaturengo.
+book_head	anglune miškimata · khelimata · njerde
+vault	O sejfo
+vault_first	O sejfo si phandlo jekhe njerde khelimasa Sudoku vaj O Fraktalo Intruso: njer les anglal, pala kodo ramosar o mesažo.
+vault_msg	o mesažo te phandes
+vault_lock	Phande kale khelimasa
+vault_locked	🔒 Jekh mesažo si phandlo kale khelimasa. Njer les te ginaves les.
+vault_open	🔓 O mesažo katar o sejfo:
+vault_no	O sejfo našti labjarel pes kathe: o brauzero či del kriptacija pe kadi pagina, vaj o mesažo si rimome.
+h_build	o klik pe jekh celula paruvel laki rang; ker jekh tabla so o lakomo automato xasarel la, numa so šaj khosel pes
+arch_greedy	e lakomoske ačhen
+arch_solution	solucija
+arch_code	kodo e nivelosko
+h_built	khos e tabla: klik pe jekh grupa minimum duje celulengi sa jekh fjaloske; kodola opral peren
+built_play	Khel o kerdo nivelo
+breed	Nevi generacija
+breed_help	E čhave tje programoske, sako jekhe ži ke trine mutacijenca thaj pesko rezultato pe khelipen e divesesko. Kikide pe jekh te ikeres les.
+chain_stage	etapa
+chain	Lanco khelimatengo
+chain_help	Alosar duj vaj trin khelimata. Sako etapa si la budžeto miškimatengo, thaj so ikeres ande jekh thol pes ke aver.
+chain_go	Astar o lanco
+story	E paramiči e khelimaski
+relay	Štafeta
+relay_on	Štafeta: keres trin miškimata, pala kodo sikaves o kodo e avere khelneske, so džal maj dur sa kodo khelimasa.
+relay_pass	Tjo rindo agorisajlo. O aver khelno skenil o kodo thaj kerel e aver trin miškimata.
+fossil	O fosilo
+fossil_on	O fosilo: e semnome celule si kodola so kikides maj butivar ande kado khelipen. Njer bi te azbas len.
+fossil_none	Naj tut inke dosta agorisarde khelimata kale khelimaske te mukhes urme.
+fossil_ok	njerdan thaj či azbadan e fosilura
+fossil_hit	azbadan jekh fosilo vaj či njerdan
+stereo	Stereoskopiko dikhipen (vaš okulara)
+game.diferente-in-fractal	Fraktale Diference
+game.intrusul-din-fractal	O Fraktalo Intruso
+game.arhitectul	O Arxitekto
+game.tabla-construita	E Kerdi Tabla
+game.jocul-inventat	O Arakhlo Khelipen
+game.schimb-de-pietre	Paruvipen e Kuč Barrengo
+game.echipa-de-drum	Dromeski Ekipa
+game.sapte-coloane	Efta Kolone
+game.perechi-de-piese	Pereki Kotorengi
+game.bile-pe-coloane	Bule pe Kolone
+game.tablou-fractal	Fraktalo Patreto
+game.tablou-din-cifre	Patreto anda Numerura
+game.sarpele	Sap
+game.drumul-fractal	Fraktalo Drom
+game.paznicul-stelar	Rakhno e Čerxajengo
+game.turnuri-pe-traseu	Turnura pe Drom
+game.reversi	Reversi
+game.reversi-duel	Reversi vaš Duj
+game.vanatoare-de-cuvinte	Rodipen e Lavengo
+game.ghiceste-cuvantul	Arakh o Lav
+game.puteri-de-doi	Putera e Dujeske
+game.sudoku	Sudoku
+game.lant	Lanco khelimatengo
+game.restauratorul	O Restauratori
+game.arheologul	O Arxeologo
+game.stinge-luminile	Mudar e Lampi
+game.lovituri-de-departajare	Penaltura
+game.gradina	E Gradina
+game.maraton	O Maratono
+site.title	PolyArcade — khelimata so šaj dovedis
+site.badge	Bi lovengo · Bi internet · Bi konto
+site.tagline	Jekh arkada ande jekh fajlo.
+site.lead	{n} originale khelimata, ramome katar zero ande Rust, so khelen pes ando brauzero ande 2D thaj 3D. Sako khelipen mukhel jekh dovada so sako šaj khelel palem thaj verifikil — bi serverosko, bi reklamengo, bi dikhimasko pala tute.
+site.play	Khel akana
+site.source	Sursako kodo
+site.live	So dikhes tele nane video: kadala si e khelimata, so khelen pes korkoro, akana.
+site.sGames	originale khelimata
+site.sFam	familije žanrurenge
+site.sLang	pherde čhiba
+site.sSize	KB, sa
+site.sSent	bajtura bičhade
+site.hDiff	So si les thaj aver naj len
+site.f1	Dovade, na skorura
+site.f1t	Jekh khelipen kerdjol jekh harno širo: o khelipen, o seed thaj e miškimata. Kon lel les khelel les palem thaj dikhel čače sa kodo rezultato. Jekh klasamento kerdo kade našti xoxavel pes thaj či trubul konto.
+site.f2	Khetane, bi internet
+site.f2t	Turniro ande sala, ko-op duje telefonurenca, štafeta, duelo prin lila: sa phirel prin QR kodura thaj linkura. Jekh baro ekrano sikavel o khelipen, e telefonura khelen les, thaj o gazda verifikil sako dovada.
+site.f3	Analiza sar ko šaxo
+site.f3t	Pala jekh khelipen dikhes o miškipen kaj xasardan, sako miškipen peske semnosa, thaj ekzercicja kerde katar tje doša so aven palpale pala dives. E automate khelne so keren kado si sa kodola so mesurin o phariipen.
+site.f4	E fraktalura si o kontinuto
+site.f4t	E mapa e nivelurengi si e Mandelbrot multimja: sako punkto si jekh khelipen, thaj e thana so si len anav ande matematika garaven relikve. E scene, e droma thaj o portreto sakone khelimasko aven katar sa kodola formule, na katar xramome patretura.
+site.f5	Vi bi ekranosko
+site.f5t	E khelimata pe rindo šaj khelen pes glasosa thaj azbavimasa: e tabla ginavel pes zurales, sako celula si la pesko tono thaj vibracija, thaj sako khelipen kerdjol jekh harni muzika so šaj šunes thaj salvisares.
+site.f6	Ramosar tje khelnes
+site.f6t	Ande Arena tu či kheles: ramos varesode regule vaš jekh automato, pala kodo baravdes les prin mutacije. Ando Arxitekto keres nivelura so o automato xasarel. Si programipen, sikado sar khelipen.
+site.hGames	E khelimata
+site.gamesNote	Azba jekh khelipen te putres les. Sa e anava, e regule thaj e nivelura si originale.
+site.hShots	Anda e aplikacija
+site.c1	O 3D dikhipen, ramome vastesa ande WebGL
+site.c2	Jekh khelipen ande realo vrjama
+site.c3	O stereoskopiko dikhipen, vaš okulara
+site.c4	O menjuo, sako funkcija pe anav
+site.c5	E mapa: e Mandelbrot multimja
+site.c6	O turniro ande sala, e kodosa e khelimasko
+site.hHow	Sar te astares
+site.h1	Putar e pagina e khelimaski. Khanči či instalil pes thaj khanči či mangel pes.
+site.h2	Alosar jekh khelipen thaj jekh seed, vaj kikide "Seed e divesesko" te les o khelipen so si sakones adjes.
+site.h3	Salvisar e pagina e khelimaski pe tjo telefono vaj pe jekh USB stiko: kerel buti bi internet sode kames.
+site.hClean	Clean-room thaj čačipen
+site.clean	PolyArcade astardas katar e žanrura jekhe katalogoske lokhe khelimatengo, numa naj les khanči lestar: nijekh titlo, paramiči, nivelo, patreto vaj linija kodoski. E referencake khelimata nikana či sas deskerkime, mukhle vaj dezasemblime. Sako regula si ramome nevestar thaj učhardi testurenca.
+site.limits	So inke nane: inke či sas verifikime pe čače telefonura; o dikhipen prin glaso thaj azbavipen či sas zumavdo korre labjarnenca; e boldimata či sas dikhle katar dajake vorbitora; o mesurime phariipen ulavel e khelimata numa vaš jekh rig e katalogoski. E grafika si generime, na xramome.
+site.hBuild	Vaš kodola so kamen o kodo
+site.build	Rust, bi nijekhe avrutne dependencako; o podo karing o brauzero thaj o 3D renderero si ramome vastesa. Licenca Apache-2.0.
+site.footer	Jekh biphandlo personalo projekto · Fără Frontiere · trade-free
+site.contact	Pučhimata thaj korekcije
+site.version	Versija
+site.updated	Agorutno nevjaripen
+site.rPlay	Khel ando brauzero
+site.rDoc	Dokumentacija
+site.rGuide	O pherdo tehniko gido (ande rumunikani čhib): sako khelipen thaj funkcija, peske limiturenca
+site.rChanges	Historija e versijengi
+site.rClean	E clean-room regula
+site.rLic	Licenca
+site.rBuild	Keripen
+site.skip	Xuti ko kontinuto
+conj	Konjektura e divesesko
+conj_stmt	%G: pe sako seed, o automato khelno njeril ande maximum %L miškimata. Rodel pes jekh kontraprimer.
+conj_hit	Kontraprimer: pe seed %S o automato khelno trubul %N miškimata, opral o limito e %L. O khelipen si ladime.
+conj_miss	Kontraprimer: pe seed %S o automato khelno či njeril khanikana. O khelipen si ladime.
+conj_none	Naj kontraprimer maškar %N seeduri zumavde. Kado či dovedinel e tvrdiba; kikide palem te rodes maj dur.
