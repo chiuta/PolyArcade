@@ -32,6 +32,10 @@
   #mapbox { display:flex; gap:12px; align-items:flex-start; margin:10px 0; flex-wrap:wrap; }
   #map { width:200px; height:200px; flex:0 0 auto; border-radius:10px; cursor:crosshair; touch-action:manipulation; }
   #mapbox p { color:var(--mute); font-size:.82rem; margin:4px 0 0; max-width:150px; }
+  #notes { font-size:.86rem; margin:8px 0; } #notes p { color:var(--mute); font-size:.78rem; margin:2px 0 6px; }
+  #noteslist { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:4px; }
+  #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
+  #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #turn { color:#ffb199; font-size:.9rem; margin:8px 0; }
   #after { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
   #portrait { width:132px; height:132px; flex:0 0 auto; border-radius:10px; }
@@ -77,9 +81,10 @@
     <div>
       <strong id="ptitle"></strong>
       <p id="phelp"></p>
-      <div class="keys"><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
+      <div class="keys"><button id="annot">📝</button><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
     </div>
   </section>
+  <div id="notes" hidden><strong id="notestitle"></strong><p id="noteskey"></p><ol id="noteslist"></ol></div>
   <div id="gallery"></div>
   <div class="keys" id="arrows"></div>
   <div class="keys" id="digits"></div>
@@ -95,6 +100,7 @@ const PAL = { // fundal, text
 const LANGS = ["ro", "en", "fr", "it", "es", "pt", "de", "hu"];
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder(), dec = new TextDecoder();
+let gradeNow = 0, chanceNow = 0, assisted = false;
 let mapC = [-0.6, 0], mapHalf = 1.5, mapPt = null;
 let lastStatus = "playing", actx = null, muted = false, ears = false, cur = [0, 0], lastInfo = "", aquarium = false, aqSteps = 0, aqWait = 0;
 let ex, view = null, ghost = null, hintAt = null, hintTimer = 0, clockMs = -1, timer = 0, use3d = false, stage = null;
@@ -442,11 +448,38 @@ function gallery() {
   return list;
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
-  if (!seen) { turning(); visit(proof); }
+  $("notes").hidden = true;
+  if (!seen) { turning(); visit(proof); learn(); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
   if (!seen) { const list = gallery().filter(p => p !== proof); list.unshift(proof); store.set("pa-gallery", JSON.stringify(list.slice(0, 14))); gallery(); }
 }
+// ---------------------------------------------------------------- șansa ta
+// Un nivel al jucătorului pe fiecare joc, pe aceeași scară cu gradul (1–10), ținut doar în acest browser.
+// Șansa afișată vine din diferența dintre gradul partidei și nivelul tău; fiecare partidă jucată
+// fără indicii îl corectează puțin, în sus sau în jos.
+function skills() { try { return JSON.parse(store.get("pa-skill") || "{}"); } catch { return {}; } }
+const expect = (grade, level) => 1 / (1 + Math.pow(10, (grade - level) / 4));
+function learn() {
+  if (!gradeNow || assisted || aquarium || view.status === "over") return;
+  const all = skills(), id = $("game").value, level = all[id] ?? 5;
+  all[id] = Math.max(0, Math.min(11, level + .8 * ((view.status === "won" ? 1 : 0) - expect(gradeNow, level))));
+  store.set("pa-skill", JSON.stringify(all));
+}
+
+// ---------------------------------------------------------------- partida adnotată
+// Fiecare mutare, cu semnul ei și cu șansa de câștig înainte și după. Un clic pe o mutare
+// întoarce partida în acel punct, cu indiciul de atunci.
+function annotate() {
+  const lines = out(ex.pa_annotate()).trim(); $("notes").hidden = !lines; if (!lines) { $("note").textContent = text("no_hint"); return; }
+  $("notestitle").textContent = text("notes"); $("noteskey").textContent = text("notes_key");
+  $("noteslist").replaceChildren(...lines.split("\n").map(l => { const [at, move, before, after, mark, x, y, hx, hy] = l.split("\t"), li = document.createElement("li");
+    li.textContent = `${move}.${+x >= 0 ? ` (${+x + 1},${+y + 1})` : ""} ${mark} ${before}→${after}%`; li.className = mark.includes("?") ? "bad" : mark === "!" || mark === "=" ? "good" : "";
+    li.onclick = () => { if (!ex.pa_rewind(+at)) return; assisted = true; clearTimeout(hintTimer); hintAt = +hx >= 0 ? [+hx, +hy] : null;
+      lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; $("notes").hidden = true; clockMs = -1; refresh(); };
+    return li; }));
+}
+
 // ---------------------------------------------------------------- punctul de cotitură
 // După o partidă pierdută: mutarea la care automatul, continuând din locul tău, a început să piardă și el.
 function turning() {
@@ -455,7 +488,7 @@ function turning() {
   const [at, move, before, after, x, y] = t.split("\t").map(Number);
   $("turntext").textContent = `${text("turning")} ${move} · ${text("chance_fell")} ${before}% ${text("to")} ${after}%.`;
   $("retry").textContent = "↩ " + text("retry_here"); $("turn").hidden = false;
-  $("retry").onclick = () => { if (!ex.pa_rewind(at)) return; clearTimeout(hintTimer); hintAt = x >= 0 ? [x, y] : null;
+  $("retry").onclick = () => { if (!ex.pa_rewind(at)) return; assisted = true; clearTimeout(hintTimer); hintAt = x >= 0 ? [x, y] : null;
     lastStatus = "playing"; $("turn").hidden = true; $("after").hidden = true; clockMs = -1; refresh(); };
 }
 
@@ -577,13 +610,14 @@ function retime() {  // (re)pornește ceasul jocurilor în timp real
   clearInterval(timer); clockMs = ex.pa_tick_ms();
   if (clockMs > 0) timer = setInterval(() => { if (view.status === "playing") { ex.pa_tick(); refresh(); } }, clockMs);
 }
-function showGrade() { $("grade").textContent = ""; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
-  setTimeout(() => { const g = ex.pa_grade(); $("grade").textContent = g ? `· ${text("grade")} ${g}/10` : ""; }, 30); }
-function run() { hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
+function showGrade() { $("grade").textContent = ""; gradeNow = 0; if (aquarium) return;   // măsurat prin 12 partide automate: după desen, nu înaintea lui
+  setTimeout(() => { const g = gradeNow = ex.pa_grade(); chanceNow = g ? expect(g, skills()[$("game").value] ?? 5) : 0;
+    $("grade").textContent = g ? `· ${text("grade")} ${g}/10 · ${text("your_chance")} ${Math.round(chanceNow * 100)}%` : ""; }, 30); }
+function run() { assisted = false; $("notes").hidden = true; hintAt = null; clockMs = -1; lastStatus = "playing"; $("after").hidden = true; refresh(); }
 function hint() {
   const h = ex.pa_hint(); clearTimeout(hintTimer);
   if (!h) { hintAt = null; $("note").textContent = text("no_hint"); refresh(); return; }
-  hintAt = [h & 255, (h >> 8) & 255]; $("note").textContent = ""; refresh();
+  assisted = true; hintAt = [h & 255, (h >> 8) & 255]; $("note").textContent = ""; refresh();
   hintTimer = setTimeout(() => { hintAt = null; refresh(); }, 4000);
 }
 function start(keepNote) {
@@ -624,7 +658,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof");
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -645,7 +679,7 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen;
+  $("listen").onclick = listen; $("annot").onclick = annotate;
   $("savepng").onclick = () => download("polyarcade-portret.png", $("portrait").toDataURL("image/png"));
   $("savewav").onclick = () => { const u = URL.createObjectURL(wav($("after").dataset.proof)); download("polyarcade-partida.wav", u); setTimeout(() => URL.revokeObjectURL(u), 5000); };
   $("aqua").onclick = () => setAquarium(!aquarium); $("ears").onclick = () => setEars(!ears);

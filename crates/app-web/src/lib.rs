@@ -71,6 +71,10 @@ fn status_code(s: Status) -> u32 {
 fn act(input: Input) {
     SESSION.with(|s| {
         if let Some(s) = s.borrow_mut().as_mut() {
+            // După sfârșit nu se mai joacă și nu se mai înregistrează nimic: dovada se oprește la ultima mutare.
+            if s.game.status() != polyarcade_core::Status::Playing {
+                return;
+            }
             replay::apply(s.game.as_mut(), &input);
             if s.proof.log.len() < replay::MAX_STEPS {
                 s.proof.log.push(input);
@@ -226,6 +230,18 @@ pub extern "C" fn pa_turning() -> *const u8 {
         s.borrow().as_ref().and_then(|s| analysis::turning_point(&s.proof)).map_or(String::new(), |t| {
             let (x, y) = t.better.map_or((-1, -1), |(x, y)| (x as i64, y as i64));
             format!("{}\t{}\t{}\t{}\t{x}\t{y}", t.at, t.move_no, t.before, t.after)
+        })
+    }))
+}
+
+/// Adnotarea partidei curente, o linie pe mutare:
+/// `index \t mutare \t înainte \t după \t semn \t x \t y \t ix \t iy` (−1 unde lipsește celula).
+#[no_mangle]
+pub extern "C" fn pa_annotate() -> *const u8 {
+    output(SESSION.with(|s| {
+        s.borrow().as_ref().and_then(|s| analysis::annotate(&s.proof)).map_or(String::new(), |notes| {
+            let cell = |c: Option<(usize, usize)>| c.map_or("-1\t-1".to_string(), |(x, y)| format!("{x}\t{y}"));
+            notes.iter().map(|n| format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\n", n.at, n.move_no, n.before, n.after, n.mark, cell(n.played), cell(n.better))).collect()
         })
     }))
 }

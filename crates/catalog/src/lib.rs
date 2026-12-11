@@ -28,6 +28,7 @@ const fn e(id: &'static str, family: &'static str, names: [&'static str; 8]) -> 
 //                                             ro, en, fr, it, es, pt, de, hu
 pub const GAMES: &[Entry] = &[
     e("diferente-in-fractal", "F1", ["Diferențe în fractal", "Fractal Differences", "Différences fractales", "Differenze nel frattale", "Diferencias en el fractal", "Diferenças no fractal", "Fraktal-Unterschiede", "Fraktálkülönbségek"]),
+    e("intrusul-din-fractal", "F1", ["Intrusul din fractal", "The Fractal Intruder", "L'intrus du fractal", "L'intruso nel frattale", "El intruso del fractal", "O intruso do fractal", "Der Eindringling im Fraktal", "Betolakodó a fraktálban"]),
     e("schimb-de-pietre", "F2", ["Schimb de pietre", "Gem Swap", "Échange de gemmes", "Scambio di gemme", "Cambio de gemas", "Troca de gemas", "Steintausch", "Kőcsere"]),
     e("echipa-de-drum", "F3", ["Echipa de drum", "Road Crew", "L'équipe de la route", "La squadra della strada", "La cuadrilla del camino", "A equipa da estrada", "Der Straßentrupp", "Útépítő brigád"]),
     e("sapte-coloane", "F4", ["Șapte coloane", "Seven Columns", "Sept colonnes", "Sette colonne", "Siete columnas", "Sete colunas", "Sieben Spalten", "Hét oszlop"]),
@@ -54,6 +55,7 @@ pub const GAMES: &[Entry] = &[
 pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
     Some(match id {
         "diferente-in-fractal" => Box::new(engine_scenes::FractalDifferences::new(seed)),
+        "intrusul-din-fractal" => Box::new(engine_scenes::FractalIntruder::new(seed)),
         "schimb-de-pietre" => Box::new(engine_grid::GemSwap::new(seed)),
         "echipa-de-drum" => Box::new(engine_crew::RoadCrew::new(seed)),
         "sapte-coloane" => Box::new(engine_cards::SevenColumns::new(seed)),
@@ -92,8 +94,8 @@ pub struct Marathon {
 }
 
 /// Jocurile care pot fi etape: partide scurte, cu final limpede.
-const SPRINTS: [&str; 12] = [
-    "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal",
+const SPRINTS: [&str; 13] = [
+    "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal", "intrusul-din-fractal",
     "perechi-de-piese", "sarpele", "drumul-fractal", "paznicul-stelar", "tablou-fractal", "bile-pe-coloane", "reversi",
 ];
 
@@ -365,7 +367,7 @@ mod tests {
     /// Cine urmează indiciile câștigă: indiciile sunt corecte, nu doar permise.
     #[test]
     fn following_hints_wins_the_games_that_promise_it() {
-        for id in ["stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
+        for id in ["stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "intrusul-din-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
             for seed in 0..8 {
                 let mut g = create(id, seed, "ro").unwrap();
                 let mut steps = 0;

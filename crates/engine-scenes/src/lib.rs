@@ -125,6 +125,119 @@ impl Game for FractalDifferences {
     }
 }
 
+// ------------------------------------------------------------- Intrusul din fractal
+/// Un desen autosimilar în care câteva celule încalcă regula. Jucătorul nu caută un obiect,
+/// ci o abatere de la o lege pe care o deduce privind.
+pub struct FractalIntruder {
+    n: usize,
+    rule: usize,
+    cells: Vec<bool>,
+    wrong: Vec<bool>,
+    found: Vec<bool>,
+    mistakes: u32,
+}
+
+const INTRUDERS: usize = 5;
+
+/// Regulile: (latura grilei, legea). Toate sunt fractali clasici pe grilă.
+fn law(rule: usize, x: usize, y: usize) -> bool {
+    match rule {
+        0 => fractal::sierpinski(x, y),                           // triunghiul lui Sierpinski
+        1 => fractal::carpet(x, y),                               // covorul lui Sierpinski
+        2 => (x ^ y).count_ones() % 2 == 0,                       // tabla Thue–Morse
+        _ => !has_one_in_base3(x) && !has_one_in_base3(y),        // praful lui Cantor
+    }
+}
+fn has_one_in_base3(mut v: usize) -> bool {
+    while v > 0 {
+        if v % 3 == 1 {
+            return true;
+        }
+        v /= 3;
+    }
+    false
+}
+const SIDES: [usize; 4] = [8, 9, 8, 9];
+
+impl FractalIntruder {
+    pub fn new(seed: u64) -> Self {
+        let mut rng = Rng::new(seed ^ 0x696e_7472);
+        let rule = rng.below(SIDES.len());
+        let n = SIDES[rule];
+        let (flip_x, flip_y) = (rng.below(2) == 1, rng.below(2) == 1);
+        let mut cells: Vec<bool> = (0..n * n)
+            .map(|i| law(rule, if flip_x { n - 1 - i % n } else { i % n }, if flip_y { n - 1 - i / n } else { i / n }))
+            .collect();
+        let mut order: Vec<usize> = (0..n * n).collect();
+        rng.shuffle(&mut order);
+        let mut wrong = vec![false; n * n];
+        for &i in &order[..INTRUDERS] {
+            cells[i] = !cells[i];
+            wrong[i] = true;
+        }
+        FractalIntruder { n, rule, cells, wrong, found: vec![false; n * n], mistakes: 0 }
+    }
+    pub fn rule(&self) -> usize {
+        self.rule
+    }
+    pub fn side(&self) -> usize {
+        self.n
+    }
+    pub fn intruders(&self) -> Vec<(usize, usize)> {
+        (0..self.n * self.n).filter(|&i| self.wrong[i]).map(|i| (i % self.n, i / self.n)).collect()
+    }
+    fn left(&self) -> usize {
+        (0..self.n * self.n).filter(|&i| self.wrong[i] && !self.found[i]).count()
+    }
+}
+
+impl Game for FractalIntruder {
+    fn view(&self) -> View {
+        let mut v = View::new(self.n, self.n);
+        for i in 0..self.n * self.n {
+            let (x, y) = (i % self.n, i / self.n);
+            if self.found[i] {
+                v.set(x, y, "◆", bg::GOOD, true);
+                v.lift(x, y, 1);
+            } else if self.cells[i] {
+                v.set(x, y, "■", bg::ALT, false);
+                v.lift(x, y, 2);
+            } else {
+                v.set(x, y, "", bg::DIM, false);
+            }
+        }
+        v.info = format!("{{intruders_left}}: {}  ·  {{mistakes}}: {}/{}  ·  {{h_intruder}}", self.left(), self.mistakes, MISTAKES);
+        v
+    }
+    fn click(&mut self, x: usize, y: usize) {
+        if x >= self.n || y >= self.n || self.status() != Status::Playing {
+            return;
+        }
+        let i = y * self.n + x;
+        if self.found[i] {
+            return;
+        }
+        if self.wrong[i] {
+            self.found[i] = true;
+        } else {
+            self.mistakes += 1;
+        }
+    }
+    fn key(&mut self, _k: &str) {}
+    fn hint(&self) -> Option<(usize, usize)> {
+        (0..self.n * self.n).find(|&i| self.wrong[i] && !self.found[i]).map(|i| (i % self.n, i / self.n))
+    }
+    fn status(&self) -> Status {
+        if self.left() == 0 {
+            Status::Won
+        } else if self.mistakes >= MISTAKES {
+            Status::Lost
+        } else {
+            Status::Playing
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -160,6 +273,43 @@ mod tests {
         kinds.sort();
         kinds.dedup();
         assert!(kinds.len() >= 4);
+    }
+
+    #[test]
+    fn intruders_break_a_real_rule_and_can_all_be_found() {
+        let mut rules = [0usize; 4];
+        for seed in 0..80 {
+            let mut g = FractalIntruder::new(seed);
+            rules[g.rule()] += 1;
+            let n = g.side();
+            assert_eq!(g.intruders().len(), INTRUDERS);
+            assert_eq!(g.view(), FractalIntruder::new(seed).view());
+            // Fără intruși, desenul respectă legea într-una dintre cele patru oglindiri.
+            let clean: Vec<bool> = (0..n * n).map(|i| g.cells[i] != g.wrong[i]).collect();
+            let fits = (0..4).any(|m| (0..n * n).all(|i| {
+                let (x, y) = (if m & 1 == 1 { n - 1 - i % n } else { i % n }, if m & 2 == 2 { n - 1 - i / n } else { i / n });
+                clean[i] == law(g.rule(), x, y)
+            }));
+            assert!(fits, "seed {seed}");
+            for (x, y) in g.intruders() {
+                assert_eq!(g.status(), Status::Playing);
+                g.click(x, y);
+                g.click(x, y);
+            }
+            assert_eq!((g.status(), g.mistakes), (Status::Won, 0));
+            assert!(g.hint().is_none());
+        }
+        assert!(rules.iter().all(|&r| r >= 8), "regulile apar inegal: {rules:?}");
+        // Trei clicuri pe celule care respectă regula pierd partida.
+        let mut g = FractalIntruder::new(1);
+        let honest: Vec<usize> = (0..g.side() * g.side()).filter(|&i| !g.wrong[i]).take(3).collect();
+        for i in honest {
+            g.click(i % g.side(), i / g.side());
+        }
+        assert_eq!(g.status(), Status::Lost);
+        // Praful lui Cantor pe 9×9 are 16 celule pline; tabla Thue–Morse e pe jumătate plină.
+        assert_eq!((0..81).filter(|&i| law(3, i % 9, i / 9)).count(), 16);
+        assert_eq!((0..64).filter(|&i| law(2, i % 8, i / 8)).count(), 32);
     }
 
     #[test]

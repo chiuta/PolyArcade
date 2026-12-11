@@ -4,11 +4,11 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.15.0)
+## Stare (v0.16.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
-| F1 Scene | `engine-scenes` | Diferențe în fractal (două imagini Julia, șase diferențe) |
+| F1 Scene | `engine-scenes` | Diferențe în fractal (două imagini Julia, șase diferențe); Intrusul din fractal (un desen făcut după o regulă — triunghiul lui Sierpinski, covorul, șirul Thue–Morse sau praful lui Cantor — cu cinci celule care o încalcă; trei greșeli permise) |
 | F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări) |
 | F3 Gestiune | `engine-crew` | Echipa de drum (muncitori, resurse, obstacole, limită de timp) |
 | F4 Cărți | `engine-cards` | Șapte coloane |
@@ -84,6 +84,9 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 
 - **Gradul** (1–10) al unei semințe vine din 12 partide automate cu tot mai multe greșeli: cu cât automatul mai câștigă, cu atât partida e mai iertătoare. E determinist și apare lângă linia de informații. Paisprezece jocuri au grad; la cele în care indiciile duc mereu la victorie gradul este mereu 1, deci spune ceva doar la jocurile cu risc (Bile pe coloane, Schimb de pietre, Turnuri pe traseu, Reversi, Drumul fractal).
 - **Punctul de cotitură**: după o partidă pierdută, pagina arată mutarea la care șansa de câștig, estimată prin continuări automate, a scăzut cel mai mult, și oferă reluarea partidei dinaintea ei, cu indiciul de atunci.
+- **Partida adnotată** (📝, după sfârșit): cel mult 30 de mutări răspândite egal, fiecare cu șansa de câștig dinainte și de după și cu un semn (`??` pierdere de cel puțin 50 de puncte, `?` de cel puțin 25, `!` câștig de cel puțin 25, `=` mutarea este chiar indiciul). Un clic pe o mutare întoarce partida acolo. Șansele sunt estimări din opt continuări automate, deci aproximative.
+- **Șansa ta**: lângă grad, pagina arată șansa ta de a câștiga partida aceea. Vine dintr-un nivel pe fiecare joc, pe aceeași scară cu gradul, ținut doar în browser și corectat după fiecare partidă jucată fără indicii, fără reluări și în afara acvariului.
+- După sfârșitul unei partide nu se mai înregistrează nicio intrare: dovada se oprește la ultima mutare.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

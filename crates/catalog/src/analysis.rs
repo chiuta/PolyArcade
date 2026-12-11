@@ -71,7 +71,7 @@ pub struct Turning {
     pub better: Option<(usize, usize)>,
 }
 
-const ROLLS: u64 = 4;
+const ROLLS: u64 = 8;
 const CHECKPOINTS: usize = 30;
 
 fn state_at(proof: &Proof, upto: usize) -> Option<Box<dyn Game>> {
@@ -93,10 +93,26 @@ fn chance(proof: &Proof, upto: usize) -> Option<u8> {
     Some((wins * 100 / ROLLS) as u8)
 }
 
-/// Caută punctul de cotitură al unei partide pierdute. `None` dacă partida nu e pierdută,
-/// dacă jocul nu are indicii sau dacă nicio mutare nu a scăzut șansa cu cel puțin un sfert.
-pub fn turning_point(proof: &Proof) -> Option<Turning> {
-    if UNGRADED.contains(&proof.id.as_str()) || state_at(proof, proof.log.len())?.status() != Status::Lost {
+/// O mutare adnotată, ca în șah.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Note {
+    pub at: usize,
+    pub move_no: usize,
+    pub before: u8,
+    pub after: u8,
+    /// `??` gafă, `?` greșeală, `!` mutare care ridică șansa, `=` mutarea indiciului, `` fără semn.
+    pub mark: &'static str,
+    /// Celula jucată (dacă mutarea a fost un clic) și celula indiciului din acel moment.
+    pub played: Option<(usize, usize)>,
+    pub better: Option<(usize, usize)>,
+}
+
+/// Adnotează mutările unei partide încheiate: șansa de câștig înainte și după fiecare,
+/// estimată prin continuări automate. Cel mult CHECKPOINTS mutări, răspândite egal.
+/// `None` dacă partida nu s-a încheiat sau jocul nu poate fi jucat de automat.
+pub fn annotate(proof: &Proof) -> Option<Vec<Note>> {
+    let end = state_at(proof, proof.log.len())?.status();
+    if end == Status::Playing || UNGRADED.contains(&proof.id.as_str()) {
         return None;
     }
     grade(&proof.id, proof.seed, &proof.lang)?; // doar jocurile pe care automatul le poate juca
@@ -104,30 +120,47 @@ pub fn turning_point(proof: &Proof) -> Option<Turning> {
     if moves.is_empty() {
         return None;
     }
-    // Cel mult CHECKPOINTS mutări, răspândite egal; ultima e mereu printre ele.
     let stride = moves.len().div_ceil(CHECKPOINTS);
     let mut picks: Vec<usize> = (0..moves.len()).step_by(stride).collect();
     if *picks.last()? != moves.len() - 1 {
-        picks.push(moves.len() - 1);
+        picks.push(moves.len() - 1); // ultima mutare e mereu printre ele
     }
     let chances: Vec<u8> = picks.iter().map(|&k| chance(proof, moves[k])).collect::<Option<_>>()?;
-    let mut best: Option<(u8, usize)> = None;
-    for j in 0..picks.len() {
-        let after = chances.get(j + 1).copied().unwrap_or(0); // după ultima mutare partida e pierdută
-        let drop = chances[j].saturating_sub(after);
-        if drop >= 25 && best.map_or(true, |(d, _)| drop > d) {
-            best = Some((drop, j));
-        }
+    let last = if end == Status::Won { 100 } else { 0 };
+    let mut notes = Vec::new();
+    for (j, &k) in picks.iter().enumerate() {
+        let at = moves[k];
+        let (before, after) = (chances[j], chances.get(j + 1).copied().unwrap_or(last));
+        let played = match proof.log[at] {
+            replay::Input::Click(x, y) => Some((x, y)),
+            _ => None,
+        };
+        let better = state_at(proof, at)?.hint();
+        let mark = if before >= after + 50 {
+            "??"
+        } else if before >= after + 25 {
+            "?"
+        } else if after >= before + 25 {
+            "!"
+        } else if played.is_some() && played == better {
+            "="
+        } else {
+            ""
+        };
+        notes.push(Note { at, move_no: k + 1, before, after, mark, played, better });
     }
-    let (_, j) = best?;
-    let at = moves[picks[j]];
-    Some(Turning {
-        at,
-        move_no: picks[j] + 1,
-        before: chances[j],
-        after: chances.get(j + 1).copied().unwrap_or(0),
-        better: state_at(proof, at)?.hint(),
-    })
+    Some(notes)
+}
+
+/// Punctul de cotitură al unei partide pierdute: mutarea cu cea mai mare cădere a șansei.
+/// `None` dacă partida nu e pierdută sau nicio mutare nu a scăzut șansa cu cel puțin un sfert.
+pub fn turning_point(proof: &Proof) -> Option<Turning> {
+    if state_at(proof, proof.log.len())?.status() != Status::Lost {
+        return None;
+    }
+    let notes = annotate(proof)?;
+    let worst = notes.iter().filter(|n| n.before >= n.after + 25).max_by_key(|n| (n.before - n.after, std::cmp::Reverse(n.at)))?;
+    Some(Turning { at: worst.at, move_no: worst.move_no, before: worst.before, after: worst.after, better: worst.better })
 }
 
 #[cfg(test)]
@@ -191,6 +224,23 @@ mod tests {
         assert!(t.before >= 50, "{t:?}");
         assert!(t.better.is_some());
         let _ = hint;
+        // Adnotarea aceleiași partide: ultima mutare e gafa, iar semnele sunt dintre cele cinci.
+        let notes = annotate(&proof).unwrap();
+        assert_eq!(notes.last().unwrap().mark, "??");
+        assert!(notes.iter().all(|n| ["??", "?", "!", "=", ""].contains(&n.mark) && n.played.is_some()));
+        assert!(notes.windows(2).all(|w| w[0].at < w[1].at && w[0].after == w[1].before));
+        // O partidă câștigată după indicii: nicio gafă, iar mutările sunt cele ale indiciului.
+        let mut won = Proof { log: Vec::new(), ..proof.clone() };
+        let mut g = create(&won.id, won.seed, &won.lang).unwrap();
+        while let Some((x, y)) = g.hint() {
+            g.click(x, y);
+            won.log.push(Input::Click(x, y));
+        }
+        assert_eq!(g.status(), Status::Won);
+        let notes = annotate(&won).unwrap();
+        assert!(notes.iter().all(|n| n.mark == "=" || n.mark == "!"), "{notes:?}");
+        assert_eq!(notes.last().unwrap().after, 100);
+        assert_eq!(turning_point(&won), None);
         // O partidă neterminată sau câștigată nu are punct de cotitură.
         assert_eq!(turning_point(&Proof { log: Vec::new(), ..proof.clone() }), None);
     }

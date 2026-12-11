@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 22);
+assert.ok(games.length >= 23);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -85,7 +85,12 @@ same.forEach(([x, y]) => ex.pa_click(x, y));
 assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "lost");
 const turn = out(ex.pa_turning()).split("\t").map(Number);
 assert.equal(turn.length, 6); assert.equal(turn[3], 0); assert.ok(turn[2] >= 50);
+const notes = out(ex.pa_annotate()).trim().split("\n").map(l => l.split("\t"));
+assert.equal(notes.length, 3); assert.equal(notes[2][4], "??"); assert.equal(notes[2][3], "0");
+const endedProof = out(ex.pa_proof()); ex.pa_click(0, 0); ex.pa_click(1, 0);
+assert.equal(out(ex.pa_proof()), endedProof, "după sfârșit nu se mai înregistrează mutări");
 assert.equal(ex.pa_rewind(turn[0]), 1);
+assert.equal(out(ex.pa_annotate()), "", "o partidă în curs nu se adnotează");
 assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "playing");
 send("-0.6\t0\t1.5"); const mapAt = ex.pa_map(40); assert.equal(ex.pa_len(), 40 * 40 * 4); assert.ok(mapAt > 0);
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
