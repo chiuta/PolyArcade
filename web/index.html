@@ -36,7 +36,7 @@
   #noteslist { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:4px; }
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
-  #relic { color:#ffd27a; }
+  #relic { color:#ffd27a; } #world { color:#9fd0ff; }
   #coopbox { border-left:3px solid #6cc5ff; padding:6px 10px; margin:8px 0; font-size:.88rem; } #coopqr { border-radius:6px; }
   #arena { margin:10px 0; font-size:.88rem; } #arenacode { width:100%; max-width:420px; font:13px/1.4 ui-monospace,monospace; background:#0d1016; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; } #arenarank { padding-left:1.4em; }
   #hall { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; } #hall[hidden] { display:none; } #hallqr, #myqrcv { border-radius:6px; max-width:100%; }
@@ -85,7 +85,8 @@
   <input id="link" readonly hidden aria-label="Link">
   <section id="mapbox" hidden>
     <canvas id="map" width="300" height="300"></canvas>
-    <div><strong id="maptitle"></strong><p id="maphelp"></p><p id="mappt"></p><p id="relic"></p>
+    <div><strong id="maptitle"></strong><p id="maphelp"></p><p id="mappt"></p><p id="world"></p><p id="relic"></p>
+      <label><input type="checkbox" id="worlds" checked> <span id="worldslabel"></span></label>
       <div class="keys"><button id="mapin">+</button><button id="mapout">−</button><button id="mapreset">⟲</button></div></div>
   </section>
   <div id="coopbox" hidden><p id="cooptext"></p><canvas id="coopqr" width="10" height="10"></canvas></div>
@@ -666,7 +667,7 @@ function visit(proof) {   // o partidă de pe hartă își lasă punctul, colora
   const pt = mapPoint(+proof.split("~")[2]); if (!pt) return;
   const list = visited().filter(v => v[0] !== pt[0] || v[1] !== pt[1]); list.push([pt[0], pt[1], view.status]); store.set("pa-map", JSON.stringify(list.slice(-300))); drawMap();
 }
-function setMap(on) { $("mapbox").hidden = !on; $("mapbtn").classList.toggle("on", on); $("maptitle").textContent = text("map"); $("maphelp").textContent = text("map_help"); drawMap(); }
+function setMap(on) { $("mapbox").hidden = !on; $("mapbtn").classList.toggle("on", on); $("maptitle").textContent = text("map"); $("maphelp").textContent = text("map_help"); $("worldslabel").textContent = text("worlds"); drawMap(); }
 
 function download(name, href) { const a = document.createElement("a"); a.download = name; a.href = href; a.click(); }
 
@@ -968,7 +969,11 @@ async function boot() {
   $("mapbtn").onclick = () => setMap($("mapbox").hidden);
   $("map").onclick = e => { const r = e.target.getBoundingClientRect();
     mapPt = [mapC[0] - mapHalf + (e.clientX - r.left) / r.width * 2 * mapHalf, mapC[1] - mapHalf + (e.clientY - r.top) / r.height * 2 * mapHalf];
-    $("seed").value = mapSeed(...mapPt); start(); };
+    // Continentele: locul alege jocul, apropierea de frontieră alege dificultatea, măsurată pe semințe vecine.
+    if ($("worlds").checked) { send(`${mapPt[0]}\t${mapPt[1]}\t${$("lang").value}`); const [w, id, seed, target, grade] = out(ex.pa_continent()).split("\t");
+      $("game").value = id; $("seed").value = seed; start();
+      $("world").textContent = `${text("world" + w)} · ${$("game").selectedOptions[0].textContent} · ${text("target")} ${target}/10${+grade ? ` · ${text("grade")} ${grade}/10` : ""}`; return; }
+    $("world").textContent = ""; $("seed").value = mapSeed(...mapPt); start(); };
   $("mapin").onclick = () => { if (mapPt) mapC = [...mapPt]; mapHalf = Math.max(1e-5, mapHalf * .4); drawMap(); };
   $("mapout").onclick = () => { mapHalf = Math.min(2, mapHalf * 2.5); drawMap(); };
   $("mapreset").onclick = () => { mapC = [-0.6, 0]; mapHalf = 1.5; drawMap(); };

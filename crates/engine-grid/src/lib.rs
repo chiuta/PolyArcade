@@ -3,6 +3,8 @@
 //! Tabla pornește fără șiruri gata făcute și cu cel puțin o mutare posibilă.
 //! Un schimb este valid doar dacă formează un șir de trei sau mai multe;
 //! pietrele dispar, cele de deasupra cad, iar golurile se umplu din generator.
+pub mod invent;
+pub use invent::Invented;
 use polyarcade_core::{bg, Game, Rng, Status, View};
 
 const N: usize = 7;

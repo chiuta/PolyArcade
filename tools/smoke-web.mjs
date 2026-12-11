@@ -9,7 +9,7 @@ const out = ptr => dec.decode(new Uint8Array(ex.memory.buffer, ptr, ex.pa_len())
 const send = s => { const b = enc.encode(s); new Uint8Array(ex.memory.buffer, ex.pa_in(b.length), b.length).set(b); };
 
 const games = out(ex.pa_catalog()).trim().split("\n").map(l => l.split("\t")[0]);
-assert.ok(games.length >= 24);
+assert.ok(games.length >= 25);
 for (const id of games) {
   send(`${id}\tro`);
   assert.equal(ex.pa_new(42), 1, id);
@@ -137,6 +137,15 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send("stinge-luminile\tro\t7\nhint"); const [ok, proof, status, moves] = out(ex.pa_arena()).split("\t");
   assert.equal(ok, "ok"); assert.equal(status, "won"); send(proof); assert.equal(out(ex.pa_verify()), `won\t${moves}`);
   send("stinge-luminile\tro\t7\nhint\nsari"); assert.equal(out(ex.pa_arena()), "err\t2");
+}
+{ // Continentele: locul alege lumea, frontiera alege ținta; jocul inventat se câștigă după indicii.
+  const at = (re, im) => { send(`${re}\t${im}\tro`); return out(ex.pa_continent()).split("\t"); };
+  const calm = at(0, 0), wild = at(-0.75, 0.03), far = at(-1.6, 0);
+  assert.equal(calm[0], "0"); assert.equal(far[0], "2"); assert.ok(+calm[3] < +wild[3]); assert.deepEqual(at(-0.75, 0.03), wild);
+  assert.ok(games.some(g => g.startsWith(wild[1] + "\t") || g.includes(wild[1])), "jocul ales e în catalog");
+  send(`${wild[1]}\tro\t${wild[2]}`); assert.equal(ex.pa_new(), 1);
+  send("jocul-inventat\tro\t5"); ex.pa_new(); let n = 0; for (let h; (h = ex.pa_hint()) && n < 200; n++) ex.pa_click(h & 255, (h >> 8) & 255);
+  assert.equal(out(ex.pa_view()).split("\n")[0].split("\t")[2], "won"); assert.ok(out(ex.pa_why()).length > 40);
 }
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");

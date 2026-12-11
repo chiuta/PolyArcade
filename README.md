@@ -4,12 +4,12 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.20.0)
+## Stare (v0.21.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
 | F1 Scene | `engine-scenes` | Diferențe în fractal (două imagini Julia, șase diferențe); Intrusul din fractal (un desen făcut după o regulă — triunghiul lui Sierpinski, covorul, șirul Thue–Morse sau praful lui Cantor — cu cinci celule care o încalcă; trei greșeli permise) |
-| F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări) |
+| F2 Grilă | `engine-grid` | Schimb de pietre (potrivire de trei, 1.500 de puncte în 20 de mutări); Jocul inventat (regulile sunt alese de program din piese — grilă, culori, mărimea grupului, gravitație, reumplere, țintă — și păstrate doar dacă un automat lacom câștigă, iar șase automate la întâmplare nu) |
 | F3 Gestiune | `engine-crew` | Echipa de drum (muncitori, resurse, obstacole, limită de timp) |
 | F4 Cărți | `engine-cards` | Șapte coloane |
 | F5 Piese | `engine-tiles` | Perechi de piese (așezări generate, mereu rezolvabile) |
@@ -96,6 +96,7 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Atingere și vibrații** (✋, în vederea 2D): degetul plimbat pe tablă primește la fiecare celulă o vibrație după felul ei (goală, simplă, cu text, marcată) și tonul ei; dubla atingere apasă. Unde browserul nu are `navigator.vibrate` (de pildă pe iPhone) rămân doar tonurile.
 - **Cooperare pe două telefoane** (🤝): aceeași sămânță, două roluri. Ghidul vede doar indiciile și nu poate apăsa nimic; pilotul joacă fără să le vadă; se vorbește cu voce. Ghidul primește un cod QR care deschide pe telefonul partenerului aceeași partidă, în rolul de pilot (`#s=joc~sămânță&r=2`). Merge la Tablou din cifre, Tablou fractal și Arheologul (`Game::split`); nu e nevoie de rețea, fiindcă ghidul vede doar lucruri care nu se schimbă.
 - **Arena automatelor** (🤖): scrii reguli, câte una pe linie, iar automatul joacă partida zilei; la fiecare pas se execută prima regulă care se aplică. Acțiuni: `hint [P%]`, `random`, `key K`, `cell X Y`; condiții: `until N:`, `after N:`, `every N:` (și formele românești `indiciu`, `intamplare`, `tasta`, `celula`, `pana`, `dupa`, `la`). Rezultatul e o dovadă obișnuită, încărcată pe tablă, deci se poate adnota, trimite sau înscrie în Turneul din sală. Clasamentul programelor încercate se ține local. Limbajul e în `catalog::arena`.
+- **Continentele** (bifa de sub hartă, pornită implicit): locul punctului alege lumea — cardioida și estul: logică; bulbul de perioadă 2: potriviri și mese; antena: timp real; nordul și sudul: imagini și cuvinte — și, în ea, jocul. Apropierea de frontieră alege gradul țintă (2, 4, 6 sau 9), iar dintre șase semințe vecine cu punctul se ia cea cu gradul măsurat cel mai apropiat (`catalog::continents`). Limită: gradele măsurate ale multor jocuri stau într-un interval îngust, așa că ținta e adesea ratată cu mult; motoarele nu primesc încă parametri de dificultate. Fără bifă, harta alege doar sămânța, ca înainte.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

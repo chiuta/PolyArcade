@@ -362,6 +362,18 @@ pub extern "C" fn pa_hint() -> u32 {
     })
 }
 
+/// Intrare: `re \t im \t limbă`. Ieșire: nivelul acelui punct al hărții,
+/// `lume \t joc \t sămânță \t grad țintă \t grad măsurat` (gradul măsurat e 0 la jocurile fără grad).
+#[no_mangle]
+pub extern "C" fn pa_continent() -> *const u8 {
+    let text = input();
+    let mut p = text.split('\t');
+    let mut num = || p.next().and_then(|t| t.parse::<f64>().ok()).unwrap_or(0.0);
+    let (re, im) = (num(), num());
+    let l = polyarcade_catalog::continents::level(re, im, p.next().unwrap_or("ro"));
+    output(format!("{}\t{}\t{}\t{}\t{}", l.world, l.id, l.seed, l.target, l.grade.unwrap_or(0)))
+}
+
 /// Locurile cu nume de pe hartă: câte o linie `re \t im` pentru fiecare relicvă, în ordinea cheilor `relic0`…
 #[no_mangle]
 pub extern "C" fn pa_relics() -> *const u8 {
