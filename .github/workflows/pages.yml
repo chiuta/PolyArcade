@@ -1,18 +1,17 @@
-# Construiește pagina de prezentare și jocul și le publică pe GitHub Pages (polyarcade.chiuta.ro).
+# Construiește pagina de prezentare și jocul și le publică pe ramura gh-pages, din care servește GitHub Pages
+# (polyarcade.chiuta.ro, după fișierul CNAME).
 name: pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
@@ -27,15 +26,14 @@ jobs:
       - run: node tools/smoke-web.mjs
       - run: node tools/qr-check.mjs
       - run: node tools/build-site.mjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: build
-    runs-on: ubuntu-26.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Verifică README-urile generate
+        run: git diff --exit-code -- 'README*.md' || echo "::warning::README-urile din depozit nu corespund textelor; rulează node tools/build-site.mjs și comite-le"
+      - name: Publică pe gh-pages
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Site PolyArcade, din ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages

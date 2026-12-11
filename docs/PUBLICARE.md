@@ -11,14 +11,13 @@ Depozitul este pregătit pentru GitHub (`chiuta/PolyArcade`) și pentru GitHub P
 | Jocul, un singur fișier | `/play/` | `bash tools/build-web.sh` |
 | README în 8 limbi | rădăcina depozitului | același `build-site.mjs`, din aceleași texte |
 
-`site/` și `dist/` nu se țin în git: le construiește fluxul `.github/workflows/pages.yml` la fiecare `push` pe `main`.
+`site/` și `dist/` nu se țin pe ramura `main`: fluxul `.github/workflows/pages.yml` le construiește la fiecare `push` și pune site-ul pe ramura `gh-pages`, din care servește GitHub Pages.
 
-## Pași, o singură dată
+## Starea publicării (11 decembrie 2026)
 
-1. Creează depozitul public `chiuta/PolyArcade` și împinge ramura `main`.
-2. În depozit: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. La furnizorul de DNS al chiuta.ro: o înregistrare `CNAME` pentru `polyarcade` către `chiuta.github.io`.
-4. În **Settings → Pages → Custom domain** scrie `polyarcade.chiuta.ro` și bifează **Enforce HTTPS** după ce apare certificatul.
+- Depozitul `chiuta/PolyArcade` este public, cu ramurile `main` (codul) și `gh-pages` (site-ul construit).
+- GitHub Pages este pornit, cu sursa pe ramura `gh-pages`; domeniul propriu vine din fișierul `CNAME`.
+- **Rămâne de făcut la furnizorul de DNS al chiuta.ro**: o înregistrare `CNAME` pentru `polyarcade` către `chiuta.github.io`. Până atunci adresa nu răspunde. După ce apare certificatul, bifează **Enforce HTTPS** în Settings → Pages.
 
 Subdomeniul `polyarcade.chiuta.ro` este o presupunere, după modelul celorlalte aplicații. Dacă vrei altul, schimbă constanta `DOMAIN` din `tools/build-site.mjs` și rulează din nou scriptul: se actualizează paginile, fișierul `CNAME` și README-urile.
 
