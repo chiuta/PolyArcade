@@ -37,6 +37,10 @@
   #noteslist li { border:1px solid var(--line); border-radius:6px; padding:3px 7px; cursor:pointer; }
   #noteslist li.bad { border-color:#a23b3b; color:#ffb199; } #noteslist li.good { border-color:#2f7d4f; color:#b6f0c6; }
   #relic { color:#ffd27a; }
+  #bookbox, #vaultbox { border-left:3px solid #8fd6a1; padding:6px 10px; margin:8px 0; font-size:.88rem; } #booklist { padding-left:1.4em; font-variant-numeric:tabular-nums; }
+  #vaultmsg, #vaultlink { width:100%; max-width:420px; box-sizing:border-box; background:#0d1016; color:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; } #vaultqr { border-radius:6px; margin-top:6px; }
+  #sheet { background:#fff; color:#000; padding:24px; margin-top:16px; } #sheet h1 { font-size:18px; margin:0 0 12px; } #sheetboard { max-width:100%; } #sheetfoot { display:flex; gap:16px; align-items:center; margin-bottom:12px; font-size:13px; } #sheetqr { width:110px; height:110px; flex:0 0 auto; }
+  @media print { body { background:#fff !important; } body > *:not(#sheet) { display:none !important; } #sheet { display:block !important; margin:0; padding:0; } #sheetboard { width:78%; } }
   #menu { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; margin:8px 0; padding:8px; border:1px solid var(--line); border-radius:10px; } #menu[hidden] { display:none; }
   #menu button { text-align:left; padding:8px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #menu button::after { content:"  " attr(data-label); font-size:.82rem; } #words { grid-column:1 / -1; padding:8px; width:100%; box-sizing:border-box; }
   #mosaic { max-width:100%; border-radius:6px; margin-top:6px; } #chal { color:#c9b6ff; font-size:.86rem; } #world { color:#9fd0ff; }
@@ -75,6 +79,9 @@
     <button id="train">🎯</button>
     <button id="place">📍</button>
     <button id="fair">⚖</button>
+    <button id="bookbtn">📖</button>
+    <button id="vaultbtn">🔐</button>
+    <button id="sheetbtn">🖨</button>
     <button id="coop">🤝</button>
     <button id="hallbtn">🏟</button>
     <button id="arenabtn">🤖</button>
@@ -99,6 +106,11 @@
       <label><input type="checkbox" id="worlds" checked> <span id="worldslabel"></span></label>
       <div class="keys"><button id="mapin">+</button><button id="mapout">−</button><button id="mapreset">⟲</button></div></div>
   </section>
+  <div id="bookbox" hidden><strong id="booktitle"></strong><p id="bookhead"></p><ol id="booklist"></ol></div>
+  <div id="vaultbox" hidden><strong id="vaulttitle"></strong><p id="vaulttext"></p>
+    <textarea id="vaultmsg" rows="3" maxlength="600"></textarea>
+    <div class="keys"><button id="vaultlock"></button></div>
+    <input id="vaultlink" readonly hidden><canvas id="vaultqr" width="10" height="10" hidden></canvas></div>
   <div id="coopbox" hidden><p id="cooptext"></p><canvas id="coopqr" width="10" height="10"></canvas></div>
   <section id="arena" hidden>
     <strong id="arenatitle"></strong><p id="arenahelp"></p>
@@ -499,7 +511,7 @@ function gallery() {
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
   $("notes").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duettext").textContent = ""; $("duetback").hidden = true;
-  if (!seen) { turning(); visit(proof); learn(); }
+  if (!seen) { turning(); visit(proof); if (!byBot && !assisted && !aquarium && view.status !== "over") bookAdd(proof, view.status === "won"); learn(); vaultTry(); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");
   if (!seen) { const list = gallery().filter(p => p !== proof); list.unshift(proof); store.set("pa-gallery", JSON.stringify(list.slice(0, 14))); gallery(); }
@@ -642,6 +654,63 @@ function fair() {
   if (!best) { $("note").textContent = text("fair_no"); return; }
   $("seed").value = best.seed; start(); $("note").textContent = text(seen.size > 1 ? "fair_ok" : "fair_flat");
 }
+
+// ---------------------------------------------------------------- foaia tipărită
+// Tabla de la începutul partidei, în negru pe alb, cu un cod QR care deschide aceeași sămânță pe telefon.
+function sheet() {
+  const id = $("game").value, seed = $("seed").value; send(`${id}\t${$("lang").value}\t${seed}`);
+  const keep = out(ex.pa_proof()); ex.pa_new(); const v = parse(out(ex.pa_view())), info = v.info; if (keep.split("~")[4]) { send(keep); ex.pa_load(); } else { send(`${id}\t${$("lang").value}\t${seed}`); ex.pa_new(); }
+  if (role) ex.pa_role(role);
+  const cell = Math.floor(Math.min(64, 680 / v.w)), cv = $("sheetboard"), g = cv.getContext("2d"); cv.width = v.w * cell + 2; cv.height = v.h * cell + 2;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${Math.floor(cell * .5)}px system-ui, sans-serif`;
+  v.cells.forEach((c, i) => { const x = 1 + (i % v.w) * cell, y = 1 + Math.floor(i / v.w) * cell;
+    g.strokeStyle = "#000"; g.lineWidth = 1; g.strokeRect(x + .5, y + .5, cell - 1, cell - 1); if (c.text) { g.fillStyle = "#000"; g.fillText(c.text, x + cell / 2, y + cell / 2 + 1); } });
+  if (id === "sudoku") { g.lineWidth = 3; for (let k = 0; k <= 9; k += 3) { g.beginPath(); g.moveTo(1 + k * cell, 1); g.lineTo(1 + k * cell, 1 + 9 * cell); g.moveTo(1, 1 + k * cell); g.lineTo(1 + 9 * cell, 1 + k * cell); g.stroke(); } }
+  $("sheettitle").textContent = `PolyArcade · ${$("game").selectedOptions[0].textContent} · ${seed}`; $("sheethelp").textContent = `${info} — ${text("sheet_help")}`;
+  qrDraw($("sheetqr"), location.href.split("#")[0] + "#s=" + encodeURIComponent(id + "~" + seed)); $("sheet").hidden = false;
+  if (!window.__noPrint) setTimeout(() => window.print(), 50);
+}
+
+// ---------------------------------------------------------------- cartea de deschideri
+// Din partidele tale terminate fără ajutor: cu ce prime mutări începi și cât de des câștigi după ele.
+function bookAll() { try { return JSON.parse(store.get("pa-book") || "{}"); } catch { return {}; } }
+function bookAdd(proof, won) {
+  const [, id, , , moves = ""] = proof.split("~"), first = tokens(moves).filter(t => t.t !== "t").slice(0, 2).map(t => t.t === "c" ? `(${t.x + 1},${t.y + 1})` : t.t === "a" ? "←→↑↓"["LRUD".indexOf(t.v)] || t.v : t.v || "?");
+  if (!first.length) return; const all = bookAll(), mine = all[id] || (all[id] = {});
+  for (const key of [first[0], first.join(" ")].filter((k, i, a) => a.indexOf(k) === i)) { const e = mine[key] || (mine[key] = [0, 0]); e[0]++; e[1] += won ? 1 : 0; }
+  store.set("pa-book", JSON.stringify(all)); if (!$("bookbox").hidden) bookDraw();
+}
+function bookDraw() {
+  const mine = Object.entries(bookAll()[$("game").value] || {}).sort((a, b) => b[1][0] - a[1][0] || a[0].length - b[0].length).slice(0, 12);
+  $("booktitle").textContent = text("book"); $("bookhead").textContent = mine.length ? text("book_head") : text("book_none");
+  $("booklist").replaceChildren(...mine.map(([k, [n, w]]) => { const li = document.createElement("li"); li.textContent = `${k} · ${n} · ${Math.round(100 * w / n)}%`; return li; }));
+}
+
+// ---------------------------------------------------------------- seiful
+// Un mesaj cifrat cu AES-GCM, cu cheia scoasă din soluția unică a unei partide: îl citește doar cine o câștigă.
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = str => Uint8Array.from(atob(str.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+async function vaultKey() {
+  const secret = out(ex.pa_secret()); if (!secret || !crypto.subtle) return null;
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`PolyArcade seif|${$("game").value}|${$("seed").value}|${secret}`));
+  return crypto.subtle.importKey("raw", hash, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+let vaultWaiting = null;   // mesajul cifrat sosit prin link, care așteaptă câștigul
+async function vaultLock() {
+  let key = null; try { key = await vaultKey(); } catch {}
+  if (!key) { $("vaulttext").textContent = text(out(ex.pa_secret()) ? "vault_no" : "vault_first"); return; }
+  const iv = crypto.getRandomValues(new Uint8Array(12)), data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode($("vaultmsg").value)));
+  const url = location.href.split("#")[0] + "#v=" + encodeURIComponent(`${$("game").value}~${$("seed").value}~${b64(iv)}~${b64(data)}`);
+  $("vaultlink").value = url; $("vaultlink").hidden = false; $("vaultqr").hidden = !qrDraw($("vaultqr"), url);
+}
+async function vaultTry() {   // după un câștig: dacă un mesaj așteaptă, încearcă să-l deschidă
+  if (!vaultWaiting || view.status !== "won") return; const [iv, data] = vaultWaiting;
+  try { const key = await vaultKey(), plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv) }, key, unb64(data));
+    vaultWaiting = null; $("vaultbox").hidden = false; $("vaulttitle").textContent = text("vault"); $("vaultmsg").hidden = true; $("vaultlock").hidden = true; $("vaulttext").textContent = `${text("vault_open")} ${new TextDecoder().decode(plain)}`;
+  } catch { $("vaulttext").textContent = text("vault_no"); }
+}
+function setVault(on) { $("vaultbox").hidden = !on; $("vaulttitle").textContent = text("vault"); $("vaultmsg").hidden = false; $("vaultlock").hidden = false; $("vaultmsg").placeholder = text("vault_msg"); $("vaultlock").textContent = "🔐 " + text("vault_lock");
+  $("vaulttext").textContent = out(ex.pa_secret()) ? "" : text("vault_first"); }
 
 // ---------------------------------------------------------------- duetul
 // Două dovezi ale aceleiași partide: unde s-au despărțit și cum sună împreună (tu în stânga, prietenul în dreapta).
@@ -955,7 +1024,7 @@ function hint() {
 function start(keepNote) {
   if (!keepNote) { $("note").textContent = ""; $("link").hidden = true; }
   send($("game").value + "\t" + $("lang").value + "\t" + (Math.max(0, Math.floor(+$("seed").value)) || 0)); ex.pa_new(0);
-  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); hallDraw(); arenaDraw(); showGrade();
+  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); hallDraw(); arenaDraw(); if (!$("bookbox").hidden) bookDraw(); showGrade();
   if (realtime()) { const g = store.get(ghostKey()); if (g) { send(g); ex.pa_ghost(); } }
   run();
 }
@@ -975,6 +1044,9 @@ function daily() { send($("game").value); $("seed").value = (ex.pa_daily(Math.fl
 // La pornire: o dovadă din adresă, o provocare cu fantomă, partida întreruptă sau una nouă.
 function open() {
   const asRole = /&r=([12])/.exec(location.hash), h = location.hash.slice(1).replace(/&r=[12]/, "").split("&n=")[0], val = h.slice(2) && decodeURIComponent(h.slice(2));
+  if (h.startsWith("v=")) { const [id, seed, iv, data] = val.split("~");   // un seif: partida și mesajul cifrat
+    if ([...$("game").options].some(o => o.value === id) && /^\d+$/.test(seed || "") && iv && data) { $("game").value = id; $("seed").value = seed; start(); vaultWaiting = [iv, data];
+      $("vaultbox").hidden = false; $("vaulttitle").textContent = text("vault"); $("vaultmsg").hidden = true; $("vaultlock").hidden = true; $("vaulttext").textContent = text("vault_locked"); return; } }
   if (h.startsWith("s=")) { const [id, seed] = val.split("~");   // partida unui turneu din sală
     if ([...$("game").options].some(o => o.value === id) && /^\d+$/.test(seed || "")) { $("game").value = id; $("seed").value = seed; start(); if (asRole) setRole(+asRole[1]); return; } }
   if (h.startsWith("p=")) { const code = load(val);
@@ -992,7 +1064,7 @@ function text(k) { send(k + "\t" + $("lang").value); return out(ex.pa_text()); }
 function names() { const keep = $("game").value; send($("lang").value); $("game").replaceChildren();
   out(ex.pa_catalog()).trim().split("\n").forEach(l => { const [id, fam, name] = l.split("\t"); $("game").add(new Option(`${name} · ${fam}`, id)); });
   if (keep) $("game").value = keep; $("help3d").textContent = text("help_3d"); $("new").title = text("new"); $("seed").title = text("seed");
-  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
+  $("hint").title = text("hint"); $("annot").title = text("notes"); $("why").title = text("why"); $("sheetbtn").title = text("sheet"); $("bookbtn").title = text("book"); $("vaultbtn").title = text("vault"); $("menubtn").title = text("menu"); $("fair").title = text("fair"); $("words").placeholder = text("words"); $("mosaicbtn").title = text("mosaic"); $("place").title = text("place"); $("coop").title = text("coop"); $("arenabtn").title = text("arena"); $("train").title = text("train"); $("feel").title = text("feel"); $("hallbtn").title = text("hall"); $("myqr").title = text("my_qr"); $("mapbtn").title = text("map"); $("aqua").title = text("aquarium"); $("ears").title = text("audio_mode"); $("mute").title = text("sound"); $("listen").title = text("listen"); $("savepng").title = text("save_image"); $("savewav").title = text("save_sound"); $("gallery").title = text("gallery"); $("undo").title = text("undo"); $("daily").title = text("daily"); $("share").title = text("proof"); for (const b of $("menu").querySelectorAll("button")) b.dataset.label = b.title;
   document.documentElement.lang = $("lang").value; }
 function key(k) { sing({ left: { t: "a", v: "L" }, right: { t: "a", v: "R" }, up: { t: "a", v: "U" }, down: { t: "a", v: "D" } }[k] || { t: "k", v: k || " " }); send(k); ex.pa_key(); refresh(); }
 function keys(id, list) { list.forEach(([label, k]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => key(k); $(id).append(b); }); }
@@ -1013,7 +1085,7 @@ async function boot() {
   $("daily").onclick = daily; $("share").onclick = share; $("hint").onclick = hint;
   muted = store.get("pa-mute") === "1"; $("mute").textContent = muted ? "🔇" : "🔊";
   $("mute").onclick = () => { muted = !muted; store.set("pa-mute", muted ? "1" : "0"); $("mute").textContent = muted ? "🔇" : "🔊"; };
-  $("listen").onclick = listen; $("annot").onclick = annotate; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("mosaicbtn").onclick = mosaic;
+  $("listen").onclick = listen; $("annot").onclick = annotate; $("sheetbtn").onclick = sheet; $("bookbtn").onclick = () => { $("bookbox").hidden = !$("bookbox").hidden; bookDraw(); }; $("vaultbtn").onclick = () => setVault($("vaultbox").hidden); $("vaultlock").onclick = vaultLock; $("menubtn").onclick = () => setMenu($("menu").hidden); $("fair").onclick = fair; $("mosaicbtn").onclick = mosaic;
   $("words").onchange = e => words(e.target.value); $("place").onclick = place; $("coop").onclick = () => setRole((role + 1) % 3); $("arenabtn").onclick = () => setArena($("arena").hidden); $("arenarun").onclick = arenaRun; $("train").onclick = train; $("feel").onclick = () => setFeel(!feel); trainBadge();
   $("board").addEventListener("pointerdown", feelMove); $("board").addEventListener("pointermove", feelMove); $("board").addEventListener("pointerup", feelUp);
   $("duetin").onchange = e => { if (e.target.value) duet(e.target.value); }; $("hallbtn").onclick = () => setHall($("hall").hidden); $("hallscan").onclick = hallScan;
@@ -1061,5 +1133,10 @@ async function boot() {
 }
 boot();
 </script>
+<section id="sheet" hidden>
+  <h1 id="sheettitle"></h1>
+  <div id="sheetfoot"><canvas id="sheetqr" width="10" height="10"></canvas><p id="sheethelp"></p></div>
+  <canvas id="sheetboard"></canvas>
+</section>
 </body>
 </html>

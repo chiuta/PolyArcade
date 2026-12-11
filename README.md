@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.23.0)
+## Stare (v0.24.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -104,6 +104,9 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Duelul echitabil** (⚖): dintre zece partide ale zilei, fiecare telefon o alege pe cea cu gradul cel mai aproape de nivelul jucătorului lui. Are sens doar la jocurile ale căror grade diferă de la o sămânță la alta (Bile pe coloane, Turnuri pe traseu, Reversi, Paznicul stelar, Jocul inventat, Diferențe în fractal); la celelalte pagina spune că toate partidele au același grad.
 - **Mozaicul evenimentului** (🖼, în Turneul din sală): portretele fractale ale dovezilor primite, cu numele jucătorilor, într-un singur afiș care se poate salva ca PNG.
 - **Limită cunoscută a gradului**: la opt jocuri (între care Stinge luminile, Arheologul, Perechi de piese și tablourile) gradul măsurat este 1 pentru orice sămânță, iar șase jocuri nu au grad deloc. Gradul desparte semințele doar la aproximativ o treime din catalog.
+- **Foaia tipărită** (🖨): tabla de la începutul partidei, în negru pe alb, cu un cod QR care deschide aceeași sămânță pe telefon. La tipar se vede doar foaia. Gândită pentru Sudoku și tablourile din cifre; merge la orice joc, dar la multe nu are sens pe hârtie.
+- **Cartea de deschideri** (📖): din partidele tale terminate fără indicii, primele una și două mutări, de câte ori le-ai jucat și cât de des ai câștigat după ele. Se ține în browser, pe fiecare joc.
+- **Seiful** (🔐): după ce câștigi o partidă de Sudoku sau de Intrusul din fractal, poți încuia un mesaj cu ea. Cheia AES-GCM se scoate cu SHA-256 din soluția unică a partidei (`Game::secret`), deci linkul sau codul QR se deschide doar pentru cine câștigă aceeași partidă. Soluția se poate afla și cu indicii, deci seiful e o joacă, nu o protecție. Cere un browser care oferă `crypto.subtle` pe pagina respectivă.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
 ## Indicii

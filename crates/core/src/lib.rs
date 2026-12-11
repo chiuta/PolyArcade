@@ -132,6 +132,11 @@ pub trait Game {
     fn hint(&self) -> Option<(usize, usize)> {
         None
     }
+    /// Seiful: la jocurile cu o singură soluție, soluția ca text, dar numai după ce partida e câștigată.
+    /// Toți cei care câștigă aceeași sămânță obțin același text, deci poate fi cheia unui mesaj.
+    fn secret(&self) -> Option<String> {
+        None
+    }
     /// Cooperare cu roluri: celulele pe care le vede doar ghidul (`true`); restul le vede doar pilotul, care joacă.
     /// Implicit jocul nu se poate împărți așa.
     fn split(&self) -> Option<Vec<bool>> {

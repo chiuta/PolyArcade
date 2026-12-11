@@ -161,6 +161,15 @@ assert.equal(out(ex.pa_relics()).trim().split("\n").length, 6);
   send("stinge-luminile\tro\t9"); assert.equal(ex.pa_grade_of(), mine); send("arheologul\tro\t3"); assert.ok(ex.pa_grade_of() >= 1);
   send("nimic\tro\t3"); assert.equal(ex.pa_grade_of(), 0); assert.equal(out(ex.pa_proof()), before);
 }
+{ // Seiful: soluția apare doar după câștig și e aceeași pentru oricine câștigă aceeași sămânță, pe orice drum.
+  const solve = order => { send("intrusul-din-fractal\tro\t6"); ex.pa_new(); assert.equal(out(ex.pa_secret()), ""); const cells = [];
+    for (let h, n = 0; (h = ex.pa_hint()) && n < 20; n++) { cells.push(h); ex.pa_click(h & 255, (h >> 8) & 255); } return [out(ex.pa_secret()), cells, order]; };
+  const [a, cells] = solve(); assert.ok(a.length >= 64 && a.includes("1"));
+  send("intrusul-din-fractal\tro\t6"); ex.pa_new(); for (const h of [...cells].reverse()) ex.pa_click(h & 255, (h >> 8) & 255);
+  assert.equal(out(ex.pa_secret()), a, "alt drum, aceeași cheie");
+  send("intrusul-din-fractal\tro\t7"); ex.pa_new(); for (let h, n = 0; (h = ex.pa_hint()) && n < 20; n++) ex.pa_click(h & 255, (h >> 8) & 255); assert.notEqual(out(ex.pa_secret()), a);
+  send("stinge-luminile\tro\t6"); ex.pa_new(); for (let h, n = 0; (h = ex.pa_hint()) && n < 30; n++) ex.pa_click(h & 255, (h >> 8) & 255); assert.equal(out(ex.pa_secret()), "", "jocurile fără soluție unică nu au cheie");
+}
 console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");

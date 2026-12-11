@@ -400,6 +400,12 @@ pub extern "C" fn pa_place(lat_cell: i32, lon_cell: i32, day: u32) -> u32 {
     polyarcade_catalog::extras::place_seed(&input(), lat_cell, lon_cell, day) as u32
 }
 
+/// Seiful: soluția partidei curente, dacă jocul are una singură și partida e câștigată; altfel gol.
+#[no_mangle]
+pub extern "C" fn pa_secret() -> *const u8 {
+    output(SESSION.with(|s| s.borrow().as_ref().and_then(|s| s.game.secret()).unwrap_or_default()))
+}
+
 /// Locurile cu nume de pe hartă: câte o linie `re \t im` pentru fiecare relicvă, în ordinea cheilor `relic0`…
 #[no_mangle]
 pub extern "C" fn pa_relics() -> *const u8 {

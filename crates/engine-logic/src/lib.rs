@@ -261,6 +261,9 @@ impl Game for Sudoku {
             }
         }
     }
+    fn secret(&self) -> Option<String> {
+        (self.status() == Status::Won).then(|| self.sol.iter().map(|d| char::from(b'0' + d)).collect())
+    }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         // Un indiciu e de neînlocuit dacă, fără el, grila capătă a doua soluție.
         let puzzle = self.puzzle();

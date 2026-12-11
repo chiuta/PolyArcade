@@ -195,6 +195,9 @@ impl FractalIntruder {
 }
 
 impl Game for FractalIntruder {
+    fn secret(&self) -> Option<String> {
+        (self.status() == Status::Won).then(|| self.wrong.iter().map(|&w| if w { '1' } else { '0' }).collect())
+    }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         let cells = (0..self.n * self.n).filter(|&i| self.found[i]).map(|i| (i % self.n, i / self.n)).collect();
         Some((format!("{{w_rule{}}} {{w_mirror}}", self.rule), cells))
