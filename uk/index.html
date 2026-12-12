@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyArcade — ігри, які можна довести</title>
+<meta name="description" content="30 оригінальних ігор, написаних з нуля на Rust, у які можна грати в браузері у 2D і 3D. Кожна партія залишає доказ, який будь-хто може відтворити й перевірити — без сервера, реклами та стеження.">
+<link rel="canonical" href="https://polyarcade.chiuta.ro/uk/">
+<link rel="alternate" hreflang="ro" href="https://polyarcade.chiuta.ro/ro/">
+<link rel="alternate" hreflang="en" href="https://polyarcade.chiuta.ro/en/">
+<link rel="alternate" hreflang="fr" href="https://polyarcade.chiuta.ro/fr/">
+<link rel="alternate" hreflang="it" href="https://polyarcade.chiuta.ro/it/">
+<link rel="alternate" hreflang="es" href="https://polyarcade.chiuta.ro/es/">
+<link rel="alternate" hreflang="pt" href="https://polyarcade.chiuta.ro/pt/">
+<link rel="alternate" hreflang="de" href="https://polyarcade.chiuta.ro/de/">
+<link rel="alternate" hreflang="hu" href="https://polyarcade.chiuta.ro/hu/">
+<link rel="alternate" hreflang="uk" href="https://polyarcade.chiuta.ro/uk/">
+<link rel="alternate" hreflang="rmy" href="https://polyarcade.chiuta.ro/rmy/">
+<link rel="alternate" hreflang="tr" href="https://polyarcade.chiuta.ro/tr/">
+<link rel="alternate" hreflang="crh" href="https://polyarcade.chiuta.ro/crh/">
+<link rel="alternate" hreflang="ru" href="https://polyarcade.chiuta.ro/ru/">
+<link rel="alternate" hreflang="sr" href="https://polyarcade.chiuta.ro/sr/">
+<link rel="alternate" hreflang="sk" href="https://polyarcade.chiuta.ro/sk/">
+<link rel="alternate" hreflang="bg" href="https://polyarcade.chiuta.ro/bg/">
+<link rel="alternate" hreflang="hr" href="https://polyarcade.chiuta.ro/hr/">
+<link rel="alternate" hreflang="el" href="https://polyarcade.chiuta.ro/el/">
+<link rel="alternate" hreflang="yi" href="https://polyarcade.chiuta.ro/yi/">
+<link rel="alternate" hreflang="cs" href="https://polyarcade.chiuta.ro/cs/">
+<link rel="alternate" hreflang="pl" href="https://polyarcade.chiuta.ro/pl/">
+<link rel="alternate" hreflang="hy" href="https://polyarcade.chiuta.ro/hy/">
+<link rel="alternate" hreflang="rue" href="https://polyarcade.chiuta.ro/rue/">
+<link rel="alternate" hreflang="sq" href="https://polyarcade.chiuta.ro/sq/">
+<link rel="alternate" hreflang="mk" href="https://polyarcade.chiuta.ro/mk/">
+<link rel="alternate" hreflang="eo" href="https://polyarcade.chiuta.ro/eo/">
+<link rel="alternate" hreflang="la" href="https://polyarcade.chiuta.ro/la/">
+<meta property="og:title" content="PolyArcade — ігри, які можна довести"><meta property="og:description" content="Зала ігор в одному файлі."><meta property="og:url" content="https://polyarcade.chiuta.ro/uk/"><meta property="og:image" content="https://polyarcade.chiuta.ro/img/joc-3d.webp"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e15">
+<style>
+  :root { --bg:#0b0e15; --panel:#131824; --line:#232a3a; --ink:#ece9e0; --mute:#9aa3b5; --gold:#e3a33b; --blue:#7fb6ff; }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); } a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .skip { position:absolute; left:0; top:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .skip:focus { left:12px; top:12px; width:auto; height:auto; clip-path:none; overflow:visible; background:var(--gold); color:#000; padding:8px 12px; border-radius:8px; z-index:9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav.langs { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:flex-end; padding:14px 0; font-size:.86rem; } nav.langs a { color:var(--mute); text-decoration:none; } nav.langs a[aria-current] { color:var(--gold); font-weight:600; }
+  header.hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+  #fractal { position:absolute; inset:0; width:100%; height:100%; opacity:.55; image-rendering:auto; }
+  .hero .wrap { position:relative; padding-bottom:56px; }
+  .badge { display:inline-block; border:1px solid var(--line); background:rgba(11,14,21,.72); color:var(--mute); border-radius:999px; padding:4px 14px; font-size:.82rem; letter-spacing:.04em; margin-top:36px; }
+  h1 { font-size:clamp(2.6rem, 9vw, 5.4rem); line-height:1; letter-spacing:.14em; font-weight:800; margin:18px 0 6px; text-shadow:0 2px 24px #000; } h1 span { color:var(--gold); }
+  .tag { font-size:clamp(1.25rem, 3.4vw, 1.9rem); font-weight:600; margin:0 0 14px; text-shadow:0 2px 16px #000; }
+  .lead { max-width:44em; color:#d5d2c8; background:rgba(11,14,21,.62); border-radius:12px; padding:10px 14px; margin:0 0 22px -14px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; } .btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+  .btn.go { background:var(--gold); color:#141005; border-color:var(--gold); box-shadow:0 8px 30px rgba(227,163,59,.28); }
+  section { padding:54px 0 8px; } h2 { font-size:clamp(1.5rem, 4vw, 2.1rem); margin:0 0 18px; letter-spacing:.01em; } h2::after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; border-radius:2px; }
+  .demo { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; aspect-ratio:16/9; max-height:70vh; width:100%; display:block; } .demo-note { color:var(--mute); font-size:.92rem; margin:10px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:26px; } .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; } .stat b { display:block; font-size:2rem; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums; } .stat span { color:var(--mute); font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; } .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; } .card h3 { margin:0 0 8px; font-size:1.12rem; color:var(--gold); } .card p { margin:0; color:#cfd3dc; font-size:.96rem; }
+  .fam { margin:0 0 14px; } .fam h3 { font-size:.8rem; letter-spacing:.12em; color:var(--mute); margin:0 0 8px; font-weight:600; } .chips { display:flex; flex-wrap:wrap; gap:8px; } .chips a { text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.94rem; } .chips a:hover { border-color:var(--gold); color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; } figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; } figure img { display:block; width:100%; height:220px; object-fit:cover; object-position:top left; background:#000; } figcaption { padding:10px 14px; font-size:.9rem; color:var(--mute); }
+  ol.steps { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; } ol.steps li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 18px 62px; position:relative; } ol.steps li::before { content:counter(s); position:absolute; left:18px; top:16px; width:32px; height:32px; border-radius:50%; background:var(--gold); color:#141005; font-weight:800; display:grid; place-items:center; }
+  .note { border-left:3px solid var(--gold); padding:4px 0 4px 16px; color:#cfd3dc; max-width:52em; } .limits { border-left-color:var(--blue); margin-top:16px; }
+  pre { background:#06080d; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:#cfe3ff; }
+  footer { border-top:1px solid var(--line); margin-top:60px; padding:26px 0 46px; color:var(--mute); font-size:.9rem; } footer p { margin:4px 0; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Перейти до вмісту</a>
+<header class="hero">
+  <canvas id="fractal" width="240" height="150" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="langs" aria-label="Languages"><a href="../ro/" hreflang="ro" lang="ro">Română</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../hu/" hreflang="hu" lang="hu">Magyar</a><a href="../uk/" hreflang="uk" lang="uk" aria-current="page">Українська</a><a href="../rmy/" hreflang="rmy" lang="rmy">Romani čhib</a><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a href="../crh/" hreflang="crh" lang="crh">Qırımtatarca</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../sr/" hreflang="sr" lang="sr">Српски</a><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a><a href="../bg/" hreflang="bg" lang="bg">Български</a><a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../yi/" hreflang="yi" lang="yi">ייִדיש</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../hy/" hreflang="hy" lang="hy">Հայերեն</a><a href="../rue/" hreflang="rue" lang="rue">Русиньскый язык</a><a href="../sq/" hreflang="sq" lang="sq">Shqip</a><a href="../mk/" hreflang="mk" lang="mk">Македонски</a><a href="../eo/" hreflang="eo" lang="eo">Esperanto</a><a href="../la/" hreflang="la" lang="la">Latina</a></nav>
+    <span class="badge">Безкоштовно · Офлайн · Без облікового запису</span>
+    <h1>POLY<span>ARCADE</span></h1>
+    <p class="tag">Зала ігор в одному файлі.</p>
+    <p class="lead">30 оригінальних ігор, написаних з нуля на Rust, у які можна грати в браузері у 2D і 3D. Кожна партія залишає доказ, який будь-хто може відтворити й перевірити — без сервера, реклами та стеження.</p>
+    <div class="cta"><a class="btn go" href="../play/?lang=uk">▶ Грати зараз</a><a class="btn" href="https://github.com/chiuta/PolyArcade">Вихідний код</a></div>
+  </div>
+</header>
+<main id="continut" class="wrap">
+  <section aria-label="demo">
+    <iframe class="demo" src="../play/?lang=uk&vitrina=1" title="PolyArcade" loading="lazy"></iframe>
+    <p class="demo-note">Те, що ви бачите нижче, — не відео: це ігри, які просто зараз грають самі.</p>
+    <div class="stats">
+      <div class="stat"><b>30</b><span>оригінальних ігор</span></div>
+      <div class="stat"><b>17</b><span>родин жанрів</span></div>
+      <div class="stat"><b>27</b><span>повних мов</span></div>
+      <div class="stat"><b>1930</b><span>КБ, усе разом</span></div>
+      <div class="stat"><b>0</b><span>надісланих байтів</span></div>
+    </div>
+  </section>
+  <section><h2>Що тут є, а в інших немає</h2><div class="cards"><article class="card"><h3>Докази, а не рахунки</h3><p>Партія зводиться до короткого рядка: гра, зерно і ходи. Хто його отримає, відтворить партію й побачить точно той самий результат. У такому рейтингу неможливо шахраювати, і для нього не потрібен обліковий запис.</p></article><article class="card"><h3>Разом, без інтернету</h3><p>Турнір у залі, співпраця на двох телефонах, естафета, дуель листами: усе йде через QR-коди і посилання. Великий екран показує партію, телефони в неї грають, а господар перевіряє кожен доказ.</p></article><article class="card"><h3>Аналіз, як у шахах</h3><p>Після партії ви бачите хід, яким програли, усі ходи з їхніми позначками і вправи з власних помилок, які повертаються через кілька днів. Автоматичні гравці, які це роблять, також вимірюють складність.</p></article><article class="card"><h3>Фрактали — це зміст</h3><p>Карта рівнів — це множина Мандельброта: кожна точка є партією, а місця, що мають назви в математиці, ховають реліквії. Сцени, дороги і портрет кожної партії виникають із тих самих формул, а не з намальованих зображень.</p></article><article class="card"><h3>Навіть без екрана</h3><p>У покрокові ігри можна грати звуком і дотиком: дошку читають уголос, кожна клітинка має власний тон і вібрацію, а кожна партія стає короткою п'єсою, яку можна послухати й зберегти.</p></article><article class="card"><h3>Напишіть власного гравця</h3><p>На Арені ви не граєте: ви пишете кілька правил для автомата, а потім вирощуєте його мутаціями. В Архітекторі ви будуєте рівні, які автомат програє. Це програмування, подане як гра.</p></article><article class="card"><h3>Разом, навіть без слів</h3><p>Двоє гравців можуть ділити одну дошку, не розмовляючи: кожен бачить лише свою половину й може щось сказати лише власними ходами (Тиша). Доказ партії переходить з одного телефона на інший через QR-код, посилання або навіть звуком, а екран у залі перевіряє його так само.</p></article></div></section>
+  <section><h2>Ігри</h2>
+    <div class="chips"><a href="../play/?lang=uk&amp;joc=diferente-in-fractal">Фрактальні відмінності</a><a href="../play/?lang=uk&amp;joc=intrusul-din-fractal">Фрактальний чужинець</a><a href="../play/?lang=uk&amp;joc=arhitectul">Архітектор</a><a href="../play/?lang=uk&amp;joc=tabla-construita">Побудована дошка</a><a href="../play/?lang=uk&amp;joc=jocul-inventat">Вигадана гра</a><a href="../play/?lang=uk&amp;joc=schimb-de-pietre">Обмін каменів</a><a href="../play/?lang=uk&amp;joc=echipa-de-drum">Дорожня бригада</a><a href="../play/?lang=uk&amp;joc=sapte-coloane">Сім стовпців</a><a href="../play/?lang=uk&amp;joc=perechi-de-piese">Пари плиток</a><a href="../play/?lang=uk&amp;joc=bile-pe-coloane">Кульки у стовпцях</a><a href="../play/?lang=uk&amp;joc=tablou-fractal">Фрактальна картина</a><a href="../play/?lang=uk&amp;joc=tablou-din-cifre">Картина з чисел</a><a href="../play/?lang=uk&amp;joc=sarpele">Змійка</a><a href="../play/?lang=uk&amp;joc=drumul-fractal">Фрактальна дорога</a><a href="../play/?lang=uk&amp;joc=paznicul-stelar">Зоряний вартовий</a><a href="../play/?lang=uk&amp;joc=turnuri-pe-traseu">Вежі на стежці</a><a href="../play/?lang=uk&amp;joc=reversi">Реверсі</a><a href="../play/?lang=uk&amp;joc=reversi-duel">Реверсі для двох</a><a href="../play/?lang=uk&amp;joc=vanatoare-de-cuvinte">Полювання на слова</a><a href="../play/?lang=uk&amp;joc=ghiceste-cuvantul">Вгадай слово</a><a href="../play/?lang=uk&amp;joc=puteri-de-doi">Степені двійки</a><a href="../play/?lang=uk&amp;joc=sudoku">Судоку</a><a href="../play/?lang=uk&amp;joc=lant">Ланцюг ігор</a><a href="../play/?lang=uk&amp;joc=restauratorul">Реставратор</a><a href="../play/?lang=uk&amp;joc=arheologul">Археолог</a><a href="../play/?lang=uk&amp;joc=ceasul-binar">Двійковий годинник</a><a href="../play/?lang=uk&amp;joc=stinge-luminile">Вимкни вогні</a><a href="../play/?lang=uk&amp;joc=lovituri-de-departajare">Серія пенальті</a><a href="../play/?lang=uk&amp;joc=gradina">Сад</a><a href="../play/?lang=uk&amp;joc=maraton">Марафон</a></div>
+    <p class="demo-note">Торкніться гри, щоб відкрити її. Усі назви, правила і рівні оригінальні.</p></section>
+  <section><h2>Із застосунку</h2><div class="shots"><figure><img src="../img/joc-3d.webp" alt="Вигляд 3D, написаний вручну на WebGL" loading="lazy" width="900" height="600"><figcaption>Вигляд 3D, написаний вручну на WebGL</figcaption></figure><figure><img src="../img/timp-real.webp" alt="Гра в реальному часі" loading="lazy" width="900" height="600"><figcaption>Гра в реальному часі</figcaption></figure><figure><img src="../img/stereo.webp" alt="Стереоскопічний вигляд, для окулярів" loading="lazy" width="900" height="600"><figcaption>Стереоскопічний вигляд, для окулярів</figcaption></figure><figure><img src="../img/meniu.webp" alt="Меню, кожна функція за назвою" loading="lazy" width="900" height="600"><figcaption>Меню, кожна функція за назвою</figcaption></figure><figure><img src="../img/harta.webp" alt="Карта: множина Мандельброта" loading="lazy" width="900" height="600"><figcaption>Карта: множина Мандельброта</figcaption></figure><figure><img src="../img/sala.webp" alt="Турнір у залі, з кодом партії" loading="lazy" width="900" height="600"><figcaption>Турнір у залі, з кодом партії</figcaption></figure></div></section>
+  <section><h2>Як почати</h2><ol class="steps"><li>Відкрийте сторінку гри. Нічого не встановлюється і нічого не запитується.</li><li>Виберіть гру і зерно або натисніть &quot;Зерно дня&quot;, щоб отримати партію, яку сьогодні мають усі.</li><li>Збережіть сторінку гри на телефоні або флешці: вона працює без інтернету скільки завгодно.</li></ol></section>
+  <section><h2>Clean-room і чесність</h2><p class="note">PolyArcade почався з жанрів каталогу казуальних ігор, але не містить із нього нічого: жодної назви, сюжету, рівня, зображення чи рядка коду. Еталонні ігри ніколи не завантажувалися, не запускалися і не дизасемблювалися. Кожне правило написане заново і покрите тестами.</p><p class="note limits">Чим він ще не є: його ще не перевірено на справжніх телефонах; звуковий і дотиковий вигляди не випробувано з незрячими користувачами; переклади не переглядали носії мов; виміряна складність розрізняє партії лише в частині ігор. Графіка згенерована, а не намальована.</p></section>
+  <section><h2>Для тих, хто хоче код</h2><p>Rust, без жодних зовнішніх залежностей; міст до браузера і рендерер 3D написані вручну. Ліцензія Apache-2.0.</p>
+<pre>git clone https://github.com/chiuta/PolyArcade.git
+cd PolyArcade
+cargo test --workspace
+cargo run -p polyarcade -- --list
+bash tools/build-web.sh        # dist/index.html</pre></section>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Alexandru-Ionuț Chiuță (Alexio) · Незалежний особистий проєкт · Fără Frontiere · trade-free</p>
+  <p>Версія: 0.34.0 · Останнє оновлення: 2026-12-12 · Apache-2.0 · <a href="https://github.com/chiuta/PolyArcade">GitHub</a> · <a href="https://chiuta.ro">chiuta.ro</a> · <a href="https://buymeacoffee.com/echo.of.the.strings">Buy Me a Coffee</a></p>
+  <p>Запитання і виправлення: <a href="mailto:alexio@trom.tf">alexio@trom.tf</a></p>
+</div></footer>
+<script>
+// Fundalul: o mulțime Julia care își schimbă încet constanta. Calculată aici, în pagină; nicio imagine descărcată.
+(() => {
+  const cv = document.getElementById("fractal"), g = cv.getContext("2d"), W = cv.width, H = cv.height, img = g.createImageData(W, H);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(time) {
+    const a = time / 9000, cr = -0.78 + 0.1 * Math.cos(a), ci = 0.14 + 0.1 * Math.sin(a * 1.3);
+    for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+      let zr = (x / W - .5) * 3.2, zi = (y / H - .5) * 2, n = 0;
+      while (n < 48 && zr * zr + zi * zi < 4) { const t = zr * zr - zi * zi + cr; zi = 2 * zr * zi + ci; zr = t; n++; }
+      const v = n === 48 ? 0 : Math.sqrt(n / 48); img.data[p] = 20 + 210 * v * v; img.data[p + 1] = 18 + 130 * v; img.data[p + 2] = 34 + 60 * Math.sqrt(v); img.data[p + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); if (!still && !document.hidden) setTimeout(() => requestAnimationFrame(draw), 60);
+  }
+  draw(still ? 4000 : performance.now()); document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>

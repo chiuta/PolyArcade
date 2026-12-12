@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyArcade — kanıtlayabileceğiniz oyunlar</title>
+<meta name="description" content="Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 30 özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.">
+<link rel="canonical" href="https://polyarcade.chiuta.ro/tr/">
+<link rel="alternate" hreflang="ro" href="https://polyarcade.chiuta.ro/ro/">
+<link rel="alternate" hreflang="en" href="https://polyarcade.chiuta.ro/en/">
+<link rel="alternate" hreflang="fr" href="https://polyarcade.chiuta.ro/fr/">
+<link rel="alternate" hreflang="it" href="https://polyarcade.chiuta.ro/it/">
+<link rel="alternate" hreflang="es" href="https://polyarcade.chiuta.ro/es/">
+<link rel="alternate" hreflang="pt" href="https://polyarcade.chiuta.ro/pt/">
+<link rel="alternate" hreflang="de" href="https://polyarcade.chiuta.ro/de/">
+<link rel="alternate" hreflang="hu" href="https://polyarcade.chiuta.ro/hu/">
+<link rel="alternate" hreflang="uk" href="https://polyarcade.chiuta.ro/uk/">
+<link rel="alternate" hreflang="rmy" href="https://polyarcade.chiuta.ro/rmy/">
+<link rel="alternate" hreflang="tr" href="https://polyarcade.chiuta.ro/tr/">
+<link rel="alternate" hreflang="crh" href="https://polyarcade.chiuta.ro/crh/">
+<link rel="alternate" hreflang="ru" href="https://polyarcade.chiuta.ro/ru/">
+<link rel="alternate" hreflang="sr" href="https://polyarcade.chiuta.ro/sr/">
+<link rel="alternate" hreflang="sk" href="https://polyarcade.chiuta.ro/sk/">
+<link rel="alternate" hreflang="bg" href="https://polyarcade.chiuta.ro/bg/">
+<link rel="alternate" hreflang="hr" href="https://polyarcade.chiuta.ro/hr/">
+<link rel="alternate" hreflang="el" href="https://polyarcade.chiuta.ro/el/">
+<link rel="alternate" hreflang="yi" href="https://polyarcade.chiuta.ro/yi/">
+<link rel="alternate" hreflang="cs" href="https://polyarcade.chiuta.ro/cs/">
+<link rel="alternate" hreflang="pl" href="https://polyarcade.chiuta.ro/pl/">
+<link rel="alternate" hreflang="hy" href="https://polyarcade.chiuta.ro/hy/">
+<link rel="alternate" hreflang="rue" href="https://polyarcade.chiuta.ro/rue/">
+<link rel="alternate" hreflang="sq" href="https://polyarcade.chiuta.ro/sq/">
+<link rel="alternate" hreflang="mk" href="https://polyarcade.chiuta.ro/mk/">
+<link rel="alternate" hreflang="eo" href="https://polyarcade.chiuta.ro/eo/">
+<link rel="alternate" hreflang="la" href="https://polyarcade.chiuta.ro/la/">
+<meta property="og:title" content="PolyArcade — kanıtlayabileceğiniz oyunlar"><meta property="og:description" content="Tek dosyada bir oyun salonu."><meta property="og:url" content="https://polyarcade.chiuta.ro/tr/"><meta property="og:image" content="https://polyarcade.chiuta.ro/img/joc-3d.webp"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e15">
+<style>
+  :root { --bg:#0b0e15; --panel:#131824; --line:#232a3a; --ink:#ece9e0; --mute:#9aa3b5; --gold:#e3a33b; --blue:#7fb6ff; }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); } a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .skip { position:absolute; left:0; top:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .skip:focus { left:12px; top:12px; width:auto; height:auto; clip-path:none; overflow:visible; background:var(--gold); color:#000; padding:8px 12px; border-radius:8px; z-index:9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav.langs { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:flex-end; padding:14px 0; font-size:.86rem; } nav.langs a { color:var(--mute); text-decoration:none; } nav.langs a[aria-current] { color:var(--gold); font-weight:600; }
+  header.hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+  #fractal { position:absolute; inset:0; width:100%; height:100%; opacity:.55; image-rendering:auto; }
+  .hero .wrap { position:relative; padding-bottom:56px; }
+  .badge { display:inline-block; border:1px solid var(--line); background:rgba(11,14,21,.72); color:var(--mute); border-radius:999px; padding:4px 14px; font-size:.82rem; letter-spacing:.04em; margin-top:36px; }
+  h1 { font-size:clamp(2.6rem, 9vw, 5.4rem); line-height:1; letter-spacing:.14em; font-weight:800; margin:18px 0 6px; text-shadow:0 2px 24px #000; } h1 span { color:var(--gold); }
+  .tag { font-size:clamp(1.25rem, 3.4vw, 1.9rem); font-weight:600; margin:0 0 14px; text-shadow:0 2px 16px #000; }
+  .lead { max-width:44em; color:#d5d2c8; background:rgba(11,14,21,.62); border-radius:12px; padding:10px 14px; margin:0 0 22px -14px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; } .btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+  .btn.go { background:var(--gold); color:#141005; border-color:var(--gold); box-shadow:0 8px 30px rgba(227,163,59,.28); }
+  section { padding:54px 0 8px; } h2 { font-size:clamp(1.5rem, 4vw, 2.1rem); margin:0 0 18px; letter-spacing:.01em; } h2::after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; border-radius:2px; }
+  .demo { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; aspect-ratio:16/9; max-height:70vh; width:100%; display:block; } .demo-note { color:var(--mute); font-size:.92rem; margin:10px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:26px; } .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; } .stat b { display:block; font-size:2rem; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums; } .stat span { color:var(--mute); font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; } .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; } .card h3 { margin:0 0 8px; font-size:1.12rem; color:var(--gold); } .card p { margin:0; color:#cfd3dc; font-size:.96rem; }
+  .fam { margin:0 0 14px; } .fam h3 { font-size:.8rem; letter-spacing:.12em; color:var(--mute); margin:0 0 8px; font-weight:600; } .chips { display:flex; flex-wrap:wrap; gap:8px; } .chips a { text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.94rem; } .chips a:hover { border-color:var(--gold); color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; } figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; } figure img { display:block; width:100%; height:220px; object-fit:cover; object-position:top left; background:#000; } figcaption { padding:10px 14px; font-size:.9rem; color:var(--mute); }
+  ol.steps { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; } ol.steps li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 18px 62px; position:relative; } ol.steps li::before { content:counter(s); position:absolute; left:18px; top:16px; width:32px; height:32px; border-radius:50%; background:var(--gold); color:#141005; font-weight:800; display:grid; place-items:center; }
+  .note { border-left:3px solid var(--gold); padding:4px 0 4px 16px; color:#cfd3dc; max-width:52em; } .limits { border-left-color:var(--blue); margin-top:16px; }
+  pre { background:#06080d; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:#cfe3ff; }
+  footer { border-top:1px solid var(--line); margin-top:60px; padding:26px 0 46px; color:var(--mute); font-size:.9rem; } footer p { margin:4px 0; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">İçeriğe geç</a>
+<header class="hero">
+  <canvas id="fractal" width="240" height="150" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="langs" aria-label="Languages"><a href="../ro/" hreflang="ro" lang="ro">Română</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../hu/" hreflang="hu" lang="hu">Magyar</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../rmy/" hreflang="rmy" lang="rmy">Romani čhib</a><a href="../tr/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="../crh/" hreflang="crh" lang="crh">Qırımtatarca</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../sr/" hreflang="sr" lang="sr">Српски</a><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a><a href="../bg/" hreflang="bg" lang="bg">Български</a><a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../yi/" hreflang="yi" lang="yi">ייִדיש</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../hy/" hreflang="hy" lang="hy">Հայերեն</a><a href="../rue/" hreflang="rue" lang="rue">Русиньскый язык</a><a href="../sq/" hreflang="sq" lang="sq">Shqip</a><a href="../mk/" hreflang="mk" lang="mk">Македонски</a><a href="../eo/" hreflang="eo" lang="eo">Esperanto</a><a href="../la/" hreflang="la" lang="la">Latina</a></nav>
+    <span class="badge">Ücretsiz · Çevrimdışı · Hesapsız</span>
+    <h1>POLY<span>ARCADE</span></h1>
+    <p class="tag">Tek dosyada bir oyun salonu.</p>
+    <p class="lead">Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 30 özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.</p>
+    <div class="cta"><a class="btn go" href="../play/?lang=tr">▶ Şimdi oyna</a><a class="btn" href="https://github.com/chiuta/PolyArcade">Kaynak kod</a></div>
+  </div>
+</header>
+<main id="continut" class="wrap">
+  <section aria-label="demo">
+    <iframe class="demo" src="../play/?lang=tr&vitrina=1" title="PolyArcade" loading="lazy"></iframe>
+    <p class="demo-note">Aşağıda gördüğünüz bir video değil: bunlar oyunların kendisi ve şu anda kendi kendilerine oynuyorlar.</p>
+    <div class="stats">
+      <div class="stat"><b>30</b><span>özgün oyun</span></div>
+      <div class="stat"><b>17</b><span>tür ailesi</span></div>
+      <div class="stat"><b>27</b><span>tam dil</span></div>
+      <div class="stat"><b>1930</b><span>KB, her şey dahil</span></div>
+      <div class="stat"><b>0</b><span>gönderilen bayt</span></div>
+    </div>
+  </section>
+  <section><h2>Başkalarında olmayan neleri var</h2><div class="cards"><article class="card"><h3>Skor değil, kanıt</h3><p>Bir oyun kısa bir dizeye indirgenir: oyun, tohum ve hamleler. Onu alan yeniden oynar ve tıpatıp aynı sonucu görür. Bu şekilde kurulan bir sıralamada hile yapılamaz ve hesap gerekmez.</p></article><article class="card"><h3>İnternetsiz birlikte</h3><p>Oda turnuvası, iki telefonlu iş birliği, bayrak yarışı, harflerle düello: her şey QR kodları ve bağlantılarla taşınır. Büyük ekran oyunu gösterir, telefonlar oynar, ev sahibi her kanıtı doğrular.</p></article><article class="card"><h3>Satranç tarzı analiz</h3><p>Bir oyundan sonra kaybettiğiniz hamleyi, her hamlenin notunu ve kendi hatalarınızdan üretilip günler sonra geri gelen alıştırmaları görürsünüz. Bunu yapan otomatik oyuncular, zorluğu ölçenlerle aynıdır.</p></article><article class="card"><h3>İçerik fraktallardır</h3><p>Seviye haritası Mandelbrot kümesidir: her nokta bir oyundur ve matematikte adı olan yerler kalıntılar saklar. Sahneler, yollar ve her oyunun portresi çizilmiş resimlerden değil, aynı formüllerden gelir.</p></article><article class="card"><h3>Ekran olmadan bile</h3><p>Sıra tabanlı oyunlar ses ve dokunmayla oynanabilir: tahta sesli okunur, her hücrenin kendi sesi ve titreşimi vardır ve her oyun dinleyip kaydedebileceğiniz kısa bir parçaya dönüşür.</p></article><article class="card"><h3>Kendi oyuncunuzu yazın</h3><p>Arena'da oynamazsınız: bir otomat için birkaç kural yazar, sonra onu mutasyonlarla geliştirirsiniz. Mimar'da otomatın kaybettiği seviyeler kurarsınız. Bu, oyun olarak sunulan programlamadır.</p></article><article class="card"><h3>Birlikte, sözsüz bile</h3><p>İki oyuncu konuşmadan tek bir tahtayı paylaşabilir: her biri yalnızca kendi yarısını görür ve ancak kendi hamleleriyle bir şey söyleyebilir (Sessizlik). Bir oyunun kanıtı bir telefondan diğerine QR kodu, bağlantı ya da hatta ses yoluyla geçer ve salondaki bir ekran da onu aynı şekilde doğrular.</p></article></div></section>
+  <section><h2>Oyunlar</h2>
+    <div class="chips"><a href="../play/?lang=tr&amp;joc=diferente-in-fractal">Fraktal Farklar</a><a href="../play/?lang=tr&amp;joc=intrusul-din-fractal">Fraktal Davetsiz Misafir</a><a href="../play/?lang=tr&amp;joc=arhitectul">Mimar</a><a href="../play/?lang=tr&amp;joc=tabla-construita">Kurulan Tahta</a><a href="../play/?lang=tr&amp;joc=jocul-inventat">Uydurulan Oyun</a><a href="../play/?lang=tr&amp;joc=schimb-de-pietre">Mücevher Takası</a><a href="../play/?lang=tr&amp;joc=echipa-de-drum">Yol Ekibi</a><a href="../play/?lang=tr&amp;joc=sapte-coloane">Yedi Sütun</a><a href="../play/?lang=tr&amp;joc=perechi-de-piese">Taş Çiftleri</a><a href="../play/?lang=tr&amp;joc=bile-pe-coloane">Sütun Balonları</a><a href="../play/?lang=tr&amp;joc=tablou-fractal">Fraktal Resim</a><a href="../play/?lang=tr&amp;joc=tablou-din-cifre">Sayılarla Resim</a><a href="../play/?lang=tr&amp;joc=sarpele">Yılan</a><a href="../play/?lang=tr&amp;joc=drumul-fractal">Fraktal Yol</a><a href="../play/?lang=tr&amp;joc=paznicul-stelar">Yıldız Bekçisi</a><a href="../play/?lang=tr&amp;joc=turnuri-pe-traseu">Patikadaki Kuleler</a><a href="../play/?lang=tr&amp;joc=reversi">Reversi</a><a href="../play/?lang=tr&amp;joc=reversi-duel">İki Kişilik Reversi</a><a href="../play/?lang=tr&amp;joc=vanatoare-de-cuvinte">Sözcük Avı</a><a href="../play/?lang=tr&amp;joc=ghiceste-cuvantul">Sözcüğü Tahmin Et</a><a href="../play/?lang=tr&amp;joc=puteri-de-doi">İkinin Kuvvetleri</a><a href="../play/?lang=tr&amp;joc=sudoku">Sudoku</a><a href="../play/?lang=tr&amp;joc=lant">Oyun zinciri</a><a href="../play/?lang=tr&amp;joc=restauratorul">Restoratör</a><a href="../play/?lang=tr&amp;joc=arheologul">Arkeolog</a><a href="../play/?lang=tr&amp;joc=ceasul-binar">İkili Saat</a><a href="../play/?lang=tr&amp;joc=stinge-luminile">Işıklar Sönsün</a><a href="../play/?lang=tr&amp;joc=lovituri-de-departajare">Penaltı Atışları</a><a href="../play/?lang=tr&amp;joc=gradina">Bahçe</a><a href="../play/?lang=tr&amp;joc=maraton">Maraton</a></div>
+    <p class="demo-note">Açmak için bir oyuna dokunun. Tüm adlar, kurallar ve seviyeler özgündür.</p></section>
+  <section><h2>Uygulamadan</h2><div class="shots"><figure><img src="../img/joc-3d.webp" alt="WebGL ile elle yazılmış 3D görünüm" loading="lazy" width="900" height="600"><figcaption>WebGL ile elle yazılmış 3D görünüm</figcaption></figure><figure><img src="../img/timp-real.webp" alt="Gerçek zamanlı bir oyun" loading="lazy" width="900" height="600"><figcaption>Gerçek zamanlı bir oyun</figcaption></figure><figure><img src="../img/stereo.webp" alt="Gözlük için stereoskopik görünüm" loading="lazy" width="900" height="600"><figcaption>Gözlük için stereoskopik görünüm</figcaption></figure><figure><img src="../img/meniu.webp" alt="Menü, her özellik adıyla" loading="lazy" width="900" height="600"><figcaption>Menü, her özellik adıyla</figcaption></figure><figure><img src="../img/harta.webp" alt="Harita: Mandelbrot kümesi" loading="lazy" width="900" height="600"><figcaption>Harita: Mandelbrot kümesi</figcaption></figure><figure><img src="../img/sala.webp" alt="Oda turnuvası, oyunun koduyla" loading="lazy" width="900" height="600"><figcaption>Oda turnuvası, oyunun koduyla</figcaption></figure></div></section>
+  <section><h2>Nasıl başlanır</h2><ol class="steps"><li>Oyun sayfasını açın. Hiçbir şey kurulmaz ve hiçbir şey istenmez.</li><li>Bir oyun ve bir tohum seçin veya bugün herkesin oynadığı oyunu almak için &quot;Günün tohumu&quot;na basın.</li><li>Oyun sayfasını telefonunuza veya bir USB belleğe kaydedin: istediğiniz kadar internetsiz çalışır.</li></ol></section>
+  <section><h2>Temiz oda ve dürüstlük</h2><p class="note">PolyArcade bir hafif oyunlar kataloğunun türlerinden yola çıktı ama ondan hiçbir şey içermez: ne başlık, ne hikâye, ne seviye, ne resim, ne de tek satır kod. Referans oyunlar hiçbir zaman indirilmedi, çalıştırılmadı veya sökülmedi. Her kural yeniden yazıldı ve testlerle kapsandı.</p><p class="note limits">Henüz olmadığı şeyler: gerçek telefonlarda henüz doğrulanmadı; ses ve dokunma görünümleri görme engelli kullanıcılarla denenmedi; çeviriler anadili konuşanlarca gözden geçirilmedi; ölçülen zorluk, kataloğun yalnızca bir bölümünde oyunları birbirinden ayırır. Grafikler çizilmedi, üretildi.</p></section>
+  <section><h2>Kodu isteyenler için</h2><p>Rust, harici bağımlılık olmadan; tarayıcı köprüsü ve 3D oluşturucu elle yazılmıştır. Apache-2.0 lisansı.</p>
+<pre>git clone https://github.com/chiuta/PolyArcade.git
+cd PolyArcade
+cargo test --workspace
+cargo run -p polyarcade -- --list
+bash tools/build-web.sh        # dist/index.html</pre></section>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Alexandru-Ionuț Chiuță (Alexio) · Bağımsız kişisel bir proje · Fără Frontiere · trade-free</p>
+  <p>Sürüm: 0.34.0 · Son güncelleme: 2026-12-12 · Apache-2.0 · <a href="https://github.com/chiuta/PolyArcade">GitHub</a> · <a href="https://chiuta.ro">chiuta.ro</a> · <a href="https://buymeacoffee.com/echo.of.the.strings">Buy Me a Coffee</a></p>
+  <p>Sorular ve düzeltmeler: <a href="mailto:alexio@trom.tf">alexio@trom.tf</a></p>
+</div></footer>
+<script>
+// Fundalul: o mulțime Julia care își schimbă încet constanta. Calculată aici, în pagină; nicio imagine descărcată.
+(() => {
+  const cv = document.getElementById("fractal"), g = cv.getContext("2d"), W = cv.width, H = cv.height, img = g.createImageData(W, H);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(time) {
+    const a = time / 9000, cr = -0.78 + 0.1 * Math.cos(a), ci = 0.14 + 0.1 * Math.sin(a * 1.3);
+    for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+      let zr = (x / W - .5) * 3.2, zi = (y / H - .5) * 2, n = 0;
+      while (n < 48 && zr * zr + zi * zi < 4) { const t = zr * zr - zi * zi + cr; zi = 2 * zr * zi + ci; zr = t; n++; }
+      const v = n === 48 ? 0 : Math.sqrt(n / 48); img.data[p] = 20 + 210 * v * v; img.data[p + 1] = 18 + 130 * v; img.data[p + 2] = 34 + 60 * Math.sqrt(v); img.data[p + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); if (!still && !document.hidden) setTimeout(() => requestAnimationFrame(draw), 60);
+  }
+  draw(still ? 4000 : performance.now()); document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>

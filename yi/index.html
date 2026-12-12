@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyArcade — שפּילן וואָס מע קען באַווײַזן</title>
+<meta name="description" content="30 אָריגינעלע שפּילן, געשריבן פֿון אָנהייב אין Rust, צו שפּילן אין בלעטערער אין 2D און 3D. יעדע שפּיל לאָזט אַ באַווײַז וואָס יעדער איינער קען איבערשפּילן און קאָנטראָלירן — אָן סערווער, אָן רעקלאַמעס, אָן נאָכשפּירן.">
+<link rel="canonical" href="https://polyarcade.chiuta.ro/yi/">
+<link rel="alternate" hreflang="ro" href="https://polyarcade.chiuta.ro/ro/">
+<link rel="alternate" hreflang="en" href="https://polyarcade.chiuta.ro/en/">
+<link rel="alternate" hreflang="fr" href="https://polyarcade.chiuta.ro/fr/">
+<link rel="alternate" hreflang="it" href="https://polyarcade.chiuta.ro/it/">
+<link rel="alternate" hreflang="es" href="https://polyarcade.chiuta.ro/es/">
+<link rel="alternate" hreflang="pt" href="https://polyarcade.chiuta.ro/pt/">
+<link rel="alternate" hreflang="de" href="https://polyarcade.chiuta.ro/de/">
+<link rel="alternate" hreflang="hu" href="https://polyarcade.chiuta.ro/hu/">
+<link rel="alternate" hreflang="uk" href="https://polyarcade.chiuta.ro/uk/">
+<link rel="alternate" hreflang="rmy" href="https://polyarcade.chiuta.ro/rmy/">
+<link rel="alternate" hreflang="tr" href="https://polyarcade.chiuta.ro/tr/">
+<link rel="alternate" hreflang="crh" href="https://polyarcade.chiuta.ro/crh/">
+<link rel="alternate" hreflang="ru" href="https://polyarcade.chiuta.ro/ru/">
+<link rel="alternate" hreflang="sr" href="https://polyarcade.chiuta.ro/sr/">
+<link rel="alternate" hreflang="sk" href="https://polyarcade.chiuta.ro/sk/">
+<link rel="alternate" hreflang="bg" href="https://polyarcade.chiuta.ro/bg/">
+<link rel="alternate" hreflang="hr" href="https://polyarcade.chiuta.ro/hr/">
+<link rel="alternate" hreflang="el" href="https://polyarcade.chiuta.ro/el/">
+<link rel="alternate" hreflang="yi" href="https://polyarcade.chiuta.ro/yi/">
+<link rel="alternate" hreflang="cs" href="https://polyarcade.chiuta.ro/cs/">
+<link rel="alternate" hreflang="pl" href="https://polyarcade.chiuta.ro/pl/">
+<link rel="alternate" hreflang="hy" href="https://polyarcade.chiuta.ro/hy/">
+<link rel="alternate" hreflang="rue" href="https://polyarcade.chiuta.ro/rue/">
+<link rel="alternate" hreflang="sq" href="https://polyarcade.chiuta.ro/sq/">
+<link rel="alternate" hreflang="mk" href="https://polyarcade.chiuta.ro/mk/">
+<link rel="alternate" hreflang="eo" href="https://polyarcade.chiuta.ro/eo/">
+<link rel="alternate" hreflang="la" href="https://polyarcade.chiuta.ro/la/">
+<meta property="og:title" content="PolyArcade — שפּילן וואָס מע קען באַווײַזן"><meta property="og:description" content="אַ שפּילזאַל אין איין טעקע."><meta property="og:url" content="https://polyarcade.chiuta.ro/yi/"><meta property="og:image" content="https://polyarcade.chiuta.ro/img/joc-3d.webp"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e15">
+<style>
+  :root { --bg:#0b0e15; --panel:#131824; --line:#232a3a; --ink:#ece9e0; --mute:#9aa3b5; --gold:#e3a33b; --blue:#7fb6ff; }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); } a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .skip { position:absolute; left:0; top:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .skip:focus { left:12px; top:12px; width:auto; height:auto; clip-path:none; overflow:visible; background:var(--gold); color:#000; padding:8px 12px; border-radius:8px; z-index:9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav.langs { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:flex-end; padding:14px 0; font-size:.86rem; } nav.langs a { color:var(--mute); text-decoration:none; } nav.langs a[aria-current] { color:var(--gold); font-weight:600; }
+  header.hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+  #fractal { position:absolute; inset:0; width:100%; height:100%; opacity:.55; image-rendering:auto; }
+  .hero .wrap { position:relative; padding-bottom:56px; }
+  .badge { display:inline-block; border:1px solid var(--line); background:rgba(11,14,21,.72); color:var(--mute); border-radius:999px; padding:4px 14px; font-size:.82rem; letter-spacing:.04em; margin-top:36px; }
+  h1 { font-size:clamp(2.6rem, 9vw, 5.4rem); line-height:1; letter-spacing:.14em; font-weight:800; margin:18px 0 6px; text-shadow:0 2px 24px #000; } h1 span { color:var(--gold); }
+  .tag { font-size:clamp(1.25rem, 3.4vw, 1.9rem); font-weight:600; margin:0 0 14px; text-shadow:0 2px 16px #000; }
+  .lead { max-width:44em; color:#d5d2c8; background:rgba(11,14,21,.62); border-radius:12px; padding:10px 14px; margin:0 0 22px -14px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; } .btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+  .btn.go { background:var(--gold); color:#141005; border-color:var(--gold); box-shadow:0 8px 30px rgba(227,163,59,.28); }
+  section { padding:54px 0 8px; } h2 { font-size:clamp(1.5rem, 4vw, 2.1rem); margin:0 0 18px; letter-spacing:.01em; } h2::after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; border-radius:2px; }
+  .demo { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; aspect-ratio:16/9; max-height:70vh; width:100%; display:block; } .demo-note { color:var(--mute); font-size:.92rem; margin:10px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:26px; } .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; } .stat b { display:block; font-size:2rem; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums; } .stat span { color:var(--mute); font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; } .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; } .card h3 { margin:0 0 8px; font-size:1.12rem; color:var(--gold); } .card p { margin:0; color:#cfd3dc; font-size:.96rem; }
+  .fam { margin:0 0 14px; } .fam h3 { font-size:.8rem; letter-spacing:.12em; color:var(--mute); margin:0 0 8px; font-weight:600; } .chips { display:flex; flex-wrap:wrap; gap:8px; } .chips a { text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.94rem; } .chips a:hover { border-color:var(--gold); color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; } figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; } figure img { display:block; width:100%; height:220px; object-fit:cover; object-position:top left; background:#000; } figcaption { padding:10px 14px; font-size:.9rem; color:var(--mute); }
+  ol.steps { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; } ol.steps li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 18px 62px; position:relative; } ol.steps li::before { content:counter(s); position:absolute; left:18px; top:16px; width:32px; height:32px; border-radius:50%; background:var(--gold); color:#141005; font-weight:800; display:grid; place-items:center; }
+  .note { border-left:3px solid var(--gold); padding:4px 0 4px 16px; color:#cfd3dc; max-width:52em; } .limits { border-left-color:var(--blue); margin-top:16px; }
+  pre { background:#06080d; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:#cfe3ff; }
+  footer { border-top:1px solid var(--line); margin-top:60px; padding:26px 0 46px; color:var(--mute); font-size:.9rem; } footer p { margin:4px 0; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">שפּרינגט צום אינהאַלט</a>
+<header class="hero">
+  <canvas id="fractal" width="240" height="150" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="langs" aria-label="Languages"><a href="../ro/" hreflang="ro" lang="ro">Română</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../hu/" hreflang="hu" lang="hu">Magyar</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../rmy/" hreflang="rmy" lang="rmy">Romani čhib</a><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a href="../crh/" hreflang="crh" lang="crh">Qırımtatarca</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../sr/" hreflang="sr" lang="sr">Српски</a><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a><a href="../bg/" hreflang="bg" lang="bg">Български</a><a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../yi/" hreflang="yi" lang="yi" aria-current="page">ייִדיש</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../hy/" hreflang="hy" lang="hy">Հայերեն</a><a href="../rue/" hreflang="rue" lang="rue">Русиньскый язык</a><a href="../sq/" hreflang="sq" lang="sq">Shqip</a><a href="../mk/" hreflang="mk" lang="mk">Македонски</a><a href="../eo/" hreflang="eo" lang="eo">Esperanto</a><a href="../la/" hreflang="la" lang="la">Latina</a></nav>
+    <span class="badge">אומזיסט · אָפֿליין · אָן קאָנטאָ</span>
+    <h1>POLY<span>ARCADE</span></h1>
+    <p class="tag">אַ שפּילזאַל אין איין טעקע.</p>
+    <p class="lead">30 אָריגינעלע שפּילן, געשריבן פֿון אָנהייב אין Rust, צו שפּילן אין בלעטערער אין 2D און 3D. יעדע שפּיל לאָזט אַ באַווײַז וואָס יעדער איינער קען איבערשפּילן און קאָנטראָלירן — אָן סערווער, אָן רעקלאַמעס, אָן נאָכשפּירן.</p>
+    <div class="cta"><a class="btn go" href="../play/?lang=yi">▶ שפּילט איצט</a><a class="btn" href="https://github.com/chiuta/PolyArcade">מקור־קאָד</a></div>
+  </div>
+</header>
+<main id="continut" class="wrap">
+  <section aria-label="demo">
+    <iframe class="demo" src="../play/?lang=yi&vitrina=1" title="PolyArcade" loading="lazy"></iframe>
+    <p class="demo-note">וואָס איר זעט אונטן איז נישט קיין ווידעאָ: דאָס זײַנען די שפּילן, וואָס שפּילן זיך אַליין, פּונקט איצט.</p>
+    <div class="stats">
+      <div class="stat"><b>30</b><span>אָריגינעלע שפּילן</span></div>
+      <div class="stat"><b>17</b><span>זשאַנער־משפּחות</span></div>
+      <div class="stat"><b>27</b><span>פֿולע שפּראַכן</span></div>
+      <div class="stat"><b>1930</b><span>KB, דאָס גאַנצע</span></div>
+      <div class="stat"><b>0</b><span>געשיקטע בייטן</span></div>
+    </div>
+  </section>
+  <section><h2>וואָס עס האָט און אַנדערע נישט</h2><div class="cards"><article class="card"><h3>באַווײַזן, נישט פּונקטן</h3><p>אַ שפּיל קומט אויס צו אַ קורצער שורה: די שפּיל, דער זוימען און די גענג. ווער עס באַקומט זי שפּילט זי איבער און זעט פּונקט דעם זעלבן רעזולטאַט. אַ ראַנגירונג וואָס איז אַזוי געבויט קען מען נישט אָפּנאַרן, און זי דאַרף נישט קיין קאָנטאָ.</p></article><article class="card"><h3>צוזאַמען, אָן אינטערנעץ</h3><p>אַ צימער־טורניר, שפּילן אין איינעם אויף צוויי טעלעפֿאָנען, אַן עסטאַפֿעטע, אַ דועל דורך בריוו: אַלץ גייט דורך QR־קאָדן און לינקס. אַ גרויסער עקראַן ווײַזט די שפּיל, די טעלעפֿאָנען שפּילן זי, און דער בעל־הבית קאָנטראָלירט יעדן באַווײַז.</p></article><article class="card"><h3>אַנאַליז ווי אין שאָך</h3><p>נאָך אַ שפּיל זעט איר דעם גאַנג וווּ איר האָט פֿאַרשפּילט, יעדן גאַנג מיט זײַן צייכן, און געניטונגען געמאַכט פֿון אײַערע אייגענע טעותן וואָס קומען צוריק מיט טעג שפּעטער. די אויטאָמאַטישע שפּילער וואָס טוען דאָס זײַנען די זעלבע וואָס מעסטן די שוועריקייט.</p></article><article class="card"><h3>פֿראַקטאַלן זײַנען דער אינהאַלט</h3><p>די מאַפּע פֿון מדרגות איז די מאַנדעלבראָט־מענגע: יעדער פּונקט איז אַ שפּיל, און די ערטער וואָס האָבן נעמען אין מאַטעמאַטיק באַהאַלטן רעליקוויעס. סצענעס, וועגן און דער פּאָרטרעט פֿון יעדער שפּיל קומען פֿון די זעלבע פֿאָרמלען, נישט פֿון געמאָלטע בילדער.</p></article><article class="card"><h3>אַפֿילו אָן אַן עקראַן</h3><p>שפּילן מיט גענג נאָך דער ריי קען מען שפּילן מיט קלאַנג און אָנריר: דאָס ברעט ווערט געלייענט אויף אַ קול, יעדעס קעסטל האָט זײַן אייגענעם טאָן און וויבראַציע, און יעדע שפּיל ווערט אַ קורץ שטיקל וואָס מע קען הערן און אויפֿהיטן.</p></article><article class="card"><h3>שרײַבט אײַער אייגענעם שפּילער</h3><p>אין דער אַרענע שפּילט איר נישט: איר שרײַבט עטלעכע כּללים פֿאַר אַן אויטאָמאַט, און צוכט אים דערנאָך דורך מוטאַציעס. אינעם אַרכיטעקט בויט איר מדרגות וואָס דער אויטאָמאַט פֿאַרשפּילט. דאָס איז פּראָגראַמירן, דערלאַנגט ווי אַ שפּיל.</p></article><article class="card"><h3>צוזאַמען, אַפֿילו אָן ווערטער</h3><p>צוויי שפּילער קענען טיילן איין ברעט אָן רעדן: יעדער זעט נאָר זײַן העלפט און קען עפּעס זאָגן נאָר דורך זײַנע אייגענע צוגן (שטילקייט). דער באַווייז פֿון אַ שפּיל גייט פֿון איין טעלעפֿאָן צום אַנדערן דורך אַ QR־קאָד, אַ לינק אָדער אפֿילו מיט קלאַנג, און אַן עקראַן אין זאַל קאָנטראָלירט אים אויף דעם זעלבן אופֿן.</p></article></div></section>
+  <section><h2>די שפּילן</h2>
+    <div class="chips"><a href="../play/?lang=yi&amp;joc=diferente-in-fractal">פֿראַקטאַלע אונטערשיידן</a><a href="../play/?lang=yi&amp;joc=intrusul-din-fractal">דער פֿראַקטאַלער אײַנדרינגער</a><a href="../play/?lang=yi&amp;joc=arhitectul">דער אַרכיטעקט</a><a href="../play/?lang=yi&amp;joc=tabla-construita">דאָס געבויטע ברעט</a><a href="../play/?lang=yi&amp;joc=jocul-inventat">די אויסגעטראַכטע שפּיל</a><a href="../play/?lang=yi&amp;joc=schimb-de-pietre">איידלשטיינער־בײַט</a><a href="../play/?lang=yi&amp;joc=echipa-de-drum">וועג־בויער</a><a href="../play/?lang=yi&amp;joc=sapte-coloane">זיבן זײַלן</a><a href="../play/?lang=yi&amp;joc=perechi-de-piese">קאַכל־פּאָרן</a><a href="../play/?lang=yi&amp;joc=bile-pe-coloane">בלעזלעך אין זײַלן</a><a href="../play/?lang=yi&amp;joc=tablou-fractal">פֿראַקטאַל־בילד</a><a href="../play/?lang=yi&amp;joc=tablou-din-cifre">בילד לויט צאָלן</a><a href="../play/?lang=yi&amp;joc=sarpele">שלאַנג</a><a href="../play/?lang=yi&amp;joc=drumul-fractal">פֿראַקטאַל־וועג</a><a href="../play/?lang=yi&amp;joc=paznicul-stelar">שטערן־וועכטער</a><a href="../play/?lang=yi&amp;joc=turnuri-pe-traseu">טורעמס בײַ דער סטעזשקע</a><a href="../play/?lang=yi&amp;joc=reversi">רעווערסי</a><a href="../play/?lang=yi&amp;joc=reversi-duel">רעווערסי פֿאַר צוויי</a><a href="../play/?lang=yi&amp;joc=vanatoare-de-cuvinte">ווערטער־געיעג</a><a href="../play/?lang=yi&amp;joc=ghiceste-cuvantul">טרעפֿט דאָס וואָרט</a><a href="../play/?lang=yi&amp;joc=puteri-de-doi">פּאָטענצן פֿון צוויי</a><a href="../play/?lang=yi&amp;joc=sudoku">סודאָקו</a><a href="../play/?lang=yi&amp;joc=lant">קייט פֿון שפּילן</a><a href="../play/?lang=yi&amp;joc=restauratorul">דער רעסטאַווראַטאָר</a><a href="../play/?lang=yi&amp;joc=arheologul">דער אַרכעאָלאָג</a><a href="../play/?lang=yi&amp;joc=ceasul-binar">בינאַרער זייגער</a><a href="../play/?lang=yi&amp;joc=stinge-luminile">ליכט אויס</a><a href="../play/?lang=yi&amp;joc=lovituri-de-departajare">פּענאַלטי־שאָסן</a><a href="../play/?lang=yi&amp;joc=gradina">דער גאָרטן</a><a href="../play/?lang=yi&amp;joc=maraton">דער מאַראַטאָן</a></div>
+    <p class="demo-note">רירט אָן אַ שפּיל כּדי זי צו עפֿענען. אַלע נעמען, כּללים און מדרגות זײַנען אָריגינעל.</p></section>
+  <section><h2>פֿון דער אַפּליקאַציע</h2><div class="shots"><figure><img src="../img/joc-3d.webp" alt="דער 3D־אויסזען, געשריבן מיט דער האַנט אין WebGL" loading="lazy" width="900" height="600"><figcaption>דער 3D־אויסזען, געשריבן מיט דער האַנט אין WebGL</figcaption></figure><figure><img src="../img/timp-real.webp" alt="אַ שפּיל אין רעאַלער צײַט" loading="lazy" width="900" height="600"><figcaption>אַ שפּיל אין רעאַלער צײַט</figcaption></figure><figure><img src="../img/stereo.webp" alt="דער סטערעאָסקאָפּישער אויסזען, פֿאַר ברילן" loading="lazy" width="900" height="600"><figcaption>דער סטערעאָסקאָפּישער אויסזען, פֿאַר ברילן</figcaption></figure><figure><img src="../img/meniu.webp" alt="דער מעניו, יעדע פֿונקציע מיטן נאָמען" loading="lazy" width="900" height="600"><figcaption>דער מעניו, יעדע פֿונקציע מיטן נאָמען</figcaption></figure><figure><img src="../img/harta.webp" alt="די מאַפּע: די מאַנדעלבראָט־מענגע" loading="lazy" width="900" height="600"><figcaption>די מאַפּע: די מאַנדעלבראָט־מענגע</figcaption></figure><figure><img src="../img/sala.webp" alt="דער צימער־טורניר, מיטן קאָד פֿון דער שפּיל" loading="lazy" width="900" height="600"><figcaption>דער צימער־טורניר, מיטן קאָד פֿון דער שפּיל</figcaption></figure></div></section>
+  <section><h2>ווי אָנצוהייבן</h2><ol class="steps"><li>עפֿנט דעם שפּיל־בלאַט. גאָרנישט ווערט נישט אינסטאַלירט און גאָרנישט ווערט נישט געפֿרעגט.</li><li>קלײַבט אויס אַ שפּיל און אַ זוימען, אָדער דריקט „זוימען פֿון טאָג“ כּדי צו באַקומען די שפּיל וואָס אַלע האָבן הײַנט.</li><li>היט אויף דעם שפּיל־בלאַט אויף אײַער טעלעפֿאָן אָדער אַ USB־שטעקל: ער אַרבעט אָן אינטערנעץ ווי לאַנג איר ווילט.</li></ol></section>
+  <section><h2>Clean-room און ערלעכקייט</h2><p class="note">PolyArcade האָט זיך אָנגעהויבן פֿון די זשאַנערס פֿון אַ קאַטאַלאָג פֿון גרינגע שפּילן, אָבער אַנטהאַלט גאָרנישט פֿון אים: קיין טיטל, מעשׂה, מדרגה, בילד אָדער שורה קאָד. די מוסטער־שפּילן זײַנען קיין מאָל נישט אַראָפּגעלאָדן, געלאָזט לויפֿן אָדער דיסאַסעמבלירט געוואָרן. יעדער כּלל איז געשריבן אויף דאָס נײַ און באַדעקט מיט טעסטן.</p><p class="note limits">וואָס עס איז נאָך נישט: עס איז נאָך נישט קאָנטראָלירט געוואָרן אויף אמתע טעלעפֿאָנען; די קלאַנג־ און אָנריר־אויסזעען זײַנען נישט אויסגעפּרוּווט געוואָרן מיט בלינדע באַניצערס; די איבערזעצונגען זײַנען נישט איבערגעקוקט געוואָרן פֿון מוטערשפּראַך־רעדערס; געמאָסטענע שוועריקייט אונטערשיידט שפּילן נאָר פֿאַר אַ טייל פֿונעם קאַטאַלאָג. די גראַפֿיק איז גענערירט, נישט געמאָלט.</p></section>
+  <section><h2>פֿאַר די וואָס ווילן דעם קאָד</h2><p>Rust, אָן קיין דרויסנדיקער אָפּהענגיקייט; די בלעטערער־בריק און דער 3D־רענדערער זײַנען געשריבן מיט דער האַנט. ליצענץ Apache-2.0.</p>
+<pre>git clone https://github.com/chiuta/PolyArcade.git
+cd PolyArcade
+cargo test --workspace
+cargo run -p polyarcade -- --list
+bash tools/build-web.sh        # dist/index.html</pre></section>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Alexandru-Ionuț Chiuță (Alexio) · אַן אומאָפּהענגיקער פּערזענלעכער פּראָיעקט · Fără Frontiere · trade-free</p>
+  <p>ווערסיע: 0.34.0 · לעצטנס דערהײַנטיקט: 2026-12-12 · Apache-2.0 · <a href="https://github.com/chiuta/PolyArcade">GitHub</a> · <a href="https://chiuta.ro">chiuta.ro</a> · <a href="https://buymeacoffee.com/echo.of.the.strings">Buy Me a Coffee</a></p>
+  <p>פֿראַגעס און תּיקונים: <a href="mailto:alexio@trom.tf">alexio@trom.tf</a></p>
+</div></footer>
+<script>
+// Fundalul: o mulțime Julia care își schimbă încet constanta. Calculată aici, în pagină; nicio imagine descărcată.
+(() => {
+  const cv = document.getElementById("fractal"), g = cv.getContext("2d"), W = cv.width, H = cv.height, img = g.createImageData(W, H);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(time) {
+    const a = time / 9000, cr = -0.78 + 0.1 * Math.cos(a), ci = 0.14 + 0.1 * Math.sin(a * 1.3);
+    for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+      let zr = (x / W - .5) * 3.2, zi = (y / H - .5) * 2, n = 0;
+      while (n < 48 && zr * zr + zi * zi < 4) { const t = zr * zr - zi * zi + cr; zi = 2 * zr * zi + ci; zr = t; n++; }
+      const v = n === 48 ? 0 : Math.sqrt(n / 48); img.data[p] = 20 + 210 * v * v; img.data[p + 1] = 18 + 130 * v; img.data[p + 2] = 34 + 60 * Math.sqrt(v); img.data[p + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); if (!still && !document.hidden) setTimeout(() => requestAnimationFrame(draw), 60);
+  }
+  draw(still ? 4000 : performance.now()); document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>
