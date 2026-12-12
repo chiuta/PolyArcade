@@ -4,7 +4,7 @@
 
 **Ludhalo en unu sola dosiero.** Senpaga · Senreta · Sen konto.
 
-Versio: 0.33.0 · Laste ĝisdatigita: 2026-12-11
+Versio: 0.34.0 · Laste ĝisdatigita: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

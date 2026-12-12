@@ -4,7 +4,7 @@
 
 **Tek dosyada bir oyun salonu.** Ücretsiz · Çevrimdışı · Hesapsız.
 
-Sürüm: 0.33.0 · Son güncelleme: 2026-12-11
+Sürüm: 0.34.0 · Son güncelleme: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

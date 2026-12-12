@@ -4,7 +4,7 @@
 
 **Eine Spielhalle in einer einzigen Datei.** Kostenlos · Offline · Ohne Konto.
 
-Version: 0.33.0 · Zuletzt aktualisiert: 2026-12-11
+Version: 0.34.0 · Zuletzt aktualisiert: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

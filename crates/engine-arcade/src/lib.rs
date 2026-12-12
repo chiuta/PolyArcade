@@ -12,6 +12,9 @@ pub struct Snake {
     food: (i32, i32),
     rng: Rng,
     dead: bool,
+    /// Dificultatea din sămânță: la fiecare trei niveluri apare o piatră, iar pasul se scurtează.
+    level: u8,
+    stones: Vec<(i32, i32)>,
 }
 
 impl Snake {
@@ -20,13 +23,20 @@ impl Snake {
 
     pub fn new(seed: u64) -> Self {
         let body: VecDeque<(i32, i32)> = [(5, 6), (4, 6), (3, 6)].into_iter().collect();
-        let mut g = Snake { body, dir: (1, 0), turn: None, food: (0, 0), rng: Rng::new(seed), dead: false };
+        let level = polyarcade_core::level::of(seed);
+        let mut g = Snake { body, dir: (1, 0), turn: None, food: (0, 0), rng: Rng::new(seed), dead: false, level, stones: Vec::new() };
+        // Pietrele nu stau pe rândul de start, ca primele mutări să fie mereu libere.
+        for _ in 0..level / 3 {
+            let free: Vec<(i32, i32)> = (0..W * H).map(|i| (i % W, i / W)).filter(|p| p.1 != 6 && !g.stones.contains(p)).collect();
+            let p = free[g.rng.below(free.len())];
+            g.stones.push(p);
+        }
         g.place_food();
         g
     }
 
     fn place_food(&mut self) {
-        let free: Vec<(i32, i32)> = (0..W * H).map(|i| (i % W, i / W)).filter(|p| !self.body.contains(p)).collect();
+        let free: Vec<(i32, i32)> = (0..W * H).map(|i| (i % W, i / W)).filter(|p| !self.body.contains(p) && !self.stones.contains(p)).collect();
         if !free.is_empty() {
             self.food = free[self.rng.below(free.len())];
         }
@@ -60,6 +70,9 @@ impl Game for Snake {
             for x in 0..W {
                 v.set(x as usize, y as usize, "", bg::DIM, false);
             }
+        }
+        for &(x, y) in &self.stones {
+            v.set(x as usize, y as usize, "▲", bg::BAD, false);
         }
         v.set(self.food.0 as usize, self.food.1 as usize, "◆", bg::ACCENT, false);
         for (k, &(x, y)) in self.body.iter().enumerate() {
@@ -104,7 +117,7 @@ impl Game for Snake {
         if !grows {
             self.body.pop_back(); // coada se mută înainte de verificare: capul îi poate lua locul
         }
-        if !(0..W).contains(&next.0) || !(0..H).contains(&next.1) || self.body.contains(&next) {
+        if !(0..W).contains(&next.0) || !(0..H).contains(&next.1) || self.body.contains(&next) || self.stones.contains(&next) {
             self.dead = true;
             return;
         }
@@ -124,12 +137,12 @@ impl Game for Snake {
             .into_iter()
             .filter(|&d| d != (-self.dir.0, -self.dir.1))
             .map(|d| (hx + d.0, hy + d.1))
-            .find(|&p| (0..W).contains(&p.0) && (0..H).contains(&p.1) && (!self.body.contains(&p) || p == tail))
+            .find(|&p| (0..W).contains(&p.0) && (0..H).contains(&p.1) && (!self.body.contains(&p) || p == tail) && !self.stones.contains(&p))
             .map(|p| (p.0 as usize, p.1 as usize))
     }
 
     fn tick_ms(&self) -> u32 {
-        170
+        170u32.saturating_sub(u32::from(self.level) * 6).max(80)
     }
 
     fn status(&self) -> Status {
@@ -228,5 +241,28 @@ mod tests {
             b.tick();
         }
         assert_eq!(a.view(), b.view());
+    }
+
+    #[test]
+    fn level_zero_is_the_old_game_and_higher_levels_add_stones_and_speed() {
+        use polyarcade_core::level;
+        let old = Snake::new(9);
+        assert!(old.stones.is_empty());
+        assert_eq!(old.tick_ms(), 170);
+        assert_eq!(old.view(), Snake::new(level::with(9, 0)).view());
+        for l in [3u8, 6, 9, 12, 15] {
+            let g = Snake::new(level::with(9, l));
+            assert_eq!(g.stones.len(), usize::from(l / 3));
+            assert!(g.tick_ms() < 170 && g.tick_ms() >= 80);
+            assert!(g.stones.iter().all(|p| p.1 != 6 && *p != g.food && !g.body.contains(p)));
+        }
+        // o piatră ucide
+        let mut g = Snake::new(level::with(9, 3));
+        g.stones = vec![(6, 6)];
+        g.food = (0, 0);
+        g.tick();
+        g.tick();
+        g.tick();
+        assert_eq!(g.status(), Status::Lost);
     }
 }

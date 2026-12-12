@@ -4,7 +4,7 @@
 
 **Një arkadë në një skedar të vetëm.** Falas · Pa internet · Pa llogari.
 
-Versioni: 0.33.0 · Përditësuar së fundi: 2026-12-11
+Versioni: 0.34.0 · Përditësuar së fundi: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

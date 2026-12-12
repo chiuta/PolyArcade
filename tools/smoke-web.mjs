@@ -190,3 +190,18 @@ console.log("de ce merge și arheologul: corect");
 console.log("semințe de pe hartă, grad, punct de cotitură și hartă: corect");
 console.log("dovadă, anulare, sămânța zilei, fantomă, indicii și duel: corect");
 console.log("modulul web răspunde corect");
+
+// Dificultatea trăiește în biții 56–59 ai semințelor: ca text trece întreagă, peste limita de 2^53 a lui Number.
+{
+  const hard = (15n << 56n) | 12345n;
+  send(`sarpele\tro\t${hard}`); assert.equal(ex.pa_new(0), 1);
+  const view = out(ex.pa_view());
+  assert.ok(view.includes("▲"), "nivelul 15 are pietre");
+  const proof = out(ex.pa_proof());
+  assert.ok(proof.includes(`~${hard}~`), "proba păstrează sămânța întreagă");
+  send(proof); assert.equal(ex.pa_load(), 1);
+  assert.equal(out(ex.pa_view()), view, "proba cu nivel se reia identic");
+  send(`sarpele\tro\t12345`); ex.pa_new(0);
+  assert.ok(!out(ex.pa_view()).includes("▲"), "nivelul 0 nu are pietre");
+  console.log("ok nivel în sămânță");
+}

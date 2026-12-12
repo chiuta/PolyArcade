@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.33.0)
+## Stare (v0.34.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Fiecare intrare este și o **notă**, într-o gamă pentatonică aleasă de săm
 - **Vederea stereoscopică** (👓): scena 3D redată de două ori, alăturat (stânga | dreapta), din doi ochi depărtați pe orizontală, pentru ochelari sau un suport de telefon. Un clic în oricare jumătate țintește aceeași scenă. Fără corecție de lentile și fără urmărirea capului.
 - **Harta** (🗺) este mulțimea Mandelbrot: fiecare punct atins devine sămânța partidei (`fractal::map_seed`), iar în Diferențe în fractal este chiar constanta Julia a scenei. Punctele jucate rămân pe hartă, colorate după rezultat.
 
-**Calibrarea dificultății.** `continents::pick` caută până la 16 semințe vecine pentru punctul de pe hartă. Dacă gradele lor variază, o alege pe cea mai apropiată de țintă; la jocurile care nu se pot pierde (gradul lor e mereu 1) ordonează semințele după lungimea soluției automate. `cargo run --release -p polyarcade-catalog --example calibrare` arată ce grade dă fiecare joc: unele nu ating niciodată gradele 2 sau 9, deci un parametru de dificultate pentru fiecare motor rămâne de făcut.
+**Calibrarea dificultății.** `continents::pick` caută până la 16 semințe vecine pentru punctul de pe hartă. Dacă gradele lor variază, o alege pe cea mai apropiată de țintă; la jocurile care nu se pot pierde (gradul lor e mereu 1) ordonează semințele după lungimea soluției automate. `cargo run --release -p polyarcade-catalog --example calibrare` arată ce grade dă fiecare joc: unele nu ating niciodată gradele 2 sau 9. De aceea sămânța poartă și un nivel 0–15 (biții 56–59, `polyarcade_core::level::{of, with, base}`; nivelul 0 = jocul de până acum, deci dovezile vechi rămân valabile). Un motor îl citește în `new(seed)`; harta îl aplică jocurilor din `continents::LEVELLED`. Deocamdată doar șarpele îl folosește (pietre și pas mai scurt); restul motoarelor rămân de făcut, unul câte unul.
 
 ## Indicii
 

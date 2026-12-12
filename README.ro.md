@@ -4,7 +4,7 @@
 
 **O sală de jocuri într-un singur fișier.** Gratuit · Offline · Fără cont.
 
-Versiune: 0.33.0 · Ultima actualizare: 2026-12-11
+Versiune: 0.34.0 · Ultima actualizare: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

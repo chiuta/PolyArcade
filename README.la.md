@@ -4,7 +4,7 @@
 
 **Porticus ludorum in fasciculo unico.** Gratis · Sine nexu · Sine ratione.
 
-Versio: 0.33.0 · Novissime renovatum: 2026-12-11
+Versio: 0.34.0 · Novissime renovatum: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

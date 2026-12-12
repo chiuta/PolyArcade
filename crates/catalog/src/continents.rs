@@ -104,6 +104,14 @@ pub fn pick(id: &str, base: u64, target: u8, lang: &str) -> (u64, Option<u8>, Op
     (seed, analysis::grade(id, seed, lang), Some(e))
 }
 
+/// Jocurile care citesc dificultatea din sămânță (`polyarcade_core::level`).
+pub const LEVELLED: [&str; 1] = ["sarpele"];
+
+/// Nivelul de joc (0–15) pentru un grad țintă 1–10.
+pub fn level_for(target: u8) -> u8 {
+    ((target.clamp(1, 10) - 1) * 15 + 4) / 9
+}
+
 /// Nivelul unui punct al hărții.
 pub fn level(re: f64, im: f64, lang: &str) -> Level {
     let w = world(re, im);
@@ -111,7 +119,11 @@ pub fn level(re: f64, im: f64, lang: &str) -> Level {
     let games = WORLDS[w];
     let id = games[(base.wrapping_mul(0x9e37_79b9_7f4a_7c15) >> 33) as usize % games.len()];
     let target = [2u8, 4, 6, 9][nearness(re, im) as usize];
-    let (seed, grade, effort) = pick(id, base, target, lang);
+    let (mut seed, mut grade, effort) = pick(id, base, target, lang);
+    if LEVELLED.contains(&id) {
+        seed = polyarcade_core::level::with(seed, level_for(target));
+        grade = analysis::grade(id, seed, lang);
+    }
     Level { world: w, id, seed, target, grade, effort }
 }
 
@@ -159,5 +171,20 @@ mod tests {
         assert!(e_easy.is_some() && e_hard.is_some() && e_easy <= e_hard, "{e_easy:?} {e_hard:?}");
         // Un joc care variază după grad nu folosește măsura de rezervă.
         assert!(pick("jocul-inventat", base, 4, "ro").2.is_none());
+    }
+
+    #[test]
+    fn levelled_games_get_a_harder_game_on_harder_places() {
+        use polyarcade_core::level;
+        assert_eq!((level_for(1), level_for(10)), (0, 15));
+        assert!((1..10).all(|t| level_for(t) <= level_for(t + 1)));
+        let far = level(0.0, 0.0, "ro");
+        let near = level(-0.75, 0.1, "ro");
+        for l in [far, near] {
+            if LEVELLED.contains(&l.id) {
+                assert_eq!(level::of(l.seed), level_for(l.target));
+            }
+        }
+        assert!(LEVELLED.iter().all(|id| crate::create(id, level::with(5, 9), "ro").is_some()));
     }
 }

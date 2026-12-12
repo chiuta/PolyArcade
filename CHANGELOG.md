@@ -2,6 +2,11 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.34.0
+
+- Dificultate în sămânță (continuarea ideii 40): biții 56–59 ai semințelor poartă un nivel 0–15 (`polyarcade_core::level`). Nivelul 0 lasă sămânța neschimbată, deci dovezile vechi se reiau identic. Harta continentelor aplică nivelul din gradul țintă; prima felie e șarpele (o piatră la fiecare trei niveluri, pasul mai scurt). Celelalte motoare nu citesc încă nivelul; `continents::LEVELLED` listează jocurile care îl citesc.
+- Pagina web citește punctul de hartă și din semințe cu nivel (BigInt, peste limita de 2^53 a lui Number); probă nouă în `smoke-web` pentru trecerea semințelor mari prin WASM.
+
 ## 0.33.0
 
 - Dovezi prin sunet (🔊 / 🎙, ideea 34): telefonul cântă dovada ca tonuri (modem MFSK cu 16 tonuri, cod Reed–Solomon și întrețesere), ecranul gazdă o ascultă cu microfonul prin AudioWorklet și o trece prin aceeași verificare ca un cod QR. Probat în Node (zgomot alb 5 dB, ecou, derivă 0,2 %, rafale) și în browser cu un microfon simulat; nu pe difuzoare și microfoane reale.

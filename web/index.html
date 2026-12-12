@@ -907,7 +907,7 @@ function setFeel(on) { feel = on; $("feel").classList.toggle("on", on); $("board
 // iar în „Diferențe în fractal” este chiar constanta Julia a scenei.
 const MAP_FLAG = 2 ** 40, MAP_STEPS = 1048575;
 const mapSeed = (re, im) => MAP_FLAG + Math.round((Math.max(-2, Math.min(2, re)) + 2) / 4 * MAP_STEPS) * 2 ** 20 + Math.round((Math.max(-2, Math.min(2, im)) + 2) / 4 * MAP_STEPS);
-function mapPoint(seed) { if (!(seed >= MAP_FLAG && seed < 2 * MAP_FLAG)) return null; const r = seed - MAP_FLAG; return [Math.floor(r / 2 ** 20) / MAP_STEPS * 4 - 2, (r % 2 ** 20) / MAP_STEPS * 4 - 2]; }
+function mapPoint(seed) { let b; try { b = BigInt(String(seed).trim() || 0) & ((1n << 56n) - 1n); } catch { return null; } if (b < BigInt(MAP_FLAG) || b >= BigInt(2 * MAP_FLAG)) return null; const r = Number(b - BigInt(MAP_FLAG)); return [Math.floor(r / 2 ** 20) / MAP_STEPS * 4 - 2, (r % 2 ** 20) / MAP_STEPS * 4 - 2]; } // biții 56–59 poartă dificultatea
 function visited() { try { return JSON.parse(store.get("pa-map") || "[]"); } catch { return []; } }
 function drawMap() {
   if ($("mapbox").hidden) return; const cv = $("map"), n = cv.width, g = cv.getContext("2d");
@@ -929,7 +929,7 @@ const relics = () => RELICS || (RELICS = out(ex.pa_relics()).trim().split("\n").
 function foundRelics() { try { return JSON.parse(store.get("pa-relics") || "[]"); } catch { return []; } }
 const relicNear = pt => relics().findIndex(([re, im]) => Math.hypot(pt[0] - re, Math.abs(pt[1]) - Math.abs(im)) < Math.max(.012, mapHalf * .06));
 function visit(proof) {   // o partidă de pe hartă își lasă punctul, colorat după rezultat
-  const pt = mapPoint(+proof.split("~")[2]); if (!pt) return;
+  const pt = mapPoint(proof.split("~")[2]); if (!pt) return;
   const list = visited().filter(v => v[0] !== pt[0] || v[1] !== pt[1]); list.push([pt[0], pt[1], view.status]); store.set("pa-map", JSON.stringify(list.slice(-300))); drawMap();
 }
 function setMap(on) { $("mapbox").hidden = !on; $("mapbtn").classList.toggle("on", on); $("maptitle").textContent = text("map"); $("maphelp").textContent = text("map_help"); $("worldslabel").textContent = text("worlds"); drawMap(); }
@@ -1215,7 +1215,7 @@ function hint() {
 function start(keepNote) {
   if (!keepNote) { $("note").textContent = ""; $("link").hidden = true; }
   send($("game").value + "\t" + $("lang").value + "\t" + (Math.max(0, Math.floor(+$("seed").value)) || 0)); ex.pa_new(0);
-  $("turn").hidden = true; mapPt = mapPoint(+$("seed").value); drawMap(); hallDraw(); arenaDraw(); if (!$("bookbox").hidden) bookDraw(); showGrade();
+  $("turn").hidden = true; mapPt = mapPoint($("seed").value); drawMap(); hallDraw(); arenaDraw(); if (!$("bookbox").hidden) bookDraw(); showGrade();
   if (realtime()) { const g = store.get(ghostKey()); if (g) { send(g); ex.pa_ghost(); } }
   run();
 }
@@ -1224,7 +1224,7 @@ function load(proof) {
   send(proof); const code = ex.pa_load(); if (!code) return 0;
   const [, id, seed, lang] = proof.split("~");
   if (LANGS.includes(lang) && lang !== $("lang").value) { $("lang").value = lang; names(); }
-  $("game").value = id; $("seed").value = seed; $("turn").hidden = true; mapPt = mapPoint(+seed); drawMap(); run(); showGrade(); return code;
+  $("game").value = id; $("seed").value = seed; $("turn").hidden = true; mapPt = mapPoint(seed); drawMap(); run(); showGrade(); return code;
 }
 function share() {
   const proof = out(ex.pa_proof()), url = location.href.split("#")[0] + "#" + (realtime() ? "g=" : "p=") + encodeURIComponent(proof);

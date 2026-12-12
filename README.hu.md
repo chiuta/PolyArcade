@@ -4,7 +4,7 @@
 
 **Játékterem egyetlen fájlban.** Ingyenes · Offline · Fiók nélkül.
 
-Verzió: 0.33.0 · Utolsó frissítés: 2026-12-11
+Verzió: 0.34.0 · Utolsó frissítés: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

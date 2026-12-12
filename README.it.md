@@ -4,7 +4,7 @@
 
 **Una sala giochi in un solo file.** Gratuito · Offline · Senza account.
 
-Versione: 0.33.0 · Ultimo aggiornamento: 2026-12-11
+Versione: 0.34.0 · Ultimo aggiornamento: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

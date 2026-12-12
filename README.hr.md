@@ -4,7 +4,7 @@
 
 **Arkada u jednoj datoteci.** Besplatno · Izvan mreže · Bez računa.
 
-Verzija: 0.33.0 · Zadnje ažuriranje: 2026-12-11
+Verzija: 0.34.0 · Zadnje ažuriranje: 2026-12-12
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 

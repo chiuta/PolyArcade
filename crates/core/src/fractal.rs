@@ -109,6 +109,7 @@ pub fn map_seed(re: f64, im: f64) -> u64 {
 
 /// Punctul purtat de o sămânță de pe hartă; `None` pentru o sămânță obișnuită.
 pub fn map_point(seed: u64) -> Option<(f64, f64)> {
+    let seed = crate::level::base(seed);
     if seed & MAP_FLAG == 0 || seed >> 41 != 0 {
         return None;
     }
