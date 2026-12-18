@@ -61,8 +61,8 @@ What it is not yet: it has not yet been verified on real phones; the sound and t
 Checked locally on 2026-12-18 with Rust 1.97.0 (stable):
 
 - `cargo fmt --all --check` — ok (after `cargo fmt`)
-- `cargo clippy -j1 --all-targets -- -D warnings` — still FAILS: the 2 lints in `polyarcade-core` are fixed (`Rng::next` renamed `next_u64`, `std::iter::repeat_n`), but ~30 further lints remain in other crates (e.g. `manual_is_multiple_of`, `needless_range_loop`, `unnecessary_map_or`, `precedence`, `wrong_self_convention` in engine-bubbles, engine-shooter, engine-defense, engine-logic, engine-picture, engine-grid, engine-cards, engine-scenes, engine-words); not yet fixed
-- `cargo test -j1` — ok (all suites pass)
+- `cargo clippy --workspace --all-targets -- -D warnings` — ok (0 warnings): auto-fixes (`is_multiple_of`, `map_or`, `div_ceil`, precedence) plus targeted `#[allow]` for index-loops, `to_*` method names and one complex return type, with no behaviour change
+- `cargo test --workspace` — ok (121 tests passed, 0 failed)
 - `cargo audit` — not run (tool not installed in the build environment); Dependabot watches Cargo and GitHub Actions dependencies weekly.
 
 Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).

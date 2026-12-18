@@ -102,7 +102,7 @@ pub fn parse(src: &str) -> Result<Vec<Rule>, usize> {
 /// Joacă o partidă întreagă după reguli. Aceleași reguli și aceeași sămânță dau mereu aceeași dovadă.
 pub fn run(id: &str, seed: u64, lang: &str, rules: &[Rule]) -> Option<Proof> {
     let mut game = create(id, seed, lang)?;
-    let mut rng = Rng::new(seed ^ 0x6172_656e_61);
+    let mut rng = Rng::new(seed ^ 0x0061_7265_6e61);
     let mut proof = Proof {
         id: id.to_string(),
         seed,

@@ -95,6 +95,7 @@ impl WordHunt {
         }
     }
 
+    #[allow(clippy::type_complexity)]
     /// Capetele fiecărui cuvânt ascuns (pentru teste și indicii).
     pub fn placements(&self) -> &[((usize, usize), (usize, usize))] {
         &self.placed

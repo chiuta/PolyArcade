@@ -78,6 +78,7 @@ impl SevenColumns {
             top.1 = true;
         }
     }
+    #[allow(clippy::wrong_self_convention)]
     fn to_found(&mut self, s: Sel) -> bool {
         match s {
             Sel::Waste => {
@@ -106,6 +107,7 @@ impl SevenColumns {
         self.moves += 1;
         true
     }
+    #[allow(clippy::wrong_self_convention)]
     fn to_tab(&mut self, s: Sel, col: usize) -> bool {
         match s {
             Sel::Waste => {

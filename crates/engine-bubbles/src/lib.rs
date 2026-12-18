@@ -64,6 +64,7 @@ fn shoot(b: &mut Board, x: usize, color: u8) -> Option<u32> {
         }
         points += group.len() as u32 * 10;
         let held = flood(b, 0..W, None);
+        #[allow(clippy::needless_range_loop)]
         for j in 0..W * H {
             if b[j] != 0 && !held.contains(&j) {
                 b[j] = 0;

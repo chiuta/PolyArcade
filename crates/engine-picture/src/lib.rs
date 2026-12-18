@@ -68,7 +68,9 @@ impl PictureGrid {
         let mut rng = Rng::new(seed);
         let mut pic = [false; N * N];
         match rng.below(8) {
-            k @ 0..=3 => {
+            k @ 0..=3 =>
+            {
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..N * N {
                     let (x, y) = (i % N, i / N);
                     let (x, y) = (
@@ -80,6 +82,7 @@ impl PictureGrid {
             }
             4 => {
                 let (ox, oy) = (rng.below(2), rng.below(2));
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..N * N {
                     pic[i] = fractal::carpet(i % N + ox, i / N + oy);
                 }
@@ -141,6 +144,7 @@ impl Game for PictureGrid {
                 false,
             );
         }
+        #[allow(clippy::needless_range_loop)]
         for i in 0..N * N {
             let (t, color) = match st[i] {
                 1 => ("█", bg::ACCENT),

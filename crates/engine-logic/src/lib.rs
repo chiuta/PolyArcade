@@ -65,6 +65,7 @@ impl PowersOfTwo {
                 moved = true;
             }
             self.score += gained;
+            #[allow(clippy::needless_range_loop)]
             for i in 0..4 {
                 self.b[Self::idx(dir, line, i)] = out[i];
             }
@@ -237,6 +238,7 @@ impl Sudoku {
     }
     pub fn puzzle(&self) -> [u8; 81] {
         let mut p = [0u8; 81];
+        #[allow(clippy::needless_range_loop)]
         for i in 0..81 {
             if self.given[i] {
                 p[i] = self.b[i];
@@ -680,6 +682,7 @@ mod tests {
         let mut g = Sudoku::new(11);
         let sol = g.solution();
         assert_eq!(g.status(), Status::Playing);
+        #[allow(clippy::needless_range_loop)]
         for i in 0..81 {
             g.click(i % 9, i / 9);
             g.key(&sol[i].to_string());
