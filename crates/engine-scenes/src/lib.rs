@@ -166,7 +166,7 @@ fn law(rule: usize, x: usize, y: usize) -> bool {
     match rule {
         0 => fractal::sierpinski(x, y),     // triunghiul lui Sierpinski
         1 => fractal::carpet(x, y),         // covorul lui Sierpinski
-        2 => (x ^ y).count_ones() % 2 == 0, // tabla Thue–Morse
+        2 => (x ^ y).count_ones().is_multiple_of(2), // tabla Thue–Morse
         _ => !has_one_in_base3(x) && !has_one_in_base3(y), // praful lui Cantor
     }
 }

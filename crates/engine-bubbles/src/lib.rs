@@ -37,7 +37,7 @@ fn flood(b: &Board, starts: impl Iterator<Item = usize>, same: Option<u8>) -> Ve
         seen[i] = true;
         out.push(i);
         stack.extend(
-            neighbours(i).filter(|&n| b[n] != 0 && !seen[n] && same.map_or(true, |c| b[n] == c)),
+            neighbours(i).filter(|&n| b[n] != 0 && !seen[n] && same.is_none_or(|c| b[n] == c)),
         );
     }
     out
@@ -183,7 +183,7 @@ impl Game for ColumnBubbles {
         };
         self.score += points;
         self.shots += 1;
-        if self.reserve > 0 && self.shots % SHOTS_PER_ROW == 0 && self.remaining() > 0 {
+        if self.reserve > 0 && self.shots.is_multiple_of(SHOTS_PER_ROW) && self.remaining() > 0 {
             self.lower_ceiling();
         }
         self.pick_next();

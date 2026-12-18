@@ -176,7 +176,7 @@ pub fn count_solutions(b: &mut [u8; 81], limit: usize) -> usize {
     for i in 0..81 {
         if b[i] == 0 {
             let n = (1..=9).filter(|&v| fits(b, i, v)).count();
-            if best.map_or(true, |(_, bn)| n < bn) {
+            if best.is_none_or(|(_, bn)| n < bn) {
                 best = Some((i, n));
             }
         }

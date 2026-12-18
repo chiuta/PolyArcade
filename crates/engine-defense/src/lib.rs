@@ -183,7 +183,7 @@ impl Game for TowerTrail {
         self.enemies.retain(|e| e.hp > 0);
         self.gold += REWARD * (before - self.enemies.len()) as u32;
         // 2. Inamicii înaintează; cei ajunși la capăt costă o viață.
-        if self.clock % STEP_EVERY == 0 {
+        if self.clock.is_multiple_of(STEP_EVERY) {
             let end = self.path.len() - 1;
             for e in &mut self.enemies {
                 e.at += 1;
@@ -193,7 +193,7 @@ impl Game for TowerTrail {
             self.lives = self.lives.saturating_sub(leaked);
         }
         // 3. Intră următorul inamic al valului.
-        if self.to_spawn > 0 && self.clock % SPAWN_EVERY == 0 {
+        if self.to_spawn > 0 && self.clock.is_multiple_of(SPAWN_EVERY) {
             self.enemies.push(Enemy {
                 at: 0,
                 hp: self.wave_hp(),

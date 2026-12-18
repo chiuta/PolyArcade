@@ -125,7 +125,7 @@ impl Game for StarWarden {
         }
         self.shots.retain(|s| s.1 >= 0);
         self.collide();
-        if self.clock % DESCEND_EVERY == 0 {
+        if self.clock.is_multiple_of(DESCEND_EVERY) {
             for f in &mut self.foes {
                 f.1 += 1;
             }
@@ -134,11 +134,11 @@ impl Game for StarWarden {
             self.foes.retain(|f| f.1 < H - 1);
             self.lives = self.lives.saturating_sub(landed);
         }
-        if self.clock % FIRE_EVERY == 0 {
+        if self.clock.is_multiple_of(FIRE_EVERY) {
             self.shots.push((self.x, H - 2));
             self.collide();
         }
-        if self.clock % self.spawn_every() == 0 {
+        if self.clock.is_multiple_of(self.spawn_every()) {
             let x = self.rng.below(W as usize) as i32;
             if !self.foes.contains(&(x, 0)) {
                 self.foes.push((x, 0));

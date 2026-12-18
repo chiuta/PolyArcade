@@ -33,10 +33,10 @@ struct Ghost {
 }
 
 thread_local! {
-    static SESSION: RefCell<Option<Session>> = RefCell::new(None);
-    static GHOST: RefCell<Option<Ghost>> = RefCell::new(None);
-    static IN: RefCell<Vec<u8>> = RefCell::new(Vec::new());
-    static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
+    static SESSION: RefCell<Option<Session>> = const { RefCell::new(None) };
+    static GHOST: RefCell<Option<Ghost>> = const { RefCell::new(None) };
+    static IN: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    static OUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
 fn input() -> String {

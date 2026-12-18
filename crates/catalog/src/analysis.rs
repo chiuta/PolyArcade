@@ -120,7 +120,7 @@ fn chance(proof: &Proof, upto: usize) -> Option<u8> {
         let mut game = state_at(proof, upto)?;
         wins += (autoplay(
             game.as_mut(),
-            &mut Rng::new(proof.seed ^ (roll + 1) * 7919),
+            &mut Rng::new(proof.seed ^ ((roll + 1) * 7919)),
             80,
         ) == Status::Won) as u64;
     }

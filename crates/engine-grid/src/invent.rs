@@ -84,12 +84,12 @@ impl Invented {
             let random: Vec<(u32, usize)> = (0..6)
                 .map(|k| {
                     game.clone()
-                        .play_out(Some(Rng::new(seed ^ (k + 1) * 0x9e37_79b9)))
+                        .play_out(Some(Rng::new(seed ^ ((k + 1) * 0x9e37_79b9))))
                 })
                 .collect();
             let goal = if wants_score {
                 let best = random.iter().map(|r| r.0).max().unwrap_or(0);
-                (greedy.0 * 4 > best * 5).then(|| Goal::Score((greedy.0 + best + 1) / 2))
+                (greedy.0 * 4 > best * 5).then(|| Goal::Score((greedy.0 + best).div_ceil(2)))
             } else {
                 let best = random.iter().map(|r| r.1).min().unwrap_or(0);
                 (greedy.1 + 2 <= best).then(|| Goal::Clear((greedy.1 + best) / 2))
