@@ -291,7 +291,7 @@ mod tests {
         // Căutăm la întâmplare o tablă pe care lacomul o pierde, dar care are soluție.
         let mut rng = Rng::new(2026);
         let trap = (0..4000).find_map(|_| {
-            let code = rng.next() % 3u64.pow(25);
+            let code = rng.next_u64() % 3u64.pow(25);
             let b = decode(code);
             (greedy_left(b) > 0 && solve(&b).is_some()).then_some(code)
         });

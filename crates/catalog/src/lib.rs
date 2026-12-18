@@ -700,7 +700,7 @@ pub fn daily_seed(id: &str, day: u32) -> u64 {
     for b in id.bytes() {
         h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
     }
-    Rng::new(h).next() % 1_000_000
+    Rng::new(h).next_u64() % 1_000_000
 }
 
 #[cfg(test)]

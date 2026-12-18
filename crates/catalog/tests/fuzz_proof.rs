@@ -50,7 +50,11 @@ fn garbage_text_is_rejected_without_panic() {
             let _ = p.replay();
         }
         let id = GAMES[rng.below(GAMES.len())].id;
-        let _ = Proof::parse(&format!("PA1~{id}~{}~ro~{}", rng.next(), junk(&mut rng)));
+        let _ = Proof::parse(&format!(
+            "PA1~{id}~{}~ro~{}",
+            rng.next_u64(),
+            junk(&mut rng)
+        ));
     }
 }
 
@@ -59,7 +63,7 @@ fn accepted_proofs_replay_the_same_and_are_stable_in_text() {
     let mut rng = Rng::new(9);
     for e in GAMES.iter().take(12) {
         for _ in 0..4 {
-            let seed = rng.next() >> 20;
+            let seed = rng.next_u64() >> 20;
             let Some(mut g) = create(e.id, seed, "en") else {
                 continue;
             };

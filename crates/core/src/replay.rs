@@ -97,7 +97,7 @@ pub fn decode(text: &str) -> Option<Vec<Input>> {
                 if n == 0 || log.len() + n > MAX_STEPS {
                     return None;
                 }
-                log.extend(std::iter::repeat(Input::Tick).take(n));
+                log.extend(std::iter::repeat_n(Input::Tick, n));
             }
             _ => return None,
         }
