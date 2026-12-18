@@ -13,7 +13,9 @@ fn red(c: Card) -> bool {
     suit(c) < 2
 }
 pub fn label(c: Card) -> String {
-    const R: [&str; 13] = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+    const R: [&str; 13] = [
+        "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K",
+    ];
     const S: [char; 4] = ['♥', '♦', '♣', '♠'];
     format!("{}{}", R[rank(c) as usize], S[suit(c)])
 }
@@ -45,7 +47,14 @@ impl SevenColumns {
             }
             tab.push(pile);
         }
-        SevenColumns { stock: deck, waste: Vec::new(), found: Default::default(), tab, sel: None, moves: 0 }
+        SevenColumns {
+            stock: deck,
+            waste: Vec::new(),
+            found: Default::default(),
+            tab,
+            sel: None,
+            moves: 0,
+        }
     }
 
     pub fn card_count(&self) -> usize {
@@ -72,7 +81,9 @@ impl SevenColumns {
     fn to_found(&mut self, s: Sel) -> bool {
         match s {
             Sel::Waste => {
-                let Some(&c) = self.waste.last() else { return false };
+                let Some(&c) = self.waste.last() else {
+                    return false;
+                };
                 if !self.fits_found(c) {
                     return false;
                 }
@@ -98,7 +109,9 @@ impl SevenColumns {
     fn to_tab(&mut self, s: Sel, col: usize) -> bool {
         match s {
             Sel::Waste => {
-                let Some(&c) = self.waste.last() else { return false };
+                let Some(&c) = self.waste.last() else {
+                    return false;
+                };
                 if !self.fits_tab(c, col) {
                     return false;
                 }
@@ -212,7 +225,11 @@ impl Game for SevenColumns {
     fn key(&mut self, _k: &str) {}
 
     fn status(&self) -> Status {
-        if self.found.iter().all(|f| f.len() == 13) { Status::Won } else { Status::Playing }
+        if self.found.iter().all(|f| f.len() == 13) {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -256,7 +273,11 @@ mod tests {
             for pile in &g.tab {
                 for w in pile.windows(2) {
                     if w[0].1 {
-                        assert!(w[1].1 && red(w[0].0) != red(w[1].0) && rank(w[0].0) == rank(w[1].0) + 1);
+                        assert!(
+                            w[1].1
+                                && red(w[0].0) != red(w[1].0)
+                                && rank(w[0].0) == rank(w[1].0) + 1
+                        );
                     }
                 }
             }

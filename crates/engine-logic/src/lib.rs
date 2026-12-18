@@ -31,7 +31,11 @@ pub fn slide(line: [u32; 4]) -> ([u32; 4], u32) {
 
 impl PowersOfTwo {
     pub fn new(seed: u64) -> Self {
-        let mut g = PowersOfTwo { b: [0; 16], rng: Rng::new(seed), score: 0 };
+        let mut g = PowersOfTwo {
+            b: [0; 16],
+            rng: Rng::new(seed),
+            score: 0,
+        };
         g.spawn();
         g.spawn();
         g
@@ -86,7 +90,16 @@ impl Game for PowersOfTwo {
             let (t, c) = if n == 0 {
                 (String::new(), bg::EMPTY)
             } else {
-                (n.to_string(), if n >= 128 { bg::ACCENT } else if n >= 16 { bg::ALT } else { bg::PLAIN })
+                (
+                    n.to_string(),
+                    if n >= 128 {
+                        bg::ACCENT
+                    } else if n >= 16 {
+                        bg::ALT
+                    } else {
+                        bg::PLAIN
+                    },
+                )
             };
             v.set(i % 4, i / 4, t, c, false);
         }
@@ -139,7 +152,9 @@ fn fits(b: &[u8; 81], i: usize, v: u8) -> bool {
 }
 
 fn fill(b: &mut [u8; 81], rng: &mut Rng) -> bool {
-    let Some(i) = b.iter().position(|&v| v == 0) else { return true };
+    let Some(i) = b.iter().position(|&v| v == 0) else {
+        return true;
+    };
     let mut digits = [1u8, 2, 3, 4, 5, 6, 7, 8, 9];
     rng.shuffle(&mut digits);
     for v in digits {
@@ -213,7 +228,12 @@ impl Sudoku {
         for i in 0..81 {
             given[i] = b[i] != 0;
         }
-        Sudoku { given, b, sol, sel: None }
+        Sudoku {
+            given,
+            b,
+            sol,
+            sel: None,
+        }
     }
     pub fn puzzle(&self) -> [u8; 81] {
         let mut p = [0u8; 81];
@@ -239,7 +259,11 @@ impl Game for Sudoku {
             let color = if n != 0 && !self.given[i] && n != self.sol[i] {
                 bg::BAD
             } else if self.given[i] {
-                if checker { bg::ALT } else { bg::DIM }
+                if checker {
+                    bg::ALT
+                } else {
+                    bg::DIM
+                }
             } else {
                 bg::PLAIN
             };
@@ -262,7 +286,8 @@ impl Game for Sudoku {
         }
     }
     fn secret(&self) -> Option<String> {
-        (self.status() == Status::Won).then(|| self.sol.iter().map(|d| char::from(b'0' + d)).collect())
+        (self.status() == Status::Won)
+            .then(|| self.sol.iter().map(|d| char::from(b'0' + d)).collect())
     }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         // Un indiciu e de neînlocuit dacă, fără el, grila capătă a doua soluție.
@@ -277,14 +302,23 @@ impl Game for Sudoku {
             })
             .map(|&i| (i % 9, i / 9))
             .collect();
-        Some((format!("{{w_sudoku}} {}/{}", cells.len(), given.len()), cells))
+        Some((
+            format!("{{w_sudoku}} {}/{}", cells.len(), given.len()),
+            cells,
+        ))
     }
     fn hint(&self) -> Option<(usize, usize)> {
         // Prima celulă goală sau greșită; cifrele greșite se văd deja colorate.
-        (0..81).find(|&i| self.b[i] != self.sol[i]).map(|i| (i % 9, i / 9))
+        (0..81)
+            .find(|&i| self.b[i] != self.sol[i])
+            .map(|i| (i % 9, i / 9))
     }
     fn status(&self) -> Status {
-        if self.b == self.sol { Status::Won } else { Status::Playing }
+        if self.b == self.sol {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -300,7 +334,12 @@ pub struct LightsOut {
 impl LightsOut {
     pub fn new(seed: u64) -> Self {
         let mut rng = Rng::new(seed);
-        let mut g = LightsOut { on: [false; 25], moves: 0, recipe: Vec::new(), need: [false; 25] };
+        let mut g = LightsOut {
+            on: [false; 25],
+            moves: 0,
+            recipe: Vec::new(),
+            need: [false; 25],
+        };
         // Pornind de la tabla stinsă, orice șir de apăsări dă o tablă rezolvabilă.
         while g.recipe.len() < 10 || g.on.iter().all(|&l| !l) {
             let i = rng.below(25);
@@ -334,7 +373,11 @@ impl Game for LightsOut {
     fn view(&self) -> View {
         let mut v = View::new(5, 5);
         for i in 0..25 {
-            let (t, c) = if self.on[i] { ("●", bg::ACCENT) } else { ("", bg::DIM) };
+            let (t, c) = if self.on[i] {
+                ("●", bg::ACCENT)
+            } else {
+                ("", bg::DIM)
+            };
             v.set(i % 5, i / 5, t, c, false);
         }
         v.info = format!("{{moves}}: {}  ·  {{h_lights}}", self.moves);
@@ -351,11 +394,18 @@ impl Game for LightsOut {
         self.need.iter().position(|&n| n).map(|i| (i % 5, i / 5))
     }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
-        let cells: Vec<(usize, usize)> = (0..25).filter(|&i| self.need[i]).map(|i| (i % 5, i / 5)).collect();
+        let cells: Vec<(usize, usize)> = (0..25)
+            .filter(|&i| self.need[i])
+            .map(|i| (i % 5, i / 5))
+            .collect();
         Some((format!("{{w_lights}} {}", cells.len()), cells))
     }
     fn status(&self) -> Status {
-        if self.on.iter().all(|&l| !l) { Status::Won } else { Status::Playing }
+        if self.on.iter().all(|&l| !l) {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -425,7 +475,11 @@ impl Archaeologist {
             }
             // Săpătura trebuie să ceară chiar toate mutările: fără drum mai scurt până la tabla găsită.
             if made == Self::MOVES && path(b, &t, Self::MOVES - 1).is_none() {
-                return Archaeologist { target: t, b, left: Self::MOVES };
+                return Archaeologist {
+                    target: t,
+                    b,
+                    left: Self::MOVES,
+                };
             }
         }
     }
@@ -448,13 +502,39 @@ impl Game for Archaeologist {
     }
     fn view(&self) -> View {
         let mut v = View::new(9, 6);
-        let tile = |n: u32| if n >= 16 { bg::ACCENT } else if n >= 8 { bg::ALT } else { bg::PLAIN };
+        let tile = |n: u32| {
+            if n >= 16 {
+                bg::ACCENT
+            } else if n >= 8 {
+                bg::ALT
+            } else {
+                bg::PLAIN
+            }
+        };
         for i in 0..16 {
             let (t, n) = (self.target[i], self.b[i]);
-            v.set(i % 4, i / 4, if t == 0 { String::new() } else { t.to_string() }, if t == 0 { bg::DIM } else { tile(t) }, false);
+            v.set(
+                i % 4,
+                i / 4,
+                if t == 0 { String::new() } else { t.to_string() },
+                if t == 0 { bg::DIM } else { tile(t) },
+                false,
+            );
             // O piesă aflată deja la locul ei din tabla găsită e marcată.
-            let c = if n == 0 { bg::EMPTY } else if n == t { bg::GOOD } else { tile(n) };
-            v.set(5 + i % 4, i / 4, if n == 0 { String::new() } else { n.to_string() }, c, false);
+            let c = if n == 0 {
+                bg::EMPTY
+            } else if n == t {
+                bg::GOOD
+            } else {
+                tile(n)
+            };
+            v.set(
+                5 + i % 4,
+                i / 4,
+                if n == 0 { String::new() } else { n.to_string() },
+                c,
+                false,
+            );
         }
         for (x, a) in Self::ARROWS {
             v.set(x, 5, a, bg::BACK, false);
@@ -482,7 +562,10 @@ impl Game for Archaeologist {
         path(self.b, &self.target, self.left).map(|dir| (Self::ARROWS[dir as usize].0, 5))
     }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
-        let cells = (0..16).filter(|&i| self.b[i] != 0 && self.b[i] == self.target[i]).map(|i| (5 + i % 4, i / 4)).collect();
+        let cells = (0..16)
+            .filter(|&i| self.b[i] != 0 && self.b[i] == self.target[i])
+            .map(|i| (5 + i % 4, i / 4))
+            .collect();
         Some(("{w_arch}".to_string(), cells))
     }
     fn status(&self) -> Status {
@@ -504,14 +587,21 @@ mod tests {
     fn archaeologist_needs_all_moves_and_hints_dig_it_up() {
         for seed in 0..40 {
             let mut g = Archaeologist::new(seed);
-            assert!(path(g.b, &g.target, Archaeologist::MOVES - 1).is_none(), "sămânța {seed} are un drum mai scurt");
+            assert!(
+                path(g.b, &g.target, Archaeologist::MOVES - 1).is_none(),
+                "sămânța {seed} are un drum mai scurt"
+            );
             let mut steps = 0;
             while g.status() == Status::Playing {
                 let (x, y) = g.hint().expect("cât timp se mai poate, există indiciu");
                 g.click(x, y);
                 steps += 1;
             }
-            assert_eq!((g.status(), steps), (Status::Won, Archaeologist::MOVES), "sămânța {seed}");
+            assert_eq!(
+                (g.status(), steps),
+                (Status::Won, Archaeologist::MOVES),
+                "sămânța {seed}"
+            );
         }
     }
 
@@ -523,10 +613,17 @@ mod tests {
             for k in ["left", "up", "right", "down", "left", "up", "right", "down"] {
                 g.key(k);
             }
-            assert_ne!(g.status(), Status::Playing, "patru mutări încheie mereu partida");
+            assert_ne!(
+                g.status(),
+                Status::Playing,
+                "patru mutări încheie mereu partida"
+            );
             lost += (g.status() == Status::Lost) as u32;
         }
-        assert!(lost >= 15, "un drum fix nu dezgroapă aproape nimic: {lost}/20 pierdute");
+        assert!(
+            lost >= 15,
+            "un drum fix nu dezgroapă aproape nimic: {lost}/20 pierdute"
+        );
     }
 
     #[test]
@@ -621,7 +718,12 @@ impl BinaryClock {
     pub fn new(seed: u64) -> Self {
         let t = (seed % 1440) as u32;
         let (h, m) = (t / 60, t % 60);
-        let digits = [(h / 10) as u8, (h % 10) as u8, (m / 10) as u8, (m % 10) as u8];
+        let digits = [
+            (h / 10) as u8,
+            (h % 10) as u8,
+            (m / 10) as u8,
+            (m % 10) as u8,
+        ];
         let mut target = [false; 16];
         for (c, d) in digits.iter().enumerate() {
             for bit in 0..4 {
@@ -632,7 +734,12 @@ impl BinaryClock {
         if target == lit {
             lit[3 * 4] = true; // 00:00: pornește cu un punct în plus, ca să rămână de făcut ceva
         }
-        BinaryClock { target, lit, digits, moves: 0 }
+        BinaryClock {
+            target,
+            lit,
+            digits,
+            moves: 0,
+        }
     }
 
     fn usable(x: usize, y: usize) -> bool {
@@ -655,7 +762,10 @@ impl Game for BinaryClock {
             v.set(x, y, t, c, false);
         }
         let d = self.digits;
-        v.info = format!("{}{}:{}{}  ·  {{moves}}: {}", d[0], d[1], d[2], d[3], self.moves);
+        v.info = format!(
+            "{}{}:{}{}  ·  {{moves}}: {}",
+            d[0], d[1], d[2], d[3], self.moves
+        );
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -666,10 +776,16 @@ impl Game for BinaryClock {
     }
     fn key(&mut self, _k: &str) {}
     fn hint(&self) -> Option<(usize, usize)> {
-        (0..16).find(|&i| self.lit[i] != self.target[i]).map(|i| (i % 4, i / 4))
+        (0..16)
+            .find(|&i| self.lit[i] != self.target[i])
+            .map(|i| (i % 4, i / 4))
     }
     fn status(&self) -> Status {
-        if self.lit == self.target { Status::Won } else { Status::Playing }
+        if self.lit == self.target {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -689,13 +805,20 @@ mod clock_tests {
             }
             assert_eq!(g.status(), Status::Won, "{t}");
             let v = g.view();
-            assert!(v.info.starts_with(&format!("{:02}:{:02}", t / 60, t % 60)), "{t}: {}", v.info);
+            assert!(
+                v.info.starts_with(&format!("{:02}:{:02}", t / 60, t % 60)),
+                "{t}: {}",
+                v.info
+            );
         }
     }
 
     #[test]
     fn same_minute_same_board_and_unusable_cells_ignore_clicks() {
-        assert_eq!(BinaryClock::new(754).view(), BinaryClock::new(754 + 1440).view());
+        assert_eq!(
+            BinaryClock::new(754).view(),
+            BinaryClock::new(754 + 1440).view()
+        );
         let mut g = BinaryClock::new(754);
         g.click(0, 0); // coloana zecilor de oră nu are bitul 8
         assert_eq!(g.view().cells[0].text, "");

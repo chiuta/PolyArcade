@@ -85,7 +85,13 @@ impl GemSwap {
     pub fn new(seed: u64) -> Self {
         let mut rng = Rng::new(seed);
         let b = fresh(&mut rng);
-        GemSwap { b, rng, sel: None, score: 0, moves_left: Self::MOVES }
+        GemSwap {
+            b,
+            rng,
+            sel: None,
+            score: 0,
+            moves_left: Self::MOVES,
+        }
     }
 
     /// O mutare validă, ca două celule (x, y).
@@ -110,7 +116,11 @@ impl GemSwap {
             chain += 1;
             self.score += cleared * 10 * chain;
             for c in 0..N {
-                let kept: Vec<u8> = (0..N).rev().filter(|&r| !m[r * N + c]).map(|r| self.b[r * N + c]).collect();
+                let kept: Vec<u8> = (0..N)
+                    .rev()
+                    .filter(|&r| !m[r * N + c])
+                    .map(|r| self.b[r * N + c])
+                    .collect();
                 for (k, r) in (0..N).rev().enumerate() {
                     self.b[r * N + c] = match kept.get(k) {
                         Some(&v) => v,
@@ -174,7 +184,11 @@ impl Game for GemSwap {
     fn hint(&self) -> Option<(usize, usize)> {
         // Dacă prima piatră a perechii e deja aleasă, indiciul arată a doua.
         let (a, b) = self.hint_pair()?;
-        Some(if self.sel == Some(a.1 * N + a.0) { b } else { a })
+        Some(if self.sel == Some(a.1 * N + a.0) {
+            b
+        } else {
+            a
+        })
     }
 
     fn status(&self) -> Status {
@@ -250,7 +264,11 @@ mod tests {
                 steps += 1;
                 assert!(steps <= GemSwap::MOVES);
             }
-            if g.status() == Status::Won { won += 1 } else { lost += 1 }
+            if g.status() == Status::Won {
+                won += 1
+            } else {
+                lost += 1
+            }
             // După final, clicurile nu mai schimbă nimic.
             let end = g.view();
             g.click(0, 0);

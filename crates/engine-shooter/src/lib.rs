@@ -26,7 +26,16 @@ impl StarWarden {
     pub const GOAL: u32 = 40;
 
     pub fn new(seed: u64) -> Self {
-        StarWarden { x: W / 2, target: W / 2, shots: Vec::new(), foes: Vec::new(), clock: 0, kills: 0, lives: LIVES, rng: Rng::new(seed) }
+        StarWarden {
+            x: W / 2,
+            target: W / 2,
+            shots: Vec::new(),
+            foes: Vec::new(),
+            clock: 0,
+            kills: 0,
+            lives: LIVES,
+            rng: Rng::new(seed),
+        }
     }
 
     fn spawn_every(&self) -> u32 {
@@ -35,13 +44,14 @@ impl StarWarden {
 
     fn collide(&mut self) {
         let mut hit = Vec::new();
-        self.foes.retain(|f| match self.shots.iter().position(|s| s == f) {
-            Some(k) if !hit.contains(&k) => {
-                hit.push(k);
-                false
-            }
-            _ => true,
-        });
+        self.foes
+            .retain(|f| match self.shots.iter().position(|s| s == f) {
+                Some(k) if !hit.contains(&k) => {
+                    hit.push(k);
+                    false
+                }
+                _ => true,
+            });
         self.kills += hit.len() as u32;
         let mut k = 0;
         self.shots.retain(|_| {
@@ -79,7 +89,12 @@ impl Game for StarWarden {
         }
         v.set(self.x as usize, (H - 1) as usize, "▲", bg::GOOD, false);
         v.lift(self.x as usize, (H - 1) as usize, 2);
-        v.info = format!("{{downed}}: {}/{}  ·  {{lives}}: {}  ·  {{h_lane}}", self.kills, Self::GOAL, self.lives);
+        v.info = format!(
+            "{{downed}}: {}/{}  ·  {{lives}}: {}  ·  {{h_lane}}",
+            self.kills,
+            Self::GOAL,
+            self.lives
+        );
         v
     }
 
@@ -132,7 +147,8 @@ impl Game for StarWarden {
     }
 
     fn hint(&self) -> Option<(usize, usize)> {
-        self.lowest_foe().map(|(x, _)| (x as usize, (H - 1) as usize)) // sub intrusul cel mai de jos
+        self.lowest_foe()
+            .map(|(x, _)| (x as usize, (H - 1) as usize)) // sub intrusul cel mai de jos
     }
 
     fn tick_ms(&self) -> u32 {

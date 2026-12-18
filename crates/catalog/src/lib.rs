@@ -41,36 +41,412 @@ const fn e(id: &'static str, family: &'static str, names: [&'static str; 8]) -> 
 
 //                                             ro, en, fr, it, es, pt, de, hu
 pub const GAMES: &[Entry] = &[
-    e("diferente-in-fractal", "F1", ["Diferențe în fractal", "Fractal Differences", "Différences fractales", "Differenze nel frattale", "Diferencias en el fractal", "Diferenças no fractal", "Fraktal-Unterschiede", "Fraktálkülönbségek"]),
-    e("intrusul-din-fractal", "F1", ["Intrusul din fractal", "The Fractal Intruder", "L'intrus du fractal", "L'intruso nel frattale", "El intruso del fractal", "O intruso do fractal", "Der Eindringling im Fraktal", "Betolakodó a fraktálban"]),
-    e("arhitectul", "F2", ["Arhitectul", "The Architect", "L'Architecte", "L'Architetto", "El Arquitecto", "O Arquiteto", "Der Architekt", "Az építész"]),
-    e("tabla-construita", "F2", ["Tabla construită", "The Built Board", "La grille construite", "La griglia costruita", "El tablero construido", "O tabuleiro construído", "Das gebaute Brett", "A megépített tábla"]),
-    e("jocul-inventat", "F2", ["Jocul inventat", "The Invented Game", "Le jeu inventé", "Il gioco inventato", "El juego inventado", "O jogo inventado", "Das erfundene Spiel", "A kitalált játék"]),
-    e("schimb-de-pietre", "F2", ["Schimb de pietre", "Gem Swap", "Échange de gemmes", "Scambio di gemme", "Cambio de gemas", "Troca de gemas", "Steintausch", "Kőcsere"]),
-    e("echipa-de-drum", "F3", ["Echipa de drum", "Road Crew", "L'équipe de la route", "La squadra della strada", "La cuadrilla del camino", "A equipa da estrada", "Der Straßentrupp", "Útépítő brigád"]),
-    e("sapte-coloane", "F4", ["Șapte coloane", "Seven Columns", "Sept colonnes", "Sette colonne", "Siete columnas", "Sete colunas", "Sieben Spalten", "Hét oszlop"]),
-    e("perechi-de-piese", "F5", ["Perechi de piese", "Tile Pairs", "Paires de tuiles", "Coppie di tessere", "Parejas de fichas", "Pares de peças", "Steinpaare", "Lappárok"]),
-    e("bile-pe-coloane", "F6", ["Bile pe coloane", "Column Bubbles", "Bulles en colonnes", "Bolle in colonna", "Burbujas en columna", "Bolhas em coluna", "Spaltenkugeln", "Oszlopgolyók"]),
-    e("tablou-fractal", "F7", ["Tablou fractal", "Fractal Picture", "Tableau fractal", "Quadro frattale", "Cuadro fractal", "Quadro fractal", "Fraktalbild", "Fraktálkép"]),
-    e("tablou-din-cifre", "F7", ["Tablou din cifre", "Picture by Numbers", "Tableau en chiffres", "Quadro in cifre", "Cuadro en cifras", "Quadro em números", "Bild aus Zahlen", "Kép számokból"]),
-    e("sarpele", "F8", ["Șarpele", "Snake", "Le serpent", "Il serpente", "La serpiente", "A serpente", "Die Schlange", "A kígyó"]),
-    e("drumul-fractal", "F9", ["Drumul fractal", "Fractal Road", "La route fractale", "La strada frattale", "El camino fractal", "A estrada fractal", "Die Fraktalstraße", "Fraktálút"]),
-    e("paznicul-stelar", "F10", ["Paznicul stelar", "Star Warden", "Le gardien stellaire", "Il guardiano stellare", "El guardián estelar", "O guardião estelar", "Der Sternenwächter", "A csillagőr"]),
-    e("turnuri-pe-traseu", "F11", ["Turnuri pe traseu", "Towers on the Trail", "Tours sur le chemin", "Torri sul percorso", "Torres en el camino", "Torres no caminho", "Türme am Weg", "Tornyok az úton"]),
-    e("reversi", "F12", ["Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi"]),
-    e("reversi-duel", "F12", ["Reversi în doi", "Reversi for Two", "Reversi à deux", "Reversi in due", "Reversi para dos", "Reversi a dois", "Reversi zu zweit", "Reversi kettesben"]),
-    e("vanatoare-de-cuvinte", "F13", ["Vânătoare de cuvinte", "Word Hunt", "Chasse aux mots", "Caccia alle parole", "Caza de palabras", "Caça-palavras", "Wortjagd", "Szóvadászat"]),
-    e("ghiceste-cuvantul", "F13", ["Ghicește cuvântul", "Guess the Word", "Devinez le mot", "Indovina la parola", "Adivina la palabra", "Adivinha a palavra", "Errate das Wort", "Találd ki a szót"]),
-    e("puteri-de-doi", "F14", ["Puteri de doi", "Powers of Two", "Puissances de deux", "Potenze di due", "Potencias de dos", "Potências de dois", "Zweierpotenzen", "Kettő hatványai"]),
-    e("sudoku", "F14", ["Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Szudoku"]),
-    e("lant", "F14", ["Lanț de jocuri", "Chain of games", "Chaîne de jeux", "Catena di giochi", "Cadena de juegos", "Cadeia de jogos", "Spielekette", "Játéklánc"]),
-    e("restauratorul", "F14", ["Restauratorul", "The Restorer", "Le Restaurateur", "Il Restauratore", "El Restaurador", "O Restaurador", "Der Restaurator", "A restaurátor"]),
-    e("arheologul", "F14", ["Arheologul", "The Archaeologist", "L'Archéologue", "L'Archeologo", "El Arqueólogo", "O Arqueólogo", "Der Archäologe", "A régész"]),
-    e("ceasul-binar", "F14", ["Ceasul binar", "Binary Clock", "Horloge binaire", "Orologio binario", "Reloj binario", "Relógio binário", "Binäruhr", "Bináris óra"]),
-    e("stinge-luminile", "F14", ["Stinge luminile", "Lights Off", "Éteignez les lumières", "Spegni le luci", "Apaga las luces", "Apaga as luzes", "Lichter aus", "Oltsd le a lámpákat"]),
-    e("lovituri-de-departajare", "F15", ["Lovituri de departajare", "Penalty Shootout", "Tirs au but", "Calci di rigore", "Tanda de penaltis", "Grandes penalidades", "Elfmeterschießen", "Tizenegyespárbaj"]),
-    e("gradina", "F16", ["Grădina", "The Garden", "Le jardin", "Il giardino", "El huerto", "A horta", "Der Garten", "A kert"]),
-    e("maraton", "★", ["Maratonul", "The Marathon", "Le marathon", "La maratona", "El maratón", "A maratona", "Der Marathon", "A maraton"]),
+    e(
+        "diferente-in-fractal",
+        "F1",
+        [
+            "Diferențe în fractal",
+            "Fractal Differences",
+            "Différences fractales",
+            "Differenze nel frattale",
+            "Diferencias en el fractal",
+            "Diferenças no fractal",
+            "Fraktal-Unterschiede",
+            "Fraktálkülönbségek",
+        ],
+    ),
+    e(
+        "intrusul-din-fractal",
+        "F1",
+        [
+            "Intrusul din fractal",
+            "The Fractal Intruder",
+            "L'intrus du fractal",
+            "L'intruso nel frattale",
+            "El intruso del fractal",
+            "O intruso do fractal",
+            "Der Eindringling im Fraktal",
+            "Betolakodó a fraktálban",
+        ],
+    ),
+    e(
+        "arhitectul",
+        "F2",
+        [
+            "Arhitectul",
+            "The Architect",
+            "L'Architecte",
+            "L'Architetto",
+            "El Arquitecto",
+            "O Arquiteto",
+            "Der Architekt",
+            "Az építész",
+        ],
+    ),
+    e(
+        "tabla-construita",
+        "F2",
+        [
+            "Tabla construită",
+            "The Built Board",
+            "La grille construite",
+            "La griglia costruita",
+            "El tablero construido",
+            "O tabuleiro construído",
+            "Das gebaute Brett",
+            "A megépített tábla",
+        ],
+    ),
+    e(
+        "jocul-inventat",
+        "F2",
+        [
+            "Jocul inventat",
+            "The Invented Game",
+            "Le jeu inventé",
+            "Il gioco inventato",
+            "El juego inventado",
+            "O jogo inventado",
+            "Das erfundene Spiel",
+            "A kitalált játék",
+        ],
+    ),
+    e(
+        "schimb-de-pietre",
+        "F2",
+        [
+            "Schimb de pietre",
+            "Gem Swap",
+            "Échange de gemmes",
+            "Scambio di gemme",
+            "Cambio de gemas",
+            "Troca de gemas",
+            "Steintausch",
+            "Kőcsere",
+        ],
+    ),
+    e(
+        "echipa-de-drum",
+        "F3",
+        [
+            "Echipa de drum",
+            "Road Crew",
+            "L'équipe de la route",
+            "La squadra della strada",
+            "La cuadrilla del camino",
+            "A equipa da estrada",
+            "Der Straßentrupp",
+            "Útépítő brigád",
+        ],
+    ),
+    e(
+        "sapte-coloane",
+        "F4",
+        [
+            "Șapte coloane",
+            "Seven Columns",
+            "Sept colonnes",
+            "Sette colonne",
+            "Siete columnas",
+            "Sete colunas",
+            "Sieben Spalten",
+            "Hét oszlop",
+        ],
+    ),
+    e(
+        "perechi-de-piese",
+        "F5",
+        [
+            "Perechi de piese",
+            "Tile Pairs",
+            "Paires de tuiles",
+            "Coppie di tessere",
+            "Parejas de fichas",
+            "Pares de peças",
+            "Steinpaare",
+            "Lappárok",
+        ],
+    ),
+    e(
+        "bile-pe-coloane",
+        "F6",
+        [
+            "Bile pe coloane",
+            "Column Bubbles",
+            "Bulles en colonnes",
+            "Bolle in colonna",
+            "Burbujas en columna",
+            "Bolhas em coluna",
+            "Spaltenkugeln",
+            "Oszlopgolyók",
+        ],
+    ),
+    e(
+        "tablou-fractal",
+        "F7",
+        [
+            "Tablou fractal",
+            "Fractal Picture",
+            "Tableau fractal",
+            "Quadro frattale",
+            "Cuadro fractal",
+            "Quadro fractal",
+            "Fraktalbild",
+            "Fraktálkép",
+        ],
+    ),
+    e(
+        "tablou-din-cifre",
+        "F7",
+        [
+            "Tablou din cifre",
+            "Picture by Numbers",
+            "Tableau en chiffres",
+            "Quadro in cifre",
+            "Cuadro en cifras",
+            "Quadro em números",
+            "Bild aus Zahlen",
+            "Kép számokból",
+        ],
+    ),
+    e(
+        "sarpele",
+        "F8",
+        [
+            "Șarpele",
+            "Snake",
+            "Le serpent",
+            "Il serpente",
+            "La serpiente",
+            "A serpente",
+            "Die Schlange",
+            "A kígyó",
+        ],
+    ),
+    e(
+        "drumul-fractal",
+        "F9",
+        [
+            "Drumul fractal",
+            "Fractal Road",
+            "La route fractale",
+            "La strada frattale",
+            "El camino fractal",
+            "A estrada fractal",
+            "Die Fraktalstraße",
+            "Fraktálút",
+        ],
+    ),
+    e(
+        "paznicul-stelar",
+        "F10",
+        [
+            "Paznicul stelar",
+            "Star Warden",
+            "Le gardien stellaire",
+            "Il guardiano stellare",
+            "El guardián estelar",
+            "O guardião estelar",
+            "Der Sternenwächter",
+            "A csillagőr",
+        ],
+    ),
+    e(
+        "turnuri-pe-traseu",
+        "F11",
+        [
+            "Turnuri pe traseu",
+            "Towers on the Trail",
+            "Tours sur le chemin",
+            "Torri sul percorso",
+            "Torres en el camino",
+            "Torres no caminho",
+            "Türme am Weg",
+            "Tornyok az úton",
+        ],
+    ),
+    e(
+        "reversi",
+        "F12",
+        [
+            "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi", "Reversi",
+        ],
+    ),
+    e(
+        "reversi-duel",
+        "F12",
+        [
+            "Reversi în doi",
+            "Reversi for Two",
+            "Reversi à deux",
+            "Reversi in due",
+            "Reversi para dos",
+            "Reversi a dois",
+            "Reversi zu zweit",
+            "Reversi kettesben",
+        ],
+    ),
+    e(
+        "vanatoare-de-cuvinte",
+        "F13",
+        [
+            "Vânătoare de cuvinte",
+            "Word Hunt",
+            "Chasse aux mots",
+            "Caccia alle parole",
+            "Caza de palabras",
+            "Caça-palavras",
+            "Wortjagd",
+            "Szóvadászat",
+        ],
+    ),
+    e(
+        "ghiceste-cuvantul",
+        "F13",
+        [
+            "Ghicește cuvântul",
+            "Guess the Word",
+            "Devinez le mot",
+            "Indovina la parola",
+            "Adivina la palabra",
+            "Adivinha a palavra",
+            "Errate das Wort",
+            "Találd ki a szót",
+        ],
+    ),
+    e(
+        "puteri-de-doi",
+        "F14",
+        [
+            "Puteri de doi",
+            "Powers of Two",
+            "Puissances de deux",
+            "Potenze di due",
+            "Potencias de dos",
+            "Potências de dois",
+            "Zweierpotenzen",
+            "Kettő hatványai",
+        ],
+    ),
+    e(
+        "sudoku",
+        "F14",
+        [
+            "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Szudoku",
+        ],
+    ),
+    e(
+        "lant",
+        "F14",
+        [
+            "Lanț de jocuri",
+            "Chain of games",
+            "Chaîne de jeux",
+            "Catena di giochi",
+            "Cadena de juegos",
+            "Cadeia de jogos",
+            "Spielekette",
+            "Játéklánc",
+        ],
+    ),
+    e(
+        "restauratorul",
+        "F14",
+        [
+            "Restauratorul",
+            "The Restorer",
+            "Le Restaurateur",
+            "Il Restauratore",
+            "El Restaurador",
+            "O Restaurador",
+            "Der Restaurator",
+            "A restaurátor",
+        ],
+    ),
+    e(
+        "arheologul",
+        "F14",
+        [
+            "Arheologul",
+            "The Archaeologist",
+            "L'Archéologue",
+            "L'Archeologo",
+            "El Arqueólogo",
+            "O Arqueólogo",
+            "Der Archäologe",
+            "A régész",
+        ],
+    ),
+    e(
+        "ceasul-binar",
+        "F14",
+        [
+            "Ceasul binar",
+            "Binary Clock",
+            "Horloge binaire",
+            "Orologio binario",
+            "Reloj binario",
+            "Relógio binário",
+            "Binäruhr",
+            "Bináris óra",
+        ],
+    ),
+    e(
+        "stinge-luminile",
+        "F14",
+        [
+            "Stinge luminile",
+            "Lights Off",
+            "Éteignez les lumières",
+            "Spegni le luci",
+            "Apaga las luces",
+            "Apaga as luzes",
+            "Lichter aus",
+            "Oltsd le a lámpákat",
+        ],
+    ),
+    e(
+        "lovituri-de-departajare",
+        "F15",
+        [
+            "Lovituri de departajare",
+            "Penalty Shootout",
+            "Tirs au but",
+            "Calci di rigore",
+            "Tanda de penaltis",
+            "Grandes penalidades",
+            "Elfmeterschießen",
+            "Tizenegyespárbaj",
+        ],
+    ),
+    e(
+        "gradina",
+        "F16",
+        [
+            "Grădina",
+            "The Garden",
+            "Le jardin",
+            "Il giardino",
+            "El huerto",
+            "A horta",
+            "Der Garten",
+            "A kert",
+        ],
+    ),
+    e(
+        "maraton",
+        "★",
+        [
+            "Maratonul",
+            "The Marathon",
+            "Le marathon",
+            "La maratona",
+            "El maratón",
+            "A maratona",
+            "Der Marathon",
+            "A maraton",
+        ],
+    ),
 ];
 
 pub fn create(id: &str, seed: u64, lang: &str) -> Option<Box<dyn Game>> {
@@ -123,8 +499,20 @@ pub struct Marathon {
 
 /// Jocurile care pot fi etape: partide scurte, cu final limpede.
 const SPRINTS: [&str; 14] = [
-    "arheologul", "stinge-luminile", "schimb-de-pietre", "ghiceste-cuvantul", "lovituri-de-departajare", "diferente-in-fractal", "intrusul-din-fractal",
-    "perechi-de-piese", "sarpele", "drumul-fractal", "paznicul-stelar", "tablou-fractal", "bile-pe-coloane", "reversi",
+    "arheologul",
+    "stinge-luminile",
+    "schimb-de-pietre",
+    "ghiceste-cuvantul",
+    "lovituri-de-departajare",
+    "diferente-in-fractal",
+    "intrusul-din-fractal",
+    "perechi-de-piese",
+    "sarpele",
+    "drumul-fractal",
+    "paznicul-stelar",
+    "tablou-fractal",
+    "bile-pe-coloane",
+    "reversi",
 ];
 
 impl Marathon {
@@ -134,8 +522,17 @@ impl Marathon {
         let mut pool = SPRINTS.to_vec();
         Rng::new(seed ^ 0x4d41_5241).shuffle(&mut pool);
         pool.truncate(Self::STAGES);
-        let game = create(pool[0], Self::stage_seed(seed, 0), lang).expect("etapele sunt în catalog");
-        Marathon { lang: lang.to_string(), seed, stages: pool, at: 0, game, won: 0, settled: false }
+        let game =
+            create(pool[0], Self::stage_seed(seed, 0), lang).expect("etapele sunt în catalog");
+        Marathon {
+            lang: lang.to_string(),
+            seed,
+            stages: pool,
+            at: 0,
+            game,
+            won: 0,
+            settled: false,
+        }
     }
     fn stage_seed(seed: u64, k: usize) -> u64 {
         seed.wrapping_mul(31).wrapping_add(k as u64 + 1) % 1_000_000
@@ -164,7 +561,12 @@ impl Marathon {
             return false;
         }
         self.at += 1;
-        self.game = create(self.stages[self.at], Self::stage_seed(self.seed, self.at), &self.lang).expect("etapele sunt în catalog");
+        self.game = create(
+            self.stages[self.at],
+            Self::stage_seed(self.seed, self.at),
+            &self.lang,
+        )
+        .expect("etapele sunt în catalog");
         self.settled = false;
         true
     }
@@ -184,8 +586,18 @@ impl Game for Marathon {
             (true, _) => "  ·  {lost}",
             _ => "",
         };
-        let next = if self.settled && !self.finished() { "  ·  {next_stage}" } else { "" };
-        v.info = format!("{{stage}} {}/{}  ·  {{stages_won}}: {}{result}{next}  ·  {}", self.at + 1, self.stages.len(), self.won, v.info);
+        let next = if self.settled && !self.finished() {
+            "  ·  {next_stage}"
+        } else {
+            ""
+        };
+        v.info = format!(
+            "{{stage}} {}/{}  ·  {{stages_won}}: {}{result}{next}  ·  {}",
+            self.at + 1,
+            self.stages.len(),
+            self.won,
+            v.info
+        );
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -208,10 +620,18 @@ impl Game for Marathon {
         self.settle();
     }
     fn tick_ms(&self) -> u32 {
-        if self.settled { 0 } else { self.game.tick_ms() }
+        if self.settled {
+            0
+        } else {
+            self.game.tick_ms()
+        }
     }
     fn hint(&self) -> Option<(usize, usize)> {
-        if self.settled { None } else { self.game.hint() }
+        if self.settled {
+            None
+        } else {
+            self.game.hint()
+        }
     }
     fn status(&self) -> Status {
         if !self.finished() {
@@ -236,7 +656,13 @@ pub struct Proof {
 impl Proof {
     /// Forma text, sigură într-o adresă web: `PA1~joc~sămânță~limbă~intrări`.
     pub fn to_text(&self) -> String {
-        format!("PA1~{}~{}~{}~{}", self.id, self.seed, self.lang, replay::encode(&self.log))
+        format!(
+            "PA1~{}~{}~{}~{}",
+            self.id,
+            self.seed,
+            self.lang,
+            replay::encode(&self.log)
+        )
     }
 
     pub fn parse(text: &str) -> Option<Proof> {
@@ -248,7 +674,12 @@ impl Proof {
         let seed = parts.next()?.parse().ok()?;
         let lang = parts.next()?.to_string();
         let log = replay::decode(parts.next()?)?;
-        GAMES.iter().any(|e| e.id == id).then_some(Proof { id, seed, lang, log })
+        GAMES.iter().any(|e| e.id == id).then_some(Proof {
+            id,
+            seed,
+            lang,
+            log,
+        })
     }
 
     /// Rejoacă partida de la început. Rezultatul nu depinde de cine a trimis dovada:
@@ -302,7 +733,12 @@ mod tests {
     fn recorded_games_replay_exactly_and_undo_steps_back() {
         let mut longest = 0;
         for e in GAMES {
-            let mut proof = Proof { id: e.id.into(), seed: 31, lang: "ro".into(), log: Vec::new() };
+            let mut proof = Proof {
+                id: e.id.into(),
+                seed: 31,
+                lang: "ro".into(),
+                log: Vec::new(),
+            };
             let mut game = proof.replay().unwrap();
             let mut rng = Rng::new(77);
             let mut before_last_move = game.view();
@@ -324,14 +760,29 @@ mod tests {
             let back = Proof::parse(&text).expect(e.id);
             assert_eq!(back, proof, "{}", e.id);
             let again = back.replay().unwrap();
-            assert_eq!((again.view(), again.status()), (game.view(), game.status()), "{}", e.id);
+            assert_eq!(
+                (again.view(), again.status()),
+                (game.view(), game.status()),
+                "{}",
+                e.id
+            );
 
             // Anulare: fără ultima mutare și fără pașii de după ea.
             let mut undone = proof.clone();
             assert!(replay::drop_last_move(&mut undone.log));
-            let ticks_before = undone.log.iter().rev().take_while(|i| **i == Input::Tick).count();
+            let ticks_before = undone
+                .log
+                .iter()
+                .rev()
+                .take_while(|i| **i == Input::Tick)
+                .count();
             if ticks_before == 0 && game.tick_ms() == 0 {
-                assert_eq!(undone.replay().unwrap().view(), before_last_move, "{}", e.id);
+                assert_eq!(
+                    undone.replay().unwrap().view(),
+                    before_last_move,
+                    "{}",
+                    e.id
+                );
             }
         }
         println!("dovezi: cea mai lungă dintre cele 20 de partide de 600 de intrări are {longest} caractere");
@@ -341,19 +792,44 @@ mod tests {
     fn the_result_is_computed_from_the_moves_not_declared() {
         // O partidă câștigată cinstit: „Stinge luminile”, cu rețeta tablei.
         let recipe = engine_logic::LightsOut::new(5).recipe().to_vec();
-        let mut won = Proof { id: "stinge-luminile".into(), seed: 5, lang: "ro".into(), log: Vec::new() };
+        let mut won = Proof {
+            id: "stinge-luminile".into(),
+            seed: 5,
+            lang: "ro".into(),
+            log: Vec::new(),
+        };
         won.log = recipe.iter().map(|&i| Input::Click(i % 5, i / 5)).collect();
         let text = won.to_text();
-        assert_eq!(Proof::parse(&text).unwrap().replay().unwrap().status(), Status::Won);
+        assert_eq!(
+            Proof::parse(&text).unwrap().replay().unwrap().status(),
+            Status::Won
+        );
         // Aceeași dovadă cu o mutare ștearsă, sau mutată pe altă sămânță, nu mai e o victorie.
         let mut cut = won.clone();
         cut.log.pop();
         assert_eq!(cut.replay().unwrap().status(), Status::Playing);
-        let other = Proof { seed: 6, ..won.clone() };
+        let other = Proof {
+            seed: 6,
+            ..won.clone()
+        };
         assert_ne!(other.replay().unwrap().status(), Status::Won);
         // O dovadă goală este o partidă neîncepută, orice ar pretinde cine o trimite.
-        assert_eq!(Proof::parse("PA1~tablou-din-cifre~5~ro~").unwrap().replay().unwrap().status(), Status::Playing);
-        for bad in ["", "PA2~sudoku~1~ro~", "PA1~joc-inexistent~1~ro~", "PA1~sudoku~x~ro~", "PA1~sudoku~1~ro~zz", "PA1~sudoku~1"] {
+        assert_eq!(
+            Proof::parse("PA1~tablou-din-cifre~5~ro~")
+                .unwrap()
+                .replay()
+                .unwrap()
+                .status(),
+            Status::Playing
+        );
+        for bad in [
+            "",
+            "PA2~sudoku~1~ro~",
+            "PA1~joc-inexistent~1~ro~",
+            "PA1~sudoku~x~ro~",
+            "PA1~sudoku~1~ro~zz",
+            "PA1~sudoku~1",
+        ] {
             assert!(Proof::parse(bad).is_none(), "{bad}");
         }
     }
@@ -376,14 +852,20 @@ mod tests {
                     _ if m.tick_ms() > 0 => m.tick(),
                     _ => {
                         m.click(rng.below(17), rng.below(13));
-                        m.key(&((b'A' + rng.below(26) as u8) as char).to_string()); // jocurile de cuvinte
+                        m.key(&((b'A' + rng.below(26) as u8) as char).to_string());
+                        // jocurile de cuvinte
                     }
                 }
                 if m.tick_ms() > 0 {
                     m.tick();
                 }
                 steps += 1;
-                assert!(steps < 200_000, "seed {seed}: blocat la etapa {} ({})", m.stage() + 1, m.stages()[m.stage()]);
+                assert!(
+                    steps < 200_000,
+                    "seed {seed}: blocat la etapa {} ({})",
+                    m.stage() + 1,
+                    m.stages()[m.stage()]
+                );
             }
             assert_eq!(m.stage() + 1, Marathon::STAGES);
             assert!(m.stages_won() as usize <= Marathon::STAGES);
@@ -401,7 +883,19 @@ mod tests {
     /// Cine urmează indiciile câștigă: indiciile sunt corecte, nu doar permise.
     #[test]
     fn following_hints_wins_the_games_that_promise_it() {
-        for id in ["restauratorul", "jocul-inventat", "arheologul", "stinge-luminile", "perechi-de-piese", "diferente-in-fractal", "intrusul-din-fractal", "vanatoare-de-cuvinte", "tablou-din-cifre", "tablou-fractal", "echipa-de-drum"] {
+        for id in [
+            "restauratorul",
+            "jocul-inventat",
+            "arheologul",
+            "stinge-luminile",
+            "perechi-de-piese",
+            "diferente-in-fractal",
+            "intrusul-din-fractal",
+            "vanatoare-de-cuvinte",
+            "tablou-din-cifre",
+            "tablou-fractal",
+            "echipa-de-drum",
+        ] {
             for seed in 0..8 {
                 let mut g = create(id, seed, "ro").unwrap();
                 let mut steps = 0;
@@ -414,7 +908,10 @@ mod tests {
                     assert!(steps < 5000, "{id} seed {seed}");
                 }
                 assert_eq!(g.status(), Status::Won, "{id} seed {seed}");
-                assert!(g.hint().is_none() || id == "tablou-din-cifre" || id == "tablou-fractal", "{id}: indiciu după final");
+                assert!(
+                    g.hint().is_none() || id == "tablou-din-cifre" || id == "tablou-fractal",
+                    "{id}: indiciu după final"
+                );
             }
         }
     }
@@ -436,8 +933,16 @@ mod tests {
             }
             g.status()
         };
-        let wins = |id: &str, follow: bool| (0..20).filter(|&s| play(id, s, follow) == Status::Won).count();
-        let (road, ship, snake) = (wins("drumul-fractal", true), wins("paznicul-stelar", true), wins("sarpele", true));
+        let wins = |id: &str, follow: bool| {
+            (0..20)
+                .filter(|&s| play(id, s, follow) == Status::Won)
+                .count()
+        };
+        let (road, ship, snake) = (
+            wins("drumul-fractal", true),
+            wins("paznicul-stelar", true),
+            wins("sarpele", true),
+        );
         println!("pilot din indicii, din 20: drum {road}, paznic {ship}, șarpe {snake}");
         assert_eq!(road, 20);
         assert!(ship > wins("paznicul-stelar", false) && snake > wins("sarpele", false));
@@ -465,7 +970,9 @@ mod tests {
             for seed in [7, 8, 9] {
                 let mut g = create(e.id, seed, "en").unwrap();
                 let mut rng = Rng::new(seed + 2);
-                let keys = ["left", "right", "up", "down", "5", "0", "E", "A", "zz", "", "1", "2"];
+                let keys = [
+                    "left", "right", "up", "down", "5", "0", "E", "A", "zz", "", "1", "2",
+                ];
                 for _ in 0..1500 {
                     if rng.below(4) == 0 {
                         g.tick();
@@ -478,13 +985,25 @@ mod tests {
                     assert_eq!(v.cells.len(), v.w * v.h);
                     for lang in i18n::FULL {
                         let line = i18n::render(lang, &v.info);
-                        assert!(!line.contains('{') && !line.contains('}'), "{} [{lang}]: {line}", e.id);
+                        assert!(
+                            !line.contains('{') && !line.contains('}'),
+                            "{} [{lang}]: {line}",
+                            e.id
+                        );
                     }
                     // Șablonul fără cifre: câte forme distincte are linia.
-                    templates.insert(v.info.chars().filter(|c| !c.is_ascii_digit()).collect::<String>());
+                    templates.insert(
+                        v.info
+                            .chars()
+                            .filter(|c| !c.is_ascii_digit())
+                            .collect::<String>(),
+                    );
                 }
             }
         }
-        println!("i18n: {} forme distincte de linie de informații, verificate în 8 limbi", templates.len());
+        println!(
+            "i18n: {} forme distincte de linie de informații, verificate în 8 limbi",
+            templates.len()
+        );
     }
 }

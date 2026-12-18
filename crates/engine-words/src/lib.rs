@@ -6,11 +6,13 @@ pub fn words(lang: &str) -> &'static [&'static str] {
     match lang {
         "ro" => &[
             "CASA", "MUNTE", "SOARE", "LUNA", "CARTE", "PADURE", "DRUM", "FLOARE", "STEA", "VANT",
-            "PIATRA", "CAMP", "LAC", "POD", "FRUNZA", "IZVOR", "CETATE", "PRIETEN", "LUMINA", "TIMP",
+            "PIATRA", "CAMP", "LAC", "POD", "FRUNZA", "IZVOR", "CETATE", "PRIETEN", "LUMINA",
+            "TIMP",
         ],
         _ => &[
-            "HOUSE", "RIVER", "STONE", "LIGHT", "BRIDGE", "FOREST", "CLOUD", "GARDEN", "ROAD", "STAR",
-            "WIND", "FIELD", "LAKE", "LEAF", "SPRING", "CASTLE", "FRIEND", "TIME", "MOON", "BOOK",
+            "HOUSE", "RIVER", "STONE", "LIGHT", "BRIDGE", "FOREST", "CLOUD", "GARDEN", "ROAD",
+            "STAR", "WIND", "FIELD", "LAKE", "LEAF", "SPRING", "CASTLE", "FRIEND", "TIME", "MOON",
+            "BOOK",
         ],
     }
 }
@@ -34,7 +36,11 @@ fn line(a: (usize, usize), b: (usize, usize)) -> Option<Vec<usize>> {
     }
     let len = dx.abs().max(dy.abs());
     let (sx, sy) = (dx.signum(), dy.signum());
-    Some((0..=len).map(|k| ((a.1 as i32 + sy * k) * N as i32 + a.0 as i32 + sx * k) as usize).collect())
+    Some(
+        (0..=len)
+            .map(|k| ((a.1 as i32 + sy * k) * N as i32 + a.0 as i32 + sx * k) as usize)
+            .collect(),
+    )
 }
 
 impl WordHunt {
@@ -53,12 +59,19 @@ impl WordHunt {
             for _ in 0..300 {
                 let (dx, dy) = DIRS[rng.below(DIRS.len())];
                 let (x, y) = (rng.below(N) as i32, rng.below(N) as i32);
-                let (ex, ey) = (x + dx * (letters.len() as i32 - 1), y + dy * (letters.len() as i32 - 1));
+                let (ex, ey) = (
+                    x + dx * (letters.len() as i32 - 1),
+                    y + dy * (letters.len() as i32 - 1),
+                );
                 if !(0..N as i32).contains(&ex) || !(0..N as i32).contains(&ey) {
                     continue;
                 }
                 let cells = line((x as usize, y as usize), (ex as usize, ey as usize)).unwrap();
-                if cells.iter().zip(letters).all(|(&c, &l)| grid[c] == 0 || grid[c] == l) {
+                if cells
+                    .iter()
+                    .zip(letters)
+                    .all(|(&c, &l)| grid[c] == 0 || grid[c] == l)
+                {
                     for (&c, &l) in cells.iter().zip(letters) {
                         grid[c] = l;
                     }
@@ -73,7 +86,13 @@ impl WordHunt {
                 *c = b'A' + rng.below(26) as u8;
             }
         }
-        WordHunt { grid, found_cell: [false; N * N], list, placed, sel: None }
+        WordHunt {
+            grid,
+            found_cell: [false; N * N],
+            list,
+            placed,
+            sel: None,
+        }
     }
 
     /// Capetele fiecărui cuvânt ascuns (pentru teste și indicii).
@@ -86,11 +105,20 @@ impl Game for WordHunt {
     fn view(&self) -> View {
         let mut v = View::new(N, N);
         for i in 0..N * N {
-            let color = if self.found_cell[i] { bg::GOOD } else { bg::PLAIN };
+            let color = if self.found_cell[i] {
+                bg::GOOD
+            } else {
+                bg::PLAIN
+            };
             let hi = self.sel == Some((i % N, i / N));
             v.set(i % N, i / N, (self.grid[i] as char).to_string(), color, hi);
         }
-        let todo: Vec<&str> = self.list.iter().filter(|w| !w.1).map(|w| w.0.as_str()).collect();
+        let todo: Vec<&str> = self
+            .list
+            .iter()
+            .filter(|w| !w.1)
+            .map(|w| w.0.as_str())
+            .collect();
         v.info = format!("{{to_find}}: {}  ·  {{h_words}}", todo.join(", "));
         v
     }
@@ -102,10 +130,16 @@ impl Game for WordHunt {
             self.sel = Some((x, y));
             return;
         };
-        let Some(cells) = line(start, (x, y)) else { return };
+        let Some(cells) = line(start, (x, y)) else {
+            return;
+        };
         let fwd: String = cells.iter().map(|&c| self.grid[c] as char).collect();
         let back: String = fwd.chars().rev().collect();
-        if let Some(w) = self.list.iter_mut().find(|w| !w.1 && (w.0 == fwd || w.0 == back)) {
+        if let Some(w) = self
+            .list
+            .iter_mut()
+            .find(|w| !w.1 && (w.0 == fwd || w.0 == back))
+        {
             w.1 = true;
             for c in cells {
                 self.found_cell[c] = true;
@@ -119,7 +153,11 @@ impl Game for WordHunt {
         Some(if self.sel == Some(start) { end } else { start })
     }
     fn status(&self) -> Status {
-        if self.list.iter().all(|w| w.1) { Status::Won } else { Status::Playing }
+        if self.list.iter().all(|w| w.1) {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -134,7 +172,10 @@ impl GuessWord {
     pub fn new(seed: u64, lang: &str) -> Self {
         let pool = words(lang);
         let w = pool[Rng::new(seed).below(pool.len())];
-        GuessWord { word: w.chars().collect(), tried: Vec::new() }
+        GuessWord {
+            word: w.chars().collect(),
+            tried: Vec::new(),
+        }
     }
     fn misses(&self) -> usize {
         self.tried.iter().filter(|c| !self.word.contains(c)).count()
@@ -157,8 +198,17 @@ impl Game for GuessWord {
             };
             v.set(i, 0, t, color, false);
         }
-        let wrong: String = self.tried.iter().filter(|c| !self.word.contains(c)).collect();
-        v.info = format!("{{mistakes}}: {}/{}  {}  ·  {{h_letter}}", self.misses(), Self::MAX_MISSES, wrong);
+        let wrong: String = self
+            .tried
+            .iter()
+            .filter(|c| !self.word.contains(c))
+            .collect();
+        v.info = format!(
+            "{{mistakes}}: {}/{}  {}  ·  {{h_letter}}",
+            self.misses(),
+            Self::MAX_MISSES,
+            wrong
+        );
         v
     }
     fn click(&mut self, _x: usize, _y: usize) {}

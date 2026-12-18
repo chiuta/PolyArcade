@@ -51,15 +51,27 @@ fn output(s: String) -> *const u8 {
 }
 
 pub fn catalog_text(lang: &str) -> String {
-    GAMES.iter().map(|e| format!("{}\t{}\t{}\n", e.id, e.family, e.name(lang))).collect()
+    GAMES
+        .iter()
+        .map(|e| format!("{}\t{}\t{}\n", e.id, e.family, e.name(lang)))
+        .collect()
 }
 
 pub fn view_text(g: &dyn Game, lang: &str) -> String {
     let v = g.view();
     let status = polyarcade_core::status_key(g.status());
-    let mut s = format!("{}\t{}\t{}\n{}\n", v.w, v.h, status, i18n::render(lang, &v.info).replace('\n', " "));
+    let mut s = format!(
+        "{}\t{}\t{}\n{}\n",
+        v.w,
+        v.h,
+        status,
+        i18n::render(lang, &v.info).replace('\n', " ")
+    );
     for c in &v.cells {
-        s.push_str(&format!("{}\t{}\t{}\t{}\n", c.bg, c.hi as u8, c.height, c.text));
+        s.push_str(&format!(
+            "{}\t{}\t{}\t{}\n",
+            c.bg, c.hi as u8, c.height, c.text
+        ));
     }
     s
 }
@@ -142,7 +154,13 @@ pub extern "C" fn pa_new(seed: u32) -> u32 {
         lang: parts.next().unwrap_or("ro").to_string(),
         log: Vec::new(),
     };
-    let proof = Proof { seed: parts.next().and_then(|t| t.parse().ok()).unwrap_or(proof.seed), ..proof };
+    let proof = Proof {
+        seed: parts
+            .next()
+            .and_then(|t| t.parse().ok())
+            .unwrap_or(proof.seed),
+        ..proof
+    };
     let session = proof.replay().map(|game| Session { proof, game });
     let ok = session.is_some() as u32;
     ROLE.set(0);
@@ -188,7 +206,12 @@ pub extern "C" fn pa_tick_ms() -> u32 {
 
 #[no_mangle]
 pub extern "C" fn pa_view() -> *const u8 {
-    output(SESSION.with(|s| s.borrow().as_ref().map(|s| role_text(s.game.as_ref(), &s.proof.lang, ROLE.get())).unwrap_or_default()))
+    output(SESSION.with(|s| {
+        s.borrow()
+            .as_ref()
+            .map(|s| role_text(s.game.as_ref(), &s.proof.lang, ROLE.get()))
+            .unwrap_or_default()
+    }))
 }
 
 /// Vederea unui rol: ghidul vede doar celulele lui, pilotul doar restul. Celulele ascunse sunt goale.
@@ -213,7 +236,9 @@ pub fn role_text(g: &dyn Game, lang: &str, role: u8) -> String {
         }
         return lines.join("\n") + "\n";
     }
-    let Some(mask) = g.split().filter(|_| role == 1 || role == 2) else { return text };
+    let Some(mask) = g.split().filter(|_| role == 1 || role == 2) else {
+        return text;
+    };
     let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
     for (i, guide_only) in mask.iter().enumerate() {
         if *guide_only != (role == 1) {
@@ -229,7 +254,11 @@ pub fn role_text(g: &dyn Game, lang: &str, role: u8) -> String {
 /// altfel rolul rămâne 0.
 #[no_mangle]
 pub extern "C" fn pa_role(role: u32) -> u32 {
-    let (split, turns) = SESSION.with(|s| s.borrow().as_ref().map_or((false, false), |s| (s.game.split().is_some(), s.game.tick_ms() == 0)));
+    let (split, turns) = SESSION.with(|s| {
+        s.borrow().as_ref().map_or((false, false), |s| {
+            (s.game.split().is_some(), s.game.tick_ms() == 0)
+        })
+    });
     // Rolurile 3 și 4 (Tăcerea) merg la orice joc pe ture; 1 și 2 doar la jocurile care se pot împărți.
     let ok = match role {
         1 | 2 => split,
@@ -237,7 +266,11 @@ pub extern "C" fn pa_role(role: u32) -> u32 {
         _ => false,
     };
     ROLE.set(if ok { role as u8 } else { 0 });
-    if role >= 3 { ok as u32 } else { split as u32 }
+    if role >= 3 {
+        ok as u32
+    } else {
+        split as u32
+    }
 }
 
 /// Intrare: `joc \t limbă \t sămânță`, apoi, de la a doua linie, programul unui automat.
@@ -247,13 +280,23 @@ pub extern "C" fn pa_arena() -> *const u8 {
     let text = input();
     let (head, program) = text.split_once('\n').unwrap_or((&text, ""));
     let mut h = head.split('\t');
-    let (id, lang, seed) = (h.next().unwrap_or(""), h.next().unwrap_or("ro"), h.next().and_then(|t| t.parse().ok()).unwrap_or(0));
+    let (id, lang, seed) = (
+        h.next().unwrap_or(""),
+        h.next().unwrap_or("ro"),
+        h.next().and_then(|t| t.parse().ok()).unwrap_or(0),
+    );
     output(match polyarcade_catalog::arena::parse(program) {
         Err(line) => format!("err\t{line}"),
-        Ok(rules) => polyarcade_catalog::arena::run(id, seed, lang, &rules).and_then(|p| {
-            let moves = p.log.iter().filter(|i| **i != Input::Tick).count();
-            Some(format!("ok\t{}\t{}\t{moves}", p.to_text(), polyarcade_core::status_key(p.replay()?.status())))
-        }).unwrap_or_else(|| "err\t0".to_string()),
+        Ok(rules) => polyarcade_catalog::arena::run(id, seed, lang, &rules)
+            .and_then(|p| {
+                let moves = p.log.iter().filter(|i| **i != Input::Tick).count();
+                Some(format!(
+                    "ok\t{}\t{}\t{moves}",
+                    p.to_text(),
+                    polyarcade_core::status_key(p.replay()?.status())
+                ))
+            })
+            .unwrap_or_else(|| "err\t0".to_string()),
     })
 }
 
@@ -266,12 +309,21 @@ pub extern "C" fn pa_breed() -> *const u8 {
     let (head, program) = text.split_once('\n').unwrap_or((&text, ""));
     let mut h = head.split('\t');
     let (id, lang) = (h.next().unwrap_or(""), h.next().unwrap_or("ro"));
-    let (seed, generation) = (h.next().and_then(|t| t.parse().ok()).unwrap_or(0), h.next().and_then(|t| t.parse().ok()).unwrap_or(0));
+    let (seed, generation) = (
+        h.next().and_then(|t| t.parse().ok()).unwrap_or(0),
+        h.next().and_then(|t| t.parse().ok()).unwrap_or(0),
+    );
     output(match arena::parse(program) {
         Err(line) => format!("err\t{line}"),
         Ok(rules) => arena::litter(id, seed, lang, &rules, generation, 4)
             .iter()
-            .map(|(r, status, moves)| format!("{}\t{moves}\t{}\n", polyarcade_core::status_key(*status), arena::print(r).replace('\n', " | ")))
+            .map(|(r, status, moves)| {
+                format!(
+                    "{}\t{moves}\t{}\n",
+                    polyarcade_core::status_key(*status),
+                    arena::print(r).replace('\n', " | ")
+                )
+            })
             .collect(),
     })
 }
@@ -285,14 +337,21 @@ pub extern "C" fn pa_chain_pool() -> *const u8 {
 /// Dovada partidei de până acum: joc, sămânță, limbă și toate intrările.
 #[no_mangle]
 pub extern "C" fn pa_proof() -> *const u8 {
-    output(SESSION.with(|s| s.borrow().as_ref().map(|s| s.proof.to_text()).unwrap_or_default()))
+    output(SESSION.with(|s| {
+        s.borrow()
+            .as_ref()
+            .map(|s| s.proof.to_text())
+            .unwrap_or_default()
+    }))
 }
 
 /// Intrare: o dovadă. O rejoacă și o face partida curentă.
 /// Întoarce 0 dacă e invalidă, altfel 1 = în joc, 2 = câștigată, 3 = pierdută, 4 = încheiată.
 #[no_mangle]
 pub extern "C" fn pa_load() -> u32 {
-    let Some(proof) = Proof::parse(&input()) else { return 0 };
+    let Some(proof) = Proof::parse(&input()) else {
+        return 0;
+    };
     let Some(game) = proof.replay() else { return 0 };
     let code = status_code(game.status());
     ROLE.set(0);
@@ -308,7 +367,10 @@ pub extern "C" fn pa_verify() -> *const u8 {
     let checked = Proof::parse(&input()).and_then(|p| {
         let game = p.replay()?;
         let moves = p.log.iter().filter(|i| **i != Input::Tick).count();
-        Some(format!("{}\t{moves}", polyarcade_core::status_key(game.status())))
+        Some(format!(
+            "{}\t{moves}",
+            polyarcade_core::status_key(game.status())
+        ))
     });
     output(checked.unwrap_or_default())
 }
@@ -336,7 +398,10 @@ pub extern "C" fn pa_undo() -> u32 {
         if s.game.tick_ms() > 0 || !replay::drop_last_move(&mut s.proof.log) {
             return 0;
         }
-        s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
+        s.game = s
+            .proof
+            .replay()
+            .expect("o partidă înregistrată se poate rejuca");
         1
     })
 }
@@ -354,7 +419,12 @@ pub extern "C" fn pa_portrait(size: u32) -> *const u8 {
 /// Gradul partidei curente, 1–10, sau 0 dacă jocul nu are unul.
 #[no_mangle]
 pub extern "C" fn pa_grade() -> u32 {
-    SESSION.with(|s| s.borrow().as_ref().and_then(|s| analysis::grade(&s.proof.id, s.proof.seed, &s.proof.lang)).map_or(0, u32::from))
+    SESSION.with(|s| {
+        s.borrow()
+            .as_ref()
+            .and_then(|s| analysis::grade(&s.proof.id, s.proof.seed, &s.proof.lang))
+            .map_or(0, u32::from)
+    })
 }
 
 /// Intrare: `joc \t limbă \t sămânță`. Gradul acelei partide, fără să atingă partida curentă (0 = fără grad).
@@ -363,7 +433,10 @@ pub extern "C" fn pa_grade_of() -> u32 {
     let text = input();
     let mut p = text.split('\t');
     let (id, lang) = (p.next().unwrap_or(""), p.next().unwrap_or("ro"));
-    p.next().and_then(|t| t.parse().ok()).and_then(|seed| analysis::grade(id, seed, lang)).map_or(0, u32::from)
+    p.next()
+        .and_then(|t| t.parse().ok())
+        .and_then(|seed| analysis::grade(id, seed, lang))
+        .map_or(0, u32::from)
 }
 
 /// Punctul de cotitură al partidei curente: `index \t mutare \t înainte \t după \t x \t y`
@@ -371,10 +444,16 @@ pub extern "C" fn pa_grade_of() -> u32 {
 #[no_mangle]
 pub extern "C" fn pa_turning() -> *const u8 {
     output(SESSION.with(|s| {
-        s.borrow().as_ref().and_then(|s| analysis::turning_point(&s.proof)).map_or(String::new(), |t| {
-            let (x, y) = t.better.map_or((-1, -1), |(x, y)| (x as i64, y as i64));
-            format!("{}\t{}\t{}\t{}\t{x}\t{y}", t.at, t.move_no, t.before, t.after)
-        })
+        s.borrow()
+            .as_ref()
+            .and_then(|s| analysis::turning_point(&s.proof))
+            .map_or(String::new(), |t| {
+                let (x, y) = t.better.map_or((-1, -1), |(x, y)| (x as i64, y as i64));
+                format!(
+                    "{}\t{}\t{}\t{}\t{x}\t{y}",
+                    t.at, t.move_no, t.before, t.after
+                )
+            })
     }))
 }
 
@@ -383,10 +462,29 @@ pub extern "C" fn pa_turning() -> *const u8 {
 #[no_mangle]
 pub extern "C" fn pa_annotate() -> *const u8 {
     output(SESSION.with(|s| {
-        s.borrow().as_ref().and_then(|s| analysis::annotate(&s.proof)).map_or(String::new(), |notes| {
-            let cell = |c: Option<(usize, usize)>| c.map_or("-1\t-1".to_string(), |(x, y)| format!("{x}\t{y}"));
-            notes.iter().map(|n| format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\n", n.at, n.move_no, n.before, n.after, n.mark, cell(n.played), cell(n.better))).collect()
-        })
+        s.borrow()
+            .as_ref()
+            .and_then(|s| analysis::annotate(&s.proof))
+            .map_or(String::new(), |notes| {
+                let cell = |c: Option<(usize, usize)>| {
+                    c.map_or("-1\t-1".to_string(), |(x, y)| format!("{x}\t{y}"))
+                };
+                notes
+                    .iter()
+                    .map(|n| {
+                        format!(
+                            "{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+                            n.at,
+                            n.move_no,
+                            n.before,
+                            n.after,
+                            n.mark,
+                            cell(n.played),
+                            cell(n.better)
+                        )
+                    })
+                    .collect()
+            })
     }))
 }
 
@@ -400,7 +498,10 @@ pub extern "C" fn pa_rewind(at: u32) -> u32 {
             return 0;
         }
         s.proof.log.truncate(at as usize);
-        s.game = s.proof.replay().expect("o partidă înregistrată se poate rejuca");
+        s.game = s
+            .proof
+            .replay()
+            .expect("o partidă înregistrată se poate rejuca");
         1
     })
 }
@@ -410,7 +511,11 @@ pub extern "C" fn pa_rewind(at: u32) -> u32 {
 pub extern "C" fn pa_map(size: u32) -> *const u8 {
     let text = input();
     let mut nums = text.split('\t').map(|t| t.parse::<f64>().unwrap_or(0.0));
-    let (re, im, half) = (nums.next().unwrap_or(-0.6), nums.next().unwrap_or(0.0), nums.next().unwrap_or(1.5));
+    let (re, im, half) = (
+        nums.next().unwrap_or(-0.6),
+        nums.next().unwrap_or(0.0),
+        nums.next().unwrap_or(1.5),
+    );
     let pixels = fractal::mandelbrot_image((re, im), half.max(1e-9), (size as usize).clamp(8, 512));
     OUT.with(|b| {
         *b.borrow_mut() = pixels;
@@ -431,7 +536,9 @@ pub extern "C" fn pa_hint() -> u32 {
         if ROLE.get() >= 3 {
             return 0; // în Tăcere nu ajută nimeni
         }
-        s.game.hint().map_or(0, |(x, y)| 1 << 16 | (y as u32) << 8 | x as u32)
+        s.game
+            .hint()
+            .map_or(0, |(x, y)| 1 << 16 | (y as u32) << 8 | x as u32)
     })
 }
 
@@ -444,17 +551,27 @@ pub extern "C" fn pa_continent() -> *const u8 {
     let mut num = || p.next().and_then(|t| t.parse::<f64>().ok()).unwrap_or(0.0);
     let (re, im) = (num(), num());
     let l = polyarcade_catalog::continents::level(re, im, p.next().unwrap_or("ro"));
-    output(format!("{}\t{}\t{}\t{}\t{}", l.world, l.id, l.seed, l.target, l.grade.unwrap_or(0)))
+    output(format!(
+        "{}\t{}\t{}\t{}\t{}",
+        l.world,
+        l.id,
+        l.seed,
+        l.target,
+        l.grade.unwrap_or(0)
+    ))
 }
 
 /// Provocarea partidei curente: `fel \t parametru \t îndeplinită (0/1)`, sau gol dacă jocul nu are provocări.
 #[no_mangle]
 pub extern "C" fn pa_challenge() -> *const u8 {
     output(SESSION.with(|s| {
-        s.borrow().as_ref().and_then(|s| polyarcade_catalog::extras::challenge(&s.proof)).map_or(String::new(), |(c, met)| {
-            let (kind, param) = c.code();
-            format!("{kind}\t{param}\t{}", met as u8)
-        })
+        s.borrow()
+            .as_ref()
+            .and_then(|s| polyarcade_catalog::extras::challenge(&s.proof))
+            .map_or(String::new(), |(c, met)| {
+                let (kind, param) = c.code();
+                format!("{kind}\t{param}\t{}", met as u8)
+            })
     }))
 }
 
@@ -470,10 +587,19 @@ pub extern "C" fn pa_place(lat_cell: i32, lon_cell: i32, day: u32) -> u32 {
 pub extern "C" fn pa_conjecture() -> *const u8 {
     let text = input();
     let mut p = text.split('\t').map(|t| t.parse::<u64>().unwrap_or(0));
-    let (day, from, count) = (p.next().unwrap_or(0) as u32, p.next().unwrap_or(0), p.next().unwrap_or(0));
+    let (day, from, count) = (
+        p.next().unwrap_or(0) as u32,
+        p.next().unwrap_or(0),
+        p.next().unwrap_or(0),
+    );
     let c = polyarcade_catalog::conjecture::of_day(day);
     output(match c.search(from, count) {
-        Some(w) => format!("{}\t{}\t{w}\t{}", c.id, c.limit, c.refuted_by(w).flatten().map_or(-1, |n| n as i64)),
+        Some(w) => format!(
+            "{}\t{}\t{w}\t{}",
+            c.id,
+            c.limit,
+            c.refuted_by(w).flatten().map_or(-1, |n| n as i64)
+        ),
         None => format!("{}\t{}\t-1\t-1", c.id, c.limit),
     })
 }
@@ -481,27 +607,47 @@ pub extern "C" fn pa_conjecture() -> *const u8 {
 /// Seiful: soluția partidei curente, dacă jocul are una singură și partida e câștigată; altfel gol.
 #[no_mangle]
 pub extern "C" fn pa_secret() -> *const u8 {
-    output(SESSION.with(|s| s.borrow().as_ref().and_then(|s| s.game.secret()).unwrap_or_default()))
+    output(SESSION.with(|s| {
+        s.borrow()
+            .as_ref()
+            .and_then(|s| s.game.secret())
+            .unwrap_or_default()
+    }))
 }
 
 /// Locurile cu nume de pe hartă: câte o linie `re \t im` pentru fiecare relicvă, în ordinea cheilor `relic0`…
 #[no_mangle]
 pub extern "C" fn pa_relics() -> *const u8 {
-    output(polyarcade_core::fractal::RELICS.iter().map(|(re, im)| format!("{re}\t{im}\n")).collect())
+    output(
+        polyarcade_core::fractal::RELICS
+            .iter()
+            .map(|(re, im)| format!("{re}\t{im}\n"))
+            .collect(),
+    )
 }
 
 /// Intrare: o dovadă. Ieșire: două cifre pentru fiecare mutare (fără pașii de timp): cum stă față de
 /// indiciul de dinaintea ei (0 = fără indiciu, 1 = chiar indiciul, 2 = altceva) și cât de plină era tabla (0–9).
 #[no_mangle]
 pub extern "C" fn pa_harmony() -> *const u8 {
-    let Some(proof) = Proof::parse(&input()) else { return output(String::new()) };
-    let Some(mut game) = polyarcade_catalog::create(&proof.id, proof.seed, &proof.lang) else { return output(String::new()) };
+    let Some(proof) = Proof::parse(&input()) else {
+        return output(String::new());
+    };
+    let Some(mut game) = polyarcade_catalog::create(&proof.id, proof.seed, &proof.lang) else {
+        return output(String::new());
+    };
     let mut s = String::new();
     for step in &proof.log {
         if *step != Input::Tick {
             let v = game.view();
             // Plină = celule cu ceva pe ele; fundalurile „gol” (0) și „stins” (8) nu se numără.
-            let full = v.cells.iter().filter(|c| !c.text.is_empty() || (c.bg != 0 && c.bg != 8)).count() * 9 / v.cells.len().max(1);
+            let full = v
+                .cells
+                .iter()
+                .filter(|c| !c.text.is_empty() || (c.bg != 0 && c.bg != 8))
+                .count()
+                * 9
+                / v.cells.len().max(1);
             let kind = match (game.hint(), step) {
                 (Some(h), Input::Click(x, y)) => 1 + (h != (*x, *y)) as u8,
                 _ => 0, // fără indiciu, sau o tastă: nu se poate compara
@@ -519,8 +665,22 @@ pub extern "C" fn pa_harmony() -> *const u8 {
 pub extern "C" fn pa_why() -> *const u8 {
     output(SESSION.with(|s| {
         let s = s.borrow();
-        let Some((text, cells)) = s.as_ref().and_then(|s| s.game.why().map(|w| (i18n::render(&s.proof.lang, &w.0), w.1))) else { return String::new() };
-        format!("{}\n{}", text.replace('\n', " "), cells.iter().map(|(x, y)| format!("{x},{y}")).collect::<Vec<_>>().join(" "))
+        let Some((text, cells)) = s.as_ref().and_then(|s| {
+            s.game
+                .why()
+                .map(|w| (i18n::render(&s.proof.lang, &w.0), w.1))
+        }) else {
+            return String::new();
+        };
+        format!(
+            "{}\n{}",
+            text.replace('\n', " "),
+            cells
+                .iter()
+                .map(|(x, y)| format!("{x},{y}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        )
     }))
 }
 
@@ -534,24 +694,47 @@ pub extern "C" fn pa_daily(day: u32) -> u32 {
 /// Fantoma pornește de la început și avansează odată cu pașii de timp ai partidei.
 #[no_mangle]
 pub extern "C" fn pa_ghost() -> u32 {
-    let Some(proof) = Proof::parse(&input()) else { return 0 };
+    let Some(proof) = Proof::parse(&input()) else {
+        return 0;
+    };
     let same = SESSION.with(|s| {
-        s.borrow().as_ref().is_some_and(|s| s.proof.id == proof.id && s.proof.seed == proof.seed && s.proof.log.is_empty())
+        s.borrow().as_ref().is_some_and(|s| {
+            s.proof.id == proof.id && s.proof.seed == proof.seed && s.proof.log.is_empty()
+        })
     });
     if !same {
         return 0;
     }
-    let fresh = Proof { log: Vec::new(), ..proof.clone() };
+    let fresh = Proof {
+        log: Vec::new(),
+        ..proof.clone()
+    };
     let Some(game) = fresh.replay() else { return 0 };
-    GHOST.with(|g| *g.borrow_mut() = Some(Ghost { game, log: proof.log, next: 0 }));
+    GHOST.with(|g| {
+        *g.borrow_mut() = Some(Ghost {
+            game,
+            log: proof.log,
+            next: 0,
+        })
+    });
     1
 }
 
 /// Vederea fantomei, în același format; gol dacă nu există fantomă.
 #[no_mangle]
 pub extern "C" fn pa_ghost_view() -> *const u8 {
-    let lang = SESSION.with(|s| s.borrow().as_ref().map(|s| s.proof.lang.clone()).unwrap_or_default());
-    output(GHOST.with(|g| g.borrow().as_ref().map(|g| view_text(g.game.as_ref(), &lang)).unwrap_or_default()))
+    let lang = SESSION.with(|s| {
+        s.borrow()
+            .as_ref()
+            .map(|s| s.proof.lang.clone())
+            .unwrap_or_default()
+    });
+    output(GHOST.with(|g| {
+        g.borrow()
+            .as_ref()
+            .map(|g| view_text(g.game.as_ref(), &lang))
+            .unwrap_or_default()
+    }))
 }
 
 #[cfg(test)]

@@ -57,7 +57,10 @@ impl PictureGrid {
                 break;
             }
         }
-        PictureGrid { pic, st: [0; N * N] }
+        PictureGrid {
+            pic,
+            st: [0; N * N],
+        }
     }
     /// Tablou luat dintr-un fractal: triunghiul lui Sierpinski în una dintre cele patru
     /// orientări, covorul lui Sierpinski sau conturul unei mulțimi Julia.
@@ -68,7 +71,10 @@ impl PictureGrid {
             k @ 0..=3 => {
                 for i in 0..N * N {
                     let (x, y) = (i % N, i / N);
-                    let (x, y) = (if k & 1 == 1 { N - 1 - x } else { x }, if k & 2 == 2 { N - 1 - y } else { y });
+                    let (x, y) = (
+                        if k & 1 == 1 { N - 1 - x } else { x },
+                        if k & 2 == 2 { N - 1 - y } else { y },
+                    );
                     pic[i] = fractal::sierpinski(x, y);
                 }
             }
@@ -80,7 +86,8 @@ impl PictureGrid {
             }
             _ => loop {
                 let c = fractal::JULIA[rng.below(fractal::JULIA.len())];
-                let grid = fractal::julia_grid(c, (0.0, 0.0), 1.2 + rng.below(5) as f64 / 10.0, N, 40);
+                let grid =
+                    fractal::julia_grid(c, (0.0, 0.0), 1.2 + rng.below(5) as f64 / 10.0, N, 40);
                 let cut = 5 + rng.below(6) as u32;
                 for i in 0..N * N {
                     pic[i] = grid[i] >= cut;
@@ -91,7 +98,10 @@ impl PictureGrid {
                 }
             },
         }
-        PictureGrid { pic, st: [0; N * N] }
+        PictureGrid {
+            pic,
+            st: [0; N * N],
+        }
     }
     pub fn picture(&self) -> [bool; N * N] {
         self.pic
@@ -101,7 +111,11 @@ impl PictureGrid {
 impl Game for PictureGrid {
     fn split(&self) -> Option<Vec<bool>> {
         // Ghidul vede cifrele de pe margini, pilotul vede grila.
-        Some((0..(N + 1) * (N + 1)).map(|i| i % (N + 1) == 0 || i / (N + 1) == 0).collect())
+        Some(
+            (0..(N + 1) * (N + 1))
+                .map(|i| i % (N + 1) == 0 || i / (N + 1) == 0)
+                .collect(),
+        )
     }
     fn view(&self) -> View {
         let (pic, st) = (&self.pic, &self.st);
@@ -112,8 +126,20 @@ impl Game for PictureGrid {
             let (rc, cc) = (row_clues(&goal, k), col_clues(&goal, k));
             let row_ok = rc == row_clues(&mine, k);
             let col_ok = cc == col_clues(&mine, k);
-            v.set(0, k + 1, text(&rc), if row_ok { bg::GOOD } else { bg::DIM }, false);
-            v.set(k + 1, 0, text(&cc), if col_ok { bg::GOOD } else { bg::DIM }, false);
+            v.set(
+                0,
+                k + 1,
+                text(&rc),
+                if row_ok { bg::GOOD } else { bg::DIM },
+                false,
+            );
+            v.set(
+                k + 1,
+                0,
+                text(&cc),
+                if col_ok { bg::GOOD } else { bg::DIM },
+                false,
+            );
         }
         for i in 0..N * N {
             let (t, color) = match st[i] {
@@ -135,14 +161,22 @@ impl Game for PictureGrid {
     fn key(&mut self, _k: &str) {}
     fn hint(&self) -> Option<(usize, usize)> {
         // Prima celulă care contrazice desenul generat: plină pe nedrept sau încă goală.
-        (0..N * N).find(|&i| (self.st[i] == 1) != self.pic[i]).map(|i| (i % N + 1, i / N + 1))
+        (0..N * N)
+            .find(|&i| (self.st[i] == 1) != self.pic[i])
+            .map(|i| (i % N + 1, i / N + 1))
     }
     fn status(&self) -> Status {
         let (pic, st) = (&self.pic, &self.st);
         let goal = |i: usize| pic[i];
         let mine = |i: usize| st[i] == 1;
-        let done = (0..N).all(|k| row_clues(&goal, k) == row_clues(&mine, k) && col_clues(&goal, k) == col_clues(&mine, k));
-        if done { Status::Won } else { Status::Playing }
+        let done = (0..N).all(|k| {
+            row_clues(&goal, k) == row_clues(&mine, k) && col_clues(&goal, k) == col_clues(&mine, k)
+        });
+        if done {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -183,7 +217,10 @@ mod tests {
             let mut g = PictureGrid::fractal(seed);
             let pic = g.picture();
             let full = pic.iter().filter(|&&p| p).count();
-            assert!((10..=54).contains(&full), "seed {seed}: {full} celule pline");
+            assert!(
+                (10..=54).contains(&full),
+                "seed {seed}: {full} celule pline"
+            );
             for i in (0..N * N).filter(|&i| pic[i]) {
                 g.click(i % N + 1, i / N + 1);
             }
@@ -192,10 +229,15 @@ mod tests {
         }
         seen.sort();
         seen.dedup();
-        println!("tablou fractal: {} tablouri distincte din 40 de semințe", seen.len());
+        println!(
+            "tablou fractal: {} tablouri distincte din 40 de semințe",
+            seen.len()
+        );
         assert!(seen.len() >= 10);
         // Triunghiul lui Sierpinski apare întreg printre ele.
-        let tri: Vec<bool> = (0..N * N).map(|i| fractal::sierpinski(i % N, i / N)).collect();
+        let tri: Vec<bool> = (0..N * N)
+            .map(|i| fractal::sierpinski(i % N, i / N))
+            .collect();
         assert!(seen.iter().any(|p| p.to_vec() == tri));
     }
 

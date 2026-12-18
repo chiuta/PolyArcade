@@ -57,7 +57,12 @@ pub fn bot_proof(id: &str, seed: u64, lang: &str) -> Option<Proof> {
         }
         steps += 1;
     }
-    (game.status() == Status::Won).then(|| Proof { id: id.into(), seed, lang: lang.into(), log })
+    (game.status() == Status::Won).then(|| Proof {
+        id: id.into(),
+        seed,
+        lang: lang.into(),
+        log,
+    })
 }
 
 /// Gradul unei partide, de la 1 (iertătoare) la 10 (necruțătoare), măsurat prin 12 partide
@@ -68,7 +73,10 @@ pub fn grade(id: &str, seed: u64, lang: &str) -> Option<u8> {
     }
     let mut rng = Rng::new(seed ^ 0x6772_6164);
     let mut wins = 0;
-    for (k, slip) in [0, 0, 60, 60, 60, 150, 150, 150, 300, 300, 300, 300].into_iter().enumerate() {
+    for (k, slip) in [0, 0, 60, 60, 60, 150, 150, 150, 300, 300, 300, 300]
+        .into_iter()
+        .enumerate()
+    {
         let mut game = create(id, seed, lang)?;
         let (status, hinted) = autoplay_seeing(game.as_mut(), &mut rng, slip);
         if k == 0 && !hinted {
@@ -110,7 +118,11 @@ fn chance(proof: &Proof, upto: usize) -> Option<u8> {
     let mut wins = 0;
     for roll in 0..ROLLS {
         let mut game = state_at(proof, upto)?;
-        wins += (autoplay(game.as_mut(), &mut Rng::new(proof.seed ^ (roll + 1) * 7919), 80) == Status::Won) as u64;
+        wins += (autoplay(
+            game.as_mut(),
+            &mut Rng::new(proof.seed ^ (roll + 1) * 7919),
+            80,
+        ) == Status::Won) as u64;
     }
     Some((wins * 100 / ROLLS) as u8)
 }
@@ -138,7 +150,9 @@ pub fn annotate(proof: &Proof) -> Option<Vec<Note>> {
         return None;
     }
     grade(&proof.id, proof.seed, &proof.lang)?; // doar jocurile pe care automatul le poate juca
-    let moves: Vec<usize> = (0..proof.log.len()).filter(|&i| proof.log[i] != replay::Input::Tick).collect();
+    let moves: Vec<usize> = (0..proof.log.len())
+        .filter(|&i| proof.log[i] != replay::Input::Tick)
+        .collect();
     if moves.is_empty() {
         return None;
     }
@@ -147,7 +161,10 @@ pub fn annotate(proof: &Proof) -> Option<Vec<Note>> {
     if *picks.last()? != moves.len() - 1 {
         picks.push(moves.len() - 1); // ultima mutare e mereu printre ele
     }
-    let chances: Vec<u8> = picks.iter().map(|&k| chance(proof, moves[k])).collect::<Option<_>>()?;
+    let chances: Vec<u8> = picks
+        .iter()
+        .map(|&k| chance(proof, moves[k]))
+        .collect::<Option<_>>()?;
     let last = if end == Status::Won { 100 } else { 0 };
     let mut notes = Vec::new();
     for (j, &k) in picks.iter().enumerate() {
@@ -169,7 +186,15 @@ pub fn annotate(proof: &Proof) -> Option<Vec<Note>> {
         } else {
             ""
         };
-        notes.push(Note { at, move_no: k + 1, before, after, mark, played, better });
+        notes.push(Note {
+            at,
+            move_no: k + 1,
+            before,
+            after,
+            mark,
+            played,
+            better,
+        });
     }
     Some(notes)
 }
@@ -181,8 +206,17 @@ pub fn turning_point(proof: &Proof) -> Option<Turning> {
         return None;
     }
     let notes = annotate(proof)?;
-    let worst = notes.iter().filter(|n| n.before >= n.after + 25).max_by_key(|n| (n.before - n.after, std::cmp::Reverse(n.at)))?;
-    Some(Turning { at: worst.at, move_no: worst.move_no, before: worst.before, after: worst.after, better: worst.better })
+    let worst = notes
+        .iter()
+        .filter(|n| n.before >= n.after + 25)
+        .max_by_key(|n| (n.before - n.after, std::cmp::Reverse(n.at)))?;
+    Some(Turning {
+        at: worst.at,
+        move_no: worst.move_no,
+        before: worst.before,
+        after: worst.after,
+        better: worst.better,
+    })
 }
 
 #[cfg(test)]
@@ -199,7 +233,10 @@ mod tests {
             assert_eq!(grades[0], grade(e.id, 0, "ro"), "{}", e.id);
             if let Some(g) = grades[0] {
                 assert!(grades.iter().all(|g| matches!(g, Some(1..=10))), "{}", e.id);
-                let (lo, hi) = (grades.iter().flatten().min().unwrap(), grades.iter().flatten().max().unwrap());
+                let (lo, hi) = (
+                    grades.iter().flatten().min().unwrap(),
+                    grades.iter().flatten().max().unwrap(),
+                );
                 line.push(format!("{} {lo}–{hi}", e.id));
                 let _ = g;
             } else {
@@ -208,8 +245,17 @@ mod tests {
         }
         println!("grade pe 6 semințe: {}", line.join(", "));
         assert!(line.len() >= 14, "prea puține jocuri cu grad");
-        let spread = line.iter().filter(|l| { let r: Vec<&str> = l.rsplit(' ').next().unwrap().split('–').collect(); r[0] != r[1] }).count();
-        assert!(spread >= 5, "gradul trebuie să deosebească semințele la măcar câteva jocuri");
+        let spread = line
+            .iter()
+            .filter(|l| {
+                let r: Vec<&str> = l.rsplit(' ').next().unwrap().split('–').collect();
+                r[0] != r[1]
+            })
+            .count();
+        assert!(
+            spread >= 5,
+            "gradul trebuie să deosebească semințele la măcar câteva jocuri"
+        );
         assert_eq!(grade("sudoku", 1, "ro"), None);
         assert_eq!(grade("inexistent", 1, "ro"), None);
     }
@@ -225,7 +271,12 @@ mod tests {
         let right = create("diferente-in-fractal", 5, "ro").unwrap();
         let _ = right;
         // Celule care nu sunt diferențe: se încearcă până când jocul numără o greșeală.
-        let mut proof = Proof { id: "diferente-in-fractal".into(), seed: 5, lang: "ro".into(), log: Vec::new() };
+        let mut proof = Proof {
+            id: "diferente-in-fractal".into(),
+            seed: 5,
+            lang: "ro".into(),
+            log: Vec::new(),
+        };
         let mut g = create(&proof.id, proof.seed, &proof.lang).unwrap();
         'outer: for y in 0..n {
             for x in 0..n {
@@ -249,10 +300,17 @@ mod tests {
         // Adnotarea aceleiași partide: ultima mutare e gafa, iar semnele sunt dintre cele cinci.
         let notes = annotate(&proof).unwrap();
         assert_eq!(notes.last().unwrap().mark, "??");
-        assert!(notes.iter().all(|n| ["??", "?", "!", "=", ""].contains(&n.mark) && n.played.is_some()));
-        assert!(notes.windows(2).all(|w| w[0].at < w[1].at && w[0].after == w[1].before));
+        assert!(notes
+            .iter()
+            .all(|n| ["??", "?", "!", "=", ""].contains(&n.mark) && n.played.is_some()));
+        assert!(notes
+            .windows(2)
+            .all(|w| w[0].at < w[1].at && w[0].after == w[1].before));
         // O partidă câștigată după indicii: nicio gafă, iar mutările sunt cele ale indiciului.
-        let mut won = Proof { log: Vec::new(), ..proof.clone() };
+        let mut won = Proof {
+            log: Vec::new(),
+            ..proof.clone()
+        };
         let mut g = create(&won.id, won.seed, &won.lang).unwrap();
         while let Some((x, y)) = g.hint() {
             g.click(x, y);
@@ -260,10 +318,19 @@ mod tests {
         }
         assert_eq!(g.status(), Status::Won);
         let notes = annotate(&won).unwrap();
-        assert!(notes.iter().all(|n| n.mark == "=" || n.mark == "!"), "{notes:?}");
+        assert!(
+            notes.iter().all(|n| n.mark == "=" || n.mark == "!"),
+            "{notes:?}"
+        );
         assert_eq!(notes.last().unwrap().after, 100);
         assert_eq!(turning_point(&won), None);
         // O partidă neterminată sau câștigată nu are punct de cotitură.
-        assert_eq!(turning_point(&Proof { log: Vec::new(), ..proof.clone() }), None);
+        assert_eq!(
+            turning_point(&Proof {
+                log: Vec::new(),
+                ..proof.clone()
+            }),
+            None
+        );
     }
 }

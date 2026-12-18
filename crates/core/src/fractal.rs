@@ -36,7 +36,10 @@ pub fn julia_grid(c: (f64, f64), center: (f64, f64), half: f64, n: usize, max: u
     let mut out = Vec::with_capacity(n * n);
     for r in 0..n {
         for q in 0..n {
-            let z = (center.0 - half + (q as f64 + 0.5) * step, center.1 - half + (r as f64 + 0.5) * step);
+            let z = (
+                center.0 - half + (q as f64 + 0.5) * step,
+                center.1 - half + (r as f64 + 0.5) * step,
+            );
             out.push(julia(c, z, max));
         }
     }
@@ -62,7 +65,14 @@ pub fn carpet(mut x: usize, mut y: usize) -> bool {
 
 /// Locurile cu nume ale mulțimii Mandelbrot, ca (re, im): centrul cardioidei, centrul bulbului de perioadă 2,
 /// gâtul dintre ele, punctul Misiurewicz i, vârful antenei și centrul bulbului de perioadă 3.
-pub const RELICS: [(f64, f64); 6] = [(0.0, 0.0), (-1.0, 0.0), (-0.75, 0.0), (0.0, 1.0), (-2.0, 0.0), (-0.122_561_166_876_654, 0.744_861_766_619_744)];
+pub const RELICS: [(f64, f64); 6] = [
+    (0.0, 0.0),
+    (-1.0, 0.0),
+    (-0.75, 0.0),
+    (0.0, 1.0),
+    (-2.0, 0.0),
+    (-0.122_561_166_876_654, 0.744_861_766_619_744),
+];
 
 /// Orbita lui 0 sub z → z² + c, primii `n` termeni după 0.
 pub fn orbit(c: (f64, f64), n: usize) -> Vec<(f64, f64)> {
@@ -129,13 +139,20 @@ pub fn mandelbrot_image(center: (f64, f64), half: f64, size: usize) -> Vec<u8> {
     let mut out = Vec::with_capacity(size * size * 4);
     for py in 0..size {
         for px in 0..size {
-            let c = (center.0 - half + (px as f64 + 0.5) * step, center.1 - half + (py as f64 + 0.5) * step);
+            let c = (
+                center.0 - half + (px as f64 + 0.5) * step,
+                center.1 - half + (py as f64 + 0.5) * step,
+            );
             let n = mandelbrot(c, MAX);
             let rgb = if n == MAX {
                 [10, 12, 20]
             } else {
                 let t = (n as f64 / MAX as f64).sqrt();
-                [(30.0 + 225.0 * t) as u8, (40.0 + 150.0 * t * t) as u8, (90.0 + 120.0 * (1.0 - t)) as u8]
+                [
+                    (30.0 + 225.0 * t) as u8,
+                    (40.0 + 150.0 * t * t) as u8,
+                    (90.0 + 120.0 * (1.0 - t)) as u8,
+                ]
             };
             out.extend(rgb);
             out.push(255);
@@ -149,8 +166,18 @@ pub fn mandelbrot_image(center: (f64, f64), half: f64, size: usize) -> Vec<u8> {
 /// Întoarce `size`×`size` pixeli RGBA.
 pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
     const HUES: [[f64; 3]; 12] = [
-        [0.95, 0.30, 0.25], [0.98, 0.55, 0.20], [0.98, 0.80, 0.25], [0.60, 0.85, 0.30], [0.25, 0.80, 0.45], [0.20, 0.80, 0.75],
-        [0.25, 0.65, 0.95], [0.35, 0.45, 0.95], [0.60, 0.40, 0.95], [0.85, 0.40, 0.90], [0.95, 0.40, 0.65], [0.90, 0.85, 0.80],
+        [0.95, 0.30, 0.25],
+        [0.98, 0.55, 0.20],
+        [0.98, 0.80, 0.25],
+        [0.60, 0.85, 0.30],
+        [0.25, 0.80, 0.45],
+        [0.20, 0.80, 0.75],
+        [0.25, 0.65, 0.95],
+        [0.35, 0.45, 0.95],
+        [0.60, 0.40, 0.95],
+        [0.85, 0.40, 0.90],
+        [0.95, 0.40, 0.65],
+        [0.90, 0.85, 0.80],
     ];
     const MAX: u32 = 96;
     let mut h = 0xcbf2_9ce4_8422_2325u64;
@@ -163,7 +190,10 @@ pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
     let (mut c, mut center, mut half) = (JULIA[0], (0.0, 0.0), 1.0);
     for _ in 0..12 {
         let base = JULIA[rng.below(JULIA.len())];
-        c = (base.0 + unit(&mut rng) * 0.02, base.1 + unit(&mut rng) * 0.02);
+        c = (
+            base.0 + unit(&mut rng) * 0.02,
+            base.1 + unit(&mut rng) * 0.02,
+        );
         center = (unit(&mut rng) * 0.45, unit(&mut rng) * 0.45);
         half = 0.4 + rng.below(1000) as f64 / 1000.0 * 0.8;
         let coarse = julia_grid(c, center, half, 16, MAX);
@@ -182,7 +212,13 @@ pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
             return [0.03, 0.04, 0.07];
         }
         let t = (n as f64 / MAX as f64).sqrt(); // rădăcina pătrată e exactă în IEEE 754
-        let mix = |p: [f64; 3], q: [f64; 3], k: f64| [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+        let mix = |p: [f64; 3], q: [f64; 3], k: f64| {
+            [
+                p[0] + (q[0] - p[0]) * k,
+                p[1] + (q[1] - p[1]) * k,
+                p[2] + (q[2] - p[2]) * k,
+            ]
+        };
         if t < 0.35 {
             mix([0.02, 0.03, 0.06], a, t / 0.35)
         } else if t < 0.7 {
@@ -197,11 +233,17 @@ pub fn portrait(data: &[u8], size: usize) -> Vec<u8> {
         for px in 0..size {
             let mut sum = [0.0f64; 3];
             for (ox, oy) in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)] {
-                let z = (center.0 - half + (px as f64 + ox) * step, center.1 - half + (py as f64 + oy) * step);
+                let z = (
+                    center.0 - half + (px as f64 + ox) * step,
+                    center.1 - half + (py as f64 + oy) * step,
+                );
                 let s = shade(julia(c, z, MAX));
                 (0..3).for_each(|k| sum[k] += s[k]);
             }
-            out.extend(sum.iter().map(|v| (v / 4.0 * 255.0).round().clamp(0.0, 255.0) as u8));
+            out.extend(
+                sum.iter()
+                    .map(|v| (v / 4.0 * 255.0).round().clamp(0.0, 255.0) as u8),
+            );
             out.push(255);
         }
     }
@@ -214,20 +256,38 @@ mod tests {
 
     #[test]
     fn relics_are_what_their_texts_say() {
-        let near = |a: (f64, f64), b: (f64, f64)| (a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9;
+        let near =
+            |a: (f64, f64), b: (f64, f64)| (a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9;
         assert!(near(orbit(RELICS[0], 5)[4], (0.0, 0.0))); // punct fix
         let o = orbit(RELICS[1], 4);
         assert!(near(o[0], (-1.0, 0.0)) && near(o[1], (0.0, 0.0)) && near(o[3], (0.0, 0.0))); // perioadă 2
         let o = orbit(RELICS[3], 6); // i → −1+i → −i → −1+i → −i: ciclu de lungime 2 după doi pași
-        assert!(near(o[1], (-1.0, 1.0)) && near(o[2], (0.0, -1.0)) && near(o[3], o[1]) && near(o[4], o[2]));
+        assert!(
+            near(o[1], (-1.0, 1.0))
+                && near(o[2], (0.0, -1.0))
+                && near(o[3], o[1])
+                && near(o[4], o[2])
+        );
         let o = orbit(RELICS[4], 5);
         assert!(near(o[0], (-2.0, 0.0)) && near(o[1], (2.0, 0.0)) && near(o[4], (2.0, 0.0)));
         let o = orbit(RELICS[5], 3);
-        assert!(o[2].0.abs() < 1e-9 && o[2].1.abs() < 1e-9, "perioadă 3: {:?}", o[2]);
+        assert!(
+            o[2].0.abs() < 1e-9 && o[2].1.abs() < 1e-9,
+            "perioadă 3: {:?}",
+            o[2]
+        );
         // Gâtul: deasupra lui c = −0,75, pașii până la evadare × ε se apropie de π.
         let eps = 0.001;
-        let steps = orbit((-0.75, eps), 10_000).iter().position(|z| z.0 * z.0 + z.1 * z.1 > 4.0).unwrap() + 1;
-        assert!((steps as f64 * eps - std::f64::consts::PI).abs() < 0.01, "{}", steps as f64 * eps);
+        let steps = orbit((-0.75, eps), 10_000)
+            .iter()
+            .position(|z| z.0 * z.0 + z.1 * z.1 > 4.0)
+            .unwrap()
+            + 1;
+        assert!(
+            (steps as f64 * eps - std::f64::consts::PI).abs() < 0.01,
+            "{}",
+            steps as f64 * eps
+        );
     }
 
     #[test]
@@ -243,7 +303,11 @@ mod tests {
 
     #[test]
     fn sierpinski_shapes() {
-        let row = |y: usize| (0..8).map(|x| if sierpinski(x, y) { '#' } else { '.' }).collect::<String>();
+        let row = |y: usize| {
+            (0..8)
+                .map(|x| if sierpinski(x, y) { '#' } else { '.' })
+                .collect::<String>()
+        };
         assert_eq!(row(0), "########");
         assert_eq!(row(1), "#.#.#.#.");
         assert_eq!(row(7), "#.......");
@@ -274,10 +338,19 @@ mod tests {
 
     #[test]
     fn map_seeds_carry_their_point() {
-        for (re, im) in [(-0.8, 0.156), (0.285, 0.01), (-2.0, 2.0), (0.0, 0.0), (1.999, -1.5)] {
+        for (re, im) in [
+            (-0.8, 0.156),
+            (0.285, 0.01),
+            (-2.0, 2.0),
+            (0.0, 0.0),
+            (1.999, -1.5),
+        ] {
             let seed = map_seed(re, im);
             let (r, i) = map_point(seed).unwrap();
-            assert!((r - re).abs() < 4e-6 && (i - im).abs() < 4e-6, "{re} {im} → {r} {i}");
+            assert!(
+                (r - re).abs() < 4e-6 && (i - im).abs() < 4e-6,
+                "{re} {im} → {r} {i}"
+            );
             assert_eq!(map_seed(r, i), seed);
         }
         assert_eq!(map_point(123_456), None);
@@ -297,7 +370,9 @@ mod tests {
         assert_eq!(a.len(), 257);
         assert_eq!(a, midpoint(&mut Rng::new(3), 8, 0.6));
         assert_ne!(a, midpoint(&mut Rng::new(4), 8, 0.6));
-        let (lo, hi) = a.iter().fold((f64::MAX, f64::MIN), |(l, h), &v| (l.min(v), h.max(v)));
+        let (lo, hi) = a
+            .iter()
+            .fold((f64::MAX, f64::MIN), |(l, h), &v| (l.min(v), h.max(v)));
         assert!(hi - lo > 0.5 && hi < 4.0 && lo > -4.0);
     }
 }

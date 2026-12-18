@@ -79,7 +79,12 @@ impl RoadCrew {
         let mut obs = Vec::new();
         let mut i = 2;
         while i + 1 < path.len() {
-            obs.push(Obstacle { at: i, needs_wood: rng.below(2) == 0, done: false, busy: false });
+            obs.push(Obstacle {
+                at: i,
+                needs_wood: rng.below(2) == 0,
+                done: false,
+                busy: false,
+            });
             i += 2 + rng.below(2);
         }
         // Parcurge obstacolele în ordine și pune, înaintea fiecăruia, grămezile de care e nevoie.
@@ -88,7 +93,11 @@ impl RoadCrew {
         let mut piles: Vec<Pile> = Vec::new();
         for o in &obs {
             loop {
-                let have = if o.needs_wood { &mut have_wood } else { &mut have_food };
+                let have = if o.needs_wood {
+                    &mut have_wood
+                } else {
+                    &mut have_food
+                };
                 if *have >= COST {
                     *have -= COST;
                     break;
@@ -96,9 +105,17 @@ impl RoadCrew {
                 let mut spots: Vec<((usize, usize), usize)> = Vec::new();
                 for anchor in 0..o.at {
                     let (x, y) = path[anchor];
-                    let around = [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)];
+                    let around = [
+                        (x.wrapping_sub(1), y),
+                        (x + 1, y),
+                        (x, y.wrapping_sub(1)),
+                        (x, y + 1),
+                    ];
                     for c in around {
-                        let free = c.0 < W && c.1 < H && !path.contains(&c) && !piles.iter().any(|p| p.cell == c);
+                        let free = c.0 < W
+                            && c.1 < H
+                            && !path.contains(&c)
+                            && !piles.iter().any(|p| p.cell == c);
                         if free && !spots.iter().any(|s| s.0 == c) {
                             spots.push((c, anchor));
                         }
@@ -107,10 +124,20 @@ impl RoadCrew {
                 if spots.is_empty() {
                     // Fără loc pentru o grămadă: resursa vine din tabără.
                     *have += COST;
-                    if o.needs_wood { wood += COST } else { food += COST }
+                    if o.needs_wood {
+                        wood += COST
+                    } else {
+                        food += COST
+                    }
                 } else {
                     let (cell, anchor) = spots[rng.below(spots.len())];
-                    piles.push(Pile { cell, anchor, wood: o.needs_wood, taken: false, busy: false });
+                    piles.push(Pile {
+                        cell,
+                        anchor,
+                        wood: o.needs_wood,
+                        taken: false,
+                        busy: false,
+                    });
                     *have += PILE;
                 }
             }
@@ -118,7 +145,16 @@ impl RoadCrew {
         let chain: u32 = obs.iter().map(|o| o.at as u32 + WORK).sum();
         let gather: u32 = piles.iter().map(|p| p.anchor as u32 + WORK).sum();
         let limit = chain + gather * 2 / 3 + 20;
-        RoadCrew { path, obs, piles, jobs: Vec::new(), food, wood, clock: 0, limit }
+        RoadCrew {
+            path,
+            obs,
+            piles,
+            jobs: Vec::new(),
+            food,
+            wood,
+            clock: 0,
+            limit,
+        }
     }
 
     fn first_open(&self) -> Option<usize> {
@@ -126,7 +162,8 @@ impl RoadCrew {
     }
     /// Până la ce index e drumul liber (exclusiv).
     fn frontier(&self) -> usize {
-        self.first_open().map_or(self.path.len(), |k| self.obs[k].at)
+        self.first_open()
+            .map_or(self.path.len(), |k| self.obs[k].at)
     }
 
     pub fn can_start(&self, t: Target) -> bool {
@@ -154,7 +191,11 @@ impl RoadCrew {
             Target::Obstacle(k) => {
                 let o = &mut self.obs[k];
                 o.busy = true;
-                if o.needs_wood { self.wood -= COST } else { self.food -= COST }
+                if o.needs_wood {
+                    self.wood -= COST
+                } else {
+                    self.food -= COST
+                }
                 o.at as u32 + WORK
             }
             Target::Pile(k) => {
@@ -177,7 +218,10 @@ impl RoadCrew {
         if let Some(k) = self.piles.iter().position(|p| p.cell == (x, y)) {
             return Some(Target::Pile(k));
         }
-        self.obs.iter().position(|o| self.path[o.at] == (x, y)).map(Target::Obstacle)
+        self.obs
+            .iter()
+            .position(|o| self.path[o.at] == (x, y))
+            .map(Target::Obstacle)
     }
 
     fn stuck(&self) -> bool {
@@ -202,8 +246,20 @@ impl Game for RoadCrew {
         let mut v = View::new(W, H);
         let frontier = self.frontier();
         for (k, &(x, y)) in self.path.iter().enumerate() {
-            let mark = if k == 0 { "⌂" } else if k + 1 == self.path.len() { "★" } else { "" };
-            v.set(x, y, mark, if k < frontier { bg::PLAIN } else { bg::DIM }, false);
+            let mark = if k == 0 {
+                "⌂"
+            } else if k + 1 == self.path.len() {
+                "★"
+            } else {
+                ""
+            };
+            v.set(
+                x,
+                y,
+                mark,
+                if k < frontier { bg::PLAIN } else { bg::DIM },
+                false,
+            );
         }
         for o in self.obs.iter().filter(|o| !o.done) {
             let (x, y) = self.path[o.at];
@@ -211,8 +267,20 @@ impl Game for RoadCrew {
         }
         for p in self.piles.iter().filter(|p| !p.taken) {
             let reachable = p.anchor < frontier;
-            let color = if !reachable { bg::DIM } else if p.wood { bg::GOOD } else { bg::ACCENT };
-            v.set(p.cell.0, p.cell.1, if p.wood { "♣" } else { "♦" }, color, p.busy);
+            let color = if !reachable {
+                bg::DIM
+            } else if p.wood {
+                bg::GOOD
+            } else {
+                bg::ACCENT
+            };
+            v.set(
+                p.cell.0,
+                p.cell.1,
+                if p.wood { "♣" } else { "♦" },
+                color,
+                p.busy,
+            );
         }
         v.info = format!(
             "♦ {{food}}: {}  ·  ♣ {{wood}}: {}  ·  {{workers}}: {}/{}  ·  {{time}}: {}  ·  ≈ {COST}♣  ■ {COST}♦  ·  {{h_crew}}",
@@ -248,7 +316,12 @@ impl Game for RoadCrew {
         for j in &mut self.jobs {
             j.left -= 1;
         }
-        let finished: Vec<Target> = self.jobs.iter().filter(|j| j.left == 0).map(|j| j.target).collect();
+        let finished: Vec<Target> = self
+            .jobs
+            .iter()
+            .filter(|j| j.left == 0)
+            .map(|j| j.target)
+            .collect();
         self.jobs.retain(|j| j.left > 0);
         for t in finished {
             match t {
@@ -259,7 +332,11 @@ impl Game for RoadCrew {
                 Target::Pile(k) => {
                     self.piles[k].taken = true;
                     self.piles[k].busy = false;
-                    if self.piles[k].wood { self.wood += PILE } else { self.food += PILE }
+                    if self.piles[k].wood {
+                        self.wood += PILE
+                    } else {
+                        self.food += PILE
+                    }
                 }
             }
         }
@@ -292,7 +369,11 @@ mod tests {
             let pick = options
                 .iter()
                 .find(|t| matches!(t, Target::Obstacle(_)))
-                .or_else(|| options.iter().find(|t| matches!(t, Target::Pile(k) if Some(g.pile_is_wood(*k)) == needed)))
+                .or_else(|| {
+                    options.iter().find(
+                        |t| matches!(t, Target::Pile(k) if Some(g.pile_is_wood(*k)) == needed),
+                    )
+                })
                 .or_else(|| options.first())
                 .copied();
             match pick {
@@ -326,7 +407,10 @@ mod tests {
             spare.push(left);
         }
         spare.sort();
-        println!("echipă, șef simplu: {won}/60 câștigate; timp rămas (min, median) = ({}, {})", spare[0], spare[30]);
+        println!(
+            "echipă, șef simplu: {won}/60 câștigate; timp rămas (min, median) = ({}, {})",
+            spare[0], spare[30]
+        );
         assert_eq!(won, 60, "harta trebuie să aibă mereu soluție în timpul dat");
     }
 

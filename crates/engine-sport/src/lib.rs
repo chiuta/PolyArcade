@@ -14,7 +14,8 @@ type Zone = (usize, usize);
 
 /// Portarul din `keeper` oprește mingea trasă în `shot`.
 pub fn covers(keeper: Zone, shot: Zone) -> bool {
-    (keeper.1 == shot.1 && keeper.0.abs_diff(shot.0) <= 1) || (keeper.0 == shot.0 && keeper.1.abs_diff(shot.1) <= 1)
+    (keeper.1 == shot.1 && keeper.0.abs_diff(shot.0) <= 1)
+        || (keeper.0 == shot.0 && keeper.1.abs_diff(shot.1) <= 1)
 }
 
 fn top_corner(z: Zone) -> bool {
@@ -47,7 +48,14 @@ pub struct Shootout {
 
 impl Shootout {
     pub fn new(seed: u64) -> Self {
-        Shootout { rng: Rng::new(seed), goals: [0; 2], kicks: [0; 2], last: None, my_last_shot: None, my_last_dive: None }
+        Shootout {
+            rng: Rng::new(seed),
+            goals: [0; 2],
+            kicks: [0; 2],
+            last: None,
+            my_last_shot: None,
+            my_last_dive: None,
+        }
     }
 
     /// Eu trag când am executat tot atâtea lovituri cât adversarul.
@@ -86,7 +94,12 @@ impl Shootout {
         let side = if mine { 0 } else { 1 };
         self.kicks[side] += 1;
         self.goals[side] += (outcome == Outcome::Goal) as u32;
-        self.last = Some(Kick { shot, keeper, outcome, mine });
+        self.last = Some(Kick {
+            shot,
+            keeper,
+            outcome,
+            mine,
+        });
     }
 
     fn over(&self) -> bool {
@@ -97,7 +110,8 @@ impl Shootout {
         // Înainte de cele cinci serii: s-a terminat dacă cel din urmă nu mai poate egala.
         if self.kicks[0] <= ROUNDS && self.kicks[1] <= ROUNDS {
             let left = [ROUNDS - self.kicks[0], ROUNDS - self.kicks[1]];
-            return self.goals[0] > self.goals[1] + left[1] || self.goals[1] > self.goals[0] + left[0];
+            return self.goals[0] > self.goals[1] + left[1]
+                || self.goals[1] > self.goals[0] + left[0];
         }
         false
     }
@@ -114,12 +128,24 @@ impl Game for Shootout {
             for i in 0..GW * GH {
                 let z = (i % GW, i / GW);
                 if covers(k.keeper, z) {
-                    v.set(z.0, z.1, if z == k.keeper { "✋" } else { "" }, bg::DIM, false);
+                    v.set(
+                        z.0,
+                        z.1,
+                        if z == k.keeper { "✋" } else { "" },
+                        bg::DIM,
+                        false,
+                    );
                 }
             }
             let good_for_me = (k.outcome == Outcome::Goal) == k.mine;
             if k.outcome != Outcome::Over {
-                v.set(k.shot.0, k.shot.1, "●", if good_for_me { bg::GOOD } else { bg::BAD }, true);
+                v.set(
+                    k.shot.0,
+                    k.shot.1,
+                    "●",
+                    if good_for_me { bg::GOOD } else { bg::BAD },
+                    true,
+                );
             }
             told = match (k.mine, k.outcome) {
                 (true, Outcome::Goal) => "{t_goal}",
@@ -163,7 +189,11 @@ impl Game for Shootout {
             let mut shot = self.shooter_zone();
             if let Some(d) = self.my_last_dive {
                 if self.rng.below(5) < 2 {
-                    let far = if d.0 < GW / 2 { GW - 1 - self.rng.below(2) } else { self.rng.below(2) };
+                    let far = if d.0 < GW / 2 {
+                        GW - 1 - self.rng.below(2)
+                    } else {
+                        self.rng.below(2)
+                    };
                     shot = (far, shot.1);
                 }
             }
@@ -195,7 +225,11 @@ mod tests {
         assert!(covers((2, 1), (2, 0)) && covers((2, 1), (2, 2)));
         assert!(!covers((2, 1), (1, 0)) && !covers((2, 1), (4, 1)) && !covers((2, 0), (2, 2)));
         // Din centru se apără 5 zone din 15; dintr-un colț, doar 3.
-        let reach = |k: Zone| (0..GW * GH).filter(|&i| covers(k, (i % GW, i / GW))).count();
+        let reach = |k: Zone| {
+            (0..GW * GH)
+                .filter(|&i| covers(k, (i % GW, i / GW)))
+                .count()
+        };
         assert_eq!((reach((2, 1)), reach((0, 0))), (5, 3));
     }
 
@@ -223,23 +257,35 @@ mod tests {
     #[test]
     fn habits_can_be_read_and_matches_always_end() {
         // Încăpățânat: trage mereu în același loc și plonjează mereu în centru.
-        let stubborn: fn(&Shootout, u32) -> Zone = |g, _| if g.my_turn_to_shoot() { (1, 2) } else { (2, 1) };
+        let stubborn: fn(&Shootout, u32) -> Zone =
+            |g, _| if g.my_turn_to_shoot() { (1, 2) } else { (2, 1) };
         // Atent: schimbă partea la fiecare lovitură și plonjează alternativ stânga–dreapta,
         // așteptând mingea pe partea opusă plonjonului dinainte.
         let reader: fn(&Shootout, u32) -> Zone = |g, n| {
             let flip = (n / 2) % 2 == 0;
             if g.my_turn_to_shoot() {
-                if flip { (0, 2) } else { (4, 2) }
+                if flip {
+                    (0, 2)
+                } else {
+                    (4, 2)
+                }
             } else if flip {
                 (1, 1)
             } else {
                 (3, 1)
             }
         };
-        let wins = |style| (0..200).filter(|&s| play(s, style).0 == Status::Won).count();
+        let wins = |style| {
+            (0..200)
+                .filter(|&s| play(s, style).0 == Status::Won)
+                .count()
+        };
         let (a, b) = (wins(stubborn), wins(reader));
         println!("departajare: încăpățânat {a}/200 câștigate, atent {b}/200");
-        assert!(b > a, "cine citește obiceiurile adversarului trebuie să câștige mai des");
+        assert!(
+            b > a,
+            "cine citește obiceiurile adversarului trebuie să câștige mai des"
+        );
     }
 
     #[test]

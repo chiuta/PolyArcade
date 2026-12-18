@@ -89,12 +89,21 @@ impl Reversi {
         b[36] = AI;
         b[28] = ME;
         b[35] = ME;
-        Reversi { b, rng: Rng::new(seed), last_ai: None, duel: false, turn: ME }
+        Reversi {
+            b,
+            rng: Rng::new(seed),
+            last_ai: None,
+            duel: false,
+            turn: ME,
+        }
     }
 
     /// Aceeași tablă, pentru doi oameni care își trimit partida unul altuia.
     pub fn duel(seed: u64) -> Self {
-        Reversi { duel: true, ..Self::new(seed) }
+        Reversi {
+            duel: true,
+            ..Self::new(seed)
+        }
     }
     /// Cine e la mutare: 1 = ●, 2 = ○.
     pub fn to_move(&self) -> u8 {
@@ -105,14 +114,23 @@ impl Reversi {
         self.b.iter().filter(|&&c| c == who).count()
     }
     pub fn legal_moves(&self) -> Vec<(usize, usize)> {
-        moves(&self.b, ME).into_iter().map(|i| (i % 8, i / 8)).collect()
+        moves(&self.b, ME)
+            .into_iter()
+            .map(|i| (i % 8, i / 8))
+            .collect()
     }
 
     fn ai_move(&mut self) -> bool {
         let options = moves(&self.b, AI);
-        let best = options.iter().map(|&i| flips(&self.b, i, AI).len() as i32 + weight(i)).max();
+        let best = options
+            .iter()
+            .map(|&i| flips(&self.b, i, AI).len() as i32 + weight(i))
+            .max();
         let Some(best) = best else { return false };
-        let top: Vec<usize> = options.into_iter().filter(|&i| flips(&self.b, i, AI).len() as i32 + weight(i) == best).collect();
+        let top: Vec<usize> = options
+            .into_iter()
+            .filter(|&i| flips(&self.b, i, AI).len() as i32 + weight(i) == best)
+            .collect();
         let i = top[self.rng.below(top.len())];
         self.last_ai = Some(i);
         play(&mut self.b, i, AI)
@@ -147,11 +165,17 @@ impl Game for Reversi {
         v.info = if !self.duel {
             format!("{{you}} ●: {me}  ·  {{computer}} ○: {ai}  ·  {tail}")
         } else if !self.over() {
-            format!("●: {me}  ·  ○: {ai}  ·  {} {{to_move}}  ·  {{duel_help}}", if self.turn == ME { "●" } else { "○" })
+            format!(
+                "●: {me}  ·  ○: {ai}  ·  {} {{to_move}}  ·  {{duel_help}}",
+                if self.turn == ME { "●" } else { "○" }
+            )
         } else if me == ai {
             format!("●: {me}  ·  ○: {ai}  ·  {{draw}}")
         } else {
-            format!("●: {me}  ·  ○: {ai}  ·  {} {{winner}}", if me > ai { "●" } else { "○" })
+            format!(
+                "●: {me}  ·  ○: {ai}  ·  {} {{winner}}",
+                if me > ai { "●" } else { "○" }
+            )
         };
         v
     }
@@ -177,7 +201,10 @@ impl Game for Reversi {
 
     fn hint(&self) -> Option<(usize, usize)> {
         let who = self.turn;
-        moves(&self.b, who).into_iter().max_by_key(|&i| flips(&self.b, i, who).len() as i32 + weight(i)).map(|i| (i % 8, i / 8))
+        moves(&self.b, who)
+            .into_iter()
+            .max_by_key(|&i| flips(&self.b, i, who).len() as i32 + weight(i))
+            .map(|i| (i % 8, i / 8))
     }
 
     fn status(&self) -> Status {
@@ -269,7 +296,10 @@ mod tests {
             let mut turns = 0;
             while g.status() == Status::Playing {
                 let m = g.legal_moves();
-                assert!(!m.is_empty(), "seed {seed}: jucătorul e la mutare fără mutări");
+                assert!(
+                    !m.is_empty(),
+                    "seed {seed}: jucătorul e la mutare fără mutări"
+                );
                 let (x, y) = m[rng.below(m.len())];
                 let total = g.count(ME) + g.count(AI);
                 g.click(x, y);
@@ -278,7 +308,11 @@ mod tests {
                 assert!(turns <= 32);
             }
             assert!(g.count(ME) + g.count(AI) <= 64);
-            if g.status() == Status::Won { won += 1 } else { lost += 1 }
+            if g.status() == Status::Won {
+                won += 1
+            } else {
+                lost += 1
+            }
         }
         println!("reversi, jucător la întâmplare: {won} câștigate, {lost} pierdute sau egale");
         assert_eq!(Reversi::new(7).view(), Reversi::new(7).view());

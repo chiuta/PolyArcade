@@ -19,9 +19,15 @@ pub fn check(files: &[(String, String)]) -> Result<Vec<Record>, Vec<String>> {
     for (path, text) in files {
         let norm = path.replace('\\', "/");
         let parts: Vec<&str> = norm.rsplit('/').take(3).collect(); // nume, sămânță, joc
-        let hostile = norm.starts_with('/') || norm.split('/').any(|c| c.is_empty() || c == "." || c == "..") || norm.contains(':');
+        let hostile = norm.starts_with('/')
+            || norm
+                .split('/')
+                .any(|c| c.is_empty() || c == "." || c == "..")
+            || norm.contains(':');
         if hostile || parts.len() < 3 || !parts[0].ends_with(".proof") {
-            bad.push(format!("{path}: calea trebuie să fie records/<joc>/<sămânță>/<nume>.proof"));
+            bad.push(format!(
+                "{path}: calea trebuie să fie records/<joc>/<sămânță>/<nume>.proof"
+            ));
             continue;
         }
         let who = parts[0].trim_end_matches(".proof").to_string();
@@ -30,16 +36,29 @@ pub fn check(files: &[(String, String)]) -> Result<Vec<Record>, Vec<String>> {
             continue;
         };
         if p.id != parts[2] || p.seed.to_string() != parts[1] {
-            bad.push(format!("{path}: calea spune {}/{}, dovada spune {}/{}", parts[2], parts[1], p.id, p.seed));
+            bad.push(format!(
+                "{path}: calea spune {}/{}, dovada spune {}/{}",
+                parts[2], parts[1], p.id, p.seed
+            ));
             continue;
         }
         match p.replay() {
-            Some(g) if g.status() == Status::Won => out.push(Record { id: p.id, seed: p.seed, who, moves: p.log.len(), path: norm }),
+            Some(g) if g.status() == Status::Won => out.push(Record {
+                id: p.id,
+                seed: p.seed,
+                who,
+                moves: p.log.len(),
+                path: norm,
+            }),
             Some(_) => bad.push(format!("{path}: rejucată, partida nu este câștigată")),
             None => bad.push(format!("{path}: nu se poate rejuca")),
         }
     }
-    if bad.is_empty() { Ok(out) } else { Err(bad) }
+    if bad.is_empty() {
+        Ok(out)
+    } else {
+        Err(bad)
+    }
 }
 
 /// Cel mai bun record pentru fiecare pereche (joc, sămânță); la egalitate câștigă numele mai vechi alfabetic.
@@ -85,7 +104,13 @@ mod tests {
 
     #[test]
     fn best_keeps_the_shortest_per_game_and_seed() {
-        let r = |who: &str, moves| Record { id: "a".into(), seed: 1, who: who.into(), moves, path: String::new() };
+        let r = |who: &str, moves| Record {
+            id: "a".into(),
+            seed: 1,
+            who: who.into(),
+            moves,
+            path: String::new(),
+        };
         let b = best(vec![r("lent", 9), r("rapid", 3), r("mediu", 5)]);
         assert_eq!(b.len(), 1);
         assert_eq!(b[0].who, "rapid");

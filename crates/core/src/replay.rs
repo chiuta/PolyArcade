@@ -146,7 +146,17 @@ mod tests {
 
     #[test]
     fn malformed_proofs_are_rejected() {
-        for bad in ["x", "c0", "c0!", "aX", "k", "t0.", "t.", "tabc.", "t999999999."] {
+        for bad in [
+            "x",
+            "c0",
+            "c0!",
+            "aX",
+            "k",
+            "t0.",
+            "t.",
+            "tabc.",
+            "t999999999.",
+        ] {
             assert_eq!(decode(bad), None, "{bad}");
         }
         // Clicurile în afara grilei se pierd la scriere, fără să strice restul.
@@ -155,7 +165,13 @@ mod tests {
 
     #[test]
     fn undo_removes_one_move_and_its_ticks() {
-        let mut log = vec![Input::Click(1, 1), Input::Tick, Input::Key("up".into()), Input::Tick, Input::Tick];
+        let mut log = vec![
+            Input::Click(1, 1),
+            Input::Tick,
+            Input::Key("up".into()),
+            Input::Tick,
+            Input::Tick,
+        ];
         assert!(drop_last_move(&mut log));
         assert_eq!(log, vec![Input::Click(1, 1), Input::Tick]);
         assert!(drop_last_move(&mut log));

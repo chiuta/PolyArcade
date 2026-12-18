@@ -29,7 +29,9 @@ fn main() {
                 let mut files = Vec::new();
                 let mut stack = vec![std::path::PathBuf::from(&dir)];
                 while let Some(d) = stack.pop() {
-                    let Ok(rd) = std::fs::read_dir(&d) else { continue };
+                    let Ok(rd) = std::fs::read_dir(&d) else {
+                        continue;
+                    };
                     for e in rd.flatten() {
                         let p = e.path();
                         let Ok(kind) = e.file_type() else { continue };
@@ -38,15 +40,20 @@ fn main() {
                         } else if kind.is_dir() {
                             stack.push(p);
                         } else if p.extension().is_some_and(|x| x == "proof") {
-                            let Ok(text) = std::fs::read_to_string(&p) else { continue };
-                            let rel = p.strip_prefix(&dir).unwrap_or(&p);   // calea față de director: <joc>/<sămânță>/<nume>.proof
+                            let Ok(text) = std::fs::read_to_string(&p) else {
+                                continue;
+                            };
+                            let rel = p.strip_prefix(&dir).unwrap_or(&p); // calea față de director: <joc>/<sămânță>/<nume>.proof
                             files.push((rel.to_string_lossy().into_owned(), text));
                         }
                     }
                 }
                 files.sort();
                 match polyarcade_catalog::board::check(&files) {
-                    Ok(r) => print!("{}", polyarcade_catalog::board::table(&polyarcade_catalog::board::best(r))),
+                    Ok(r) => print!(
+                        "{}",
+                        polyarcade_catalog::board::table(&polyarcade_catalog::board::best(r))
+                    ),
                     Err(bad) => {
                         for b in bad {
                             eprintln!("{b}");
@@ -58,11 +65,21 @@ fn main() {
             }
             "--conjecture" => {
                 // Conjectura zilei: `--conjecture [zi] [de-la] [câte]`; caută un contraexemplu.
-                let day = it.next().and_then(|s| s.parse().ok()).unwrap_or_else(|| (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs() / 86400)) as u32);
-                let from = it.next().and_then(|s| s.parse().ok()).unwrap_or(polyarcade_catalog::conjecture::SAMPLE);
+                let day = it.next().and_then(|s| s.parse().ok()).unwrap_or_else(|| {
+                    (std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map_or(0, |d| d.as_secs() / 86400)) as u32
+                });
+                let from = it
+                    .next()
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(polyarcade_catalog::conjecture::SAMPLE);
                 let count = it.next().and_then(|s| s.parse().ok()).unwrap_or(300u64);
                 let c = polyarcade_catalog::conjecture::of_day(day);
-                println!("{}: pe orice sămânță, jucătorul automat câștigă în cel mult {} intrări", c.id, c.limit);
+                println!(
+                    "{}: pe orice sămânță, jucătorul automat câștigă în cel mult {} intrări",
+                    c.id, c.limit
+                );
                 match c.search(from, count) {
                     Some(w) => println!("contraexemplu: sămânța {w} ({:?})", c.refuted_by(w).unwrap()),
                     None => println!("niciun contraexemplu în semințele {from}..{} (asta nu dovedește afirmația)", from + count),
@@ -85,10 +102,20 @@ fn main() {
             "--verify" => {
                 // Rejoacă o dovadă și spune cum s-a terminat partida de fapt.
                 let text = it.next().cloned().unwrap_or_default();
-                match polyarcade_catalog::Proof::parse(&text).and_then(|p| p.replay().map(|g| (p, g))) {
+                match polyarcade_catalog::Proof::parse(&text)
+                    .and_then(|p| p.replay().map(|g| (p, g)))
+                {
                     Some((p, g)) => {
                         let key = polyarcade_core::status_key(g.status());
-                        println!("{}: {} · {} {} · {} ({} intrări)", t(&p.lang, "proof_ok"), p.id, t(&p.lang, "seed"), p.seed, t(&p.lang, key), p.log.len());
+                        println!(
+                            "{}: {} · {} {} · {} ({} intrări)",
+                            t(&p.lang, "proof_ok"),
+                            p.id,
+                            t(&p.lang, "seed"),
+                            p.seed,
+                            t(&p.lang, key),
+                            p.log.len()
+                        );
                     }
                     None => {
                         eprintln!("{}", t(&lang, "proof_bad"));
@@ -126,7 +153,12 @@ fn main() {
             print!("> ");
             io::stdout().flush().ok();
             let pick = lines.next().and_then(Result::ok).unwrap_or_default();
-            match pick.trim().parse::<usize>().ok().and_then(|n| GAMES.get(n.wrapping_sub(1))) {
+            match pick
+                .trim()
+                .parse::<usize>()
+                .ok()
+                .and_then(|n| GAMES.get(n.wrapping_sub(1)))
+            {
                 Some(e) => e.id.to_string(),
                 None => return,
             }

@@ -26,7 +26,10 @@ impl FractalRoad {
     pub fn new(seed: u64) -> Self {
         let mut rng = Rng::new(seed);
         let profile = fractal::midpoint(&mut rng, 8, 0.75);
-        let mut center: Vec<i32> = profile.iter().map(|v| (4.0 + v * 3.5).round().clamp(1.0, 7.0) as i32).collect();
+        let mut center: Vec<i32> = profile
+            .iter()
+            .map(|v| (4.0 + v * 3.5).round().clamp(1.0, 7.0) as i32)
+            .collect();
         // Drumul rămâne dintr-o bucată: de la un rând la altul se mută cel mult o bandă.
         for d in 1..center.len() {
             center[d] = center[d].clamp(center[d - 1] - 1, center[d - 1] + 1);
@@ -39,7 +42,16 @@ impl FractalRoad {
         }
         let hill = fractal::midpoint(&mut rng, 8, 0.7);
         let x = center[0];
-        FractalRoad { center, rock, x, target: x, dist: 0, lives: LIVES, grace: 0, hill }
+        FractalRoad {
+            center,
+            rock,
+            x,
+            target: x,
+            dist: 0,
+            lives: LIVES,
+            grace: 0,
+            hill,
+        }
     }
 
     /// Înălțimea reliefului (1–4 trepte) lângă drum: crește cu depărtarea și cu profilul fractal.
@@ -97,7 +109,13 @@ impl Game for FractalRoad {
             }
         }
         let shaken = self.grace > 0;
-        v.set(self.x as usize, CAR_ROW as usize, "▲", if shaken { bg::BAD } else { bg::ACCENT }, false);
+        v.set(
+            self.x as usize,
+            CAR_ROW as usize,
+            "▲",
+            if shaken { bg::BAD } else { bg::ACCENT },
+            false,
+        );
         v.lift(self.x as usize, CAR_ROW as usize, 2);
         v.info = format!(
             "{{distance}}: {}/{}  ·  {{lives}}: {}  ·  {{h_lane}}",
@@ -136,7 +154,10 @@ impl Game for FractalRoad {
             self.grace = GRACE;
             // Mașina e repusă pe o bandă liberă a drumului.
             let c = self.center[self.dist];
-            self.x = [c, c - 1, c + 1].into_iter().find(|&x| self.is_clear(self.dist, x)).unwrap_or(c);
+            self.x = [c, c - 1, c + 1]
+                .into_iter()
+                .find(|&x| self.is_clear(self.dist, x))
+                .unwrap_or(c);
             self.target = self.x;
         }
     }
@@ -147,7 +168,9 @@ impl Game for FractalRoad {
         if d >= self.finish() {
             return None;
         }
-        let open = |d: usize, x: i32| d >= self.finish() || (x - 1..=x + 1).any(|n| self.is_clear(d + 1, n));
+        let open = |d: usize, x: i32| {
+            d >= self.finish() || (x - 1..=x + 1).any(|n| self.is_clear(d + 1, n))
+        };
         [self.x, self.x - 1, self.x + 1]
             .into_iter()
             .filter(|&n| (0..W).contains(&n) && self.is_clear(d + 1, n))
@@ -186,12 +209,19 @@ mod tests {
                 // Există mereu o bandă liberă la care se ajunge de pe o bandă liberă a rândului dinainte.
                 let free = |d: usize| (0..W).filter(|&x| g.is_clear(d, x)).collect::<Vec<_>>();
                 let (here, next) = (free(d), free(d + 1));
-                assert!(next.iter().any(|&b| here.iter().any(|&a| (a - b).abs() <= 1)), "seed {seed} d {d}");
+                assert!(
+                    next.iter()
+                        .any(|&b| here.iter().any(|&a| (a - b).abs() <= 1)),
+                    "seed {seed} d {d}"
+                );
             }
             bends.push(g.bends());
         }
         bends.sort();
-        println!("drum fractal: cotituri pe traseu (min, median, max) = ({}, {}, {})", bends[0], bends[30], bends[59]);
+        println!(
+            "drum fractal: cotituri pe traseu (min, median, max) = ({}, {}, {})",
+            bends[0], bends[30], bends[59]
+        );
         assert!(bends[0] >= 20, "traseu prea drept");
         assert_eq!(FractalRoad::new(2).view(), FractalRoad::new(2).view());
     }
@@ -203,8 +233,13 @@ mod tests {
         while g.status() == Status::Playing {
             if pilot {
                 let (d, x) = (g.distance(), g.car());
-                let ahead = |d: usize, x: i32| d >= g.finish() || (x - 1..=x + 1).any(|n| g.is_clear(d + 1, n));
-                let pick = [x, x - 1, x + 1].into_iter().filter(|&n| g.is_clear(d + 1, n)).find(|&n| ahead(d + 1, n));
+                let ahead = |d: usize, x: i32| {
+                    d >= g.finish() || (x - 1..=x + 1).any(|n| g.is_clear(d + 1, n))
+                };
+                let pick = [x, x - 1, x + 1]
+                    .into_iter()
+                    .filter(|&n| g.is_clear(d + 1, n))
+                    .find(|&n| ahead(d + 1, n));
                 if let Some(n) = pick {
                     g.click(n as usize, 0);
                 }
@@ -219,7 +254,9 @@ mod tests {
         let piloted: Vec<(Status, u32)> = (0..40).map(|s| drive(s, true)).collect();
         let won = piloted.iter().filter(|r| r.0 == Status::Won).count();
         let clean = piloted.iter().filter(|r| r.1 == LIVES).count();
-        let idle = (0..20).filter(|&s| drive(s, false).0 == Status::Won).count();
+        let idle = (0..20)
+            .filter(|&s| drive(s, false).0 == Status::Won)
+            .count();
         println!("drum fractal: pilot atent {won}/40 câștigate ({clean} fără nicio viață pierdută); fără volan {idle}/20");
         assert_eq!(won, 40);
         assert_eq!(idle, 0);

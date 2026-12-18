@@ -8,9 +8,19 @@ use crate::analysis::bot_proof;
 
 /// Jocurile pe care jucătorul automat le câștigă pe primele douăsprezece semințe.
 pub const ELIGIBLE: [&str; 13] = [
-    "diferente-in-fractal", "intrusul-din-fractal", "jocul-inventat", "echipa-de-drum", "perechi-de-piese",
-    "tablou-fractal", "tablou-din-cifre", "drumul-fractal", "vanatoare-de-cuvinte", "lant", "restauratorul",
-    "arheologul", "stinge-luminile",
+    "diferente-in-fractal",
+    "intrusul-din-fractal",
+    "jocul-inventat",
+    "echipa-de-drum",
+    "perechi-de-piese",
+    "tablou-fractal",
+    "tablou-din-cifre",
+    "drumul-fractal",
+    "vanatoare-de-cuvinte",
+    "lant",
+    "restauratorul",
+    "arheologul",
+    "stinge-luminile",
 ];
 /// Câte semințe se măsoară pentru a fixa pragul.
 pub const SAMPLE: u64 = 40;
@@ -29,7 +39,10 @@ pub fn measure(id: &str, seed: u64) -> Option<usize> {
 /// Conjectura unei zile (zile de la 1 ianuarie 1970, UTC): același joc și același prag pentru toți.
 pub fn of_day(day: u32) -> Conjecture {
     let id = ELIGIBLE[crate::daily_seed("conjectura", day) as usize % ELIGIBLE.len()];
-    let limit = (0..SAMPLE).map(|s| measure(id, s).unwrap_or(usize::MAX)).max().unwrap_or(0);
+    let limit = (0..SAMPLE)
+        .map(|s| measure(id, s).unwrap_or(usize::MAX))
+        .max()
+        .unwrap_or(0);
     Conjecture { id, limit }
 }
 
@@ -74,9 +87,19 @@ mod tests {
 
     #[test]
     fn a_tight_limit_is_refuted_and_the_witness_checks_out() {
-        let c = Conjecture { id: "arheologul", limit: 0 };
+        let c = Conjecture {
+            id: "arheologul",
+            limit: 0,
+        };
         let w = c.search(0, 5).expect("limita 0 cade imediat");
         assert!(c.refuted_by(w).is_some());
-        assert_eq!(Conjecture { id: "arheologul", limit: usize::MAX - 1 }.search(0, 5), None);
+        assert_eq!(
+            Conjecture {
+                id: "arheologul",
+                limit: usize::MAX - 1
+            }
+            .search(0, 5),
+            None
+        );
     }
 }

@@ -23,7 +23,9 @@ pub fn decode(code: u64) -> Board {
 
 /// Codul unei table pline (fără celule goale).
 pub fn encode(b: &Board) -> u64 {
-    b.iter().rev().fold(0, |acc, &c| acc * 3 + (c.max(1) - 1) as u64)
+    b.iter()
+        .rev()
+        .fold(0, |acc, &c| acc * 3 + (c.max(1) - 1) as u64)
 }
 
 fn group_at(b: &Board, i: usize) -> Vec<usize> {
@@ -36,7 +38,12 @@ fn group_at(b: &Board, i: usize) -> Vec<usize> {
     while let Some(c) = stack.pop() {
         out.push(c);
         let (x, y) = (c % N, c / N);
-        let near = [(x > 0, c.wrapping_sub(1)), (x + 1 < N, c + 1), (y > 0, c.wrapping_sub(N)), (y + 1 < N, c + N)];
+        let near = [
+            (x > 0, c.wrapping_sub(1)),
+            (x + 1 < N, c + 1),
+            (y > 0, c.wrapping_sub(N)),
+            (y + 1 < N, c + N),
+        ];
         for (ok, j) in near {
             if ok && !seen[j] && b[j] == color {
                 seen[j] = true;
@@ -73,7 +80,11 @@ fn taken(b: &Board, i: usize) -> Option<Board> {
     let mut next = *b;
     g.iter().for_each(|&c| next[c] = 0);
     for x in 0..N {
-        let kept: Vec<u8> = (0..N).rev().map(|y| next[y * N + x]).filter(|&c| c != 0).collect();
+        let kept: Vec<u8> = (0..N)
+            .rev()
+            .map(|y| next[y * N + x])
+            .filter(|&c| c != 0)
+            .collect();
         for k in 0..N {
             next[(N - 1 - k) * N + x] = kept.get(k).copied().unwrap_or(0);
         }
@@ -82,7 +93,9 @@ fn taken(b: &Board, i: usize) -> Option<Board> {
 }
 
 fn largest(gs: &[Vec<usize>]) -> usize {
-    (0..gs.len()).max_by_key(|&k| (gs[k].len(), std::cmp::Reverse(k))).unwrap_or(0)
+    (0..gs.len())
+        .max_by_key(|&k| (gs[k].len(), std::cmp::Reverse(k)))
+        .unwrap_or(0)
 }
 
 /// Câte celule îi rămân automatului lacom.
@@ -125,7 +138,12 @@ pub fn solve(b: &Board) -> Option<Vec<usize>> {
     go(b, &mut seen, &mut budget, &mut path).then_some(path)
 }
 
-const LOOK: [(&str, u8); 4] = [("", bg::EMPTY), ("●", bg::PLAIN), ("■", bg::ALT), ("▲", bg::ACCENT)];
+const LOOK: [(&str, u8); 4] = [
+    ("", bg::EMPTY),
+    ("●", bg::PLAIN),
+    ("■", bg::ALT),
+    ("▲", bg::ACCENT),
+];
 
 fn draw(b: &Board) -> View {
     let mut v = View::new(N, N);
@@ -151,7 +169,11 @@ impl Architect {
         for (i, c) in b.iter_mut().enumerate() {
             *c = 1 + ((i / N) as u8 / 2 + turn) % 3;
         }
-        let mut g = Architect { b, greedy: 0, solvable: false };
+        let mut g = Architect {
+            b,
+            greedy: 0,
+            solvable: false,
+        };
         g.judge();
         g
     }
@@ -183,7 +205,11 @@ impl Game for Architect {
     }
     fn key(&mut self, _k: &str) {}
     fn status(&self) -> Status {
-        if self.greedy > 0 && self.solvable { Status::Won } else { Status::Playing }
+        if self.greedy > 0 && self.solvable {
+            Status::Won
+        } else {
+            Status::Playing
+        }
     }
 }
 
@@ -202,7 +228,10 @@ impl Built {
 impl Game for Built {
     fn view(&self) -> View {
         let mut v = draw(&self.b);
-        v.info = format!("{{inv_left}}: {}  ·  {{h_built}}", self.b.iter().filter(|&&c| c != 0).count());
+        v.info = format!(
+            "{{inv_left}}: {}  ·  {{h_built}}",
+            self.b.iter().filter(|&&c| c != 0).count()
+        );
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -218,10 +247,12 @@ impl Game for Built {
             return None;
         }
         // Întâi drumul care golește tabla; dacă nu mai există, măcar grupul cel mai mare.
-        let cell = solve(&self.b).and_then(|p| p.first().copied()).unwrap_or_else(|| {
-            let gs = groups(&self.b);
-            gs[largest(&gs)][0]
-        });
+        let cell = solve(&self.b)
+            .and_then(|p| p.first().copied())
+            .unwrap_or_else(|| {
+                let gs = groups(&self.b);
+                gs[largest(&gs)][0]
+            });
         Some((cell % N, cell / N))
     }
     fn status(&self) -> Status {
@@ -247,7 +278,11 @@ mod tests {
         }
         for seed in 0..6 {
             let a = Architect::new(seed);
-            assert_eq!((a.status(), a.greedy), (Status::Playing, 0), "dungile se golesc lacom");
+            assert_eq!(
+                (a.status(), a.greedy),
+                (Status::Playing, 0),
+                "dungile se golesc lacom"
+            );
         }
     }
 
@@ -291,7 +326,11 @@ mod tests {
         b[20] = 2;
         b[21] = 2;
         let next = taken(&b, 20).unwrap();
-        assert_eq!((next[0], next[1], next[20], next[21]), (0, 0, 1, 1), "coloanele cad peste golul de jos");
+        assert_eq!(
+            (next[0], next[1], next[20], next[21]),
+            (0, 0, 1, 1),
+            "coloanele cad peste golul de jos"
+        );
         assert!(taken(&next, 0).is_none());
     }
 }

@@ -19,8 +19,20 @@ struct Crop {
 }
 
 const CROPS: [Crop; 2] = [
-    Crop { cost: 2, grow_min: 6, grow_spread: 3, pays: 5, ripe: "✿" },
-    Crop { cost: 6, grow_min: 13, grow_spread: 4, pays: 16, ripe: "★" },
+    Crop {
+        cost: 2,
+        grow_min: 6,
+        grow_spread: 3,
+        pays: 5,
+        ripe: "✿",
+    },
+    Crop {
+        cost: 6,
+        grow_min: 13,
+        grow_spread: 4,
+        pays: 16,
+        ripe: "★",
+    },
 ];
 
 #[derive(Clone, Copy, Default)]
@@ -44,7 +56,13 @@ impl Garden {
     const START: u32 = 6;
 
     pub fn new(seed: u64) -> Self {
-        Garden { plots: [Plot::default(); W * H], coins: Self::START, clock: 0, sel: 0, rng: Rng::new(seed) }
+        Garden {
+            plots: [Plot::default(); W * H],
+            coins: Self::START,
+            clock: 0,
+            sel: 0,
+            rng: Rng::new(seed),
+        }
     }
 
     pub fn coins(&self) -> u32 {
@@ -72,7 +90,16 @@ impl Game for Garden {
                 None => ("", bg::PLAIN),
                 Some(k) if p.age >= p.grow => {
                     let late = p.age + 3 >= p.grow + WITHER_AFTER;
-                    (CROPS[k].ripe, if late { bg::BAD } else if k == 0 { bg::GOOD } else { bg::ACCENT })
+                    (
+                        CROPS[k].ripe,
+                        if late {
+                            bg::BAD
+                        } else if k == 0 {
+                            bg::GOOD
+                        } else {
+                            bg::ACCENT
+                        },
+                    )
                 }
                 Some(_) if p.age * 2 >= p.grow => ("♣", bg::ALT),
                 Some(_) => ("·", bg::ALT),
@@ -80,7 +107,13 @@ impl Game for Garden {
             v.set(i % W, i / W, t, c, false);
         }
         for (k, crop) in CROPS.iter().enumerate() {
-            v.set(k, H, format!("{}{}", crop.ripe, crop.cost), bg::DIM, self.sel == k);
+            v.set(
+                k,
+                H,
+                format!("{}{}", crop.ripe, crop.cost),
+                bg::DIM,
+                self.sel == k,
+            );
         }
         v.info = format!(
             "{{coins}}: {}/{}  ·  {{days_left}}: {}  ·  ✿ {}→{}  ★ {}→{}  ·  {{h_garden}}",
@@ -114,7 +147,11 @@ impl Game for Garden {
                 let c = CROPS[self.sel];
                 self.coins -= c.cost;
                 let grow = c.grow_min + self.rng.below(c.grow_spread as usize) as u32;
-                self.plots[i] = Plot { crop: Some(self.sel), age: 0, grow };
+                self.plots[i] = Plot {
+                    crop: Some(self.sel),
+                    age: 0,
+                    grow,
+                };
             }
             Some(k) if self.is_ripe(i) => {
                 self.coins += CROPS[k].pays;
@@ -134,7 +171,9 @@ impl Game for Garden {
 
     fn hint(&self) -> Option<(usize, usize)> {
         let ripe = (0..W * H).find(|&i| self.is_ripe(i));
-        let empty = (0..W * H).find(|&i| self.is_empty(i)).filter(|_| self.can_afford(self.sel));
+        let empty = (0..W * H)
+            .find(|&i| self.is_empty(i))
+            .filter(|_| self.can_afford(self.sel));
         ripe.or(empty).map(|i| (i % W, i / W))
     }
 
@@ -241,7 +280,11 @@ mod tests {
     #[test]
     fn the_goal_rewards_choosing_the_better_crop() {
         let mut lines = Vec::new();
-        for (name, rich, speed) in [("doar ✿, 2 pe tact", false, 2), ("cu ★, 2 pe tact", true, 2), ("cu ★, 1 pe tact", true, 1)] {
+        for (name, rich, speed) in [
+            ("doar ✿, 2 pe tact", false, 2),
+            ("cu ★, 2 pe tact", true, 2),
+            ("cu ★, 1 pe tact", true, 1),
+        ] {
             let runs: Vec<(Status, u32, u32)> = (0..20).map(|s| season(s, rich, speed)).collect();
             let won = runs.iter().filter(|r| r.0 == Status::Won).count();
             let days: u32 = runs.iter().map(|r| r.2).sum::<u32>() / 20;

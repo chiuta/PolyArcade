@@ -101,7 +101,10 @@ impl TowerTrail {
 }
 
 fn in_range(t: (usize, usize), p: (usize, usize)) -> bool {
-    (t.0 as i32 - p.0 as i32).abs().max((t.1 as i32 - p.1 as i32).abs()) <= RANGE
+    (t.0 as i32 - p.0 as i32)
+        .abs()
+        .max((t.1 as i32 - p.1 as i32).abs())
+        <= RANGE
 }
 
 impl Game for TowerTrail {
@@ -111,7 +114,13 @@ impl Game for TowerTrail {
             v.set(i % W, i / W, "", bg::PLAIN, false); // teren de construit
         }
         for (k, &(x, y)) in self.path.iter().enumerate() {
-            let mark = if k == 0 { "→" } else if k + 1 == self.path.len() { "⌂" } else { "" };
+            let mark = if k == 0 {
+                "→"
+            } else if k + 1 == self.path.len() {
+                "⌂"
+            } else {
+                ""
+            };
             v.set(x, y, mark, bg::DIM, false);
         }
         for &(x, y) in &self.towers {
@@ -143,7 +152,10 @@ impl Game for TowerTrail {
         if self.gold < TOWER_COST {
             return None;
         }
-        (0..W * H).map(|i| (i % W, i / W)).filter(|&(x, y)| self.can_build(x, y)).max_by_key(|&(x, y)| self.coverage(x, y))
+        (0..W * H)
+            .map(|i| (i % W, i / W))
+            .filter(|&(x, y)| self.can_build(x, y))
+            .max_by_key(|&(x, y)| self.coverage(x, y))
     }
 
     fn tick(&mut self) {
@@ -158,7 +170,12 @@ impl Game for TowerTrail {
         // 1. Turnurile trag în inamicul cel mai avansat din rază.
         for &t in &self.towers {
             let path = &self.path;
-            if let Some(e) = self.enemies.iter_mut().filter(|e| e.hp > 0 && in_range(t, path[e.at])).max_by_key(|e| e.at) {
+            if let Some(e) = self
+                .enemies
+                .iter_mut()
+                .filter(|e| e.hp > 0 && in_range(t, path[e.at]))
+                .max_by_key(|e| e.at)
+            {
                 e.hp -= 1;
             }
         }
@@ -177,7 +194,10 @@ impl Game for TowerTrail {
         }
         // 3. Intră următorul inamic al valului.
         if self.to_spawn > 0 && self.clock % SPAWN_EVERY == 0 {
-            self.enemies.push(Enemy { at: 0, hp: self.wave_hp() });
+            self.enemies.push(Enemy {
+                at: 0,
+                hp: self.wave_hp(),
+            });
             self.to_spawn -= 1;
         }
         if self.to_spawn == 0 && self.enemies.is_empty() && self.wave < WAVES && self.lives > 0 {
@@ -218,7 +238,11 @@ mod tests {
             let mut uniq = p.to_vec();
             uniq.sort();
             uniq.dedup();
-            assert_eq!(uniq.len(), p.len(), "seed {seed}: traseul se calcă pe el însuși");
+            assert_eq!(
+                uniq.len(),
+                p.len(),
+                "seed {seed}: traseul se calcă pe el însuși"
+            );
         }
         assert_eq!(TowerTrail::new(3).view(), TowerTrail::new(3).view());
     }
@@ -229,7 +253,10 @@ mod tests {
         let (px, py) = g.path()[3];
         g.click(px, py);
         assert_eq!(g.gold(), START_GOLD); // nu pe traseu
-        let free = (0..W * H).map(|i| (i % W, i / W)).find(|&(x, y)| g.can_build(x, y)).unwrap();
+        let free = (0..W * H)
+            .map(|i| (i % W, i / W))
+            .find(|&(x, y)| g.can_build(x, y))
+            .unwrap();
         g.click(free.0, free.1);
         g.click(free.0, free.1); // nu de două ori pe același loc
         assert_eq!(g.gold(), START_GOLD - TOWER_COST);
@@ -261,7 +288,10 @@ mod tests {
     /// Constructor lacom: cumpără, cât are aur, locul liber care vede cel mai mult traseu.
     fn build_greedy(g: &mut TowerTrail) {
         while g.gold() >= TOWER_COST {
-            let best = (0..W * H).map(|i| (i % W, i / W)).filter(|&(x, y)| g.can_build(x, y)).max_by_key(|&(x, y)| g.coverage(x, y));
+            let best = (0..W * H)
+                .map(|i| (i % W, i / W))
+                .filter(|&(x, y)| g.can_build(x, y))
+                .max_by_key(|&(x, y)| g.coverage(x, y));
             match best {
                 Some((x, y)) => g.click(x, y),
                 None => break,
@@ -281,7 +311,11 @@ mod tests {
                 ticks += 1;
                 assert!(ticks < 5000, "seed {seed}");
             }
-            if g.status() == Status::Won { won += 1 } else { lost += 1 }
+            if g.status() == Status::Won {
+                won += 1
+            } else {
+                lost += 1
+            }
         }
         println!("turnuri, constructor lacom: {won} câștigate, {lost} pierdute");
         assert!(won > 0);

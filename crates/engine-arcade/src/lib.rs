@@ -24,10 +24,22 @@ impl Snake {
     pub fn new(seed: u64) -> Self {
         let body: VecDeque<(i32, i32)> = [(5, 6), (4, 6), (3, 6)].into_iter().collect();
         let level = polyarcade_core::level::of(seed);
-        let mut g = Snake { body, dir: (1, 0), turn: None, food: (0, 0), rng: Rng::new(seed), dead: false, level, stones: Vec::new() };
+        let mut g = Snake {
+            body,
+            dir: (1, 0),
+            turn: None,
+            food: (0, 0),
+            rng: Rng::new(seed),
+            dead: false,
+            level,
+            stones: Vec::new(),
+        };
         // Pietrele nu stau pe rândul de start, ca primele mutări să fie mereu libere.
         for _ in 0..level / 3 {
-            let free: Vec<(i32, i32)> = (0..W * H).map(|i| (i % W, i / W)).filter(|p| p.1 != 6 && !g.stones.contains(p)).collect();
+            let free: Vec<(i32, i32)> = (0..W * H)
+                .map(|i| (i % W, i / W))
+                .filter(|p| p.1 != 6 && !g.stones.contains(p))
+                .collect();
             let p = free[g.rng.below(free.len())];
             g.stones.push(p);
         }
@@ -36,7 +48,10 @@ impl Snake {
     }
 
     fn place_food(&mut self) {
-        let free: Vec<(i32, i32)> = (0..W * H).map(|i| (i % W, i / W)).filter(|p| !self.body.contains(p) && !self.stones.contains(p)).collect();
+        let free: Vec<(i32, i32)> = (0..W * H)
+            .map(|i| (i % W, i / W))
+            .filter(|p| !self.body.contains(p) && !self.stones.contains(p))
+            .collect();
         if !free.is_empty() {
             self.food = free[self.rng.below(free.len())];
         }
@@ -74,24 +89,45 @@ impl Game for Snake {
         for &(x, y) in &self.stones {
             v.set(x as usize, y as usize, "▲", bg::BAD, false);
         }
-        v.set(self.food.0 as usize, self.food.1 as usize, "◆", bg::ACCENT, false);
+        v.set(
+            self.food.0 as usize,
+            self.food.1 as usize,
+            "◆",
+            bg::ACCENT,
+            false,
+        );
         for (k, &(x, y)) in self.body.iter().enumerate() {
-            let (t, c) = if k == 0 { ("●", if self.dead { bg::BAD } else { bg::GOOD }) } else { ("", bg::ALT) };
+            let (t, c) = if k == 0 {
+                ("●", if self.dead { bg::BAD } else { bg::GOOD })
+            } else {
+                ("", bg::ALT)
+            };
             v.set(x as usize, y as usize, t, c, false);
         }
-        v.info = format!("{{length}}: {}/{}  ·  {{h_snake}}", self.body.len(), Self::GOAL);
+        v.info = format!(
+            "{{length}}: {}/{}  ·  {{h_snake}}",
+            self.body.len(),
+            Self::GOAL
+        );
         v
     }
 
     fn click(&mut self, x: usize, y: usize) {
         let (hx, hy) = self.head();
-        let (dx, dy) = ((x.min(1 << 20) as i32).saturating_sub(hx), (y.min(1 << 20) as i32).saturating_sub(hy));
+        let (dx, dy) = (
+            (x.min(1 << 20) as i32).saturating_sub(hx),
+            (y.min(1 << 20) as i32).saturating_sub(hy),
+        );
         if dx == 0 && dy == 0 {
             return;
         }
         // Pe axa mișcării nu poți decât continua, deci clicul alege axa cealaltă când se poate.
         let horizontal = if self.dir.0 != 0 { dy == 0 } else { dx != 0 };
-        self.steer(if horizontal { (dx.signum(), 0) } else { (0, dy.signum()) });
+        self.steer(if horizontal {
+            (dx.signum(), 0)
+        } else {
+            (0, dy.signum())
+        });
     }
 
     fn key(&mut self, k: &str) {
@@ -117,7 +153,11 @@ impl Game for Snake {
         if !grows {
             self.body.pop_back(); // coada se mută înainte de verificare: capul îi poate lua locul
         }
-        if !(0..W).contains(&next.0) || !(0..H).contains(&next.1) || self.body.contains(&next) || self.stones.contains(&next) {
+        if !(0..W).contains(&next.0)
+            || !(0..H).contains(&next.1)
+            || self.body.contains(&next)
+            || self.stones.contains(&next)
+        {
             self.dead = true;
             return;
         }
@@ -137,7 +177,12 @@ impl Game for Snake {
             .into_iter()
             .filter(|&d| d != (-self.dir.0, -self.dir.1))
             .map(|d| (hx + d.0, hy + d.1))
-            .find(|&p| (0..W).contains(&p.0) && (0..H).contains(&p.1) && (!self.body.contains(&p) || p == tail) && !self.stones.contains(&p))
+            .find(|&p| {
+                (0..W).contains(&p.0)
+                    && (0..H).contains(&p.1)
+                    && (!self.body.contains(&p) || p == tail)
+                    && !self.stones.contains(&p)
+            })
             .map(|p| (p.0 as usize, p.1 as usize))
     }
 
@@ -211,7 +256,9 @@ mod tests {
         for d in options {
             let p = (hx + d.0, hy + d.1);
             let tail = *g.body.back().unwrap();
-            let blocked = !(0..W).contains(&p.0) || !(0..H).contains(&p.1) || (g.body.contains(&p) && p != tail);
+            let blocked = !(0..W).contains(&p.0)
+                || !(0..H).contains(&p.1)
+                || (g.body.contains(&p) && p != tail);
             if !blocked && d != (-g.dir.0, -g.dir.1) {
                 g.steer(d);
                 return;
@@ -254,7 +301,10 @@ mod tests {
             let g = Snake::new(level::with(9, l));
             assert_eq!(g.stones.len(), usize::from(l / 3));
             assert!(g.tick_ms() < 170 && g.tick_ms() >= 80);
-            assert!(g.stones.iter().all(|p| p.1 != 6 && *p != g.food && !g.body.contains(p)));
+            assert!(g
+                .stones
+                .iter()
+                .all(|p| p.1 != 6 && *p != g.food && !g.body.contains(p)));
         }
         // o piatră ucide
         let mut g = Snake::new(level::with(9, 3));

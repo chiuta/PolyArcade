@@ -290,11 +290,24 @@ pub const EXTRA: [(&str, &str); 19] = [
 ];
 
 fn extra_map(lang: &str) -> Option<&'static std::collections::HashMap<&'static str, &'static str>> {
-    static MAPS: std::sync::OnceLock<Vec<(&'static str, std::collections::HashMap<&'static str, &'static str>)>> = std::sync::OnceLock::new();
+    static MAPS: std::sync::OnceLock<
+        Vec<(
+            &'static str,
+            std::collections::HashMap<&'static str, &'static str>,
+        )>,
+    > = std::sync::OnceLock::new();
     let maps = MAPS.get_or_init(|| {
         EXTRA
             .iter()
-            .map(|(l, text)| (*l, text.lines().filter_map(|line| line.split_once('\t')).filter(|(_, t)| !t.is_empty()).collect()))
+            .map(|(l, text)| {
+                (
+                    *l,
+                    text.lines()
+                        .filter_map(|line| line.split_once('\t'))
+                        .filter(|(_, t)| !t.is_empty())
+                        .collect(),
+                )
+            })
             .collect()
     });
     maps.iter().find(|(l, _)| *l == lang).map(|(_, m)| m)
@@ -308,7 +321,12 @@ pub fn extra(lang: &str, key: &str) -> Option<&'static str> {
 /// Limbile în care aplicația e tradusă complet: cele opt de bază și limbile suplimentare care au toate cheile tabelului.
 pub fn complete_langs() -> Vec<&'static str> {
     let mut all: Vec<&'static str> = FULL.to_vec();
-    all.extend(EXTRA.iter().map(|(l, _)| *l).filter(|l| T.iter().all(|(k, _)| extra(l, k).is_some())));
+    all.extend(
+        EXTRA
+            .iter()
+            .map(|(l, _)| *l)
+            .filter(|l| T.iter().all(|(k, _)| extra(l, k).is_some())),
+    );
     all
 }
 
@@ -335,7 +353,10 @@ pub fn render(lang: &str, template: &str) -> String {
     while let Some(open) = rest.find('{') {
         out.push_str(&rest[..open]);
         let tail = &rest[open + 1..];
-        match tail.find('}').and_then(|close| tr(lang, &tail[..close]).map(|text| (close, text))) {
+        match tail
+            .find('}')
+            .and_then(|close| tr(lang, &tail[..close]).map(|text| (close, text)))
+        {
             Some((close, text)) => {
                 out.push_str(text);
                 rest = &tail[close + 1..];
@@ -359,10 +380,16 @@ mod tests {
         let holes = |t: &str| t.matches('{').count();
         for (lang, text) in EXTRA {
             for line in text.lines().filter(|l| !l.is_empty()) {
-                let (key, value) = line.split_once('\t').unwrap_or_else(|| panic!("{lang}: linie fără tab: {line}"));
+                let (key, value) = line
+                    .split_once('\t')
+                    .unwrap_or_else(|| panic!("{lang}: linie fără tab: {line}"));
                 assert!(!value.trim().is_empty(), "{lang}: {key} e gol");
                 if !key.starts_with("game.") && !key.starts_with("site.") {
-                    let en = T.iter().find(|(k, _)| *k == key).unwrap_or_else(|| panic!("{lang}: cheie necunoscută {key}")).1[1];
+                    let en = T
+                        .iter()
+                        .find(|(k, _)| *k == key)
+                        .unwrap_or_else(|| panic!("{lang}: cheie necunoscută {key}"))
+                        .1[1];
                     assert_eq!(holes(value), holes(en), "{lang}: {key}");
                     assert_eq!(tr(lang, key), Some(value));
                 }
@@ -382,14 +409,21 @@ mod tests {
         for (key, row) in T {
             for (i, text) in row.iter().enumerate() {
                 assert!(!text.trim().is_empty(), "{key} lipsește în {}", FULL[i]);
-                assert!(!text.contains('{') && !text.contains('}'), "{key} în {}", FULL[i]);
+                assert!(
+                    !text.contains('{') && !text.contains('}'),
+                    "{key} în {}",
+                    FULL[i]
+                );
             }
         }
     }
 
     #[test]
     fn render_replaces_known_keys_only() {
-        assert_eq!(render("ro", "{score}: 120  ·  {h_gems}"), "Scor: 120  ·  schimbă două pietre vecine");
+        assert_eq!(
+            render("ro", "{score}: 120  ·  {h_gems}"),
+            "Scor: 120  ·  schimbă două pietre vecine"
+        );
         assert_eq!(render("de", "{score}: 120"), "Punkte: 120");
         assert_eq!(render("xx", "{score}"), "Score"); // limbă necunoscută → engleză
         assert_eq!(render("ro", "{nu_exista} {score} {"), "{nu_exista} Scor {");

@@ -52,7 +52,10 @@ pub fn parse(src: &str) -> Result<Vec<Rule>, usize> {
         let (when, rest) = match line.split_once(':') {
             Some((cond, rest)) => {
                 let mut w = cond.split_whitespace();
-                let (word, num) = (w.next().ok_or(n + 1)?, w.next().and_then(|t| t.parse::<u32>().ok()).ok_or(n + 1)?);
+                let (word, num) = (
+                    w.next().ok_or(n + 1)?,
+                    w.next().and_then(|t| t.parse::<u32>().ok()).ok_or(n + 1)?,
+                );
                 let when = match word {
                     "every" | "la" if num > 0 => When::Every(num),
                     "until" | "pana" | "până" => When::Until(num),
@@ -66,25 +69,46 @@ pub fn parse(src: &str) -> Result<Vec<Rule>, usize> {
         let w: Vec<&str> = rest.split_whitespace().collect();
         let act = match w.as_slice() {
             ["hint"] | ["indiciu"] => Act::Hint(100),
-            ["hint", p] | ["indiciu", p] => Act::Hint(p.trim_end_matches('%').parse().ok().filter(|&p| p <= 100).ok_or(n + 1)?),
+            ["hint", p] | ["indiciu", p] => Act::Hint(
+                p.trim_end_matches('%')
+                    .parse()
+                    .ok()
+                    .filter(|&p| p <= 100)
+                    .ok_or(n + 1)?,
+            ),
             ["random"] | ["intamplare"] | ["întâmplare"] => Act::Random,
             ["key", k] | ["tasta", k] => Act::Key(k.to_string()),
             ["cell", x, y] | ["celula", x, y] => {
-                let at = |t: &str| t.parse::<usize>().ok().filter(|&v| v >= 1).map(|v| v - 1).ok_or(n + 1);
+                let at = |t: &str| {
+                    t.parse::<usize>()
+                        .ok()
+                        .filter(|&v| v >= 1)
+                        .map(|v| v - 1)
+                        .ok_or(n + 1)
+                };
                 Act::Cell(at(x)?, at(y)?)
             }
             _ => return Err(n + 1),
         };
         rules.push(Rule { when, act });
     }
-    if rules.is_empty() { Err(1) } else { Ok(rules) }
+    if rules.is_empty() {
+        Err(1)
+    } else {
+        Ok(rules)
+    }
 }
 
 /// Joacă o partidă întreagă după reguli. Aceleași reguli și aceeași sămânță dau mereu aceeași dovadă.
 pub fn run(id: &str, seed: u64, lang: &str, rules: &[Rule]) -> Option<Proof> {
     let mut game = create(id, seed, lang)?;
     let mut rng = Rng::new(seed ^ 0x6172_656e_61);
-    let mut proof = Proof { id: id.to_string(), seed, lang: lang.to_string(), log: Vec::new() };
+    let mut proof = Proof {
+        id: id.to_string(),
+        seed,
+        lang: lang.to_string(),
+        log: Vec::new(),
+    };
     let realtime = game.tick_ms() > 0;
     for step in 0..LIMIT {
         if game.status() != Status::Playing {
@@ -103,7 +127,9 @@ pub fn run(id: &str, seed: u64, lang: &str, rules: &[Rule]) -> Option<Proof> {
                 continue;
             }
             chosen = match &r.act {
-                Act::Hint(p) => hint.filter(|_| (rng.below(100) as u32) < *p).map(|(x, y)| Input::Click(x, y)),
+                Act::Hint(p) => hint
+                    .filter(|_| (rng.below(100) as u32) < *p)
+                    .map(|(x, y)| Input::Click(x, y)),
                 Act::Random => {
                     let v = game.view();
                     Some(Input::Click(rng.below(v.w), rng.below(v.h)))
@@ -184,7 +210,11 @@ pub fn mutate(parent: &[Rule], rng: &mut Rng, w: usize, h: usize) -> Vec<Rule> {
             }
             _ => {
                 if let Some(Act::Hint(p)) = child.get_mut(at).map(|r| &mut r.act) {
-                    *p = if rng.below(2) == 0 { (*p + 20).min(100) } else { p.saturating_sub(20).max(20) };
+                    *p = if rng.below(2) == 0 {
+                        (*p + 20).min(100)
+                    } else {
+                        p.saturating_sub(20).max(20)
+                    };
                 } else if !child.is_empty() {
                     child[at] = fresh(rng);
                 }
@@ -196,10 +226,23 @@ pub fn mutate(parent: &[Rule], rng: &mut Rng, w: usize, h: usize) -> Vec<Rule> {
 }
 
 /// O generație: `count` urmași ai programului, fiecare jucat pe aceeași partidă. Aceeași generație dă aceiași urmași.
-pub fn litter(id: &str, seed: u64, lang: &str, parent: &[Rule], generation: u32, count: usize) -> Vec<(Vec<Rule>, Status, usize)> {
-    let Some(game) = create(id, seed, lang) else { return Vec::new() };
+pub fn litter(
+    id: &str,
+    seed: u64,
+    lang: &str,
+    parent: &[Rule],
+    generation: u32,
+    count: usize,
+) -> Vec<(Vec<Rule>, Status, usize)> {
+    let Some(game) = create(id, seed, lang) else {
+        return Vec::new();
+    };
     let v = game.view();
-    let stamp = print(parent).bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3));
+    let stamp = print(parent)
+        .bytes()
+        .fold(0xcbf2_9ce4_8422_2325u64, |h, b| {
+            (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3)
+        });
     (0..count)
         .filter_map(|k| {
             let mut rng = Rng::new(stamp ^ ((generation as u64) << 32) ^ k as u64);
@@ -225,10 +268,23 @@ mod tests {
         assert!(texts.len() >= 4, "urmașii trebuie să difere între ei");
         for (rules, _, _) in &kids {
             assert!(!rules.is_empty() && rules.len() <= 8);
-            assert_eq!(&parse(&print(rules)).unwrap(), rules, "orice urmaș e un program valid");
+            assert_eq!(
+                &parse(&print(rules)).unwrap(),
+                rules,
+                "orice urmaș e un program valid"
+            );
         }
-        assert_eq!(litter("stinge-luminile", 7, "ro", &parent, 1, 6).iter().map(|k| print(&k.0)).collect::<Vec<_>>(), kids.iter().map(|k| print(&k.0)).collect::<Vec<_>>());
-        assert_ne!(print(&litter("stinge-luminile", 7, "ro", &parent, 2, 1)[0].0), print(&kids[0].0));
+        assert_eq!(
+            litter("stinge-luminile", 7, "ro", &parent, 1, 6)
+                .iter()
+                .map(|k| print(&k.0))
+                .collect::<Vec<_>>(),
+            kids.iter().map(|k| print(&k.0)).collect::<Vec<_>>()
+        );
+        assert_ne!(
+            print(&litter("stinge-luminile", 7, "ro", &parent, 2, 1)[0].0),
+            print(&kids[0].0)
+        );
     }
 
     #[test]
@@ -246,15 +302,26 @@ mod tests {
                 }
             }
         }
-        assert!(!best_score.0, "după 12 generații selecția ajunge la un program care câștigă: {}", print(&best));
+        assert!(
+            !best_score.0,
+            "după 12 generații selecția ajunge la un program care câștigă: {}",
+            print(&best)
+        );
     }
 
     #[test]
     fn programs_parse_in_both_vocabularies() {
-        let a = parse("until 3: cell 1 2\nevery 5: random  # comentariu\n\nhint 80%\nkey left").unwrap();
+        let a = parse("until 3: cell 1 2\nevery 5: random  # comentariu\n\nhint 80%\nkey left")
+            .unwrap();
         let b = parse("pana 3: celula 1 2\nla 5: intamplare\nindiciu 80\ntasta left").unwrap();
         assert_eq!(a, b);
-        assert_eq!(a[0], Rule { when: When::Until(3), act: Act::Cell(0, 1) });
+        assert_eq!(
+            a[0],
+            Rule {
+                when: When::Until(3),
+                act: Act::Cell(0, 1)
+            }
+        );
         assert_eq!(parse("hint\nzboara"), Err(2));
         assert_eq!(parse("every 0: hint"), Err(1));
         assert_eq!(parse("cell 0 1"), Err(1));
@@ -267,7 +334,11 @@ mod tests {
         let rules = parse("hint").unwrap();
         let proof = run("stinge-luminile", 7, "ro", &rules).unwrap();
         assert_eq!(proof.replay().unwrap().status(), Status::Won);
-        assert_eq!(run("stinge-luminile", 7, "ro", &rules).unwrap().to_text(), proof.to_text(), "determinist");
+        assert_eq!(
+            run("stinge-luminile", 7, "ro", &rules).unwrap().to_text(),
+            proof.to_text(),
+            "determinist"
+        );
         let reparsed = Proof::parse(&proof.to_text()).unwrap();
         assert_eq!(reparsed.replay().unwrap().status(), Status::Won);
     }
@@ -278,8 +349,25 @@ mod tests {
         let moves = |r: &[Rule]| run("stinge-luminile", 7, "ro", r).unwrap().log.len();
         assert!(moves(&good) < moves(&sloppy));
         // Un automat care nu are ce face se oprește; unul într-un joc în timp real joacă până la capăt sau la limită.
-        assert_eq!(run("stinge-luminile", 7, "ro", &parse("until 2: cell 1 1").unwrap()).unwrap().log.len(), 2);
-        let snake = run("sarpele", 7, "ro", &parse("every 7: key up\nevery 5: key left").unwrap()).unwrap();
+        assert_eq!(
+            run(
+                "stinge-luminile",
+                7,
+                "ro",
+                &parse("until 2: cell 1 1").unwrap()
+            )
+            .unwrap()
+            .log
+            .len(),
+            2
+        );
+        let snake = run(
+            "sarpele",
+            7,
+            "ro",
+            &parse("every 7: key up\nevery 5: key left").unwrap(),
+        )
+        .unwrap();
         assert!(snake.log.len() as u32 <= 2 * LIMIT && snake.log.contains(&Input::Tick));
         assert!(run("nu-exista", 1, "ro", &good).is_none());
     }

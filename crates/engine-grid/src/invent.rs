@@ -61,14 +61,32 @@ impl Invented {
                 group: 2 + rng.below(2),
                 gravity,
                 refill,
-                moves: if refill { 8 + rng.below(8) as u32 } else { (n * n / 3) as u32 },
+                moves: if refill {
+                    8 + rng.below(8) as u32
+                } else {
+                    (n * n / 3) as u32
+                },
                 goal: Goal::Score(u32::MAX), // deocamdată fără țintă: automatele joacă până la capăt
             };
-            let cells = (0..n * n).map(|_| 1 + rng.below(rules.colors) as u8).collect();
+            let cells = (0..n * n)
+                .map(|_| 1 + rng.below(rules.colors) as u8)
+                .collect();
             let wants_score = refill || rng.below(2) == 0;
-            let mut game = Invented { rules, cells, rng, score: 0, left: rules.moves, attempt };
+            let mut game = Invented {
+                rules,
+                cells,
+                rng,
+                score: 0,
+                left: rules.moves,
+                attempt,
+            };
             let greedy = game.clone().play_out(None);
-            let random: Vec<(u32, usize)> = (0..6).map(|k| game.clone().play_out(Some(Rng::new(seed ^ (k + 1) * 0x9e37_79b9)))).collect();
+            let random: Vec<(u32, usize)> = (0..6)
+                .map(|k| {
+                    game.clone()
+                        .play_out(Some(Rng::new(seed ^ (k + 1) * 0x9e37_79b9)))
+                })
+                .collect();
             let goal = if wants_score {
                 let best = random.iter().map(|r| r.0).max().unwrap_or(0);
                 (greedy.0 * 4 > best * 5).then(|| Goal::Score((greedy.0 + best + 1) / 2))
@@ -112,10 +130,18 @@ impl Invented {
                     stack.push(j);
                 }
             };
-            if x > 0 { visit(c - 1) }
-            if x + 1 < n { visit(c + 1) }
-            if y > 0 { visit(c - n) }
-            if y + 1 < n { visit(c + n) }
+            if x > 0 {
+                visit(c - 1)
+            }
+            if x + 1 < n {
+                visit(c + 1)
+            }
+            if y > 0 {
+                visit(c - n)
+            }
+            if y + 1 < n {
+                visit(c + n)
+            }
         }
         out
     }
@@ -158,7 +184,10 @@ impl Invented {
             if self.rules.gravity == Gravity::None {
                 break;
             }
-            let kept: Vec<u8> = (0..n).map(|k| self.cells[at(k)]).filter(|&c| c != 0).collect();
+            let kept: Vec<u8> = (0..n)
+                .map(|k| self.cells[at(k)])
+                .filter(|&c| c != 0)
+                .collect();
             for k in 0..n {
                 self.cells[at(k)] = kept.get(k).copied().unwrap_or(0);
             }
@@ -191,7 +220,9 @@ impl Invented {
     }
 
     fn largest(groups: &[Vec<usize>]) -> usize {
-        (0..groups.len()).max_by_key(|&k| (groups[k].len(), std::cmp::Reverse(k))).unwrap_or(0)
+        (0..groups.len())
+            .max_by_key(|&k| (groups[k].len(), std::cmp::Reverse(k)))
+            .unwrap_or(0)
     }
 }
 
@@ -199,7 +230,13 @@ impl Game for Invented {
     fn view(&self) -> View {
         let n = self.rules.n;
         let mut v = View::new(n, n);
-        const LOOK: [(&str, u8); 5] = [("", bg::EMPTY), ("●", bg::PLAIN), ("■", bg::ALT), ("▲", bg::ACCENT), ("◆", bg::GOOD)];
+        const LOOK: [(&str, u8); 5] = [
+            ("", bg::EMPTY),
+            ("●", bg::PLAIN),
+            ("■", bg::ALT),
+            ("▲", bg::ACCENT),
+            ("◆", bg::GOOD),
+        ];
         for i in 0..n * n {
             let (t, c) = LOOK[self.cells[i] as usize];
             v.set(i % n, i / n, t, c, false);
@@ -214,7 +251,12 @@ impl Game for Invented {
             Gravity::Left => "←",
             Gravity::None => "·",
         };
-        v.info = format!("{{moves_left}}: {}  ·  {goal}  ·  {{h_inv}} {} {arrow}{}", self.left, self.rules.group, if self.rules.refill { " ↻" } else { "" });
+        v.info = format!(
+            "{{moves_left}}: {}  ·  {goal}  ·  {{h_inv}} {} {arrow}{}",
+            self.left,
+            self.rules.group,
+            if self.rules.refill { " ↻" } else { "" }
+        );
         v
     }
     fn click(&mut self, x: usize, y: usize) {
@@ -232,7 +274,14 @@ impl Game for Invented {
     }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         let groups = self.groups();
-        let cells = if groups.is_empty() { Vec::new() } else { groups[Self::largest(&groups)].iter().map(|&c| (c % self.rules.n, c / self.rules.n)).collect() };
+        let cells = if groups.is_empty() {
+            Vec::new()
+        } else {
+            groups[Self::largest(&groups)]
+                .iter()
+                .map(|&c| (c % self.rules.n, c / self.rules.n))
+                .collect()
+        };
         Some((format!("{{w_inv}} {}", self.attempt + 1), cells))
     }
     fn status(&self) -> Status {
@@ -261,7 +310,14 @@ mod tests {
         for seed in 0..60u64 {
             let fresh = Invented::new(seed);
             let r = fresh.rules();
-            shapes.insert((r.n, r.colors, r.group, r.gravity as u8, r.refill, matches!(r.goal, Goal::Score(_))));
+            shapes.insert((
+                r.n,
+                r.colors,
+                r.group,
+                r.gravity as u8,
+                r.refill,
+                matches!(r.goal, Goal::Score(_)),
+            ));
             let mut g = fresh.clone();
             let mut steps = 0;
             while g.status() == Status::Playing {
@@ -286,14 +342,29 @@ mod tests {
             }
         }
         assert!(sieved == 60);
-        assert!(random_wins * 4 <= random_games, "la întâmplare se câștigă prea des: {random_wins}/{random_games}");
-        assert!(shapes.len() >= 20, "generatorul trebuie să dea jocuri diferite: {}", shapes.len());
+        assert!(
+            random_wins * 4 <= random_games,
+            "la întâmplare se câștigă prea des: {random_wins}/{random_games}"
+        );
+        assert!(
+            shapes.len() >= 20,
+            "generatorul trebuie să dea jocuri diferite: {}",
+            shapes.len()
+        );
     }
 
     #[test]
     fn gravity_moves_cells_the_way_the_rules_say() {
         let mut g = Invented::new(3);
-        g.rules = Rules { n: 5, colors: 3, group: 2, gravity: Gravity::Down, refill: false, moves: 9, goal: Goal::Score(999) };
+        g.rules = Rules {
+            n: 5,
+            colors: 3,
+            group: 2,
+            gravity: Gravity::Down,
+            refill: false,
+            moves: 9,
+            goal: Goal::Score(999),
+        };
         g.left = 9;
         #[rustfmt::skip]
         let board = vec![
@@ -306,7 +377,11 @@ mod tests {
         g.cells = board;
         g.click(0, 1); // grupul de trei „2” din stânga sus
         assert_eq!(g.score, 9);
-        assert_eq!((g.cells[0], g.cells[1], g.cells[5], g.cells[6]), (0, 0, 1, 0), "coloanele cad");
+        assert_eq!(
+            (g.cells[0], g.cells[1], g.cells[5], g.cells[6]),
+            (0, 0, 1, 0),
+            "coloanele cad"
+        );
         assert_eq!(g.cells[11], 1);
         let before = g.cells.clone();
         g.click(4, 4); // o celulă singură nu e grup

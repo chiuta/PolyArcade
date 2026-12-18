@@ -36,14 +36,19 @@ fn flood(b: &Board, starts: impl Iterator<Item = usize>, same: Option<u8>) -> Ve
         }
         seen[i] = true;
         out.push(i);
-        stack.extend(neighbours(i).filter(|&n| b[n] != 0 && !seen[n] && same.map_or(true, |c| b[n] == c)));
+        stack.extend(
+            neighbours(i).filter(|&n| b[n] != 0 && !seen[n] && same.map_or(true, |c| b[n] == c)),
+        );
     }
     out
 }
 
 /// Unde se lipește o bilă trasă pe coloana `x` (None = coloană plină).
 fn landing(b: &Board, x: usize) -> Option<usize> {
-    let row = (0..H).rev().find(|&r| b[r * W + x] != 0).map_or(0, |r| r + 1);
+    let row = (0..H)
+        .rev()
+        .find(|&r| b[r * W + x] != 0)
+        .map_or(0, |r| r + 1);
     (row < H).then_some(row * W + x)
 }
 
@@ -86,7 +91,15 @@ impl ColumnBubbles {
         for cell in b.iter_mut().take(START_ROWS * W) {
             *cell = 1 + rng.below(COLORS) as u8;
         }
-        let mut g = ColumnBubbles { b, rng, next: 1, shots: 0, reserve: RESERVE_ROWS, score: 0, crushed: false };
+        let mut g = ColumnBubbles {
+            b,
+            rng,
+            next: 1,
+            shots: 0,
+            reserve: RESERVE_ROWS,
+            score: 0,
+            crushed: false,
+        };
         g.pick_next();
         g
     }
@@ -94,7 +107,11 @@ impl ColumnBubbles {
     fn pick_next(&mut self) {
         // Doar culori care mai există pe tablă, ca finalul să fie posibil.
         let present: Vec<u8> = (1..=COLORS as u8).filter(|c| self.b.contains(c)).collect();
-        self.next = if present.is_empty() { 1 } else { present[self.rng.below(present.len())] };
+        self.next = if present.is_empty() {
+            1
+        } else {
+            present[self.rng.below(present.len())]
+        };
     }
 
     fn lower_ceiling(&mut self) {
@@ -161,7 +178,9 @@ impl Game for ColumnBubbles {
         if x >= W || self.status() != Status::Playing {
             return;
         }
-        let Some(points) = shoot(&mut self.b, x, self.next) else { return };
+        let Some(points) = shoot(&mut self.b, x, self.next) else {
+            return;
+        };
         self.score += points;
         self.shots += 1;
         if self.reserve > 0 && self.shots % SHOTS_PER_ROW == 0 && self.remaining() > 0 {
@@ -244,7 +263,11 @@ mod tests {
                 shots += 1;
                 assert!(shots < 2000, "seed {seed} nu se termină");
             }
-            if g.status() == Status::Won { won += 1 } else { lost += 1 }
+            if g.status() == Status::Won {
+                won += 1
+            } else {
+                lost += 1
+            }
             let end = g.view();
             g.click(0, 0);
             assert_eq!(g.view(), end);

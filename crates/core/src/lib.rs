@@ -80,12 +80,27 @@ pub struct View {
 
 impl View {
     pub fn new(w: usize, h: usize) -> Self {
-        let empty = Cell { text: String::new(), bg: bg::EMPTY, hi: false, height: 0 };
-        View { w, h, cells: vec![empty; w * h], info: String::new() }
+        let empty = Cell {
+            text: String::new(),
+            bg: bg::EMPTY,
+            hi: false,
+            height: 0,
+        };
+        View {
+            w,
+            h,
+            cells: vec![empty; w * h],
+            info: String::new(),
+        }
     }
     pub fn set(&mut self, x: usize, y: usize, text: impl Into<String>, bg: u8, hi: bool) {
         if x < self.w && y < self.h {
-            self.cells[y * self.w + x] = Cell { text: text.into(), bg, hi, height: 0 };
+            self.cells[y * self.w + x] = Cell {
+                text: text.into(),
+                bg,
+                hi,
+                height: 0,
+            };
         }
     }
     /// Ridică celula (x, y) la `height` trepte în vederea 3D.
@@ -105,7 +120,11 @@ impl View {
             s.push_str(&format!("{:>3} ", y));
             for x in 0..self.w {
                 let c = &self.cells[y * self.w + x];
-                let t = if c.text.is_empty() { "·" } else { c.text.as_str() };
+                let t = if c.text.is_empty() {
+                    "·"
+                } else {
+                    c.text.as_str()
+                };
                 let pad = 3usize.saturating_sub(t.chars().count());
                 let (l, r) = if c.hi { ('[', ']') } else { (' ', ' ') };
                 s.push(l);
@@ -158,8 +177,8 @@ pub trait Game {
 
 /// Limbile vizate. Opt sunt complete (`i18n::FULL`); celelalte cad deocamdată pe engleză.
 pub const LANGS: [&str; 27] = [
-    "ro", "en", "fr", "it", "es", "pt", "de", "hu",
-    "uk", "rmy", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "eo", "la",
+    "ro", "en", "fr", "it", "es", "pt", "de", "hu", "uk", "rmy", "tr", "crh", "ru", "sr", "sk",
+    "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "eo", "la",
 ];
 
 /// Text de interfață în limba dată (gol dacă cheia nu există). Vezi `i18n`.

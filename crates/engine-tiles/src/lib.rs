@@ -42,7 +42,11 @@ pub struct TilePairs {
 }
 
 fn find(pos: &[(usize, usize, usize)], present: &[bool], x: i32, y: usize, z: usize) -> bool {
-    x >= 0 && pos.iter().zip(present).any(|(&p, &on)| on && p == (x as usize, y, z))
+    x >= 0
+        && pos
+            .iter()
+            .zip(present)
+            .any(|(&p, &on)| on && p == (x as usize, y, z))
 }
 
 fn is_free(pos: &[(usize, usize, usize)], present: &[bool], i: usize) -> bool {
@@ -62,7 +66,9 @@ impl TilePairs {
             let mut solution = Vec::new();
             let mut next_face = 0usize;
             let ok = loop {
-                let free: Vec<usize> = (0..pos.len()).filter(|&i| is_free(&pos, &present, i)).collect();
+                let free: Vec<usize> = (0..pos.len())
+                    .filter(|&i| is_free(&pos, &present, i))
+                    .collect();
                 if free.is_empty() {
                     break present.iter().all(|&p| !p);
                 }
@@ -84,7 +90,13 @@ impl TilePairs {
                 solution.push((a, b));
             };
             if ok {
-                return TilePairs { present: vec![true; pos.len()], pos, face, sel: None, solution };
+                return TilePairs {
+                    present: vec![true; pos.len()],
+                    pos,
+                    face,
+                    sel: None,
+                    solution,
+                };
             }
         }
     }
@@ -99,13 +111,22 @@ impl TilePairs {
     pub fn solution(&self) -> Vec<((usize, usize), (usize, usize))> {
         self.solution
             .iter()
-            .map(|&(a, b)| ((self.pos[a].0, self.pos[a].1), (self.pos[b].0, self.pos[b].1)))
+            .map(|&(a, b)| {
+                (
+                    (self.pos[a].0, self.pos[a].1),
+                    (self.pos[b].0, self.pos[b].1),
+                )
+            })
             .collect()
     }
 
     fn has_move(&self) -> bool {
-        let free: Vec<usize> = (0..self.pos.len()).filter(|&i| is_free(&self.pos, &self.present, i)).collect();
-        free.iter().enumerate().any(|(k, &a)| free[k + 1..].iter().any(|&b| self.face[a] == self.face[b]))
+        let free: Vec<usize> = (0..self.pos.len())
+            .filter(|&i| is_free(&self.pos, &self.present, i))
+            .collect();
+        free.iter()
+            .enumerate()
+            .any(|(k, &a)| free[k + 1..].iter().any(|&b| self.face[a] == self.face[b]))
     }
 }
 
@@ -146,11 +167,25 @@ impl Game for TilePairs {
     }
     fn key(&mut self, _k: &str) {}
     fn hint(&self) -> Option<(usize, usize)> {
-        let free: Vec<usize> = (0..self.pos.len()).filter(|&i| is_free(&self.pos, &self.present, i)).collect();
+        let free: Vec<usize> = (0..self.pos.len())
+            .filter(|&i| is_free(&self.pos, &self.present, i))
+            .collect();
         // Întâi perechea următoare din soluția generatorului, care duce sigur la capăt;
         // dacă jucătorul a ieșit de pe acel drum, orice pereche liberă.
-        let planned = self.solution.iter().copied().find(|&(a, b)| self.present[a] && self.present[b]).filter(|(a, b)| free.contains(a) && free.contains(b));
-        let any = || free.iter().enumerate().find_map(|(k, &a)| free[k + 1..].iter().find(|&&b| self.face[a] == self.face[b]).map(|&b| (a, b)));
+        let planned = self
+            .solution
+            .iter()
+            .copied()
+            .find(|&(a, b)| self.present[a] && self.present[b])
+            .filter(|(a, b)| free.contains(a) && free.contains(b));
+        let any = || {
+            free.iter().enumerate().find_map(|(k, &a)| {
+                free[k + 1..]
+                    .iter()
+                    .find(|&&b| self.face[a] == self.face[b])
+                    .map(|&b| (a, b))
+            })
+        };
         let (a, b) = planned.or_else(any)?;
         let pick = if self.sel == Some(a) { b } else { a };
         Some((self.pos[pick].0, self.pos[pick].1))

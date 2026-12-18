@@ -8,10 +8,37 @@ use polyarcade_core::fractal;
 
 /// Jocurile fiecărei lumi, în ordinea lumilor: logică, potriviri și mese, timp real, imagini și cuvinte.
 pub const WORLDS: [&[&str]; 4] = [
-    &["stinge-luminile", "arheologul", "intrusul-din-fractal", "tablou-din-cifre", "puteri-de-doi", "sudoku"],
-    &["schimb-de-pietre", "jocul-inventat", "bile-pe-coloane", "perechi-de-piese", "sapte-coloane", "reversi"],
-    &["sarpele", "drumul-fractal", "paznicul-stelar", "turnuri-pe-traseu", "echipa-de-drum", "gradina"],
-    &["diferente-in-fractal", "tablou-fractal", "vanatoare-de-cuvinte", "ghiceste-cuvantul", "lovituri-de-departajare"],
+    &[
+        "stinge-luminile",
+        "arheologul",
+        "intrusul-din-fractal",
+        "tablou-din-cifre",
+        "puteri-de-doi",
+        "sudoku",
+    ],
+    &[
+        "schimb-de-pietre",
+        "jocul-inventat",
+        "bile-pe-coloane",
+        "perechi-de-piese",
+        "sapte-coloane",
+        "reversi",
+    ],
+    &[
+        "sarpele",
+        "drumul-fractal",
+        "paznicul-stelar",
+        "turnuri-pe-traseu",
+        "echipa-de-drum",
+        "gradina",
+    ],
+    &[
+        "diferente-in-fractal",
+        "tablou-fractal",
+        "vanatoare-de-cuvinte",
+        "ghiceste-cuvantul",
+        "lovituri-de-departajare",
+    ],
 ];
 
 /// Lumea unui punct: 2 = antena (stânga lui −1,25), 1 = bulbul de perioadă 2 și împrejurimile,
@@ -64,14 +91,25 @@ const NEIGHBOURS: u64 = 16;
 /// Mutările din soluția găsită de automat: măsura de rezervă a dificultății la jocurile care nu se pierd
 /// niciodată (gradul lor e mereu 1, oricât ar fi de lungi).
 fn effort(id: &str, seed: u64, lang: &str) -> Option<usize> {
-    analysis::bot_proof(id, seed, lang).map(|p| p.log.iter().filter(|i| matches!(i, polyarcade_core::replay::Input::Click(..))).count())
+    analysis::bot_proof(id, seed, lang).map(|p| {
+        p.log
+            .iter()
+            .filter(|i| matches!(i, polyarcade_core::replay::Input::Click(..)))
+            .count()
+    })
 }
 
 /// Alege dintre semințele vecine una care se apropie de gradul țintă. Întâi gradul măsurat; dacă toți vecinii au
 /// același grad (jocul nu se pierde), se ordonează după lungimea soluției și se ia locul care corespunde țintei.
 /// Întoarce sămânța, gradul ei și mutările soluției (când s-au măsurat).
 pub fn pick(id: &str, base: u64, target: u8, lang: &str) -> (u64, Option<u8>, Option<usize>) {
-    let seed_of = |k: u64| if k == 0 { base } else { fractal::MAP_FLAG | ((base & (fractal::MAP_FLAG - 1)) ^ k) };
+    let seed_of = |k: u64| {
+        if k == 0 {
+            base
+        } else {
+            fractal::MAP_FLAG | ((base & (fractal::MAP_FLAG - 1)) ^ k)
+        }
+    };
     let far = |g: Option<u8>| g.map_or(u8::MAX, |g| g.abs_diff(target));
     let first = analysis::grade(id, base, lang);
     let mut best = (base, first);
@@ -88,13 +126,20 @@ pub fn pick(id: &str, base: u64, target: u8, lang: &str) -> (u64, Option<u8>, Op
                 best = (seed, g);
             }
         }
-        let spread = grades.iter().flatten().max().zip(grades.iter().flatten().min()).map_or(0, |(a, b)| a - b);
+        let spread = grades
+            .iter()
+            .flatten()
+            .max()
+            .zip(grades.iter().flatten().min())
+            .map_or(0, |(a, b)| a - b);
         if spread >= 2 {
             return (best.0, best.1, None);
         }
     }
     // Jocul nu variază după grad: ordonăm vecinii după lungimea soluției.
-    let mut cand: Vec<(usize, u64)> = (0..NEIGHBOURS).filter_map(|k| effort(id, seed_of(k), lang).map(|e| (e, seed_of(k)))).collect();
+    let mut cand: Vec<(usize, u64)> = (0..NEIGHBOURS)
+        .filter_map(|k| effort(id, seed_of(k), lang).map(|e| (e, seed_of(k))))
+        .collect();
     if cand.len() < 3 {
         return (best.0, best.1, None);
     }
@@ -124,7 +169,14 @@ pub fn level(re: f64, im: f64, lang: &str) -> Level {
         seed = polyarcade_core::level::with(seed, level_for(target));
         grade = analysis::grade(id, seed, lang);
     }
-    Level { world: w, id, seed, target, grade, effort }
+    Level {
+        world: w,
+        id,
+        seed,
+        target,
+        grade,
+        effort,
+    }
 }
 
 #[cfg(test)]
@@ -136,12 +188,24 @@ mod tests {
         for id in WORLDS.iter().flat_map(|w| w.iter()) {
             assert!(crate::create(id, 1, "ro").is_some(), "{id} nu e în catalog");
         }
-        assert_eq!((world(0.0, 0.0), world(-1.0, 0.0), world(-1.6, 0.0), world(-0.12, 0.74)), (0, 1, 2, 3));
+        assert_eq!(
+            (
+                world(0.0, 0.0),
+                world(-1.0, 0.0),
+                world(-1.6, 0.0),
+                world(-0.12, 0.74)
+            ),
+            (0, 1, 2, 3)
+        );
     }
 
     #[test]
     fn difficulty_follows_the_boundary() {
-        assert_eq!(nearness(0.0, 0.0), 0, "mijlocul cardioidei e departe de frontieră");
+        assert_eq!(
+            nearness(0.0, 0.0),
+            0,
+            "mijlocul cardioidei e departe de frontieră"
+        );
         assert_eq!(nearness(1.5, 1.5), 0, "departe în afară");
         assert_eq!(nearness(-0.75, 0.03), 3, "în Valea căluților de mare");
         assert!(nearness(0.2, 0.0) >= 1 && nearness(0.2, 0.0) < 3);
@@ -153,10 +217,22 @@ mod tests {
         let (re, im) = fractal::map_point(wild.seed).unwrap();
         assert!((re + 0.75).abs() < 1e-4 && (im - 0.03).abs() < 1e-4);
         // Alegerea dintre vecini nu îndepărtează niciodată gradul de țintă.
-        for (re, im) in [(0.1, 0.1), (-1.0, 0.2), (-0.5, 0.5), (0.3, -0.4), (-0.9, 0.26)] {
+        for (re, im) in [
+            (0.1, 0.1),
+            (-1.0, 0.2),
+            (-0.5, 0.5),
+            (0.3, -0.4),
+            (-0.9, 0.26),
+        ] {
             let l = level(re, im, "ro");
-            if let (Some(g), Some(g0)) = (l.grade, analysis::grade(l.id, fractal::map_seed(re, im), "ro")) {
-                assert!(g.abs_diff(l.target) <= g0.abs_diff(l.target), "({re}, {im})");
+            if let (Some(g), Some(g0)) = (
+                l.grade,
+                analysis::grade(l.id, fractal::map_seed(re, im), "ro"),
+            ) {
+                assert!(
+                    g.abs_diff(l.target) <= g0.abs_diff(l.target),
+                    "({re}, {im})"
+                );
             }
         }
     }
@@ -168,7 +244,10 @@ mod tests {
         let (_, g_easy, e_easy) = pick("stinge-luminile", base, 2, "ro");
         let (_, _, e_hard) = pick("stinge-luminile", base, 9, "ro");
         assert_eq!(g_easy, Some(1));
-        assert!(e_easy.is_some() && e_hard.is_some() && e_easy <= e_hard, "{e_easy:?} {e_hard:?}");
+        assert!(
+            e_easy.is_some() && e_hard.is_some() && e_easy <= e_hard,
+            "{e_easy:?} {e_hard:?}"
+        );
         // Un joc care variază după grad nu folosește măsura de rezervă.
         assert!(pick("jocul-inventat", base, 4, "ro").2.is_none());
     }
@@ -185,6 +264,8 @@ mod tests {
                 assert_eq!(level::of(l.seed), level_for(l.target));
             }
         }
-        assert!(LEVELLED.iter().all(|id| crate::create(id, level::with(5, 9), "ro").is_some()));
+        assert!(LEVELLED
+            .iter()
+            .all(|id| crate::create(id, level::with(5, 9), "ro").is_some()));
     }
 }

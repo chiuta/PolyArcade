@@ -42,12 +42,24 @@ impl Constraint {
     }
     /// Respectă lista de mutări constrângerea? (Câștigul se verifică separat, prin rejucare.)
     pub fn holds(&self, log: &[Input]) -> bool {
-        let clicks: Vec<(usize, usize)> = log.iter().filter_map(|i| if let Input::Click(x, y) = i { Some((*x, *y)) } else { None }).collect();
+        let clicks: Vec<(usize, usize)> = log
+            .iter()
+            .filter_map(|i| {
+                if let Input::Click(x, y) = i {
+                    Some((*x, *y))
+                } else {
+                    None
+                }
+            })
+            .collect();
         let moves = log.iter().filter(|i| **i != Input::Tick).count();
         match *self {
             Constraint::AvoidColumn(c) => clicks.iter().all(|&(x, _)| x != c),
             Constraint::EvenMoves => moves % 2 == 0,
-            Constraint::Palindrome => clicks.iter().map(|c| c.0).eq(clicks.iter().rev().map(|c| c.0)),
+            Constraint::Palindrome => clicks
+                .iter()
+                .map(|c| c.0)
+                .eq(clicks.iter().rev().map(|c| c.0)),
             Constraint::ChangeRow => clicks.windows(2).all(|w| w[0].1 != w[1].1),
         }
     }
@@ -65,7 +77,12 @@ pub fn challenge(proof: &Proof) -> Option<(Constraint, bool)> {
 /// (latitudine și longitudine înmulțite cu 200 și rotunjite în jos, adică aproximativ 550 m pe latitudine).
 pub fn place_seed(id: &str, lat_cell: i32, lon_cell: i32, day: u32) -> u64 {
     let mut h = 0xcbf2_9ce4_8422_2325u64;
-    for b in id.bytes().chain(lat_cell.to_le_bytes()).chain(lon_cell.to_le_bytes()).chain(day.to_le_bytes()) {
+    for b in id
+        .bytes()
+        .chain(lat_cell.to_le_bytes())
+        .chain(lon_cell.to_le_bytes())
+        .chain(day.to_le_bytes())
+    {
         h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
     }
     (h >> 20) & 0xffff_ffff // încape în câmpul de sămânță al paginii
@@ -89,16 +106,26 @@ impl Restorer {
         let id = SOURCES[(seed % SOURCES.len() as u64) as usize];
         let mut played = create(id, seed, lang).expect("sursele sunt în catalog");
         let mut record = Vec::new();
-        while let (Status::Playing, Some((x, y)), true) = (played.status(), played.hint(), record.len() < 200) {
+        while let (Status::Playing, Some((x, y)), true) =
+            (played.status(), played.hint(), record.len() < 200)
+        {
             played.click(x, y);
             record.push((x, y));
         }
         let mut rng = Rng::new(seed ^ 0x7265_7374);
         let mut order: Vec<usize> = (0..record.len()).collect();
         rng.shuffle(&mut order);
-        let mut gaps: Vec<usize> = order.into_iter().take(if record.len() >= 6 { 2 } else { 1 }).collect();
+        let mut gaps: Vec<usize> = order
+            .into_iter()
+            .take(if record.len() >= 6 { 2 } else { 1 })
+            .collect();
         gaps.sort_unstable();
-        let mut g = Restorer { inner: create(id, seed, lang).expect("sursele sunt în catalog"), record, gaps, pos: 0 };
+        let mut g = Restorer {
+            inner: create(id, seed, lang).expect("sursele sunt în catalog"),
+            record,
+            gaps,
+            pos: 0,
+        };
         g.advance();
         g
     }
@@ -171,13 +198,26 @@ mod tests {
         assert!(Constraint::AvoidColumn(1).holds(&log) && !Constraint::AvoidColumn(2).holds(&log));
         assert!(!Constraint::EvenMoves.holds(&log) && Constraint::EvenMoves.holds(&log[..3]));
         assert!(Constraint::Palindrome.holds(&log) && !Constraint::Palindrome.holds(&log[..3]));
-        assert!(Constraint::ChangeRow.holds(&log) && !Constraint::ChangeRow.holds(&[c(0, 1), c(3, 1)]));
+        assert!(
+            Constraint::ChangeRow.holds(&log) && !Constraint::ChangeRow.holds(&[c(0, 1), c(3, 1)])
+        );
         // Aceeași partidă, aceeași provocare; jocurile în timp real nu au; o partidă neterminată nu o îndeplinește.
-        assert_eq!(Constraint::of("stinge-luminile", 4, "ro"), Constraint::of("stinge-luminile", 4, "en"));
+        assert_eq!(
+            Constraint::of("stinge-luminile", 4, "ro"),
+            Constraint::of("stinge-luminile", 4, "en")
+        );
         assert!(Constraint::of("sarpele", 4, "ro").is_none());
-        let unplayed = Proof { id: "stinge-luminile".into(), seed: 4, lang: "ro".into(), log: Vec::new() };
+        let unplayed = Proof {
+            id: "stinge-luminile".into(),
+            seed: 4,
+            lang: "ro".into(),
+            log: Vec::new(),
+        };
         assert!(!challenge(&unplayed).unwrap().1);
-        let kinds: std::collections::HashSet<u8> = (0..40).filter_map(|s| Constraint::of("stinge-luminile", s, "ro")).map(|c| c.code().0).collect();
+        let kinds: std::collections::HashSet<u8> = (0..40)
+            .filter_map(|s| Constraint::of("stinge-luminile", s, "ro"))
+            .map(|c| c.code().0)
+            .collect();
         assert_eq!(kinds.len(), 4);
     }
 
@@ -185,7 +225,12 @@ mod tests {
     fn place_seeds_are_shared_by_a_place_and_a_day_only() {
         let here = place_seed("sudoku", 8886, 5220, 20_000);
         assert_eq!(here, place_seed("sudoku", 8886, 5220, 20_000));
-        for other in [place_seed("sudoku", 8887, 5220, 20_000), place_seed("sudoku", 8886, 5221, 20_000), place_seed("sudoku", 8886, 5220, 20_001), place_seed("reversi", 8886, 5220, 20_000)] {
+        for other in [
+            place_seed("sudoku", 8887, 5220, 20_000),
+            place_seed("sudoku", 8886, 5221, 20_000),
+            place_seed("sudoku", 8886, 5220, 20_001),
+            place_seed("reversi", 8886, 5220, 20_000),
+        ] {
             assert_ne!(here, other);
         }
         assert!(here <= u32::MAX as u64);
@@ -197,14 +242,21 @@ mod tests {
         for seed in 0..20u64 {
             both[(seed % 2) as usize] = true;
             let mut g = Restorer::new(seed, "ro");
-            assert!(g.gaps() >= 1 && g.status() == Status::Playing, "sămânța {seed}");
+            assert!(
+                g.gaps() >= 1 && g.status() == Status::Playing,
+                "sămânța {seed}"
+            );
             let mut filled = 0;
             while g.status() == Status::Playing {
                 let (x, y) = g.hint().unwrap();
                 g.click(x, y);
                 filled += 1;
             }
-            assert_eq!((g.status(), filled), (Status::Won, g.gaps()), "sămânța {seed}");
+            assert_eq!(
+                (g.status(), filled),
+                (Status::Won, g.gaps()),
+                "sămânța {seed}"
+            );
         }
         assert!(both[0] && both[1]);
         // La Stinge luminile, o altă apăsare decât cea lipsă lasă lumini aprinse.

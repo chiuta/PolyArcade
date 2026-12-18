@@ -6,7 +6,16 @@ use crate::create;
 use polyarcade_core::{Game, Status, View};
 
 /// Jocurile care pot intra într-un lanț: pe ture, din clicuri, câștigate de cine urmează indiciile.
-pub const POOL: [&str; 8] = ["stinge-luminile", "arheologul", "jocul-inventat", "intrusul-din-fractal", "perechi-de-piese", "restauratorul", "tablou-din-cifre", "diferente-in-fractal"];
+pub const POOL: [&str; 8] = [
+    "stinge-luminile",
+    "arheologul",
+    "jocul-inventat",
+    "intrusul-din-fractal",
+    "perechi-de-piese",
+    "restauratorul",
+    "tablou-din-cifre",
+    "diferente-in-fractal",
+];
 
 /// Sămânța unui lanț compus din jocurile cu indicii `a`, `b` și, opțional, `c` din `POOL`.
 pub fn compose(base: u64, a: usize, b: usize, c: Option<usize>) -> u64 {
@@ -49,7 +58,17 @@ impl Chain {
         let (stages, base) = (stages(seed), seed >> 10);
         let inner = create(stages[0], base, lang).expect("jocurile din lanț sunt în catalog");
         let budget = Self::allowance(stages[0], base, lang);
-        Chain { stages, base, lang: lang.to_string(), k: 0, inner, used: 0, budget, carried: 0, done: None }
+        Chain {
+            stages,
+            base,
+            lang: lang.to_string(),
+            k: 0,
+            inner,
+            used: 0,
+            budget,
+            carried: 0,
+            done: None,
+        }
     }
     fn allowance(id: &str, seed: u64, lang: &str) -> u32 {
         let p = par(id, seed, lang);
@@ -73,7 +92,8 @@ impl Chain {
                 } else {
                     self.k += 1;
                     let (id, seed) = (self.stages[self.k], self.stage_seed(self.k));
-                    self.inner = create(id, seed, &self.lang).expect("jocurile din lanț sunt în catalog");
+                    self.inner =
+                        create(id, seed, &self.lang).expect("jocurile din lanț sunt în catalog");
                     self.carried = saved;
                     self.budget = Self::allowance(id, seed, &self.lang) + saved;
                     self.used = 0;
@@ -111,7 +131,11 @@ impl Game for Chain {
     }
     fn key(&mut self, _k: &str) {}
     fn hint(&self) -> Option<(usize, usize)> {
-        if self.done.is_some() { None } else { self.inner.hint() }
+        if self.done.is_some() {
+            None
+        } else {
+            self.inner.hint()
+        }
     }
     fn why(&self) -> Option<(String, Vec<(usize, usize)>)> {
         self.inner.why()
@@ -138,7 +162,13 @@ mod tests {
 
     #[test]
     fn savings_flow_forward_and_hint_followers_finish_every_chain() {
-        for (a, b, c) in [(0, 1, Some(2)), (3, 4, None), (5, 6, Some(7)), (7, 0, Some(1)), (2, 3, Some(4))] {
+        for (a, b, c) in [
+            (0, 1, Some(2)),
+            (3, 4, None),
+            (5, 6, Some(7)),
+            (7, 0, Some(1)),
+            (2, 3, Some(4)),
+        ] {
             for base in 0..3 {
                 let mut g = Chain::new(compose(base, a, b, c), "ro");
                 let first = g.budget();
@@ -150,7 +180,10 @@ mod tests {
                     if g.k != stage {
                         seen_carry = true;
                         // Cine urmează indiciile cheltuie două treimi din buget, deci duce mai departe restul.
-                        assert!(g.carried() > 0 && g.budget() > g.carried(), "lanțul {a}-{b}-{c:?}, baza {base}");
+                        assert!(
+                            g.carried() > 0 && g.budget() > g.carried(),
+                            "lanțul {a}-{b}-{c:?}, baza {base}"
+                        );
                     }
                     assert!(moves < 2000);
                 }
