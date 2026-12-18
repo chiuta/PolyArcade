@@ -56,6 +56,17 @@ What it is not yet: it has not yet been verified on real phones; the sound and t
 - [docs/PUBLICARE.md](docs/PUBLICARE.md) — GitHub Pages, polyarcade.chiuta.ro
 - [CHANGELOG.md](CHANGELOG.md) — Version history
 
+## Calitate și securitate / Quality and security
+
+Checked locally on 2026-12-18 with Rust 1.97.0 (stable):
+
+- `cargo fmt --all --check` — reports formatting differences (not yet reformatted)
+- `cargo clippy --workspace --all-targets -- -D warnings` — fails: 2 lints in `polyarcade-core` (`should_implement_trait`, `manual_repeat_n`); to be fixed
+- `cargo test --workspace` — not completed in the time-limited run (build environment overloaded); run it locally before release.
+- `cargo audit` — not run (tool not installed in the build environment); Dependabot watches Cargo and GitHub Actions dependencies weekly.
+
+Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 Apache-2.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · An independent personal project · Fără Frontiere · trade-free
