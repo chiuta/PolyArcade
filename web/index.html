@@ -158,7 +158,7 @@ random</textarea>
       <div class="keys"><button id="myqr">▦</button><button id="mysound">🔊</button><button id="annot">📝</button><button id="storybtn">📜</button><button id="listen">♪</button><button id="savepng">⬇ PNG</button><button id="savewav">⬇ WAV</button></div>
     </div>
   </section>
-  <div id="duet"><input id="duetin"><p id="duettext"></p><button id="duetback" hidden></button></div>
+  <div id="duet"><input id="duetin" aria-label="Duet"><p id="duettext"></p><button id="duetback" hidden></button></div>
   <div id="qrbox" hidden><input id="myname" maxlength="20"><br><canvas id="myqrcv" width="10" height="10"></canvas></div>
   <div id="storybox" hidden><strong id="storytitle"></strong><p id="storytext"></p></div>
   <div id="notes" hidden><strong id="notestitle"></strong><p id="noteskey"></p><ol id="noteslist"></ol></div>
@@ -544,7 +544,7 @@ function gallery() {
   return list;
 }
 function finished(proof, seen) {   // partida s-a încheiat: portretul ei și, o singură dată, un loc în galerie
-  $("notes").hidden = true; $("storybox").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duettext").textContent = ""; $("duetback").hidden = true;
+  $("notes").hidden = true; $("storybox").hidden = true; $("qrbox").hidden = true; $("duet").hidden = false; $("duetin").value = ""; $("duetin").placeholder = text("duet_paste"); $("duetin").setAttribute("aria-label", text("duet_paste")); $("duettext").textContent = ""; $("duetback").hidden = true;
   if (!seen) { turning(); visit(proof); if (!byBot && !aquarium) fossilAdd(proof); if (!byBot && !assisted && !aquarium && view.status !== "over") bookAdd(proof, view.status === "won"); learn(); vaultTry(); }
   paint($("portrait"), proof, 240); $("after").hidden = false; $("after").dataset.proof = proof;
   $("ptitle").textContent = text("portrait"); $("phelp").textContent = text("portrait_help");

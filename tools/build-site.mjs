@@ -174,7 +174,7 @@ ${SHOWN.map(i => `<link rel="alternate" hreflang="${LANGS[i]}" href="https://${D
   <section><h2>${t("hHow")}</h2><ol class="steps"><li>${t("h1")}</li><li>${t("h2")}</li><li>${t("h3")}</li></ol></section>
   <section><h2>${t("hClean")}</h2><p class="note">${t("clean")}</p><p class="note limits">${t("limits")}</p></section>
   <section><h2>${t("hBuild")}</h2><p>${t("build")}</p>
-<pre>git clone ${REPO}.git
+<pre tabindex="0">git clone ${REPO}.git
 cd PolyArcade
 cargo test --workspace
 cargo run -p polyarcade -- --list
