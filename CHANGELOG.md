@@ -2,6 +2,11 @@
 
 Toate versiunile de până acum, în ordine inversă. Fiecare a fost livrată cu testele trecând.
 
+## 0.35.0
+
+- Verificare manuală de versiune, numai la cererea ta: butonul „Caută versiune nouă” din subsolul jocului web citește `app.json` de pe polyarcade.chiuta.ro (nu reîncarcă pagina), iar `polyarcade check-update [--lang xx]` citește lista versiunilor de pe api.github.com prin `curl`. Nu se verifică nimic la pornire sau în fundal, nu se descarcă și nu se instalează nimic; serverul contactat vede adresa ta IP.
+- Opt texte noi în toate cele 27 de limbi și o frază pe pagina de prezentare și în README care spune când se face o cerere în rețea.
+
 ## 0.34.0
 
 - Dificultate în sămânță (continuarea ideii 40): biții 56–59 ai semințelor poartă un nivel 0–15 (`polyarcade_core::level`). Nivelul 0 lasă sămânța neschimbată, deci dovezile vechi se reiau identic. Harta continentelor aplică nivelul din gradul țintă; prima felie e șarpele (o piatră la fiecare trei niveluri, pasul mai scurt). Celelalte motoare nu citesc încă nivelul; `continents::LEVELLED` listează jocurile care îl citesc.

@@ -4,11 +4,13 @@
 
 **Ludhalo en unu sola dosiero.** Senpaga · Senreta · Sen konto.
 
-Versio: 0.34.0 · Laste ĝisdatigita: 2026-12-12
+Versio: 0.35.0 · Laste ĝisdatigita: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 originalaj ludoj, skribitaj de nulo en Rust, ludeblaj en la retumilo en 2D kaj 3D. Ĉiu ludo lasas pruvon, kiun ĉiu povas reludi kaj kontroli — sen servilo, sen reklamoj, sen spurado.
+
+Nova versio estas serĉata nur laŭ via peto: la butono „Serĉi novan version“ en la ludo (kontaktas polyarcade.chiuta.ro) aŭ polyarcade check-update en la terminalo (kontaktas api.github.com); la servilo vidas vian IP-adreson.
 
 **▶ Ludi en la retumilo: <https://polyarcade.chiuta.ro/eo/>**
 
@@ -39,6 +41,7 @@ Rust, sen ekstera dependeco; la ponto al la retumilo kaj la 3D-bildigilo estas m
 ```sh
 cargo test --workspace                      # dokumentaro: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

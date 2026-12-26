@@ -4,11 +4,13 @@
 
 **Játékterem egyetlen fájlban.** Ingyenes · Offline · Fiók nélkül.
 
-Verzió: 0.34.0 · Utolsó frissítés: 2026-12-12
+Verzió: 0.35.0 · Utolsó frissítés: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 saját játék, az alapoktól Rustban írva, böngészőben 2D-ben és 3D-ben játszható. Minden játszma bizonyítékot hagy, amelyet bárki újrajátszhat és ellenőrizhet — szerver, reklám és követés nélkül.
+
+Új verziót csak a te kérésedre keresünk: a játék „Új verzió keresése” gombja (a polyarcade.chiuta.ro-hoz kapcsolódik) vagy a polyarcade check-update parancs a terminálban (az api.github.com-hoz kapcsolódik); a megkeresett szerver látja az IP-címedet.
 
 **▶ Játék a böngészőben: <https://polyarcade.chiuta.ro/hu/>**
 
@@ -39,6 +41,7 @@ Rust, külső függőség nélkül; a böngészőhíd és a 3D megjelenítő ké
 ```sh
 cargo test --workspace                      # dokumentáció: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

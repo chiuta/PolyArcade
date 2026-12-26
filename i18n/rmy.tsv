@@ -214,6 +214,14 @@ fossil_none	Naj tut inke dosta agorisarde khelimata kale khelimaske te mukhes ur
 fossil_ok	njerdan thaj či azbadan e fosilura
 fossil_hit	azbadan jekh fosilo vaj či njerdan
 stereo	Stereoskopiko dikhipen (vaš okulara)
+upd_btn	Rod nevi verzia
+upd_note	Numaj kana čhides o butono: kontaktisarel polyarcade.chiuta.ro, savo dikhel ti IP adresa.
+upd_checking	Kontrolisarel pes…
+upd_latest	Si tut e maj nevi verzia.
+upd_new	Si nevi verzia:
+upd_fail	Našti kontrolisardem (naj internet vaj o serveri či del duma).
+upd_contact	Kontaktisarav api.github.com (o serveri dikhel ti IP adresa).
+upd_none	Inke či sas sikavdi nijekh verzia.
 game.diferente-in-fractal	Fraktale Diference
 game.intrusul-din-fractal	O Fraktalo Intruso
 game.arhitectul	O Arxitekto
@@ -247,6 +255,7 @@ site.title	PolyArcade — khelimata so šaj dovedis
 site.badge	Bi lovengo · Bi internet · Bi konto
 site.tagline	Jekh arkada ande jekh fajlo.
 site.lead	{n} originale khelimata, ramome katar zero ande Rust, so khelen pes ando brauzero ande 2D thaj 3D. Sako khelipen mukhel jekh dovada so sako šaj khelel palem thaj verifikil — bi serverosko, bi reklamengo, bi dikhimasko pala tute.
+site.netNote	E nevi verzia rodel pes numaj kana manges: o butono «Rod nevi verzia» ando khelipen (kontaktisarel polyarcade.chiuta.ro) vaj polyarcade check-update ando terminalo (kontaktisarel api.github.com); o serveri dikhel ti IP adresa.
 site.play	Khel akana
 site.source	Sursako kodo
 site.live	So dikhes tele nane video: kadala si e khelimata, so khelen pes korkoro, akana.

@@ -28,6 +28,7 @@ const T = {
   badge: ["Gratuit · Offline · Fără cont", "Free · Offline · No account", "Gratuit · Hors ligne · Sans compte", "Gratuito · Offline · Senza account", "Gratis · Sin conexión · Sin cuenta", "Grátis · Offline · Sem conta", "Kostenlos · Offline · Ohne Konto", "Ingyenes · Offline · Fiók nélkül"],
   tagline: ["O sală de jocuri într-un singur fișier.", "An arcade in a single file.", "Une salle de jeux dans un seul fichier.", "Una sala giochi in un solo file.", "Un salón de juegos en un solo archivo.", "Um salão de jogos num único ficheiro.", "Eine Spielhalle in einer einzigen Datei.", "Játékterem egyetlen fájlban."],
   lead: ["{n} jocuri originale, scrise de la zero în Rust, jucabile în browser în 2D și 3D. Fiecare partidă lasă o dovadă pe care oricine o poate rejuca și verifica — fără server, fără reclame, fără urmărire.", "{n} original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.", "{n} jeux originaux, écrits de zéro en Rust, jouables dans le navigateur en 2D et 3D. Chaque partie laisse une preuve que chacun peut rejouer et vérifier — sans serveur, sans publicité, sans pistage.", "{n} giochi originali, scritti da zero in Rust, giocabili nel browser in 2D e 3D. Ogni partita lascia una prova che chiunque può rigiocare e verificare — senza server, pubblicità o tracciamento.", "{n} juegos originales, escritos desde cero en Rust, jugables en el navegador en 2D y 3D. Cada partida deja una prueba que cualquiera puede repetir y verificar — sin servidor, sin anuncios, sin rastreo.", "{n} jogos originais, escritos de raiz em Rust, jogáveis no navegador em 2D e 3D. Cada partida deixa uma prova que qualquer pessoa pode repetir e verificar — sem servidor, sem anúncios, sem rastreio.", "{n} eigene Spiele, von Grund auf in Rust geschrieben, im Browser in 2D und 3D spielbar. Jede Partie hinterlässt einen Beweis, den jeder nachspielen und prüfen kann — ohne Server, Werbung oder Tracking.", "{n} saját játék, az alapoktól Rustban írva, böngészőben 2D-ben és 3D-ben játszható. Minden játszma bizonyítékot hagy, amelyet bárki újrajátszhat és ellenőrizhet — szerver, reklám és követés nélkül."],
+  netNote: ["Versiunea nouă se caută numai la cererea ta: butonul „Caută versiune nouă” din joc (contactează polyarcade.chiuta.ro) sau polyarcade check-update în terminal (contactează api.github.com); serverul contactat vede adresa ta IP.", "A newer version is looked for only when you ask: the “Check for new version” button in the game (contacts polyarcade.chiuta.ro) or polyarcade check-update in the terminal (contacts api.github.com); the server contacted sees your IP address.", "Une nouvelle version n'est cherchée qu'à votre demande : le bouton « Rechercher une nouvelle version » du jeu (contacte polyarcade.chiuta.ro) ou polyarcade check-update dans le terminal (contacte api.github.com) ; le serveur contacté voit votre adresse IP.", "Una nuova versione si cerca solo su tua richiesta: il pulsante «Cerca una nuova versione» nel gioco (contatta polyarcade.chiuta.ro) o polyarcade check-update nel terminale (contatta api.github.com); il server contattato vede il tuo indirizzo IP.", "La versión nueva solo se busca cuando tú lo pides: el botón «Buscar nueva versión» del juego (contacta con polyarcade.chiuta.ro) o polyarcade check-update en el terminal (contacta con api.github.com); el servidor contactado ve tu dirección IP.", "Só se procura uma versão nova a teu pedido: o botão «Procurar nova versão» no jogo (contacta polyarcade.chiuta.ro) ou polyarcade check-update no terminal (contacta api.github.com); o servidor contactado vê o teu endereço IP.", "Nach einer neuen Version wird nur auf deinen Wunsch gesucht: die Schaltfläche „Nach neuer Version suchen“ im Spiel (kontaktiert polyarcade.chiuta.ro) oder polyarcade check-update im Terminal (kontaktiert api.github.com); der kontaktierte Server sieht deine IP-Adresse.", "Új verziót csak a te kérésedre keresünk: a játék „Új verzió keresése” gombja (a polyarcade.chiuta.ro-hoz kapcsolódik) vagy a polyarcade check-update parancs a terminálban (az api.github.com-hoz kapcsolódik); a megkeresett szerver látja az IP-címedet."],
   play: ["Joacă acum", "Play now", "Jouer", "Gioca ora", "Jugar ahora", "Jogar agora", "Jetzt spielen", "Játék most"],
   source: ["Codul sursă", "Source code", "Code source", "Codice sorgente", "Código fuente", "Código-fonte", "Quellcode", "Forráskód"],
   live: ["Ce vezi mai jos nu e un film: sunt jocurile, jucându-se singure, chiar acum.", "What you see below is not a video: these are the games, playing themselves, right now.", "Ce que vous voyez ci-dessous n'est pas une vidéo : ce sont les jeux, qui se jouent tout seuls, en ce moment.", "Quello che vedi qui sotto non è un video: sono i giochi, che si giocano da soli, proprio ora.", "Lo que ves abajo no es un vídeo: son los juegos, jugándose solos, ahora mismo.", "O que vês abaixo não é um vídeo: são os jogos, a jogarem-se sozinhos, agora mesmo.", "Was du unten siehst, ist kein Video: Das sind die Spiele, die sich gerade selbst spielen.", "Amit lent látsz, nem videó: a játékok játsszák önmagukat, éppen most."],
@@ -165,6 +166,7 @@ ${SHOWN.map(i => `<link rel="alternate" hreflang="${LANGS[i]}" href="https://${D
       <div class="stat"><b>${KB}</b><span>${t("sSize")}</span></div>
       <div class="stat"><b>0</b><span>${t("sSent")}</span></div>
     </div>
+    <p class="demo-note">${t("netNote")}</p>
   </section>
   <section><h2>${t("hDiff")}</h2><div class="cards">${[1, 2, 3, 4, 5, 6, 7].map(n => `<article class="card"><h3>${t("f" + n)}</h3><p>${t(`f${n}t`)}</p></article>`).join("")}</div></section>
   <section><h2>${t("hGames")}</h2>
@@ -213,6 +215,8 @@ writeFileSync(at("site/index.html"), page(0, 0));
 writeFileSync(at("site/play/index.html"), readFileSync(at("dist/index.html")));
 writeFileSync(at("site/CNAME"), DOMAIN + "\n");
 writeFileSync(at("site/.nojekyll"), "");
+// citit de butonul „Caută versiune nouă” din joc, numai la apăsare
+writeFileSync(at("site/app.json"), JSON.stringify({ name: "PolyArcade", version: VERSION }) + "\n");
 if (existsSync(at("web/site/img"))) cpSync(at("web/site/img"), at("site/img"), { recursive: true });
 // ---------------------------------------------------------------- README în cele opt limbi, din aceleași texte
 const readmeName = l => (l === "en" ? "README.md" : `README.${l}.md`);
@@ -229,6 +233,8 @@ ${t("version")}: ${VERSION} · ${t("updated")}: ${DATE}
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 ${T.lead[i].replace("{n}", COUNT)}
+
+${t("netNote")}
 
 **▶ ${t("rPlay")}: <https://${DOMAIN}/${l}/>**
 
@@ -253,6 +259,7 @@ ${t("build")}
 \`\`\`sh
 cargo test --workspace                      # ${t("rDoc").toLowerCase()}: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 \`\`\`

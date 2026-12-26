@@ -214,6 +214,14 @@ fossil_none	İz bırakmak için bu oyunda henüz yeterince bitmiş oyununuz yok.
 fossil_ok	fosillerden kaçınarak kazandınız
 fossil_hit	bir fosile dokundunuz veya kazanamadınız
 stereo	Stereoskopik görünüm (gözlük için)
+upd_btn	Yeni sürüm ara
+upd_note	Yalnızca basıldığında: polyarcade.chiuta.ro ile bağlantı kurar; sunucu IP adresinizi görür.
+upd_checking	Denetleniyor…
+upd_latest	En güncel sürümdesiniz.
+upd_new	Yeni bir sürüm var:
+upd_fail	Denetlenemedi (internet yok veya sunucuya ulaşılamıyor).
+upd_contact	api.github.com ile bağlantı kuruluyor (sunucu IP adresinizi görür).
+upd_none	Henüz yayımlanmış bir sürüm yok.
 game.diferente-in-fractal	Fraktal Farklar
 game.intrusul-din-fractal	Fraktal Davetsiz Misafir
 game.arhitectul	Mimar
@@ -247,6 +255,7 @@ site.title	PolyArcade — kanıtlayabileceğiniz oyunlar
 site.badge	Ücretsiz · Çevrimdışı · Hesapsız
 site.tagline	Tek dosyada bir oyun salonu.
 site.lead	Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen {n} özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.
+site.netNote	Yeni sürüm yalnızca siz isteyince aranır: oyundaki «Yeni sürüm ara» düğmesi (polyarcade.chiuta.ro ile bağlantı kurar) ya da uçbirimde polyarcade check-update (api.github.com ile bağlantı kurar); sunucu IP adresinizi görür.
 site.play	Şimdi oyna
 site.source	Kaynak kod
 site.live	Aşağıda gördüğünüz bir video değil: bunlar oyunların kendisi ve şu anda kendi kendilerine oynuyorlar.

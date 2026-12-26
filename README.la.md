@@ -4,11 +4,13 @@
 
 **Porticus ludorum in fasciculo unico.** Gratis · Sine nexu · Sine ratione.
 
-Versio: 0.34.0 · Novissime renovatum: 2026-12-12
+Versio: 0.35.0 · Novissime renovatum: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 ludi proprii, lingua Rust ab integro scripti, in navigatro 2D et 3D ludendi. Quisque ludus probationem relinquit quam quilibet iterare et verificare potest — sine servitro, sine praeconiis, sine vestigatione.
+
+Nova editio solum te rogante quaeritur: bulla „Novam editionem quaere” in ludo (polyarcade.chiuta.ro adit) aut polyarcade check-update in terminali (api.github.com adit); servitrum inscriptionem tuam IP videt.
 
 **▶ In navigatro lude: <https://polyarcade.chiuta.ro/la/>**
 
@@ -39,6 +41,7 @@ Rust, sine ulla dependentia externa; pons navigatri et redditor 3D manu scripti 
 ```sh
 cargo test --workspace                      # documenta: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

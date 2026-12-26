@@ -214,6 +214,14 @@ fossil_none	İz qaldırmaq içün sizde bu oyunnıñ bitirilgen oyunları daa ye
 fossil_ok	fosillerden qaçınıp yeñdiñiz
 fossil_hit	fosilge toqundıñız yaki yeñmediñiz
 stereo	Stereoskopik körüniş (közlükler içün)
+upd_btn	Yañı versiyanı teşker
+upd_note	Tek basılğanda: polyarcade.chiuta.ro ile bağlanır, o da IP adresiñizni köre.
+upd_checking	Teşkerile…
+upd_latest	Sizde eñ soñki versiya.
+upd_new	Yañı versiya bar:
+upd_fail	Teşkerip olmadı (internet yoq ya da server irişilmez).
+upd_contact	api.github.com ile bağlanıla (server IP adresiñizni köre).
+upd_none	Daa bir versiya bile dercetilmedi.
 game.diferente-in-fractal	Fraktal Farqlar
 game.intrusul-din-fractal	Fraktal Yabancı
 game.arhitectul	Mimar
@@ -247,6 +255,7 @@ site.title	PolyArcade — isbat etile bilgen oyunlar
 site.badge	Bedava · İnternetsiz · Hesapsız
 site.tagline	Bir dosyada bütün bir arkada.
 site.lead	{n} orijinal oyun, Rust tilinde sıfırdan yazılğan, brauzerde 2D ve 3D olaraq oynala. Er oyun er kes qaytadan oynap tekşire bilecek bir isbat qaldıra — serversiz, reklamsız, taqipsiz.
+site.netNote	Yañı versiya tek siz istegende qıdırıla: oyundaki «Yañı versiyanı teşker» dögmesi (polyarcade.chiuta.ro ile bağlanır) ya da terminalde polyarcade check-update (api.github.com ile bağlanır); server IP adresiñizni köre.
 site.play	Şimdi oynañız
 site.source	Menba kodı
 site.live	Aşağıda körgeniñiz video degil: bular oyunlardır, şu anda özleri oynay.

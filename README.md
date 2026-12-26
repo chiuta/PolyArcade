@@ -4,11 +4,13 @@
 
 **An arcade in a single file.** Free · Offline · No account.
 
-Version: 0.34.0 · Last updated: 2026-12-12
+Version: 0.35.0 · Last updated: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.
+
+A newer version is looked for only when you ask: the “Check for new version” button in the game (contacts polyarcade.chiuta.ro) or polyarcade check-update in the terminal (contacts api.github.com); the server contacted sees your IP address.
 
 **▶ Play in the browser: <https://polyarcade.chiuta.ro/en/>**
 
@@ -39,6 +41,7 @@ Rust, with no external dependency; the browser bridge and the 3D renderer are ha
 ```sh
 cargo test --workspace                      # documentation: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

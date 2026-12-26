@@ -214,6 +214,14 @@ fossil_none	Vi ankoraŭ ne havas sufiĉe da finitaj ludoj de ĉi tiu ludo por la
 fossil_ok	vi venkis evitante la fosiliojn
 fossil_hit	vi tuŝis fosilion aŭ ne venkis
 stereo	Stereoskopa vido (por okulvitroj)
+upd_btn	Serĉi novan version
+upd_note	Nur post premo: kontaktas polyarcade.chiuta.ro, kiu vidas vian IP-adreson.
+upd_checking	Kontrolante…
+upd_latest	Vi havas la plej novan version.
+upd_new	Nova versio disponeblas:
+upd_fail	Ne eblis kontroli (mankas interreto aŭ servilo ne atingeblas).
+upd_contact	Kontaktado kun api.github.com (la servilo vidas vian IP-adreson).
+upd_none	Ankoraŭ neniu versio estas eldonita.
 game.diferente-in-fractal	Fraktaj Diferencoj
 game.intrusul-din-fractal	La Frakta Entrudiĝinto
 game.arhitectul	La Arkitekto
@@ -247,6 +255,7 @@ site.title	PolyArcade — ludoj, kiujn oni povas pruvi
 site.badge	Senpaga · Senreta · Sen konto
 site.tagline	Ludhalo en unu sola dosiero.
 site.lead	{n} originalaj ludoj, skribitaj de nulo en Rust, ludeblaj en la retumilo en 2D kaj 3D. Ĉiu ludo lasas pruvon, kiun ĉiu povas reludi kaj kontroli — sen servilo, sen reklamoj, sen spurado.
+site.netNote	Nova versio estas serĉata nur laŭ via peto: la butono „Serĉi novan version“ en la ludo (kontaktas polyarcade.chiuta.ro) aŭ polyarcade check-update en la terminalo (kontaktas api.github.com); la servilo vidas vian IP-adreson.
 site.play	Ludi nun
 site.source	Fontkodo
 site.live	Tio, kion vi vidas sube, ne estas filmo: tio estas la ludoj mem, ludantaj sin mem, ĝuste nun.

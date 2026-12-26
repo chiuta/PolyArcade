@@ -4,11 +4,13 @@
 
 **Një arkadë në një skedar të vetëm.** Falas · Pa internet · Pa llogari.
 
-Versioni: 0.34.0 · Përditësuar së fundi: 2026-12-12
+Versioni: 0.35.0 · Përditësuar së fundi: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 lojëra origjinale, shkruar nga e para në Rust, të luajtshme në shfletues në 2D dhe 3D. Çdo lojë le një provë që kushdo mund ta riluajë dhe ta verifikojë — pa server, pa reklama, pa gjurmim.
+
+Versioni i ri kërkohet vetëm kur e kërkon ti: butoni „Kontrollo për version të ri” në lojë (kontakton polyarcade.chiuta.ro) ose polyarcade check-update në terminal (kontakton api.github.com); serveri sheh adresën tënde IP.
 
 **▶ Luaj në shfletues: <https://polyarcade.chiuta.ro/sq/>**
 
@@ -39,6 +41,7 @@ Rust, pa varësi të jashtme; ura e shfletuesit dhe vizatuesi 3D janë shkruar m
 ```sh
 cargo test --workspace                      # dokumentacioni: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

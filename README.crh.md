@@ -4,11 +4,13 @@
 
 **Bir dosyada bütün bir arkada.** Bedava · İnternetsiz · Hesapsız.
 
-Versiya: 0.34.0 · Soñki yañıruv: 2026-12-12
+Versiya: 0.35.0 · Soñki yañıruv: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 orijinal oyun, Rust tilinde sıfırdan yazılğan, brauzerde 2D ve 3D olaraq oynala. Er oyun er kes qaytadan oynap tekşire bilecek bir isbat qaldıra — serversiz, reklamsız, taqipsiz.
+
+Yañı versiya tek siz istegende qıdırıla: oyundaki «Yañı versiyanı teşker» dögmesi (polyarcade.chiuta.ro ile bağlanır) ya da terminalde polyarcade check-update (api.github.com ile bağlanır); server IP adresiñizni köre.
 
 **▶ Brauzerde oynañız: <https://polyarcade.chiuta.ro/crh/>**
 
@@ -39,6 +41,7 @@ Rust, iç bir tış bağlılıqsız; brauzer köpüri ve 3D renderer qolnen yaz�
 ```sh
 cargo test --workspace                      # vesiqalar: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

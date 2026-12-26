@@ -214,6 +214,14 @@ fossil_none	Nuk ke ende mjaft lojëra të përfunduara në këtë lojë për të
 fossil_ok	fitove duke shmangur fosilet
 fossil_hit	preke një fosil ose nuk fitove
 stereo	Pamje stereoskopike (për syze)
+upd_btn	Kontrollo për version të ri
+upd_note	Vetëm kur shtypet: kontakton polyarcade.chiuta.ro, i cili sheh adresën tënde IP.
+upd_checking	Po kontrollohet…
+upd_latest	Ke versionin më të fundit.
+upd_new	Ka një version të ri:
+upd_fail	Kontrolli dështoi (pa internet ose serveri nuk është i disponueshëm).
+upd_contact	Po kontaktohet api.github.com (serveri sheh adresën tënde IP).
+upd_none	Ende nuk është publikuar asnjë version.
 game.diferente-in-fractal	Dallimet Fraktale
 game.intrusul-din-fractal	Ndërhyrësi Fraktal
 game.arhitectul	Arkitekti
@@ -247,6 +255,7 @@ site.title	PolyArcade — lojëra që mund t'i provosh
 site.badge	Falas · Pa internet · Pa llogari
 site.tagline	Një arkadë në një skedar të vetëm.
 site.lead	{n} lojëra origjinale, shkruar nga e para në Rust, të luajtshme në shfletues në 2D dhe 3D. Çdo lojë le një provë që kushdo mund ta riluajë dhe ta verifikojë — pa server, pa reklama, pa gjurmim.
+site.netNote	Versioni i ri kërkohet vetëm kur e kërkon ti: butoni „Kontrollo për version të ri” në lojë (kontakton polyarcade.chiuta.ro) ose polyarcade check-update në terminal (kontakton api.github.com); serveri sheh adresën tënde IP.
 site.play	Luaj tani
 site.source	Kodi burim
 site.live	Ajo që sheh më poshtë nuk është video: këto janë vetë lojërat, që luajnë vetë, pikërisht tani.

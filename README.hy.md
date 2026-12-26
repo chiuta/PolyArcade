@@ -4,11 +4,13 @@
 
 **Խաղասրահ՝ մեկ ֆայլում.** Անվճար · Անցանց · Առանց հաշվի.
 
-Տարբերակ: 0.34.0 · Վերջին թարմացում: 2026-12-12
+Տարբերակ: 0.35.0 · Վերջին թարմացում: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 ինքնատիպ խաղ՝ զրոյից գրված Rust-ով, խաղարկելի դիտարկիչում՝ 2D և 3D։ Յուրաքանչյուր խաղ թողնում է ապացույց, որը ցանկացած մեկը կարող է վերախաղարկել և ստուգել — առանց սերվերի, առանց գովազդի, առանց հետագծման.
+
+Նոր տարբերակը փնտրվում է միայն ձեր խնդրանքով՝ խաղի «Ստուգել նոր տարբերակը» կոճակով (կապվում է polyarcade.chiuta.ro-ի հետ) կամ տերմինալում polyarcade check-update հրամանով (կապվում է api.github.com-ի հետ). սերվերը տեսնում է ձեր IP հասցեն.
 
 **▶ Խաղալ դիտարկիչում: <https://polyarcade.chiuta.ro/hy/>**
 
@@ -39,6 +41,7 @@ Rust՝ առանց արտաքին կախվածության. դիտարկիչի կ
 ```sh
 cargo test --workspace                      # փաստաթղթեր: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

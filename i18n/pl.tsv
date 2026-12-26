@@ -214,6 +214,14 @@ fossil_none	Nie masz jeszcze dość ukończonych partii tej gry, żeby zostawił
 fossil_ok	wygrałeś, omijając skamieliny
 fossil_hit	dotknąłeś skamieliny albo nie wygrałeś
 stereo	Widok stereoskopowy (do gogli)
+upd_btn	Sprawdź nową wersję
+upd_note	Tylko po naciśnięciu: łączy się z polyarcade.chiuta.ro, który widzi twój adres IP.
+upd_checking	Sprawdzanie…
+upd_latest	Masz najnowszą wersję.
+upd_new	Dostępna jest nowa wersja:
+upd_fail	Nie udało się sprawdzić (brak internetu lub serwer niedostępny).
+upd_contact	Łączenie z api.github.com (serwer widzi twój adres IP).
+upd_none	Nie opublikowano jeszcze żadnej wersji.
 game.diferente-in-fractal	Fraktalne różnice
 game.intrusul-din-fractal	Fraktalny intruz
 game.arhitectul	Architekt
@@ -247,6 +255,7 @@ site.title	PolyArcade — gry, które można udowodnić
 site.badge	Za darmo · Offline · Bez konta
 site.tagline	Salon gier w jednym pliku.
 site.lead	{n} oryginalnych gier, napisanych od zera w Rust, grywalnych w przeglądarce w 2D i 3D. Każda partia zostawia dowód, który każdy może odtworzyć i sprawdzić — bez serwera, reklam i śledzenia.
+site.netNote	Nowa wersja jest szukana tylko na twoje życzenie: przycisk „Sprawdź nową wersję” w grze (łączy się z polyarcade.chiuta.ro) lub polyarcade check-update w terminalu (łączy się z api.github.com); serwer widzi twój adres IP.
 site.play	Zagraj teraz
 site.source	Kod źródłowy
 site.live	To, co widzisz poniżej, nie jest filmem: to gry, które właśnie grają same.

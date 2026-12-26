@@ -227,6 +227,14 @@ fossil_none	You do not have enough finished games of this game yet to leave trac
 fossil_ok	you won while avoiding the fossils
 fossil_hit	you touched a fossil or did not win
 stereo	Stereoscopic view (for goggles)
+upd_btn	Check for new version
+upd_note	Only when pressed: contacts polyarcade.chiuta.ro, which sees your IP address.
+upd_checking	Checking…
+upd_latest	You have the latest version.
+upd_new	A new version is available:
+upd_fail	Could not check (no internet or server unavailable).
+upd_contact	Contacting api.github.com (the server sees your IP address).
+upd_none	No version has been published yet.
 game.diferente-in-fractal	Fractal Differences
 game.intrusul-din-fractal	The Fractal Intruder
 game.arhitectul	The Architect
@@ -261,6 +269,7 @@ site.title	PolyArcade — games you can prove
 site.badge	Free · Offline · No account
 site.tagline	An arcade in a single file.
 site.lead	{n} original games, written from scratch in Rust, playable in the browser in 2D and 3D. Every game leaves a proof that anyone can replay and verify — no server, no ads, no tracking.
+site.netNote	A newer version is looked for only when you ask: the “Check for new version” button in the game (contacts polyarcade.chiuta.ro) or polyarcade check-update in the terminal (contacts api.github.com); the server contacted sees your IP address.
 site.play	Play now
 site.source	Source code
 site.live	What you see below is not a video: these are the games, playing themselves, right now.

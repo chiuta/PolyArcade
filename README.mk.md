@@ -4,11 +4,13 @@
 
 **Аркада во една датотека.** Бесплатно · Без интернет · Без сметка.
 
-Верзија: 0.34.0 · Последно ажурирање: 2026-12-12
+Верзија: 0.35.0 · Последно ажурирање: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 оригинални игри, напишани од нула во Rust, кои се играат во прелистувач во 2D и 3D. Секоја игра оставува доказ што секој може да го повтори и провери — без сервер, без реклами, без следење.
+
+Нова верзија се бара само на ваше барање: копчето „Провери за нова верзија“ во играта (се поврзува со polyarcade.chiuta.ro) или polyarcade check-update во терминалот (се поврзува со api.github.com); серверот ја гледа вашата IP-адреса.
 
 **▶ Играј во прелистувач: <https://polyarcade.chiuta.ro/mk/>**
 
@@ -39,6 +41,7 @@ Rust, без надворешни зависности; мостот кон пр
 ```sh
 cargo test --workspace                      # документација: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

@@ -4,11 +4,13 @@
 
 **Tek dosyada bir oyun salonu.** Ücretsiz · Çevrimdışı · Hesapsız.
 
-Sürüm: 0.34.0 · Son güncelleme: 2026-12-12
+Sürüm: 0.35.0 · Son güncelleme: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 Rust ile sıfırdan yazılmış, tarayıcıda 2D ve 3D oynanabilen 30 özgün oyun. Her oyun, herkesin yeniden oynayıp doğrulayabileceği bir kanıt bırakır — sunucu yok, reklam yok, izleme yok.
+
+Yeni sürüm yalnızca siz isteyince aranır: oyundaki «Yeni sürüm ara» düğmesi (polyarcade.chiuta.ro ile bağlantı kurar) ya da uçbirimde polyarcade check-update (api.github.com ile bağlantı kurar); sunucu IP adresinizi görür.
 
 **▶ Tarayıcıda oyna: <https://polyarcade.chiuta.ro/tr/>**
 
@@ -39,6 +41,7 @@ Rust, harici bağımlılık olmadan; tarayıcı köprüsü ve 3D oluşturucu ell
 ```sh
 cargo test --workspace                      # belgeler: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

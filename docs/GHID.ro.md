@@ -4,7 +4,7 @@ Colecție de jocuri originale, scrise clean-room în Rust, care rulează identic
 
 Harta genurilor vine din catalogul gametop.com. De acolo nu se preia nimic altceva: nici titluri, nici niveluri, nici grafică, nici cod. Vezi `catalog/`.
 
-## Stare (v0.34.0)
+## Stare (v0.35.0)
 
 | Familie | Motor | Jocuri jucabile |
 | --- | --- | --- |
@@ -131,6 +131,10 @@ Butonul 💡 arată o celulă pe care merită făcut clic. Șaisprezece jocuri d
 
 Niciun motor nu conține text. Linia de informații a unui joc este un șablon cu chei, de exemplu `{score}: 120  ·  {h_gems}`, pe care platforma îl redă cu `polyarcade_core::i18n::render`. Toate textele stau într-un singur tabel, `crates/core/src/i18n.rs`, iar numele jocurilor în `crates/catalog`. Un test joacă la întâmplare toate jocurile și verifică, în fiecare stare întâlnită, că linia se traduce complet în toate cele opt limbi. O limbă nouă înseamnă o coloană în plus în cele două tabele.
 
+## Versiuni noi
+
+Nimic nu caută singur o versiune nouă. Butonul „Caută versiune nouă” din subsolul paginii citește `https://polyarcade.chiuta.ro/app.json` (scris de `tools/build-site.mjs`), compară versiunile (semver) și arată rezultatul, fără să reîncarce pagina. În terminal, `polyarcade check-update` citește lansările (sau, fără lansări, etichetele) de pe `api.github.com` prin `curl`. În ambele cazuri serverul contactat vede adresa IP.
+
 ## Fractali
 
 `polyarcade_core::fractal` generează conținut fără nicio imagine desenată de mână: mulțimi Julia pentru scene și tablouri, triunghiul și covorul lui Sierpinski pentru tablouri, deplasarea punctului de mijloc pentru trasee. Se folosesc doar adunări și înmulțiri, deci rezultatul e identic pe desktop și în WebAssembly.
@@ -142,6 +146,7 @@ cargo test --workspace                 # toate testele
 cargo run -p polyarcade                # lansatorul de terminal
 cargo run -p polyarcade -- sudoku --seed 42 --lang ro
 cargo run -p polyarcade -- --list
+cargo run -p polyarcade -- check-update --lang ro   # doar la cerere: există o versiune nouă?
 
 rustup target add wasm32-unknown-unknown
 bash tools/build-web.sh                # dist/index.html, pagină unică, offline

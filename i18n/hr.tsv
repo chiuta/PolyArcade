@@ -214,6 +214,14 @@ fossil_none	Još nemate dovoljno završenih igara ove igre da biste ostavili tra
 fossil_ok	pobijedili ste izbjegavši fosile
 fossil_hit	dodirnuli ste fosil ili niste pobijedili
 stereo	Stereoskopski prikaz (za naočale)
+upd_btn	Provjeri novu verziju
+upd_note	Samo na pritisak: kontaktira polyarcade.chiuta.ro, koji vidi vašu IP adresu.
+upd_checking	Provjera…
+upd_latest	Imate najnoviju verziju.
+upd_new	Dostupna je nova verzija:
+upd_fail	Provjera nije uspjela (nema interneta ili poslužitelj nije dostupan).
+upd_contact	Kontaktira se api.github.com (poslužitelj vidi vašu IP adresu).
+upd_none	Još nije objavljena nijedna verzija.
 game.diferente-in-fractal	Fraktalne razlike
 game.intrusul-din-fractal	Fraktalni uljez
 game.arhitectul	Arhitekt
@@ -247,6 +255,7 @@ site.title	PolyArcade — igre koje možete dokazati
 site.badge	Besplatno · Izvan mreže · Bez računa
 site.tagline	Arkada u jednoj datoteci.
 site.lead	{n} originalnih igara, napisanih od nule u Rustu, koje se igraju u pregledniku u 2D-u i 3D-u. Svaka igra ostavlja dokaz koji svatko može ponoviti i provjeriti — bez poslužitelja, bez reklama, bez praćenja.
+site.netNote	Nova verzija traži se samo na vaš zahtjev: gumb „Provjeri novu verziju” u igri (kontaktira polyarcade.chiuta.ro) ili polyarcade check-update u terminalu (kontaktira api.github.com); poslužitelj vidi vašu IP adresu.
 site.play	Igraj sada
 site.source	Izvorni kod
 site.live	Ono što vidite ispod nije videozapis: to su same igre koje se upravo sada igraju same.

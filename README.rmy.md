@@ -4,11 +4,13 @@
 
 **Jekh arkada ande jekh fajlo.** Bi lovengo · Bi internet · Bi konto.
 
-Versija: 0.34.0 · Agorutno nevjaripen: 2026-12-12
+Versija: 0.35.0 · Agorutno nevjaripen: 2026-12-26
 
 ![PolyArcade](web/site/img/joc-3d.webp)
 
 30 originale khelimata, ramome katar zero ande Rust, so khelen pes ando brauzero ande 2D thaj 3D. Sako khelipen mukhel jekh dovada so sako šaj khelel palem thaj verifikil — bi serverosko, bi reklamengo, bi dikhimasko pala tute.
+
+E nevi verzia rodel pes numaj kana manges: o butono «Rod nevi verzia» ando khelipen (kontaktisarel polyarcade.chiuta.ro) vaj polyarcade check-update ando terminalo (kontaktisarel api.github.com); o serveri dikhel ti IP adresa.
 
 **▶ Khel ando brauzero: <https://polyarcade.chiuta.ro/rmy/>**
 
@@ -39,6 +41,7 @@ Rust, bi nijekhe avrutne dependencako; o podo karing o brauzero thaj o 3D render
 ```sh
 cargo test --workspace                      # dokumentacija: docs/
 cargo run -p polyarcade -- --list      # terminal
+cargo run -p polyarcade -- check-update
 bash tools/build-web.sh                     # dist/index.html
 node tools/build-site.mjs                   # site/ + README.*.md
 ```

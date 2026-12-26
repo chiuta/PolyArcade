@@ -214,6 +214,14 @@ fossil_none	V tejto hre zatiaľ nemáte dosť dokončených hier na zanechanie s
 fossil_ok	vyhrali ste bez dotyku fosílií
 fossil_hit	dotkli ste sa fosílie alebo ste nevyhrali
 stereo	Stereoskopický pohľad (pre okuliare)
+upd_btn	Skontrolovať novú verziu
+upd_note	Len po stlačení: kontaktuje polyarcade.chiuta.ro, ktorý vidí vašu IP adresu.
+upd_checking	Kontroluje sa…
+upd_latest	Máte najnovšiu verziu.
+upd_new	Je dostupná nová verzia:
+upd_fail	Nepodarilo sa overiť (bez internetu alebo server nie je dostupný).
+upd_contact	Kontaktujem api.github.com (server vidí vašu IP adresu).
+upd_none	Zatiaľ nebola zverejnená žiadna verzia.
 game.diferente-in-fractal	Fraktálne rozdiely
 game.intrusul-din-fractal	Fraktálny votrelec
 game.arhitectul	Architekt
@@ -247,6 +255,7 @@ site.title	PolyArcade — hry, ktoré viete dokázať
 site.badge	Zadarmo · Offline · Bez účtu
 site.tagline	Arkáda v jedinom súbore.
 site.lead	{n} pôvodných hier, napísaných od nuly v Ruste, hrateľných v prehliadači v 2D a 3D. Každá hra zanechá dôkaz, ktorý môže ktokoľvek znova prehrať a overiť — bez servera, bez reklám, bez sledovania.
+site.netNote	Nová verzia sa hľadá len na vašu žiadosť: tlačidlo „Skontrolovať novú verziu“ v hre (kontaktuje polyarcade.chiuta.ro) alebo polyarcade check-update v termináli (kontaktuje api.github.com); server vidí vašu IP adresu.
 site.play	Hrať hneď
 site.source	Zdrojový kód
 site.live	To, čo vidíte nižšie, nie je video: sú to samotné hry, ktoré sa práve teraz hrajú samy.

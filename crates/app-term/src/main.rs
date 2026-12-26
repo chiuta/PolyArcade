@@ -1,4 +1,7 @@
 //! Lansator de terminal: `polyarcade [id-joc] [--seed N] [--lang ro|en]`.
+//! `polyarcade check-update [--lang ro|en]` caută, numai la cerere, o versiune nouă.
+mod update;
+
 use polyarcade_catalog::{create, GAMES};
 use polyarcade_core::{t, Status};
 use std::io::{self, BufRead, Write};
@@ -6,13 +9,14 @@ use std::io::{self, BufRead, Write};
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (mut id, mut seed, mut lang) = (None, None, "ro".to_string());
-    let mut list = false;
+    let (mut list, mut check_update) = (false, false);
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--seed" => seed = it.next().and_then(|s| s.parse::<u64>().ok()),
             "--lang" => lang = it.next().cloned().unwrap_or(lang),
             "--list" => list = true,
+            "check-update" => check_update = true,
             "--i18n-source" => {
                 // Sursa traducerilor: fiecare cheie cu textul ei englezesc, apoi numele jocurilor.
                 for (key, text) in polyarcade_core::i18n::english() {
@@ -126,6 +130,14 @@ fn main() {
             }
             other => id = Some(other.to_string()),
         }
+    }
+    if check_update {
+        // Fără alte argumente: un `--offline` greșit plasat nu trebuie să ducă la o cerere în rețea.
+        if let Some(extra) = id {
+            eprintln!("check-update [--lang xx]: argument necunoscut: {extra}");
+            std::process::exit(2);
+        }
+        std::process::exit(update::run(&lang));
     }
     if list {
         // După citirea tuturor argumentelor, ca `--list --lang hu` să țină cont de limbă.
